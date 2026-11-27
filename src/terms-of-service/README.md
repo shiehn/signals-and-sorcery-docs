@@ -11,9 +11,9 @@ head:
 
 # Terms of Service
 
-**Last updated:** April 7, 2026
+**Last updated:** November 27, 2026
 
-These Terms of Service ("Terms") govern your use of the Signals & Sorcery desktop application and website (together, "the Service"), operated by Steve Hiehn ("we", "us"). By using the Service, you agree to these Terms.
+These Terms of Service ("Terms") govern your use of the Signals & Sorcery Studio desktop application and website (together, "the Service"), operated by Steve Hiehn ("we", "us"). By using the Service, you agree to these Terms.
 
 We've tried to keep this short, honest, and in plain English. If anything here is unclear, email **stevehiehn@gmail.com** and we'll explain.
 
@@ -28,7 +28,7 @@ We run Signals & Sorcery as a **dead-simple subscription service that always ope
 
 ## 1. The Service
 
-Signals & Sorcery is a desktop application for macOS (Apple Silicon) and Windows (64-bit) for generative music composition and performance. It uses generative models (Gemini for MIDI and Lyria for audio) hosted by Google Cloud to generate musical content within user-defined constraints.
+Signals & Sorcery Studio is a desktop application for macOS (Apple Silicon) and Windows (64-bit) for generative music composition and performance. It uses generative models (Gemini for MIDI and Lyria for audio) hosted by Google Cloud to generate musical content within user-defined constraints.
 
 ## 2. Your Account
 
