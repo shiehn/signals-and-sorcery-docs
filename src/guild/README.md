@@ -2,7 +2,7 @@
 sidebar: auto
 ---
 
-![About Signals & Sorcery](/images/components/daw-engine-md.webp)
+![Grimoire DAW engine illustration for About Signals & Sorcery](/images/components/daw-engine-md.webp)
 
 # About
 

@@ -1,6 +1,6 @@
 ---
-title: Familiar, the engine plugin SDK
-description: Familiar lets developers extend a Signals & Sorcery engine with their own processors (Rust) and user interface panels (TypeScript), with manifests, a checked host contract and test tools. Planned, MIT-licensed.
+title: "Familiar: SDK for engine processors and panels"
+description: "Familiar (planned) is the SDK for extending a Signals & Sorcery engine: Rust processors and TypeScript panels with manifests, a host contract and test tools."
 ---
 
 <ComponentHero repo="familiar-plugin-sdk"/>

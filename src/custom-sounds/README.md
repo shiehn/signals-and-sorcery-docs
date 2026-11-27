@@ -3,7 +3,7 @@ sidebar: auto
 title: "Custom Sounds: Bring Your Own"
 ---
 
-![Custom sounds](/images/components/audio-media-md.webp)
+![Scriptorium audio media illustration for custom sounds](/images/components/audio-media-md.webp)
 
 # Custom Sounds: Bring Your Own
 

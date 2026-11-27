@@ -1,6 +1,6 @@
 ---
-title: Orrery, musical time
-description: Orrery turns sample frames into musical time and back. Tempo and meter, transports, bar, beat and sample maths, timed MIDI. Dependency-free, MIT-licensed Rust, part of Signals & Sorcery.
+title: "Orrery: tempo, meter and musical time in Rust"
+description: "Orrery turns sample frames into bars and beats: tempo and meter, transports, note chasing and timed MIDI. A dependency-free, MIT-licensed Rust audio library."
 ---
 
 <ComponentHero repo="orrery-musical-time"/>

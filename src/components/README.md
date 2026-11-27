@@ -1,9 +1,9 @@
 ---
-title: The components
-description: The twelve Signals & Sorcery components. MIT-licensed Rust audio building blocks for audio apps, plugins, players and DAWs, each useful on its own, with links to every page and repository.
+title: "The twelve Rust audio building blocks"
+description: "All twelve Rust audio building blocks: plugin host, musical time, devices, audio graph, DSP, media, session model, timeline and a headless DAW engine. MIT."
 ---
 
-# The components
+# The Rust audio building blocks
 
 Signals & Sorcery is twelve Rust audio components. Each one is useful on its own, and together they make a complete engine for audio applications and DAWs. They meet at small published interfaces (traits, plain data types, a wire protocol and documented file formats), never at each other's internals, so you can replace any one of them with another crate or your own code.
 

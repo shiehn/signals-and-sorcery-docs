@@ -1,6 +1,6 @@
 ---
-title: Scriptorium, audio media
-description: Scriptorium gets audio from files into an engine and back onto disk. Codecs, a resident sample store, streaming voices, waveform peaks and crash-safe recording. Planned, MIT-licensed Rust, part of Signals & Sorcery.
+title: "Scriptorium: audio file streaming and recording, Rust"
+description: "Scriptorium (planned) gets audio in and out of a Rust engine: WAV, RF64 and AIFF codecs, a sample store, streaming voices and crash-safe recording. MIT."
 ---
 
 <ComponentHero repo="scriptorium-audio-media"/>

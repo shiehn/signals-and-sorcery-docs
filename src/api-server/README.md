@@ -1,10 +1,12 @@
 ---
 sidebar: auto
+title: "Core features of the app"
+description: "Every feature of the Signals & Sorcery app in one place: contract-based composing, Arrange mode, plugin SDK panels, Synth V singing, freeze and audio output."
 ---
 
-![Signals & Sorcery app features](/images/components/session-model-md.webp)
+![Tapestry session model illustration for the app features](/images/components/session-model-md.webp)
 
-## Core Features
+# Core features of the Signals & Sorcery app
 
 ### 🎵 Contract-Based Composing
 Define a musical contract and generate within those constraints:

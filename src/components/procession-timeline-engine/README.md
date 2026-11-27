@@ -1,6 +1,6 @@
 ---
-title: Procession, the timeline engine
-description: Procession decides which regions, notes, automation and launches fall inside each block of audio, sample-accurately, with a conductor for quantised clip and scene launching. Planned, MIT-licensed Rust, part of Signals & Sorcery.
+title: "Procession: sample-accurate timeline engine in Rust"
+description: "Procession (planned) decides what plays in each audio block, sample-accurately: regions, notes, automation and quantised clip launching. MIT-licensed Rust."
 ---
 
 <ComponentHero repo="procession-timeline-engine"/>

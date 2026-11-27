@@ -1,6 +1,6 @@
 ---
-title: Runecraft, the realtime floor
-description: Runecraft holds the shared contracts and the realtime and cross-process primitives every other Signals & Sorcery component builds on. MIT-licensed Rust.
+title: "Runecraft: realtime-safe Rust audio core and IPC"
+description: "Runecraft is the realtime floor of the Rust audio building blocks: shared contracts, allocation guard, lock-free handoffs, process isolation and logging. MIT."
 ---
 
 <ComponentHero repo="runecraft-audio-core"/>

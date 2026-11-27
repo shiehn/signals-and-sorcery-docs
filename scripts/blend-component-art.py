@@ -8,11 +8,16 @@ A hard edge appears where the art's black meets that grey, so each image is:
    stays white, and the greys in between lift smoothly (no banding, no halo);
 2. feathered at the edges with a soft elliptical vignette onto the same colour, so
    any line art that touches the border fades out instead of being cut;
-3. written as WebP at 600, 1200 and 1774 (full) pixels wide.
+3. written as WebP at 600, 1200 and 1774 (full) pixels wide, plus a 1200x630 JPEG
+   (<name>-og.jpg) for Open Graph and Twitter cards.
+
+With a third argument (the home hero PNG), it also writes og-home.jpg: the hero
+centred on the background at 1200x630.
 
 The originals are never modified. Usage (needs Pillow and cwebp-capable Pillow):
 
-    python3 scripts/blend-component-art.py <originals-dir> src/.vuepress/public/images/components
+    python3 scripts/blend-component-art.py <originals-dir> src/.vuepress/public/images/components \
+        [src/.vuepress/public/sas_logo_two.png]
 """
 import os
 import sys
@@ -46,10 +51,30 @@ def blend(path):
     return Image.composite(lifted, bg, feather_mask(art.size))
 
 
-def main(src_dir, out_dir):
+OG_SIZE = (1200, 630)
+
+
+def og_canvas(img):
+    """Fit an image inside 1200x630 on the background colour, centred."""
+    canvas = Image.new("RGB", OG_SIZE, BG)
+    fitted = img.copy()
+    fitted.thumbnail(OG_SIZE, Image.LANCZOS)
+    canvas.paste(fitted, ((OG_SIZE[0] - fitted.width) // 2, (OG_SIZE[1] - fitted.height) // 2))
+    return canvas
+
+
+def save_og(img, target):
+    og_canvas(img).save(target, "JPEG", quality=85, optimize=True, progressive=True)
+    print(f"{target} {OG_SIZE[0]}x{OG_SIZE[1]} {os.path.getsize(target) // 1024} KB")
+
+
+def main(src_dir, out_dir, hero=None):
     os.makedirs(out_dir, exist_ok=True)
+    if hero:
+        save_og(Image.open(hero).convert("RGB"), os.path.join(out_dir, "og-home.jpg"))
     for name in FILES:
         img = blend(os.path.join(src_dir, name + ".png"))
+        save_og(img, os.path.join(out_dir, f"{name}-og.jpg"))
         for suffix, width in WIDTHS.items():
             height = round(img.height * width / img.width)
             out = img if width == img.width else img.resize((width, height), Image.LANCZOS)
@@ -59,6 +84,6 @@ def main(src_dir, out_dir):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
+    if len(sys.argv) not in (3, 4):
         sys.exit(__doc__)
-    main(sys.argv[1], sys.argv[2])
+    main(*sys.argv[1:])

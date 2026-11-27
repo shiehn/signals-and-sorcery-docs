@@ -1,9 +1,12 @@
 ---
 sidebar: auto
-title: The Signals & Sorcery app
+title: "Signals & Sorcery app overview"
+description: "What the Signals & Sorcery desktop app is, who it is for and how it works: define a musical contract, generate layers, then compose, arrange and export."
 ---
 
-![The Signals & Sorcery app](/images/components/audio-ui-md.webp)
+![Glyphwork audio UI illustration for the Signals & Sorcery app](/images/components/audio-ui-md.webp)
+
+# Signals & Sorcery app overview
 
 ## What is the Signals & Sorcery app?
 

@@ -5,6 +5,68 @@ import { defaultTheme } from 'vuepress'
 import {sitemapPlugin} from "vuepress-plugin-sitemap2";
 import { COMPONENTS, ROWS } from './components-data.js';
 
+const SITE_URL = 'https://signalsandsorcery.com';
+const SITE_NAME = 'Signals & Sorcery';
+const SITE_DESCRIPTION = 'Rust audio building blocks: MIT-licensed components for DAWs, plugins, players and audio apps. A VST3 plugin host, audio graph, DSP and a headless DAW engine.';
+// The home <title> keeps the primary phrase first and the brand last.
+const SITE_TITLE_FULL = (page) => (page.title ? `${page.title} | ${SITE_NAME}` : `${SITE_NAME}: Rust audio building blocks`);
+const componentKind = (c) => c.repo.split('-').slice(1).join(' ')
+    .replace(/\bdaw\b/, 'DAW').replace(/\bdsp\b/, 'DSP').replace(/\bui\b/, 'UI').replace(/\bsdk\b/, 'SDK');
+const jsonLd = (data) => ['script', { type: 'application/ld+json' }, JSON.stringify(data)];
+const statusText = (c) => (c.status === 'Planned'
+    ? 'Status: planned (the repository holds the design; no code yet).'
+    : 'Status: in preparation (the code exists and is tested; first public release pending).');
+const componentSource = (c) => ({
+    '@type': 'SoftwareSourceCode',
+    name: c.name,
+    description: `${c.tagline} ${statusText(c)}`,
+    url: `${SITE_URL}/components/${c.repo}/`,
+    codeRepository: `https://github.com/shiehn/${c.repo}`,
+    programmingLanguage: c.repo === 'glyphwork-audio-ui' ? 'TypeScript' : 'Rust',
+    license: 'https://opensource.org/licenses/MIT',
+    isPartOf: { '@id': `${SITE_URL}/#toolkit` },
+});
+const homeJsonLd = () => ({
+    '@context': 'https://schema.org',
+    '@graph': [
+        {
+            '@type': 'Organization',
+            '@id': `${SITE_URL}/#organization`,
+            name: SITE_NAME,
+            url: `${SITE_URL}/`,
+            logo: `${SITE_URL}/sas_logo_two.png`,
+            sameAs: ['https://github.com/shiehn'],
+        },
+        {
+            '@type': 'WebSite',
+            '@id': `${SITE_URL}/#website`,
+            name: SITE_NAME,
+            url: `${SITE_URL}/`,
+            description: SITE_DESCRIPTION,
+            inLanguage: 'en-US',
+            publisher: { '@id': `${SITE_URL}/#organization` },
+        },
+        {
+            '@type': 'SoftwareSourceCode',
+            '@id': `${SITE_URL}/#toolkit`,
+            name: 'Signals & Sorcery: Rust audio building blocks',
+            description: 'A coherent set of high-performance, MIT-licensed Rust building blocks for audio apps, plugins, players and DAWs. Three components are in preparation and nine are planned.',
+            url: `${SITE_URL}/`,
+            codeRepository: 'https://github.com/shiehn',
+            programmingLanguage: 'Rust',
+            license: 'https://opensource.org/licenses/MIT',
+            author: { '@id': `${SITE_URL}/#organization` },
+            hasPart: COMPONENTS.map(componentSource),
+        },
+    ],
+});
+const componentJsonLd = (c, url, description) => ({
+    '@context': 'https://schema.org',
+    ...componentSource(c),
+    description: `${description} ${statusText(c)}`,
+    author: { '@type': 'Organization', name: SITE_NAME, url: `${SITE_URL}/` },
+});
+
 // Standard GA4 (gtag) bootstrap for the shared property. Full cookie-based
 // measurement is the default, with no consent-mode gate. This is the same
 // behaviour the site had via @vuepress/plugin-google-analytics before the
@@ -22,7 +84,7 @@ gtag('config', '${GA4_ID}');
 export default {
     lang: 'en-US',
     title: 'Signals & Sorcery',
-    description: 'Rust audio building blocks: a coherent set of high-performance, MIT-licensed components for audio apps, plugins, players and DAWs, on every major platform. Also home of the Signals & Sorcery desktop app.',
+    description: 'Rust audio building blocks: MIT-licensed components for DAWs, plugins, players and audio apps. A VST3 plugin host, audio graph, DSP and a headless DAW engine.',
     // Client-side enhancement: signup-funnel telemetry on the download buttons.
     // See client.js for the implementation.
     clientConfigFile: fileURLToPath(new URL('./client.js', import.meta.url)),
@@ -100,11 +162,56 @@ export default {
                 {
                     text: 'Components',
                     link: '/components/',
-                    children: COMPONENTS.map((c) => `/components/${c.repo}/`),
+                    children: COMPONENTS.map((c) => ({ text: c.name, link: `/components/${c.repo}/` })),
                 },
             ],
         },
     }),
+    // Per-page SEO: canonical URL, Open Graph, Twitter card, and JSON-LD
+    // (WebSite + Organization + SoftwareSourceCode on the home page,
+    // SoftwareSourceCode on each component page).
+    extendsPage: (page) => {
+        if (!page.path) return;
+        const fm = page.frontmatter;
+        const url = SITE_URL + page.path;
+        const title = page.path === '/' || !page.title ? SITE_TITLE_FULL(page) : `${page.title} | ${SITE_NAME}`;
+        const description = fm.description || SITE_DESCRIPTION;
+        const repo = (page.path.match(/^\/components\/([a-z-]+)\/$/) || [])[1];
+        const component = repo && COMPONENTS.find((c) => c.repo === repo);
+        const image = component
+            ? `${SITE_URL}/images/components/${component.image}-og.jpg`
+            : `${SITE_URL}/images/components/og-home.jpg`;
+        const imageAlt = component
+            ? `${component.name} ${componentKind(component)} illustration`
+            : 'Signals & Sorcery Rust audio building blocks illustration';
+        const head = [
+            ['link', { rel: 'canonical', href: url }],
+            ['meta', { property: 'og:site_name', content: SITE_NAME }],
+            ['meta', { property: 'og:type', content: component ? 'article' : 'website' }],
+            ['meta', { property: 'og:url', content: url }],
+            ['meta', { property: 'og:title', content: title }],
+            ['meta', { property: 'og:description', content: description }],
+            ['meta', { property: 'og:image', content: image }],
+            ['meta', { property: 'og:image:width', content: '1200' }],
+            ['meta', { property: 'og:image:height', content: '630' }],
+            ['meta', { property: 'og:image:alt', content: imageAlt }],
+            ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
+            ['meta', { name: 'twitter:title', content: title }],
+            ['meta', { name: 'twitter:description', content: description }],
+            ['meta', { name: 'twitter:image', content: image }],
+            ['meta', { name: 'twitter:image:alt', content: imageAlt }],
+        ];
+        if (page.path === '/') head.push(jsonLd(homeJsonLd()));
+        if (component) head.push(jsonLd(componentJsonLd(component, url, description)));
+        // Google Analytics first in every page's <head>. These two entries are
+        // identical to the site-level ones below, so VuePress's head dedupe
+        // drops the site copies and keeps this order.
+        const ga = [
+            ['script', {}, GTAG_BOOTSTRAP],
+            ['script', { async: true, src: `https://www.googletagmanager.com/gtag/js?id=${GA4_ID}` }],
+        ];
+        fm.head = [...ga, ...(fm.head || []), ...head];
+    },
     plugins: [
         sitemapPlugin({
             hostname: 'https://signalsandsorcery.com',
@@ -118,16 +225,9 @@ export default {
         ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
         ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: true }],
         ['link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Baloo+2&family=Rye&display=swap' }],
-        // SEO meta tags. The home page sets its own description and keywords.
-        ['meta', { name: 'keywords', content: 'rust audio, audio building blocks, build a daw, daw engine, audio engine, plugin host, vst3 host, realtime audio, audio graph, musical time, mit license, open source audio, Signals & Sorcery, Signals & Sorcery app, generative audio workstation' }],
-        ['meta', { property: 'og:title', content: 'Signals & Sorcery: Rust audio building blocks' }],
-        ['meta', { property: 'og:description', content: 'A coherent set of high-performance, MIT-licensed building blocks for audio apps, plugins, players and DAWs, on every major platform.' }],
-        ['meta', { property: 'og:type', content: 'website' }],
-        ['meta', { property: 'og:url', content: 'https://signalsandsorcery.com' }],
-        ['meta', { property: 'og:image', content: 'https://signalsandsorcery.com/sas_logo_two.png' }],
-        ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
-        ['meta', { name: 'twitter:title', content: 'Signals & Sorcery: Rust audio building blocks' }],
-        ['meta', { name: 'twitter:description', content: 'A coherent set of high-performance, MIT-licensed building blocks for audio apps, plugins, players and DAWs, on every major platform.' }],
+        // SEO: site-wide tags. Per-page canonical, Open Graph, Twitter card and
+        // JSON-LD are added in extendsPage below.
+        ['meta', { name: 'theme-color', content: '#22272e' }],
         ['link', { rel: 'alternate', type: 'text/plain', href: '/llms.txt', title: 'llms.txt' }],
     ],
 }

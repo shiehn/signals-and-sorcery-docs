@@ -110,6 +110,8 @@ const DownloadLinks = defineComponent({
 
 const link = (to, children, attrs = {}) => h(RouterLink, { to, ...attrs }, () => children);
 const ext = (href, children) => h('a', { href, target: '_blank', rel: 'noopener noreferrer' }, children);
+const altText = (c) => `${c.name} ${c.repo.split('-').slice(1).join(' ')
+  .replace(/\bdaw\b/, 'DAW').replace(/\bdsp\b/, 'DSP').replace(/\bui\b/, 'UI').replace(/\bsdk\b/, 'SDK')} illustration`;
 const statusBadge = (c) => h('span', {
   class: ['sas-status', c.status === 'Planned' ? 'sas-status-planned' : 'sas-status-prep'],
 }, c.status);
@@ -128,7 +130,7 @@ const ComponentHero = defineComponent({
           sizes: '(max-width: 960px) 100vw, 900px',
           width: 1200,
           height: 600,
-          alt: `${c.name}: ${c.short}`,
+          alt: altText(c),
         }),
       ]);
     };
@@ -167,7 +169,7 @@ const ComponentGrid = defineComponent({
           width: 600,
           height: 300,
           loading: 'lazy',
-          alt: `${c.name}: ${c.short}`,
+          alt: altText(c),
         }),
         h('div', { class: 'sas-card-name' }, c.name),
       ], { class: 'sas-card-link' }),

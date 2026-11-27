@@ -1,6 +1,6 @@
 ---
-title: Tapestry, the session model
-description: Tapestry holds what a project is and how it changes. Tracks, clips, lanes and scenes, edits with undo as typed intents, and a crash-safe project store. Planned, MIT-licensed Rust, part of Signals & Sorcery.
+title: "Tapestry: DAW session model with undo in Rust"
+description: "Tapestry (planned) is a DAW session model in Rust: tracks, clips, scenes and automation, typed edits with undo and replay, and a crash-safe project store. MIT."
 ---
 
 <ComponentHero repo="tapestry-session-model"/>

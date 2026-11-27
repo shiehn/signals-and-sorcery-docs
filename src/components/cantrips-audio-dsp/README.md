@@ -1,6 +1,6 @@
 ---
-title: Cantrips, built-in mixer DSP
-description: Cantrips provides the small set of processors every mixer needs. Sampler, clip player, fader, pan, meters, compressor. Planned, MIT-licensed Rust, part of Signals & Sorcery.
+title: "Cantrips: mixer DSP in Rust (sampler, fader, pan)"
+description: "Cantrips (planned) is built-in mixer DSP in Rust: sampler voice, clip player, fader, constant-power pan, meters and a compressor. Realtime-safe and MIT."
 ---
 
 <ComponentHero repo="cantrips-audio-dsp"/>

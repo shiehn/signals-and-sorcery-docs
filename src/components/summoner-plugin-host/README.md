@@ -1,6 +1,6 @@
 ---
-title: Summoner, the out-of-process plugin host
-description: Summoner loads and runs VST3 and Audio Unit plugins in a separate helper process, so a crashing or hanging plugin can't take your audio application down. MIT-licensed Rust, part of Signals & Sorcery.
+title: "Summoner: out-of-process VST3/AU plugin host in Rust"
+description: "Summoner is an out-of-process VST3 and Audio Unit plugin host in Rust. A crashing plugin can't take your app down. MIT-licensed Rust audio building block."
 ---
 
 <ComponentHero repo="summoner-plugin-host"/>

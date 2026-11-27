@@ -1,6 +1,6 @@
 ---
-title: Aethergate, the audio device layer
-description: Aethergate connects an audio engine to real hardware through one callback trait (cpal, CoreAudio, a fake device for tests), plus shared-memory meters other processes can read. Planned, MIT-licensed Rust, part of Signals & Sorcery.
+title: "Aethergate: Rust audio device layer over cpal"
+description: "Aethergate (planned) is a Rust audio device layer: one callback trait over cpal, CoreAudio and a fake device for tests, plus shared-memory meters. MIT license."
 ---
 
 <ComponentHero repo="aethergate-audio-platform"/>

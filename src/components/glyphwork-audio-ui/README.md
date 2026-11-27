@@ -1,6 +1,6 @@
 ---
-title: Glyphwork, audio UI widgets
-description: Glyphwork provides the controls and displays of an audio application. Level meters, knobs, faders, waveform views, a piano roll and transport displays. Planned, MIT-licensed, part of Signals & Sorcery.
+title: "Glyphwork: audio UI widgets (meters, knobs, faders)"
+description: "Glyphwork (planned) is a set of audio UI widgets: level meters, knobs, faders, waveform views and a piano roll, TypeScript first. MIT-licensed."
 ---
 
 <ComponentHero repo="glyphwork-audio-ui"/>

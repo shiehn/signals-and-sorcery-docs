@@ -1,9 +1,9 @@
 ---
 title: The Signals & Sorcery app
-description: The Signals & Sorcery desktop app for Mac and Windows. Download it, then find the user guide, the automation and CLI reference, the plugin SDK and the arrangement export format.
+description: "The Signals & Sorcery desktop app for Mac and Windows: download it, then read the user guide, the automation and CLI reference, and the app plugin SDK."
 ---
 
-![The Signals & Sorcery app](/images/components/audio-ui-md.webp)
+![Glyphwork audio UI illustration for the Signals & Sorcery app](/images/components/audio-ui-md.webp)
 
 # The Signals & Sorcery app
 

@@ -1,6 +1,6 @@
 ---
-title: Grimoire, the assembled DAW engine
-description: Grimoire wires the Signals & Sorcery components into one complete, headless audio engine with a JSON-RPC protocol any UI, script or agent can drive. Planned, MIT-licensed Rust.
+title: "Grimoire: headless Rust DAW engine over JSON-RPC"
+description: "Grimoire (planned) assembles the Rust audio building blocks into a headless DAW engine that any UI, script or agent drives over JSON-RPC. MIT-licensed."
 ---
 
 <ComponentHero repo="grimoire-daw-engine"/>

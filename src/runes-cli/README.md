@@ -2,7 +2,7 @@
 sidebar: auto
 ---
 
-![Developer guide](/images/components/audio-core-md.webp)
+![Runecraft audio core illustration for the developer guide](/images/components/audio-core-md.webp)
 
 # Developer Guide
 

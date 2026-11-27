@@ -1,8 +1,12 @@
 ---
 sidebar: auto
+title: "Getting started with the app"
+description: "Download and install the Signals & Sorcery app for Mac or Windows, sign in, and learn the core workflow: contract, generate, preview, arrange and export."
 ---
 
-![Getting started with the Signals & Sorcery app](/images/components/audio-platform-md.webp)
+![Aethergate audio platform illustration for getting started](/images/components/audio-platform-md.webp)
+
+# Getting started with the Signals & Sorcery app
 
 ## Quick Start Guide
 

@@ -1,8 +1,7 @@
 ---
+title: "Rust audio building blocks for DAWs and plugins"
+description: "Rust audio building blocks: MIT-licensed components for DAWs, plugins, players and audio apps. A VST3 plugin host, audio graph, DSP and a headless DAW engine."
 head:
-  - - meta
-    - name: description
-      content: "Signals & Sorcery: Rust audio building blocks. A coherent set of high-performance, MIT-licensed components for audio apps, plugins, players and DAWs on every major platform: plugin hosting, musical time, audio devices, a realtime graph, mixer DSP, media, a session model, a timeline engine and a headless DAW engine. Free for commercial use."
   - - meta
     - name: keywords
       content: rust audio, rust audio library, audio building blocks, build a daw, daw engine, audio engine, headless audio engine, vst3 host, audio unit host, plugin host, out-of-process plugin host, realtime audio, audio graph, plugin delay compensation, tempo map, musical time, cpal, audio dsp, sample streaming, crash-safe recording, session model, undo, timeline engine, json-rpc audio, mit license, open source audio, commercial use, Signals & Sorcery
@@ -17,6 +16,7 @@ actions:
 heroText: "Signals & Sorcery: Rust audio building blocks"
 tagline: A coherent set of high-performance, MIT-licensed building blocks for audio apps, plugins, players and DAWs, on every major platform.
 heroImage: ./sas_logo_two.png
+heroAlt: Signals & Sorcery Rust audio building blocks illustration
 features:
     - title: Building blocks, not a monolith
       details: Twelve components, from a realtime floor and a crash-isolated plugin host up to a complete headless DAW engine. Each one is useful on its own. Take one, or take them all.

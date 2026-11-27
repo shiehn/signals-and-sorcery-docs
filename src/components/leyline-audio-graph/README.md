@@ -1,6 +1,6 @@
 ---
-title: Leyline, the realtime audio graph
-description: Leyline routes and processes audio through a graph of nodes in realtime, with plugin delay compensation, incremental recompile and lock-free publish. Planned, MIT-licensed Rust, part of Signals & Sorcery.
+title: "Leyline: realtime audio graph in Rust"
+description: "Leyline (planned) is a realtime audio graph in Rust with plugin delay compensation, incremental recompile and lock-free publish. Rust, MIT-licensed."
 ---
 
 <ComponentHero repo="leyline-audio-graph"/>
