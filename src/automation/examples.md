@@ -5,7 +5,7 @@ title: Worked examples
 
 # Worked examples
 
-Real shell scripts an agent (or you) can run to drive Signals & Sorcery.
+Real shell scripts an agent (or you) can run to drive Signals & Sorcery Studio.
 Each example is self-contained: copy/paste and go.
 
 ## 1. Compose a chill lo-fi beat
@@ -266,7 +266,7 @@ to "make a trap drop, play it, then save it."
 ## 11. Plan-as-artifact loop with undo
 
 When a change is non-trivial or the agent might want to revert, drive
-S&S through the [plan-as-artifact loop](./plan-loop.md). One round-trip
+Studio through the [plan-as-artifact loop](./plan-loop.md). One round-trip
 produces a typed Plan; another applies it with an auto-checkpoint; a
 third reverts it byte-for-byte if you don't like the result.
 

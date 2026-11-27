@@ -10,7 +10,7 @@ title: The plan-as-artifact loop
 > command surface that lets the agent inspect → plan → validate →
 > preview → commit → undo.*
 
-S&S takes that pattern literally. Every mutation an agent triggers
+Signals & Sorcery Studio takes that pattern literally. Every mutation an agent triggers
 begins life as a **typed JSON Plan**, a self-describing artifact the
 agent can read, edit, validate against current state, hand to the
 executor, and undo cleanly if the result misses the mark.

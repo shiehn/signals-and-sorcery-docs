@@ -5,7 +5,7 @@ title: Audio Output
 
 # Audio Output
 
-Signals & Sorcery plays everything on **one stereo output**: the scene you are
+Signals & Sorcery Studio plays everything on **one stereo output**: the scene you are
 composing, the arrangement and previews. There is nothing to route
 by hand. Any output works, from built-in speakers and headphones to a multi-output
 audio interface, on macOS (Core Audio) and Windows (WASAPI).
@@ -18,7 +18,7 @@ Open **Settings → Audio In / Out**.
 
 The panel shows the current output device and how many channels it has.
 
-- **Follow system output device** (on by default): Signals & Sorcery switches
+- **Follow system output device** (on by default): Studio switches
   automatically when your computer's default output changes, for example when you
   plug in headphones or an interface.
 - To use a different device, change the system output (the **Change device in
@@ -69,7 +69,7 @@ renders, freezes or exports, so your files stay clean.
 
 ## Streaming
 
-To send Signals & Sorcery to OBS or a similar app, make a virtual audio device your
+To send Studio to OBS or a similar app, make a virtual audio device your
 system output ([BlackHole](https://existential.audio/blackhole/) on macOS,
 [VB-Audio Virtual Cable](https://vb-audio.com/Cable/) on Windows) and capture it
 in your streaming app. On macOS, a **Multi-Output Device** (Audio MIDI Setup) that
@@ -82,7 +82,7 @@ room or headphones, not for your audience.
 
 ## If a device disappears
 
-If the output device is unplugged, Signals & Sorcery falls back to the built-in
+If the output device is unplugged, Studio falls back to the built-in
 output and shows a warning.
 
 ---

@@ -2,7 +2,7 @@
 head:
   - - meta
     - name: description
-      content: Signals & Sorcery integrates with Ableton Live. Send any scene into Live's Session view as audio + MIDI clips at the right tempo, or hand off a whole arranged song to Live's Arrangement view as stems with a locator per section. The companion extension installs itself.
+      content: Signals & Sorcery Studio integrates with Ableton Live. Send any scene into Live's Session view as audio + MIDI clips at the right tempo, or hand off a whole arranged song to Live's Arrangement view as stems with a locator per section. The companion extension installs itself.
   - - meta
     - name: keywords
       content: Ableton, Ableton Live, Ableton integration, export to Ableton, Ableton Session view, Ableton Arrangement view, Ableton extension, MIDI to Ableton, stems to Ableton, generative music Ableton, Signals and Sorcery Ableton
@@ -10,14 +10,18 @@ head:
 
 # Ableton Live Integration
 
-Signals & Sorcery sends your work **straight into Ableton Live**, two ways:
+::: tip The name
+Studio is the new name; the app's own windows still say Signals & Sorcery until the next release.
+:::
+
+Signals & Sorcery Studio sends your work **straight into Ableton Live**, two ways:
 
 | | Scene export | Song hand-off |
 |---|---|---|
 | **What** | One scene, or every scene in the project | Your whole [arranged song](/arrange/) |
 | **Lands in** | Live's **Session view**, one row per scene | Live's **Arrangement view**, the full song |
 | **You get** | Per layer: an **audio** clip, plus a **MIDI** clip for MIDI layers | **Stems** of the finished mix, plus a **locator** at every section |
-| **The sound** | Each layer on its own; level and pan set on Live's mixer | Exactly your S&S mix, bus effects included; the stems sum to the Mix |
+| **The sound** | Each layer on its own; level and pan set on Live's mixer | Exactly your Studio mix, bus effects included; the stems sum to the Mix |
 | **In Live** | Right-click a scene → **Import S&S scene…** | Right-click a scene → **Import S&S mix…** |
 
 No file wrangling and nothing to install by hand.
@@ -26,14 +30,14 @@ No file wrangling and nothing to install by hand.
 
 - **Ableton Live 12 Suite**, **beta build 12.4.5 or later**; Ableton Extensions
   run only in the Suite beta. [Join the Ableton beta »](https://www.ableton.com/en/beta/)
-- The **S&S Ableton extension 1.4.0** or later for song hand-offs. S&S installs
+- The **S&S Ableton extension 1.4.0** or later for song hand-offs. Studio installs
   and updates it for you (see below).
 - macOS (the integration is macOS-first today).
 
 ## Setup: nothing to install by hand
 
-S&S ships the Ableton extension and **installs it for you.** The first time you
-run S&S with Ableton present, it places the extension into Live's extensions
+Studio ships the Ableton extension and **installs it for you.** The first time you
+run Studio with Ableton present, it places the extension into Live's extensions
 folder automatically, and it updates it when a newer version ships with the app.
 
 ::: tip First time only
@@ -47,19 +51,19 @@ extension. You can confirm it under **Live → Settings → Extensions**.
 
 Each scene appears as a **row of clips** in Session view:
 
-| S&S layer | In Ableton |
+| Studio layer | In Ableton |
 |---|---|
 | Drums / Instruments / Synths / Bass / Ensemble / Arpeggiator / Pads | a rendered **audio** clip **and** a **MIDI** clip (no instrument; drop your own) |
 | Loops / Stems | a rendered **audio** clip |
 
 The audio is each layer's own sound, rendered at an even level and centred. Your
-S&S fader and pan are set on Live's track volume and pan, so the balance matches
+Studio fader and pan are set on Live's track volume and pan, so the balance matches
 your mix; panel bus effects are not included. The MIDI is the raw notes, so you
 can re-voice any part with your own instruments and racks.
 
 ### Use it
 
-1. In **Signals & Sorcery**, click **Export to Ableton** on a scene (the ▦ button
+1. In **Studio**, click **Export to Ableton** on a scene (the ▦ button
    on the scene), or choose **Project menu → Export to Ableton…** to send every
    scene in the project at once. A progress bar shows the render; you never pick
    a save location.
@@ -69,7 +73,7 @@ can re-voice any part with your own instruments and racks.
    appears; tick the scenes you want (your newest export is pre-selected) and
    confirm. A single scene imports straight away, no picker.
 4. Each chosen scene materializes as its own **Session row**: tempo set, audio +
-   MIDI clips ready to play, with each track's level and pan taken from your S&S
+   MIDI clips ready to play, with each track's level and pan taken from your Studio
    mix.
 
 Re-importing is **additive**: scenes are appended as new rows, so an earlier
@@ -79,9 +83,9 @@ place, ready to import fresh.
 ## Hand off a song to Arrangement view
 
 When your song is arranged in [Arrange mode](/arrange/), you can hand the whole
-thing to Live as stems that already sound exactly like your S&S mix.
+thing to Live as stems that already sound exactly like your Studio mix.
 
-1. In **Signals & Sorcery**, press **Export…** in the arrangement pane, tick
+1. In **Studio**, press **Export…** in the arrangement pane, tick
    **Ableton hand-off**, and press export. (See
    [Exporting your song](/arrange/#exporting-your-song) for the other options.)
 2. In **Ableton**, **right-click a scene** in Session view and choose
@@ -92,7 +96,7 @@ thing to Live as stems that already sound exactly like your S&S mix.
      panel bus), each clip the full length of the song, unwarped, in the order of
      your arranger's rows (see [Reorder the rows](/arrange/#reorder-the-rows));
    - every track at **0 dB and centred**: your faders, pan and bus effects are
-     already in the audio, so leave the Live mixer flat to hear your S&S mix;
+     already in the audio, so leave the Live mixer flat to hear your Studio mix;
    - a **locator** at the start of every section, named after it;
    - if you also exported **Editable stems**, each one arrives **muted** and named
      "… · pre-bus", ready to swap in when you want to redo a panel's bus effects
@@ -107,7 +111,7 @@ You normally never need these paths, but if you want to find, open, or clean up
 your exports, **Signals & Sorcery → Settings → File Locations** lists them all
 (read-only, each with an **Open** button):
 
-- **Export Folder**: where S&S stages scenes and song hand-offs for Live to import.
+- **Export Folder**: where Studio stages scenes and song hand-offs for Live to import.
 - **Extension Install Folder**: where the S&S extension is installed.
 - **Clear Exports**: a one-click button that deletes the staged bundles (scenes
   and song hand-offs) once you've imported them into Live. It doesn't touch the
@@ -120,7 +124,7 @@ The same panel also shows your sample, loop, SurgeXT preset, and app-data folder
 - **No "Import S&S scene…" or "Import S&S mix…" in the menu?** Restart Ableton once
   (the extension loads at launch), and confirm you're on **Live 12 Suite beta
   12.4.5+**.
-- **"No S&S bundle found"?** Click **Export to Ableton** in S&S first, then run the
+- **"No S&S bundle found"?** Click **Export to Ableton** in Studio first, then run the
   import in Live.
 - **"No S&S mix bundle found"?** Export the song from Arrange mode with **Ableton
   hand-off** ticked first, then run **Import S&S mix…** in Live.

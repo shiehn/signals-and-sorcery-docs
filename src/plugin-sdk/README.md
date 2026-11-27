@@ -4,12 +4,12 @@ sidebar: auto
 
 # Plugin SDK
 
-Signals & Sorcery has an extensible plugin system that lets you build custom **input generators** for the Loop Workstation. Plugins can generate MIDI patterns, manage audio samples, create generative audio textures, or combine all three.
+Signals & Sorcery Studio has an extensible plugin system that lets you build custom **input generators** for the Loop Workstation. Plugins can generate MIDI patterns, manage audio samples, create generative audio textures, or combine all three.
 
 Each plugin gets its own accordion section in the workstation UI and a scoped `PluginHost` API for interacting with tracks, MIDI, audio, and more. Plugins never access the audio engine directly; all interaction goes through the `PluginHost`, which enforces ownership scoping, capability gating, and track limits.
 
-::: tip Part of the Signals & Sorcery app
-This SDK builds panels for [the Signals & Sorcery app](/app/), and works today. For extensions of an engine built from the open-source [components](/components/), see the planned [Familiar](/components/familiar-plugin-sdk/) SDK ([repo](https://github.com/shiehn/familiar-plugin-sdk)) and the [Glyphwork](/components/glyphwork-audio-ui/) widgets ([repo](https://github.com/shiehn/glyphwork-audio-ui)).
+::: tip Part of Signals & Sorcery Studio
+This SDK builds panels for [Studio](/app/), and works today. For extensions of an engine built from the open-source [components](/components/), see the planned [Familiar](/components/familiar-plugin-sdk/) SDK ([repo](https://github.com/shiehn/familiar-plugin-sdk)) and the [Glyphwork](/components/glyphwork-audio-ui/) widgets ([repo](https://github.com/shiehn/glyphwork-audio-ui)).
 :::
 
 ## Start Here
@@ -19,7 +19,7 @@ This SDK builds panels for [the Signals & Sorcery app](/app/), and works today. 
 The app has a built-in installer. Paste a GitHub URL and click Install;
 no terminal needed.
 
-1. In Signals & Sorcery: **Settings → Plugins → Add Plugin**
+1. In Studio: **Settings → Plugins → Add Plugin**
 2. Paste `https://github.com/shiehn/sas-texture-plugin` (or any plugin repo)
 3. Click Install, then **Restart Now** when prompted
 
@@ -38,7 +38,7 @@ cd @my-org/my-plugin
 npm install && npm run build
 ```
 
-Restart Signals & Sorcery; your plugin appears in the workstation. Edit the source, rebuild, and iterate.
+Restart Studio; your plugin appears in the workstation. Edit the source, rebuild, and iterate.
 
 **[Plugin Template on GitHub](https://github.com/shiehn/sas-plugin-template)**: fully commented hello-world plugin with examples of track creation, MIDI writing, and all common patterns. It builds against plugin SDK 3.x.
 
@@ -63,7 +63,7 @@ Restart Signals & Sorcery; your plugin appears in the workstation. Edit the sour
 
 ### Reference Plugins
 
-Built-in plugins that ship with Signals & Sorcery. Source is open for study or forking.
+Built-in plugins that ship with Studio. Source is open for study or forking.
 
 | Plugin | Link |
 |--------|------|
@@ -416,7 +416,7 @@ All errors thrown by the host are `PluginError` instances with a typed `code` pr
 
 ## Built-in Plugins
 
-These ship with Signals & Sorcery and serve as reference implementations:
+These ship with Studio and serve as reference implementations:
 
 | Plugin | Type | Description |
 |--------|------|-------------|

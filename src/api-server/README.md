@@ -1,12 +1,12 @@
 ---
 sidebar: auto
-title: "Core features of the app"
-description: "Every feature of the Signals & Sorcery app in one place: contract-based composing, Arrange mode, plugin SDK panels, Synth V singing, freeze and audio output."
+title: "Core features of Studio"
+description: "Every feature of Signals & Sorcery Studio in one place: contract-based composing, Arrange mode, plugin SDK panels, Synth V singing, freeze and audio output."
 ---
 
 ![Tapestry session model illustration for the app features](/images/components/session-model-md.webp)
 
-# Core features of the Signals & Sorcery app
+# Core features of Signals & Sorcery Studio
 
 ### 🎵 Contract-Based Composing
 Define a musical contract and generate within those constraints:
@@ -54,7 +54,7 @@ Upcoming plugin integrations: **Splice**, **ElevenLabs**, **live coding**, and *
 ### 🎤 Singing with Synth V
 
 The **Synth V** panel sings through Synthesizer V Studio 2 Pro. Say what a section
-should sing about, and Signals & Sorcery chooses how it is sung, writes the words,
+should sing about, and Studio chooses how it is sung, writes the words,
 composes a melody and harmonies that follow your scene's chords, and opens the take
 in Synth V. Once you bounce it there, each voice lands on its own lane, where mixing,
 effects, freeze and export work like on any audio track.

@@ -5,7 +5,7 @@ title: "Capability tools: filesystem & shell"
 
 # Capability tools: filesystem & shell
 
-The Signals & Sorcery agent surface includes a small set of **capability
+The Signals & Sorcery Studio agent surface includes a small set of **capability
 tools** that reach *outside* the music app: they read and write files
 on your machine and run external commands like `ffmpeg`. They're how
 the in-app chat-plugin agent fulfils requests like:

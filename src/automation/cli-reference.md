@@ -5,7 +5,7 @@ title: sas CLI reference
 
 # `sas` CLI reference
 
-The `sas` command is a thin wrapper around the local S&S HTTP API. It
+The `sas` command is a thin wrapper around the local Studio HTTP API. It
 auto-discovers tools from `/api/v1/actions`, so every tool registered in
 the app is available as a CLI subcommand *with zero CLI rebuild*.
 
@@ -13,7 +13,7 @@ the app is available as a CLI subcommand *with zero CLI rebuild*.
 
 **macOS**: the installer runs automatically on first launch:
 
-1. Launch Signals & Sorcery.
+1. Launch Signals & Sorcery Studio.
 2. On the final wizard screen ("You're all set!") leave
    **"Add `sas` command to your terminal"** checked.
 3. Approve the admin prompt. The app writes a small wrapper to

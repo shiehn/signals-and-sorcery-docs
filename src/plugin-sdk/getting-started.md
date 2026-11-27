@@ -4,7 +4,7 @@ sidebar: auto
 
 # Getting Started
 
-This guide walks you through creating, installing, and debugging a Signals & Sorcery plugin.
+This guide walks you through creating, installing, and debugging a Signals & Sorcery Studio plugin.
 
 ::: tip Quick Start
 Clone the **[Plugin Template](https://github.com/shiehn/sas-plugin-template)** to skip the boilerplate. It includes a working hello-world plugin with heavily commented examples of track creation, MIDI writing, and all common patterns, and it builds against plugin SDK 3.x:
@@ -30,7 +30,7 @@ If you only want to use an existing plugin, skip this page and read
 
 ## Prerequisites
 
-- **Signals & Sorcery** v4.2.0 or later (plugin SDK contract 3.x); install the SDK with `npm install @signalsandsorcery/plugin-sdk` (currently v3.24.2; the `PLUGIN_SDK_VERSION` constant in that release reads `3.24.0`, the contract version)
+- **Studio** v4.2.0 or later (plugin SDK contract 3.x); install the SDK with `npm install @signalsandsorcery/plugin-sdk` (currently v3.24.2; the `PLUGIN_SDK_VERSION` constant in that release reads `3.24.0`, the contract version)
 - **Node.js** 18+ (for building your plugin)
 - **TypeScript** recommended but not required
 
@@ -464,7 +464,7 @@ Your plugin lands like this (macOS example):
 Scoped plugin IDs (`@org/name`) create a nested directory; unscoped IDs
 sit at the top level.
 
-Restart Signals & Sorcery. The plugin appears under **Settings → Plugins**
+Restart Studio. The plugin appears under **Settings → Plugins**
 and, once enabled, in the workstation accordion. See
 [Install a Plugin](./install-a-plugin.md) for the full user-facing flow
 including the enable/disable toggle + restart-required modal.
@@ -496,7 +496,7 @@ const unsub = host.settings.onChange((key, value) => {
 | `NO_ACTIVE_SCENE` | Called a track/MIDI method with no scene selected | Check `activeSceneId` before operating |
 | `TRACK_LIMIT_EXCEEDED` | Created more than 16 tracks in one scene | Delete unused tracks or increase limit |
 | `CAPABILITY_DENIED` | Called a gated method without the manifest capability | Add the required capability to `plugin.json` |
-| `INCOMPATIBLE` | Plugin's `minHostVersion` is newer than the host | Update Signals & Sorcery or lower the version requirement |
+| `INCOMPATIBLE` | Plugin's `minHostVersion` is newer than the host | Update Studio or lower the version requirement |
 | `TIME_SIGNATURE_UNSUPPORTED` | Wrote content in a scene whose meter the manifest does not declare | Add the meter to `supportedTimeSignatures` once your plugin handles it |
 
 ### Tips

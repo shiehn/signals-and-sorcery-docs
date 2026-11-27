@@ -506,7 +506,7 @@ const clipDuration = totalBeats * secondsPerBeat;
 npx tsup index.ts --format cjs --external react --external react-dom --external @signalsandsorcery/plugin-sdk
 ```
 
-2. Restart Signals & Sorcery
+2. Restart Signals & Sorcery Studio
 
 3. Your plugin should appear as an accordion section in the Loop Workstation
 

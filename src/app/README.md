@@ -1,25 +1,25 @@
 ---
-title: The Signals & Sorcery app
-description: "The Signals & Sorcery desktop app for Mac and Windows: download it, then read the user guide, the automation and CLI reference, and the app plugin SDK."
+title: Signals & Sorcery Studio
+description: "Signals & Sorcery Studio, the desktop DAW for Mac and Windows: download it, then read the user guide, the automation and CLI reference, and the plugin SDK."
 ---
 
-![Glyphwork audio UI illustration for the Signals & Sorcery app](/images/components/audio-ui-md.webp)
+![Glyphwork audio UI illustration for Signals & Sorcery Studio](/images/components/audio-ui-md.webp)
 
-# The Signals & Sorcery app
+# Signals & Sorcery Studio
 
-The Signals & Sorcery app is a desktop music workstation for Mac and Windows. You define a musical contract (key, chords, tempo, bars), generate MIDI and audio layers within it, preview and refine them, arrange your scenes into a song, then export a mix, a master or stems.
+Signals & Sorcery Studio is a desktop music workstation (a DAW) for Mac and Windows. You define a musical contract (key, chords, tempo, bars), generate MIDI and audio layers within it, preview and refine them, arrange your scenes into a song, then export a mix, a master or stems.
 
-The app is separate from the open-source [Rust audio building blocks](/components/). It is its own download, with its own [terms](/terms-of-service/) and license (see the [release notes](/release-notes/6.0.0.html)). Since 6.0.0 it runs on its own Rust audio engine, the code base the first components are being prepared from.
+Studio is separate from the open-source [Rust audio building blocks](/components/). It is its own download, with its own [terms](/terms-of-service/) and license (see the [release notes](/release-notes/6.0.0.html)). Since 6.0.0 it runs on its own Rust audio engine, the code base the first components are being prepared from.
 
 ## Download
 
-The **Mac Silicon** and **Win 64** buttons on the [home page](/) download the latest app. Every platform, with its version, is listed in [Getting Started](/getting-started/#installation), which also covers first launch and setup.
+The **Mac Silicon** and **Win 64** buttons on the [home page](/) download the latest Studio. Every platform, with its version, is listed in [Getting Started](/getting-started/#installation), which also covers first launch and setup.
 
 ## User guide
 
 | Page | What it covers |
 |---|---|
-| [Overview](/prologue/) | What the app is, who it is for, and how it works |
+| [Overview](/prologue/) | What Studio is, who it is for, and how it works |
 | [Getting Started](/getting-started/) | Download, install, sign in and the core workflow |
 | [Video Tutorials](/tutorials/) | Demos of the main features |
 | [Core Features](/api-server/) | Every feature in one place |
@@ -31,11 +31,11 @@ The **Mac Silicon** and **Win 64** buttons on the [home page](/) download the la
 
 ## Automation and the CLI
 
-Anything the app can do, a script or an agent can drive through the `sas` CLI and the local HTTP API.
+Anything Studio can do, a script or an agent can drive through the `sas` CLI and the local HTTP API.
 
 | Page | What it covers |
 |---|---|
-| [Automating Signals & Sorcery](/automation/) | How automation works and the quick start |
+| [Automating Studio](/automation/) | How automation works and the quick start |
 | [`sas` CLI reference](/automation/cli-reference.html) | Every command and option |
 | [For agents](/automation/for-agents.html) | The guide written for agents driving the app |
 | [Worked examples](/automation/examples.html) | End-to-end scripts |
@@ -47,21 +47,21 @@ Anything the app can do, a script or an agent can drive through the `sas` CLI an
 
 | Page | What it covers |
 |---|---|
-| [Plugin SDK](/plugin-sdk/) | Building panels for the app |
+| [Plugin SDK](/plugin-sdk/) | Building panels for Studio |
 | [Install a Plugin](/plugin-sdk/install-a-plugin.html) | Adding a third-party panel |
 | [SDK Getting Started](/plugin-sdk/getting-started.html) | Your first plugin |
 | [Tutorial: Euclidean Rhythm Generator](/plugin-sdk/tutorial.html) | A complete plugin, step by step |
 | [API Reference](/plugin-sdk/api-reference.html) | The full `PluginHost` API |
 | [Arrangement export format](/contract/arrangement-export/) | The open JSON format the arranger exports, with schemas |
-| [Developer Guide](/runes-cli/) | Building the app from source |
+| [Developer Guide](/runes-cli/) | Building Studio from source |
 
 ## Related components
 
-Some app features use the same ideas the open-source components package for everyone:
+Some Studio features use the same ideas the open-source components package for everyone:
 
-- **Plugins run out of process.** The app loads VST3 and AU instruments in a helper process, the approach [Summoner](/components/summoner-plugin-host/) ([repo](https://github.com/shiehn/summoner-plugin-host)) is being prepared to package.
-- **Everything is scriptable.** The app's automation surface follows the headless-first rule that [Grimoire](/components/grimoire-daw-engine/) ([repo](https://github.com/shiehn/grimoire-daw-engine)) is designed around.
-- **Panels extend the app.** The app's [Plugin SDK](/plugin-sdk/) is the app's own; [Familiar](/components/familiar-plugin-sdk/) ([repo](https://github.com/shiehn/familiar-plugin-sdk)) is the planned SDK for engines built from the components.
+- **Plugins run out of process.** Studio loads VST3 and AU instruments in a helper process, the approach [Summoner](/components/summoner-plugin-host/) ([repo](https://github.com/shiehn/summoner-plugin-host)) is being prepared to package.
+- **Everything is scriptable.** Studio's automation surface follows the headless-first rule that [Grimoire](/components/grimoire-daw-engine/) ([repo](https://github.com/shiehn/grimoire-daw-engine)) is designed around.
+- **Panels extend Studio.** Studio's [Plugin SDK](/plugin-sdk/) is its own; [Familiar](/components/familiar-plugin-sdk/) ([repo](https://github.com/shiehn/familiar-plugin-sdk)) is the planned SDK for engines built from the components.
 
 ## About
 

@@ -4,13 +4,13 @@ sidebar: auto
 
 # Video Tutorials
 
-Watch these demos to see Signals & Sorcery in action. Each video walks through a core feature of the Generative Audio Workstation.
+Watch these demos to see Signals & Sorcery Studio in action. Each video walks through a core feature of the Generative Audio Workstation.
 
 ---
 
 ## MIDI Demo
 
-See how Signals & Sorcery uses **Gemini** to generate MIDI clips based on your musical contracts. Define key, chords, and tempo, then let Gemini compose.
+See how Studio uses **Gemini** to generate MIDI clips based on your musical contracts. Define key, chords, and tempo, then let Gemini compose.
 
 <iframe width="100%" height="400px" src="https://www.youtube.com/embed/MDvP9pkGtZ4" title="Signals &amp; Sorcery - MIDI Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
@@ -40,4 +40,4 @@ Watch **Lyria** generate audio textures and clips directly from text description
 
 ---
 
-Ready to try it yourself? Head to the [Getting Started](/getting-started/) guide to download and set up Signals & Sorcery.
+Ready to try it yourself? Head to the [Getting Started](/getting-started/) guide to download and set up Studio.

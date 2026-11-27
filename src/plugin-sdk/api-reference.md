@@ -4,7 +4,7 @@ sidebar: auto
 
 # API Reference
 
-Complete reference for the `PluginHost` API, the scoped interface that plugins use to interact with Signals & Sorcery. Each plugin receives its own `PluginHost` instance with ownership-scoped access.
+Complete reference for the `PluginHost` API, the scoped interface that plugins use to interact with Signals & Sorcery Studio. Each plugin receives its own `PluginHost` instance with ownership-scoped access.
 
 Methods described as optional are declared with `?` on `PluginHost` because older hosts may not have them. Check `typeof host.method === 'function'` before calling one. For the 3.23 and 3.24 methods the SDK also exports guards that make that check and narrow the type: `hasUrlText`, `hasArrangementOutline`, `hasSongLyrics` (all four lyrics methods), `hasTrackOnsets` and `hasSceneAudioTracks`.
 
@@ -1519,7 +1519,7 @@ The `description` is what the model reads to decide when to call the action, so 
 
 ### getAgentSkills(): knowledge
 
-An optional `GeneratorPlugin` method (SDK 3.20.0) that contributes **agent skills**: markdown know-how that tells an agent how to do a musical task well and which of your actions carry it out. Agents list skills by name and description and load a body only when a request needs it. The current Signals & Sorcery app does not load plugin agent skills yet; hosts that don't support them ignore the method, so it is safe to implement now.
+An optional `GeneratorPlugin` method (SDK 3.20.0) that contributes **agent skills**: markdown know-how that tells an agent how to do a musical task well and which of your actions carry it out. Agents list skills by name and description and load a body only when a request needs it. The current Signals & Sorcery Studio does not load plugin agent skills yet; hosts that don't support them ignore the method, so it is safe to implement now.
 
 ```typescript
 getAgentSkills?(): PluginAgentSkill[]

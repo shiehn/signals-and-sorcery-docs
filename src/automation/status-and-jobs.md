@@ -5,7 +5,7 @@ title: Status & async jobs
 
 # Status & async jobs
 
-Every state-mutating tool in Signals & Sorcery now runs as an **async job**.
+Every state-mutating tool in Signals & Sorcery Studio now runs as an **async job**.
 The HTTP call returns immediately with a `jobId`; the work continues in the
 background; you (or your agent) poll or long-poll for the result. This page
 covers the full contract (the endpoints, the CLI verbs, the MCP tools, and

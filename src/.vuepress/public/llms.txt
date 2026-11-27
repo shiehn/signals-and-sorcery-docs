@@ -36,11 +36,11 @@
 - [For agents and AI coding tools](https://signalsandsorcery.com/#for-agents)
 - [True open source (MIT)](https://signalsandsorcery.com/#true-open-source)
 
-## The Signals & Sorcery app (separate product)
+## Signals & Sorcery Studio (separate product)
 
-- [The app: overview, download, guides](https://signalsandsorcery.com/app/): a desktop music workstation for Mac and Windows. Its own license and terms; not one of the MIT components.
+- [Signals & Sorcery Studio: overview, download, guides](https://signalsandsorcery.com/app/): the downloadable desktop DAW for Mac and Windows. Its own license and terms; not one of the MIT components.
 - [Automation and the sas CLI](https://signalsandsorcery.com/automation/)
-- [For agents driving the app](https://signalsandsorcery.com/automation/for-agents.html)
-- [App plugin SDK](https://signalsandsorcery.com/plugin-sdk/)
+- [For agents driving Studio](https://signalsandsorcery.com/automation/for-agents.html)
+- [Studio plugin SDK](https://signalsandsorcery.com/plugin-sdk/)
 - [Arrangement export format](https://signalsandsorcery.com/contract/arrangement-export/)
 - [Download manifest (JSON)](https://signalsandsorcery.com/downloads.json)

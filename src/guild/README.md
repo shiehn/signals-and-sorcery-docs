@@ -11,13 +11,13 @@ sidebar: auto
 Signals & Sorcery is two things:
 
 - **[Rust audio building blocks](/components/)**: twelve MIT-licensed components for building audio apps, plugins, players and DAWs on every major platform. Each one has its own [page](/components/) and [GitHub repository](https://github.com/shiehn?tab=repositories).
-- **[The Signals & Sorcery app](/app/)**: a desktop music workstation, described below and in [the app section](/app/).
+- **[Signals & Sorcery Studio](/app/)**: the downloadable desktop DAW, described below and in [the Studio section](/app/).
 
-The app is a **Generative Audio Workstation (GAW)**, a new category of music tool built around contract-based composing. Define musical contracts (key, chords, tempo, bars), then generate MIDI with **Gemini** and audio with **Stable Audio** and **Lyria**. All generators run on an extensible **Plugin SDK**, and an Arrange mode turns your scenes into full songs.
+Studio is a **Generative Audio Workstation (GAW)**, a new category of music tool built around contract-based composing. Define musical contracts (key, chords, tempo, bars), then generate MIDI with **Gemini** and audio with **Stable Audio** and **Lyria**. All generators run on an extensible **Plugin SDK**, and an Arrange mode turns your scenes into full songs.
 
 ## The Vision
 
-We believe generative music should keep you *in* the creative process, not replace it. Where one-shot tools hand you a finished song, Signals & Sorcery generates infinite MIDI and audio layers within the contract you define, so you stay in control to compose, preview, and perform generated music in real-time. Intuitive and immediate, with the barriers between your ideas and their realization removed.
+We believe generative music should keep you *in* the creative process, not replace it. Where one-shot tools hand you a finished song, Studio generates infinite MIDI and audio layers within the contract you define, so you stay in control to compose, preview, and perform generated music in real-time. Intuitive and immediate, with the barriers between your ideas and their realization removed.
 
 ## Community
 
@@ -68,7 +68,7 @@ Forever grateful for any feedback:
 A: Yes, you just need a Google account and Surge XT (free synthesizer, auto-installed).
 
 **Q: What audio interfaces work best?**
-A: Any Core Audio (macOS) or WASAPI (Windows) device works, and built-in audio is fine. On a multi-output interface you can pick which stereo pair Signals & Sorcery plays on.
+A: Any Core Audio (macOS) or WASAPI (Windows) device works, and built-in audio is fine. On a multi-output interface you can pick which stereo pair Studio plays on.
 
 **Q: Can I use it offline?**
 A: No, the app requires an internet connection for music generation.

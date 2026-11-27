@@ -1,21 +1,21 @@
 ---
 sidebar: auto
-title: Automating Signals & Sorcery
+title: Automating Signals & Sorcery Studio
 ---
 
-# Automating Signals & Sorcery
+# Automating Signals & Sorcery Studio
 
-Signals & Sorcery ships with a public programmatic surface, the same one the
+Studio ships with a public programmatic surface, the same one the
 in-app assistant uses. Anything the app can do, an agent (Claude Code, OpenClaw,
 Cursor, …) or your own script can drive from the outside.
 
-::: tip Part of the Signals & Sorcery app
-This section automates [the Signals & Sorcery app](/app/). The same headless-first rule shapes the open-source components: [Grimoire](/components/grimoire-daw-engine/) ([repo](https://github.com/shiehn/grimoire-daw-engine)), the planned assembled engine, will expose every feature over a JSON-RPC protocol so scripts and agents are first-class clients. See [For agents](/#for-agents).
+::: tip Part of Signals & Sorcery Studio
+This section automates [Studio](/app/). The same headless-first rule shapes the open-source components: [Grimoire](/components/grimoire-daw-engine/) ([repo](https://github.com/shiehn/grimoire-daw-engine)), the planned assembled engine, will expose every feature over a JSON-RPC protocol so scripts and agents are first-class clients. See [For agents](/#for-agents).
 :::
 
 ## How it works
 
-Agents control S&S by calling the `sas` CLI from shell scripts: bash,
+Agents control Studio by calling the `sas` CLI from shell scripts: bash,
 Python, or any language the agent can write. Each action is a single
 `sas <command>` invocation, and every call prints JSON on stdout.
 
@@ -75,7 +75,7 @@ uniformly across platforms.
 
 **Examples:** Cursor Agent, Claude Desktop, any MCP client.
 
-S&S runs a native MCP server in-process (SSE on port 19100) that exposes the
+Studio runs a native MCP server in-process (SSE on port 19100) that exposes the
 same tool surface. Connect your MCP client to it; the tools register
 automatically. See [For agents](./for-agents.md) for per-client setup.
 

@@ -99,8 +99,8 @@ This section is written for coding agents and AI coding tools. If you were asked
 
 **Before you write code.** Nothing is on crates.io yet, and the code samples on the component pages are illustrative sketches of planned APIs. Read each repository's README for the current interfaces, check its status, and don't invent APIs that a README doesn't describe. Where a component is planned, design your app around its published interface and keep your own implementation behind the same seam.
 
-## The Signals & Sorcery app
+## Signals & Sorcery Studio
 
-The **Mac Silicon** and **Win 64** buttons at the top download the Signals & Sorcery desktop app: a music workstation where you define a musical contract, generate MIDI and audio layers within it, then compose, arrange and export. It is a separate product from the components, with its own guide, CLI and plugin SDK, all in [the app section](/app/). Every platform and version is listed on [Getting Started](/getting-started/#installation).
+The **Mac Silicon** and **Win 64** buttons at the top download **Signals & Sorcery Studio**, the desktop DAW: a music workstation where you define a musical contract, generate MIDI and audio layers within it, then compose, arrange and export. It is a separate product from the components, with its own guide, CLI and plugin SDK, all in [the Studio section](/app/). Every platform and version is listed on [Getting Started](/getting-started/#installation).
 
-[The app](/app/) · [Getting Started](/getting-started/) · [Automation and the CLI](/automation/) · [Plugin SDK](/plugin-sdk/) · [Release notes](/release-notes/6.0.0.html)
+[Studio](/app/) · [Getting Started](/getting-started/) · [Automation and the CLI](/automation/) · [Plugin SDK](/plugin-sdk/) · [Release notes](/release-notes/6.0.0.html)

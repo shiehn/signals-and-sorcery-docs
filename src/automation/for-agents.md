@@ -33,7 +33,7 @@ recommended path for any change you might want to undo or iterate on.
 
 ### Claude Code
 
-Just run `claude` in a terminal while Signals & Sorcery is open. The
+Just run `claude` in a terminal while Signals & Sorcery Studio is open. The
 agent will automatically use the `sas` CLI if it's on your `$PATH`.
 
 Optional: drop a note in your project's `CLAUDE.md` (in whichever dir you
@@ -71,7 +71,7 @@ against them.
 
 Same as Claude Code: OpenClaw has shell access and is bash-fluent. Just
 make sure `sas` is on `$PATH` and give the agent a one-line heads-up that
-S&S is running.
+Studio is running.
 
 ### Terminal (you, a human)
 
@@ -102,12 +102,12 @@ compose-lofi() {
 ## MCP-capable agents
 
 For agents without shell (Cursor Agent, Claude Desktop, some Anthropic API
-clients), use the MCP path. S&S runs an in-process MCP server automatically
+clients), use the MCP path. Studio runs an in-process MCP server automatically
 inside the Electron main process while the app is open:
 
 - **Transport:** SSE over HTTP
 - **Endpoint:** `http://localhost:19100/sse`
-- **Discovery file:** `~/.signals-and-sorcery/mcp.json` (written by S&S at
+- **Discovery file:** `~/.signals-and-sorcery/mcp.json` (written by Studio at
   startup; contains the active port and auth token if applicable)
 
 The MCP server exposes **9 tools**: the six plan-loop primitives, a job
@@ -859,7 +859,7 @@ sas ui transport toggle
 
 ## Skills
 
-The app ships a set of how-to notes (S&S vocabulary, recipes such as finding a
+Studio ships a set of how-to notes (Studio vocabulary, recipes such as finding a
 file's BPM or splitting stems). `skill_search` finds them by topic (an empty
 query lists them all) and `skill_load` returns one in full. Skills explain;
 tools act, so use `tool_search` to find a tool.
@@ -871,7 +871,7 @@ sas skill load --name sas-terminology
 
 ## Projects made with the new engine (experimental)
 
-Signals & Sorcery is trialling a new audio engine. It is **experimental and
+Studio is trialling a new audio engine. It is **experimental and
 off by default**: it is turned on in **Settings > Advanced > Engine
 (experimental)**, and even then a plain New still makes a normal project. Only
 **File > New project (new engine)**, or the tool below, makes a project that

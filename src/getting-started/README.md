@@ -1,12 +1,16 @@
 ---
 sidebar: auto
-title: "Getting started with the app"
-description: "Download and install the Signals & Sorcery app for Mac or Windows, sign in, and learn the core workflow: contract, generate, preview, arrange and export."
+title: "Getting started with Studio"
+description: "Download and install Signals & Sorcery Studio for Mac or Windows, sign in, and learn the core workflow: contract, generate, preview, arrange and export."
 ---
 
-![Aethergate audio platform illustration for getting started](/images/components/audio-platform-md.webp)
+![Aethergate audio platform illustration for getting started with Studio](/images/components/audio-platform-md.webp)
 
-# Getting started with the Signals & Sorcery app
+# Getting started with Signals & Sorcery Studio
+
+::: tip The name
+Studio is the new name; the app's own windows still say Signals & Sorcery until the next release.
+:::
 
 ## Quick Start Guide
 
@@ -23,7 +27,7 @@ description: "Download and install the Signals & Sorcery app for Mac or Windows,
 
 ### Installation
 
-#### 1. Download Signals & Sorcery
+#### 1. Download Signals & Sorcery Studio
 
 Choose the version for your system:
 
@@ -38,7 +42,7 @@ Choose the version for your system:
 3. **First launch:** right-click the app in Applications → **Open** → **Open** again in the confirmation dialog.
 
 ::: tip Why does macOS ask me to confirm?
-macOS shows a one-time confirmation prompt the first time you open Signals & Sorcery. After you right-click → **Open** once, future launches work normally with a double-click. This is expected and safe.
+macOS shows a one-time confirmation prompt the first time you open the app. After you right-click → **Open** once, future launches work normally with a double-click. This is expected and safe.
 :::
 
 **On Windows:**
@@ -53,7 +57,7 @@ macOS shows a one-time confirmation prompt the first time you open Signals & Sor
 
 ### The Workflow
 
-Signals & Sorcery is a **Generative Audio Workstation (GAW)** built around contract-based composing. Define a musical contract, generate layers, preview them, and arrange your scenes into a song.
+Studio is a **Generative Audio Workstation (GAW)** built around contract-based composing. Define a musical contract, generate layers, preview them, and arrange your scenes into a song.
 
 #### Core Concepts
 
@@ -79,7 +83,7 @@ Signals & Sorcery is a **Generative Audio Workstation (GAW)** built around contr
 
 Everything plays on one stereo output. Set it up in **Settings → Audio In / Out**:
 
-- **Output device**: Signals & Sorcery follows your system output by default (turn off **Follow system output device** to stay on one device)
+- **Output device**: Studio follows your system output by default (turn off **Follow system output device** to stay on one device)
 - **Output Channels**: pick the channel pair if your interface has more than one
 - **Buffer Size**: raise it if you hear dropouts
 
@@ -90,7 +94,7 @@ See [Audio Output](/api-server/audio-routing.html) for details, including a tip 
 #### Audio Not Playing
 - **Check Audio Settings** - Ensure your audio output device is correctly configured
 - **Verify Surge XT Installation** - The setup wizard should have installed Surge XT automatically
-- **Restart the App** - Close and reopen Signals & Sorcery
+- **Restart Studio** - Close and reopen the app
 
 #### Surge XT Not Loading
 - **Re-run Setup Wizard** - Go to Settings and re-run the plugin installation

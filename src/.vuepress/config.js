@@ -116,12 +116,12 @@ export default {
                 activeMatch: '^/#true-open-source$',
             },
             {
-                text: 'The App',
+                text: 'Studio',
                 children: [
                     {
-                        text: 'The Signals & Sorcery app',
+                        text: 'Signals & Sorcery Studio',
                         children: [
-                            { text: 'App home and download', link: '/app/' },
+                            { text: 'Studio home and download', link: '/app/' },
                             { text: 'Overview', link: '/prologue/' },
                             { text: 'Getting Started', link: '/getting-started/' },
                             { text: 'Tutorials', link: '/tutorials/' },

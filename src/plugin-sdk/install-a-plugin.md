@@ -11,7 +11,7 @@ want to **build** a plugin, head to
 
 ## The easy way: in-app "Add Plugin" button
 
-Signals & Sorcery has a built-in installer. You don't need the terminal.
+Signals & Sorcery Studio has a built-in installer. You don't need the terminal.
 
 1. Open the app.
 2. Go to **Settings → Plugins**.
@@ -78,7 +78,7 @@ npm run build
 Most published plugins (including the built-ins) already ship `dist/`;
 check the repo's README.
 
-### 3. Restart the app
+### 3. Restart Studio
 
 Plugins are discovered on startup only. After restart, the plugin appears
 in **Settings → Plugins**.
@@ -137,7 +137,7 @@ Built-in plugins have no Remove button; they ship with the app.
 
 **"The plugin shows as 'failed' in Settings → Plugins."**
 - Hover over the error message in the plugin row. Common causes:
-  - The plugin's `minHostVersion` is newer than your Signals & Sorcery
+  - The plugin's `minHostVersion` is newer than your Studio
     version; update the app.
   - The plugin requires a capability (e.g. network access) not declared
     in its `plugin.json`.
@@ -146,7 +146,7 @@ Built-in plugins have no Remove button; they ship with the app.
     Electron DevTools console).
 
 **"The plugin shows as 'incompatible'."**
-- Update Signals & Sorcery to a version that satisfies the plugin's
+- Update Studio to a version that satisfies the plugin's
   `minHostVersion`, or install an older version of the plugin.
 
 **"I toggled a plugin off but it's still visible in the editor."**
