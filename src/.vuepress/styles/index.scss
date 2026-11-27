@@ -97,11 +97,32 @@
     }
 }
 
-.sas-card-link {
-    color: inherit;
+.sas-card {
+    &:hover,
+    &:focus-within {
+        border-color: var(--c-brand);
+        background: var(--c-bg-light);
+    }
+}
 
-    &:hover {
-        text-decoration: none;
+// No underline on the card link or the name, on hover or focus (the card
+// border and background are the hover cue). Keyboard focus keeps an outline.
+.sas-grid a.sas-card-link,
+.sas-grid a.sas-card-link:hover,
+.sas-grid a.sas-card-link:focus,
+.sas-grid a.sas-card-link:hover .sas-card-name,
+.sas-grid a.sas-card-link:focus .sas-card-name {
+    color: inherit;
+    text-decoration: none !important;
+}
+
+.sas-grid a.sas-card-link {
+    display: block;
+    border-radius: 6px;
+
+    &:focus-visible {
+        outline: 2px solid var(--c-brand);
+        outline-offset: 3px;
     }
 }
 
