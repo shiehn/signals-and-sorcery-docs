@@ -2,7 +2,7 @@
 sidebar: auto
 ---
 
-![getting-started](/sas_getting_started.png)
+![Getting started with the Signals & Sorcery app](/images/components/audio-platform-md.webp)
 
 ## Quick Start Guide
 
@@ -46,8 +46,6 @@ macOS shows a one-time confirmation prompt the first time you open Signals & Sor
 
 1. **The setup wizard will guide you through installing Surge XT and configuring everything automatically**
 2. **Sign in or create your free account** when prompted; it takes about 30 seconds and no credit card is required
-
-![runes_cli](/sas_runes_cli_2.png)
 
 ### The Workflow
 

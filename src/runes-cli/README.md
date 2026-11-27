@@ -2,7 +2,7 @@
 sidebar: auto
 ---
 
-![runes_cli](/sas_runes_cli_2.png)
+![Developer guide](/images/components/audio-core-md.webp)
 
 # Developer Guide
 
@@ -204,10 +204,10 @@ npm run release:major  # 2.51.0 → 3.0.0
 npm run release:build-only
 ```
 
-The release script (per-OS — one shared version number, each OS publishes
+The release script (per-OS: one shared version number, each OS publishes
 its own artifact, possibly staggered):
 1. Runs all tests
-2. Bumps version in package.json — or offers **publish current (no bump)**
+2. Bumps version in package.json, or offers **publish current (no bump)**
    when the other OS already released this version first
 3. Builds this platform's installer (macOS arm64 DMG / Windows x64 NSIS exe)
 4. Uploads to GCP storage

@@ -1,12 +1,15 @@
 ---
 sidebar: auto
+title: The Signals & Sorcery app
 ---
 
-![prologue](/sas_prologue.png)
+![The Signals & Sorcery app](/images/components/audio-ui-md.webp)
 
-## What is Signals & Sorcery?
+## What is the Signals & Sorcery app?
 
-Signals & Sorcery is a **Generative Audio Workstation (GAW)**, a new kind of music tool built around contract-based composing. Define a musical contract (key, chords, tempo, bars), then generate MIDI via **Gemini** and audio via **Stable Audio** and **Lyria** within those constraints. Preview and refine your layers, arrange your scenes into a full song, then export a mix, a master or stems, or send everything to Ableton Live.
+This page is part of [the Signals & Sorcery app](/app/) section. The app is a desktop music workstation, separate from the open-source [Rust audio building blocks](/components/) the rest of this site describes.
+
+The Signals & Sorcery app is a **Generative Audio Workstation (GAW)**, a new kind of music tool built around contract-based composing. Define a musical contract (key, chords, tempo, bars), then generate MIDI via **Gemini** and audio via **Stable Audio** and **Lyria** within those constraints. Preview and refine your layers, arrange your scenes into a full song, then export a mix, a master or stems, or send everything to Ableton Live.
 
 Most generative music tools are one-shot: type a prompt, get a finished song, and you're done. That works for background music, but it skips the creative process. Signals & Sorcery takes the opposite approach. You generate infinite MIDI and audio layers within a contract you define, then compose, preview, and arrange them yourself. You get the speed of generation without giving up creative control.
 
@@ -22,7 +25,7 @@ Most generative music tools are one-shot: type a prompt, get a finished song, an
 
 ### Core Technology
 
-- **Native Audio Engine**: Built on Tracktion Engine (C++) with JSON-RPC communication
+- **Native Audio Engine**: since 6.0.0, the app runs on its own audio engine, written in Rust and driven over JSON-RPC. It is the code base the first [components](/components/) are being prepared from (see the [6.0.0 release notes](/release-notes/6.0.0.html))
 - **Generative Models**: Uses **Gemini** for MIDI generation, and **Stable Audio** and **Lyria** for audio generation
 - **Contract-Based Composing**: Define key, chords, BPM, and bars, and the generators compose within those constraints
 - **Composer + Arranger**: compose scenes on top, arrange them into a song at the bottom ([Arrange mode](/arrange/))

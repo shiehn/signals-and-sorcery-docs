@@ -7,7 +7,7 @@
  * 1. The `<DownloadLinks/>` component (used by the homepage,
  *    getting-started, and guild pages): renders the platform download list
  *    from downloads.json. Releases are cut per-OS and may be staggered, so
- *    each platform entry carries its own version — the markdown must NEVER
+ *    each platform entry carries its own version; the markdown must NEVER
  *    hardcode versioned artifact URLs (sas-app's
  *    verify-version-consistency.js enforces this). Supported platforms are
  *    Mac Apple Silicon + Windows x64; Intel mac is retired (old DMGs stay
@@ -31,6 +31,10 @@
  */
 import { defineClientConfig } from '@vuepress/client';
 import { defineComponent, h, onMounted, ref } from 'vue';
+import { RouterLink } from 'vue-router';
+import {
+  COMPONENTS, ROWS, byRepo, imageUrl, licenseUrl, pagePath, repoUrl,
+} from './components-data.js';
 
 const DOWNLOADS_JSON_URL = 'https://signalsandsorcery.com/downloads.json';
 
@@ -74,10 +78,10 @@ const DownloadLinks = defineComponent({
         const version = entry.version ? ` (v${entry.version})` : '';
         return h('li', { style: 'margin: 10px 0;' }, [
           h('strong', [h('a', { href: entry.url }, label)]),
-          `${version} — ${blurb}`,
+          `${version}: ${blurb}`,
         ]);
       }
-      return h('li', { style: 'margin: 10px 0;' }, [h('strong', label), ' — Coming soon']);
+      return h('li', { style: 'margin: 10px 0;' }, [h('strong', label), ': coming soon']);
     };
 
     return () => {
@@ -92,10 +96,121 @@ const DownloadLinks = defineComponent({
         ]);
       }
       return h('ul', { style: 'list-style: none; padding: 0;' }, [
-        item('Mac — Apple Silicon', macArm.value, 'Download for Apple Silicon Macs'),
-        item('Windows — 64-bit', winX64.value, 'Download for Windows 10/11'),
+        item('Mac (Apple Silicon)', macArm.value, 'Download for Apple Silicon Macs'),
+        item('Windows (64-bit)', winX64.value, 'Download for Windows 10/11'),
       ]);
     };
+  },
+});
+
+// ---------------------------------------------------------------------------
+// The component pages: shared building blocks rendered at build time (SSR), so
+// the HTML carries every link for crawlers and agents.
+// ---------------------------------------------------------------------------
+
+const link = (to, children, attrs = {}) => h(RouterLink, { to, ...attrs }, () => children);
+const ext = (href, children) => h('a', { href, target: '_blank', rel: 'noopener noreferrer' }, children);
+const statusBadge = (c) => h('span', {
+  class: ['sas-status', c.status === 'Planned' ? 'sas-status-planned' : 'sas-status-prep'],
+}, c.status);
+
+// Header image of a component page: blended into the site background.
+const ComponentHero = defineComponent({
+  name: 'ComponentHero',
+  props: { repo: { type: String, required: true } },
+  setup(props) {
+    return () => {
+      const c = byRepo(props.repo);
+      return h('div', { class: 'sas-hero-art' }, [
+        h('img', {
+          src: imageUrl(c, 'md'),
+          srcset: `${imageUrl(c, 'md')} 1200w, ${imageUrl(c, 'lg')} 1774w`,
+          sizes: '(max-width: 960px) 100vw, 900px',
+          width: 1200,
+          height: 600,
+          alt: `${c.name}: ${c.short}`,
+        }),
+      ]);
+    };
+  },
+});
+
+// Key facts of one component: repo, licence, status, layer, crate names.
+const ComponentFacts = defineComponent({
+  name: 'ComponentFacts',
+  props: { repo: { type: String, required: true } },
+  setup(props) {
+    return () => {
+      const c = byRepo(props.repo);
+      const row = (k, v) => h('tr', [h('th', k), h('td', v)]);
+      return h('table', { class: 'sas-facts' }, [h('tbody', [
+        row('Repository', ext(repoUrl(c), `github.com/shiehn/${c.repo}`)),
+        row('License', [ext(licenseUrl(c), 'MIT'), ', free for commercial and closed-source use']),
+        row('Status', statusBadge(c)),
+        row('Layer', [c.row, ' (', link('/components/#how-they-stack', 'how the layers stack'), ')']),
+        row('Crates (planned names)', h('code', c.crates)),
+      ])]);
+    };
+  },
+});
+
+// The grid of all twelve components, each with its image and one-line role.
+const ComponentGrid = defineComponent({
+  name: 'ComponentGrid',
+  setup() {
+    return () => h('div', { class: 'sas-grid' }, COMPONENTS.map((c) => h('div', { class: 'sas-card' }, [
+      link(pagePath(c), [
+        h('img', {
+          src: imageUrl(c, 'sm'),
+          srcset: `${imageUrl(c, 'sm')} 600w, ${imageUrl(c, 'md')} 1200w`,
+          sizes: '(max-width: 719px) 90vw, 300px',
+          width: 600,
+          height: 300,
+          loading: 'lazy',
+          alt: `${c.name}: ${c.short}`,
+        }),
+        h('div', { class: 'sas-card-name' }, c.name),
+      ], { class: 'sas-card-link' }),
+      h('div', { class: 'sas-card-role' }, c.short),
+      h('div', { class: 'sas-card-meta' }, [
+        statusBadge(c),
+        ' ',
+        ext(repoUrl(c), c.repo),
+      ]),
+    ])));
+  },
+});
+
+// The shared table of all twelve components; `current` is highlighted.
+const ComponentTable = defineComponent({
+  name: 'ComponentTable',
+  props: { current: { type: String, default: '' } },
+  setup(props) {
+    return () => h('table', { class: 'sas-table' }, [
+      h('thead', [h('tr', ['Component', 'Repository', 'Role', 'Status'].map((t) => h('th', t)))]),
+      h('tbody', COMPONENTS.map((c) => h('tr', { class: c.repo === props.current ? 'sas-current' : '' }, [
+        h('td', link(pagePath(c), c.name)),
+        h('td', ext(repoUrl(c), c.repo)),
+        h('td', c.role),
+        h('td', statusBadge(c)),
+      ]))),
+    ]);
+  },
+});
+
+// The layer diagram. Dependencies point down, never up.
+const LayerStack = defineComponent({
+  name: 'LayerStack',
+  props: { current: { type: String, default: '' } },
+  setup(props) {
+    return () => h('div', { class: 'sas-stack' }, ROWS.map((row) => h('div', { class: 'sas-stack-row' }, [
+      h('div', { class: 'sas-stack-label' }, row),
+      h('div', { class: 'sas-stack-items' }, COMPONENTS.filter((c) => c.row === row).map((c) => link(
+        pagePath(c),
+        c.name,
+        { class: ['sas-stack-item', c.repo === props.current ? 'sas-current' : ''] },
+      ))),
+    ])));
   },
 });
 
@@ -152,6 +267,11 @@ function handleDownloadInteraction(event) {
 export default defineClientConfig({
   enhance({ app, router }) {
     app.component('DownloadLinks', DownloadLinks);
+    app.component('ComponentHero', ComponentHero);
+    app.component('ComponentFacts', ComponentFacts);
+    app.component('ComponentGrid', ComponentGrid);
+    app.component('ComponentTable', ComponentTable);
+    app.component('LayerStack', LayerStack);
 
     if (typeof window === 'undefined') return;
 

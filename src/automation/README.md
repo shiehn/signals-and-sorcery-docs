@@ -9,6 +9,10 @@ Signals & Sorcery ships with a public programmatic surface, the same one the
 in-app assistant uses. Anything the app can do, an agent (Claude Code, OpenClaw,
 Cursor, …) or your own script can drive from the outside.
 
+::: tip Part of the Signals & Sorcery app
+This section automates [the Signals & Sorcery app](/app/). The same headless-first rule shapes the open-source components: [Grimoire](/components/grimoire-daw-engine/) ([repo](https://github.com/shiehn/grimoire-daw-engine)), the planned assembled engine, will expose every feature over a JSON-RPC protocol so scripts and agents are first-class clients. See [For agents](/#for-agents).
+:::
+
 ## How it works
 
 Agents control S&S by calling the `sas` CLI from shell scripts: bash,

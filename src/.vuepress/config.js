@@ -3,9 +3,10 @@ import { fileURLToPath, URL } from 'node:url'
 
 import { defaultTheme } from 'vuepress'
 import {sitemapPlugin} from "vuepress-plugin-sitemap2";
+import { COMPONENTS, ROWS } from './components-data.js';
 
 // Standard GA4 (gtag) bootstrap for the shared property. Full cookie-based
-// measurement is the default — no consent-mode gate. This is the same
+// measurement is the default, with no consent-mode gate. This is the same
 // behaviour the site had via @vuepress/plugin-google-analytics before the
 // cookieless consent-default switch, which (unintentionally) suppressed nearly
 // all reporting: with analytics_storage defaulted to 'denied' and never
@@ -21,7 +22,7 @@ gtag('config', '${GA4_ID}');
 export default {
     lang: 'en-US',
     title: 'Signals & Sorcery',
-    description: 'Generative Audio Workstation (GAW) for contract-based composing. Generate infinite MIDI and audio layers within your contract and compose with them for full creative control, not one-shot song generation. MIDI via Gemini, audio via Stable Audio and Lyria.',
+    description: 'Rust audio building blocks: a coherent set of high-performance, MIT-licensed components for audio apps, plugins, players and DAWs, on every major platform. Also home of the Signals & Sorcery desktop app.',
     // Client-side enhancement: signup-funnel telemetry on the download buttons.
     // See client.js for the implementation.
     clientConfigFile: fileURLToPath(new URL('./client.js', import.meta.url)),
@@ -32,73 +33,77 @@ export default {
         colorMode: 'dark',
         navbar: [
             {
-                text: 'Overview',
-                link: '/prologue/',
-            },
-            {
-                text: 'Getting Started',
-                link: '/getting-started/',
-            },
-            {
-                text: 'Tutorials',
-                link: '/tutorials/',
-            },
-            {
-                text: 'Features',
+                text: 'Components',
                 children: [
-                    {
-                        text: 'Core Features',
-                        link: '/api-server/',
-                    },
-                    {
-                        text: 'Arrange Mode',
-                        link: '/arrange/',
-                    },
-                    {
-                        text: 'Custom Sounds',
-                        link: '/custom-sounds/',
-                    },
-                    {
-                        text: 'Ableton Integration',
-                        link: '/ableton/',
-                    },
+                    { text: 'All components', link: '/components/' },
+                    ...ROWS.map((row) => ({
+                        text: row,
+                        children: COMPONENTS.filter((c) => c.row === row)
+                            .map((c) => ({ text: c.name, link: `/components/${c.repo}/` })),
+                    })),
                 ],
             },
             {
-                text: 'Developers',
+                text: 'For Agents',
+                link: '/#for-agents',
+                activeMatch: '^/#for-agents$',
+            },
+            {
+                text: 'Open Source',
+                link: '/#true-open-source',
+                activeMatch: '^/#true-open-source$',
+            },
+            {
+                text: 'The App',
                 children: [
                     {
-                        text: 'Automation & Agents',
-                        link: '/automation/',
+                        text: 'The Signals & Sorcery app',
+                        children: [
+                            { text: 'App home and download', link: '/app/' },
+                            { text: 'Overview', link: '/prologue/' },
+                            { text: 'Getting Started', link: '/getting-started/' },
+                            { text: 'Tutorials', link: '/tutorials/' },
+                            { text: 'Release Notes', link: '/release-notes/6.0.0.html' },
+                        ],
                     },
                     {
-                        text: 'Plugin SDK',
-                        link: '/plugin-sdk/',
+                        text: 'Features',
+                        children: [
+                            { text: 'Core Features', link: '/api-server/' },
+                            { text: 'Arrange Mode', link: '/arrange/' },
+                            { text: 'Custom Sounds', link: '/custom-sounds/' },
+                            { text: 'Ableton Integration', link: '/ableton/' },
+                        ],
                     },
                     {
-                        text: 'Arrangement Export Format',
-                        link: '/contract/arrangement-export/',
+                        text: 'Developers',
+                        children: [
+                            { text: 'Automation & Agents', link: '/automation/' },
+                            { text: 'Plugin SDK', link: '/plugin-sdk/' },
+                            { text: 'Arrangement Export Format', link: '/contract/arrangement-export/' },
+                        ],
                     },
                 ],
             },
             {
                 text: 'About',
                 children: [
-                    {
-                        text: 'About Signals & Sorcery',
-                        link: '/guild/',
-                    },
-                    {
-                        text: 'Privacy Policy',
-                        link: '/privacy-policy/',
-                    },
-                    {
-                        text: 'Terms of Service',
-                        link: '/terms-of-service/',
-                    },
+                    { text: 'About Signals & Sorcery', link: '/guild/' },
+                    { text: 'GitHub', link: 'https://github.com/shiehn?tab=repositories' },
+                    { text: 'Privacy Policy', link: '/privacy-policy/' },
+                    { text: 'Terms of Service', link: '/terms-of-service/' },
                 ],
             },
         ],
+        sidebar: {
+            '/components/': [
+                {
+                    text: 'Components',
+                    link: '/components/',
+                    children: COMPONENTS.map((c) => `/components/${c.repo}/`),
+                },
+            ],
+        },
     }),
     plugins: [
         sitemapPlugin({
@@ -113,14 +118,16 @@ export default {
         ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
         ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: true }],
         ['link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Baloo+2&family=Rye&display=swap' }],
-        // SEO meta tags
-        ['meta', { name: 'keywords', content: 'generative audio workstation, GAW, generative music, song arrangement, music generation, MIDI generation, Gemini, Lyria, Stable Audio, contract-based composing, plugin SDK, electronic music, Tracktion Engine, creative control, music layers, prompt to layer, Ableton, Ableton Live, Ableton integration, export to Ableton' }],
-        ['meta', { property: 'og:title', content: 'Signals & Sorcery - Generative Audio Workstation' }],
-        ['meta', { property: 'og:description', content: 'You compose; it generates infinite MIDI and audio layers within your contract. Stay in the creative process: compose scenes, arrange them into a song, export or send to Ableton.' }],
+        // SEO meta tags. The home page sets its own description and keywords.
+        ['meta', { name: 'keywords', content: 'rust audio, audio building blocks, build a daw, daw engine, audio engine, plugin host, vst3 host, realtime audio, audio graph, musical time, mit license, open source audio, Signals & Sorcery, Signals & Sorcery app, generative audio workstation' }],
+        ['meta', { property: 'og:title', content: 'Signals & Sorcery: Rust audio building blocks' }],
+        ['meta', { property: 'og:description', content: 'A coherent set of high-performance, MIT-licensed building blocks for audio apps, plugins, players and DAWs, on every major platform.' }],
         ['meta', { property: 'og:type', content: 'website' }],
         ['meta', { property: 'og:url', content: 'https://signalsandsorcery.com' }],
+        ['meta', { property: 'og:image', content: 'https://signalsandsorcery.com/sas_logo_two.png' }],
         ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
-        ['meta', { name: 'twitter:title', content: 'Signals & Sorcery - Generative Audio Workstation' }],
-        ['meta', { name: 'twitter:description', content: 'You compose; it generates infinite MIDI and audio layers within your contract. Stay in the creative process: compose scenes, arrange them into a song, export or send to Ableton.' }],
+        ['meta', { name: 'twitter:title', content: 'Signals & Sorcery: Rust audio building blocks' }],
+        ['meta', { name: 'twitter:description', content: 'A coherent set of high-performance, MIT-licensed building blocks for audio apps, plugins, players and DAWs, on every major platform.' }],
+        ['link', { rel: 'alternate', type: 'text/plain', href: '/llms.txt', title: 'llms.txt' }],
     ],
 }

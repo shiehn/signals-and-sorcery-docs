@@ -1,21 +1,21 @@
 ---
 sidebar: auto
-title: Custom Sounds — Bring Your Own
+title: "Custom Sounds: Bring Your Own"
 ---
 
-![custom-sounds](/sas_vault.png)
+![Custom sounds](/images/components/audio-media-md.webp)
 
-# Custom Sounds — Bring Your Own
+# Custom Sounds: Bring Your Own
 
 Signals & Sorcery ships with curated sample packs and **Surge XT** as the default
 synth, but you are never limited to what comes in the box. You can bring your own
 sounds in two ways:
 
-1. **[Import your own sample libraries](#import-your-own-sample-libraries)** —
+1. **[Import your own sample libraries](#import-your-own-sample-libraries)**:
    drop your commercial or homemade drum kits and instrument samples
    (Splice / Loopmasters-style WAV folders) into the **drum** and **instrument**
    generators, so generation and shuffle draw from *your* sounds.
-2. **[Load your own instrument plugins](#load-your-own-instrument-plugins-vst3-au)** —
+2. **[Load your own instrument plugins](#load-your-own-instrument-plugins-vst3-au)**:
    put any **VST3 or AudioUnit** instrument on a synth track in place of Surge XT.
 
 ::: tip Which one do I want?
@@ -31,7 +31,7 @@ The **drum** and **instrument** generators play sample-based kits. By default th
 use the packs S&S provides, but you can import your own WAV libraries and they will
 sit **alongside** the factory sounds (or replace them, for drums). Your imported
 sounds are then picked up automatically by generation, shuffle, and the sound
-browser — no per-track wiring needed.
+browser, with no per-track wiring needed.
 
 Your imports are kept **completely separate** from the packs S&S ships: they live in
 their own folder, are never overwritten by app updates or pack re-installs, and can
@@ -48,9 +48,9 @@ be backed up as a single archive.
 
 ::: warning WAV only (for now)
 Only `.wav` files are imported. Other audio (mp3, aiff, flac, ogg, m4a…) is detected
-and **skipped** — the import screen tells you exactly how many files were skipped.
+and **skipped**. The import screen tells you exactly how many files were skipped.
 Convert them to WAV first if you want them included. Multi-zone / velocity-layered
-formats (SFZ, DecentSampler) and looped instruments are not supported yet — pitched
+formats (SFZ, DecentSampler) and looped instruments are not supported yet. Pitched
 imports are single-sample.
 :::
 
@@ -69,20 +69,20 @@ imports are single-sample.
    - **Settings → Sample Library → "Import Drums…"**, or
    - the **"Import Samples"** button in the **Drum** generator panel header, or
    - the **"…or import your own drum samples"** link shown when no drum pack is installed.
-2. A folder picker opens — select the folder that contains your kit and click **"Scan"**.
+2. A folder picker opens: select the folder that contains your kit and click **"Scan"**.
 3. On the **review** screen:
    - Give the import a **Pack name** (a suggestion is pre-filled).
    - Leave **"Skip duplicates"** on to avoid re-importing files you already have.
    - In the **"Their folder → Import as"** table, check the role the wizard guessed
-     for each of your folders. Each row has a dropdown — correct any wrong guesses,
+     for each of your folders. Each row has a dropdown: correct any wrong guesses,
      or choose **"— skip —"** to leave a folder out. (The wizard *learns* your
      corrections and reuses them next time.)
    - A yellow banner lists any non-WAV files that can't be imported.
 4. Click **"Import N"** (N = the number of files that will be imported).
 5. When it finishes, choose how the kit should be used:
-   - **"Alongside the factory pack"** (default) — your sounds are added to the
+   - **"Alongside the factory pack"** (default): your sounds are added to the
      existing pool.
-   - **"Use only my imported samples"** — disables the built-in drum pack so only
+   - **"Use only my imported samples"**: disables the built-in drum pack so only
      your kit is used. This requires an **app restart** ("Restart now").
 
 ### Step-by-step: import an instrument library
@@ -98,7 +98,7 @@ or the **"Import Samples"** button in the **Instrument** generator panel. Two di
   turn this on for samples that have neither.
 
 Each imported instrument is a **single sample stretched across the whole keyboard** from
-its root note — great for one-shot textures, pads, and simple keys.
+its root note, great for one-shot textures, pads, and simple keys.
 
 ### How your imported sounds get used
 
@@ -114,8 +114,8 @@ Everything lives under **Settings → Sample Library**:
 
 - **Imported Packs** lists each pack with its kind, file count, and size.
 - **"Remove"** deletes a pack. Before it does, S&S runs a usage check and warns you
-  if any tracks depend on it — e.g. *"3 tracks across 2 projects use this pack — 3 will
-  fall silent."* — and asks you to confirm with **"Remove anyway"**. (Removal is
+  if any tracks depend on it, e.g. *"3 tracks across 2 projects use this pack — 3 will
+  fall silent."*, and asks you to confirm with **"Remove anyway"**. (Removal is
   whole-pack.)
 - **"Back Up My Samples…"** zips your *entire* imported library into one archive, and
   **"Restore…"** merges a backup back in (skipping packs you already have). This is the
@@ -129,17 +129,17 @@ Imported samples are **copied** into:
 ~/Library/Application Support/signals-and-sorcery/user-samples/
 ```
 
-This folder is yours alone — app updates, pack downloads, and library scans never
+This folder is yours alone: app updates, pack downloads, and library scans never
 touch it. Because everything is copied here, **deleting your original sample files is
 safe**; the app keeps its own copy. (A track whose sample later goes missing simply
-falls silent — it never crashes the app.)
+falls silent, but it never crashes the app.)
 
 ---
 
 ## Load your own instrument plugins (VST3/AU)
 
 On a **synth track**, the default instrument is **Surge XT**, but you can swap in any
-**VST3** or **AudioUnit (AU)** instrument plugin installed on your Mac — a soft synth,
+**VST3** or **AudioUnit (AU)** instrument plugin installed on your Mac: a soft synth,
 a sampler like Kontakt, a Rompler, anything that makes sound from MIDI. Gemini still
 generates the MIDI; your plugin makes the sound.
 
@@ -150,12 +150,12 @@ Install your plugin the normal way for your OS so it lands in a standard locatio
 - **VST3** → `~/Library/Audio/Plug-Ins/VST3` (or `/Library/Audio/Plug-Ins/VST3`)
 - **AudioUnit** → `~/Library/Audio/Plug-Ins/Components` (or `/Library/Audio/Plug-Ins/Components`)
 
-S&S scans these standard system folders automatically — it does not read from custom
+S&S scans these standard system folders automatically, and it does not read from custom
 plugin directories.
 
 ::: tip After installing a new plugin, restart Signals & Sorcery
 S&S scans for plugins when it starts up and caches the results. A plugin you install
-while the app is already running may not appear in the list right away — **restart the
+while the app is already running may not appear in the list right away. **Restart the
 app** to pick it up reliably.
 :::
 
@@ -169,13 +169,13 @@ app** to pick it up reliably.
    instruments, labeled with its name, maker, and format (VST3 or AU).
    - Use the **"Search instruments…"** box to filter.
    - The **"Refresh"** button re-reads the scanned list. (If a freshly installed plugin
-     still doesn't show, restart the app — see the tip above.)
-4. Click an instrument to load it onto the track. Your generated MIDI is preserved — only
+     still doesn't show, restart the app; see the tip above.)
+4. Click an instrument to load it onto the track. Your generated MIDI is preserved. Only
    the sound changes.
 
 ### 3. Choose presets in the plugin's own UI
 
-After you pick a custom instrument, the drawer offers **"Open Plugin Editor"** — this
+After you pick a custom instrument, the drawer offers **"Open Plugin Editor"**: this
 opens the **plugin's native window**, where you can browse its presets/patches exactly
 as you would in any DAW. Use **"← Back"** to return.
 
@@ -183,29 +183,33 @@ as you would in any DAW. Use **"← Back"** to return.
 
 The instrument you pick **and the preset/patch you dial in** are saved with the track.
 They are restored when you reopen the scene, save and reload the project, or import a
-`.sasproj` file — per track. You don't have to set it up again each session.
+`.sasproj` file, per track. You don't have to set it up again each session.
 
 ### Notes & troubleshooting
 
 - **macOS:** AU instruments are macOS-only; VST3 works the same on any supported platform.
   VST2 is not supported.
 - **A plugin ships both VST3 and AU?** It appears as two separate entries. Prefer the
-  **VST3** entry — preset save/restore is most reliable with VST3.
+  **VST3** entry: preset save/restore is most reliable with VST3.
 - **A new plugin doesn't appear?** Restart the app so it re-scans. The first scan after
   launch can take 20+ seconds for large plugin collections.
 - **Track shows "MISSING" / an amber warning?** The project references an instrument that
   isn't installed on this Mac. Install that plugin (then restart), or pick a different
   instrument for the track.
-- **The "Shuffle" button is greyed out** on a custom-instrument track — that's expected.
+- **The "Shuffle" button is greyed out** on a custom-instrument track. That's expected.
   Sound shuffle ("re-roll the sound") only works with the default Surge XT. To change a
   custom instrument's sound, open its plugin editor and choose a different preset.
 
 ---
 
+::: tip Plugins run out of process
+The app loads VST3 and AU instruments in a separate helper process, so a misbehaving plugin can't take the app down with it. That approach is being packaged as [Summoner](/components/summoner-plugin-host/) ([repo](https://github.com/shiehn/summoner-plugin-host)), an open-source, MIT-licensed plugin host.
+:::
+
 ## Next steps
 
-- [Getting Started](/getting-started/) — install S&S and learn the core workflow.
-- [Features](/api-server/) — the full capability overview.
-- [Tutorials](/tutorials/) — video walkthroughs, including a samples demo.
-- [Plugin SDK](/plugin-sdk/) — build your own generator plugins (a different kind of
-  "custom" — extending the app itself rather than its sounds).
+- [Getting Started](/getting-started/): install S&S and learn the core workflow.
+- [Features](/api-server/): the full capability overview.
+- [Tutorials](/tutorials/): video walkthroughs, including a samples demo.
+- [Plugin SDK](/plugin-sdk/): build your own generator plugins (a different kind of
+  "custom": extending the app itself rather than its sounds).

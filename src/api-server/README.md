@@ -2,7 +2,7 @@
 sidebar: auto
 ---
 
-![sorceress](/sas_sorceress.png)
+![Signals & Sorcery app features](/images/components/session-model-md.webp)
 
 ## Core Features
 

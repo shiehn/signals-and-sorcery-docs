@@ -2,13 +2,18 @@
 sidebar: auto
 ---
 
-![guild](/sas_runes_guild_2.png)
+![About Signals & Sorcery](/images/components/daw-engine-md.webp)
 
 # About
 
 ## What is Signals & Sorcery?
 
-Signals & Sorcery is a **Generative Audio Workstation (GAW)**, a new category of music tool built around contract-based composing. Define musical contracts (key, chords, tempo, bars), then generate MIDI with **Gemini** and audio with **Stable Audio** and **Lyria**. All generators run on an extensible **Plugin SDK**, and an Arrange mode turns your scenes into full songs.
+Signals & Sorcery is two things:
+
+- **[Rust audio building blocks](/components/)**: twelve MIT-licensed components for building audio apps, plugins, players and DAWs on every major platform. Each one has its own [page](/components/) and [GitHub repository](https://github.com/shiehn?tab=repositories).
+- **[The Signals & Sorcery app](/app/)**: a desktop music workstation, described below and in [the app section](/app/).
+
+The app is a **Generative Audio Workstation (GAW)**, a new category of music tool built around contract-based composing. Define musical contracts (key, chords, tempo, bars), then generate MIDI with **Gemini** and audio with **Stable Audio** and **Lyria**. All generators run on an extensible **Plugin SDK**, and an Arrange mode turns your scenes into full songs.
 
 ## The Vision
 
@@ -86,7 +91,7 @@ A: **Gemini** for MIDI generation, and **Stable Audio** and **Lyria** for audio 
 - Built with [Electron](https://www.electronjs.org/) and [React](https://react.dev/)
 - MIDI generation powered by [Gemini](https://deepmind.google/technologies/gemini/)
 - Audio generation powered by [Stable Audio](https://stability.ai) and [Lyria](https://deepmind.google/technologies/lyria/)
-- Native audio engine built on [Tracktion Engine](https://github.com/Tracktion/tracktion_engine)
+- Native audio engine written in Rust since 6.0.0, the code base the [Signals & Sorcery components](/components/) are being prepared from. Earlier versions were built on [Tracktion Engine](https://github.com/Tracktion/tracktion_engine), and some built-in DSP is still adapted from it (see the [6.0.0 release notes](/release-notes/6.0.0.html))
 - Default synthesizer: [Surge XT](https://surge-synthesizer.github.io/)
 - Extensible via [Plugin SDK](/plugin-sdk/)
 

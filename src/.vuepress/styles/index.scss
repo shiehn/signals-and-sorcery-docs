@@ -36,3 +36,172 @@
     font-style: normal;
 }
 
+
+// ---------------------------------------------------------------------------
+// Signals & Sorcery components (grid, tables, layer stack, page header art).
+// The art is pre-blended into the dark background (#22272e, the theme's
+// --c-bg) by scripts/blend-component-art.py, so it sits on the page with no
+// frame. The mask below is a second, soft safety fade at the very edges.
+// ---------------------------------------------------------------------------
+
+.home {
+    max-width: 1100px;
+}
+
+.home .sas-lede {
+    font-size: 1.15rem;
+    text-align: center;
+    max-width: 780px;
+    margin: 0 auto 1rem;
+}
+
+.sas-hero-art {
+    margin: 0 auto 1.5rem;
+    text-align: center;
+
+    img {
+        display: block;
+        width: 100%;
+        max-width: 900px;
+        height: auto;
+        margin: 0 auto;
+        background: var(--c-bg);
+        -webkit-mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, #000 70%, transparent 100%);
+        mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, #000 70%, transparent 100%);
+    }
+}
+
+.sas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.25rem;
+    margin: 1.5rem 0 2rem;
+}
+
+.sas-card {
+    border: 1px solid transparent;
+    border-radius: 10px;
+    padding: 0.5rem 0.75rem 0.85rem;
+    transition: border-color 0.15s ease;
+
+    &:hover {
+        border-color: var(--c-border);
+    }
+
+    img {
+        display: block;
+        width: 100%;
+        height: auto;
+        -webkit-mask-image: radial-gradient(ellipse 70% 68% at 50% 50%, #000 68%, transparent 100%);
+        mask-image: radial-gradient(ellipse 70% 68% at 50% 50%, #000 68%, transparent 100%);
+    }
+}
+
+.sas-card-link {
+    color: inherit;
+
+    &:hover {
+        text-decoration: none;
+    }
+}
+
+.sas-card-name {
+    font-family: "Rye", serif;
+    font-size: 1.25rem;
+    color: var(--c-text-accent, var(--c-brand));
+    margin-top: 0.25rem;
+}
+
+.sas-card-role {
+    margin: 0.2rem 0 0.4rem;
+}
+
+.sas-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.8rem;
+    color: var(--c-text-lighter);
+}
+
+.sas-status {
+    display: inline-block;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    padding: 0 0.45rem;
+    border-radius: 4px;
+    border: 1px solid var(--c-border);
+    white-space: nowrap;
+}
+
+.sas-status-prep {
+    color: var(--c-brand);
+    border-color: var(--c-brand);
+}
+
+.sas-status-planned {
+    color: var(--c-text-lighter);
+}
+
+table.sas-facts th {
+    text-align: left;
+    white-space: nowrap;
+}
+
+table.sas-table tr.sas-current td {
+    background: var(--c-bg-light);
+    font-weight: 600;
+}
+
+.sas-stack {
+    margin: 1.25rem 0;
+    border: 1px solid var(--c-border);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.sas-stack-row {
+    display: flex;
+    align-items: stretch;
+    border-top: 1px solid var(--c-border);
+
+    &:first-child {
+        border-top: none;
+    }
+}
+
+.sas-stack-label {
+    flex: 0 0 11rem;
+    padding: 0.55rem 0.8rem;
+    background: var(--c-bg-light);
+    color: var(--c-text-light);
+    font-size: 0.9rem;
+}
+
+.sas-stack-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding: 0.45rem 0.6rem;
+}
+
+.sas-stack-item {
+    padding: 0.1rem 0.6rem;
+    border: 1px solid var(--c-border);
+    border-radius: 999px;
+    font-size: 0.9rem;
+
+    &.sas-current {
+        background: var(--c-brand);
+        border-color: var(--c-brand);
+        color: var(--c-bg);
+    }
+}
+
+@media (max-width: 719px) {
+    .sas-stack-label {
+        flex-basis: 7.5rem;
+        font-size: 0.8rem;
+    }
+}
