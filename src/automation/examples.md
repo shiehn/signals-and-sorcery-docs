@@ -230,7 +230,7 @@ sas help export_audio
 sas export_audio --output ~/Desktop/x.wav
 ```
 
-## 10. Full compose → render-for-performance pipeline
+## 10. Full compose → mix → export pipeline
 
 ```bash
 #!/bin/bash
@@ -252,14 +252,14 @@ sas fx_add_plugin --track "808" --plugin-id "VST3/TDR Kotelnikov"          # com
 sas fx_add_plugin --track "Lead" --plugin-id "VST3/ValhallaSupermassive"   # reverb
 sas dsl_fx_set_param --track "Lead" --fx reverb --param-name wet --value 0.2
 
-# 3. Render it offline and play the baked loop
-sas render_to_performance --scene-name "Drop"
+# 3. Play it on the scene deck
+sas play_scene --scene-name "Drop"
 
 # 4. Optionally export
 sas export_audio --output "~/Desktop/drop.wav" --scene-name "Drop"
 ```
 
-That's a multi-step composition → mix → perform → archive pipeline. Every
+That's a multi-step composition → mix → play → archive pipeline. Every
 line is one `sas` call. An agent would write this same script when asked
 to "make a trap drop, play it, then save it."
 
@@ -267,15 +267,14 @@ to "make a trap drop, play it, then save it."
 
 When a change is non-trivial or the agent might want to revert, drive
 Studio through the [plan-as-artifact loop](./plan-loop.md). One round-trip
-produces a typed Plan; another applies it with an auto-checkpoint; a
-third reverts it byte-for-byte if you don't like the result.
+produces a typed Plan; another applies it as one undo step; a third
+reverts it if you don't like the result.
 
 ```bash
 #!/bin/bash
 set -e
 
 PLAN=/tmp/lofi.plan.json
-CKPT=pre-lofi-experiment
 
 # 1. Ground in current state.
 sas inspect project --json | jq '.data.changes | {scenes, tracks: (.tracks // []) | length}'
@@ -298,15 +297,15 @@ sas validate "$PLAN" || {
   fi
 }
 
-# 4. Apply with a named checkpoint we can roll back to.
-sas apply "$PLAN" --checkpoint "$CKPT"
+# 4. Apply it. The whole plan is one undo step.
+sas apply "$PLAN"
 
 # 5. Hear it.
 URL=$(sas preview --json | jq -r '.data.changes.audio.url')
 echo "Preview at: $URL"
 
-# 6. Don't like it? Revert.
-# sas history undo "$CKPT"
+# 6. Don't like it? Undo the plan.
+# sas run user_undo
 ```
 
 ## 12. Validate before apply (CI-friendly)
@@ -335,7 +334,7 @@ input), so `set -e` scripts branch correctly.
 ## 13. Per-track preview + revise iteration
 
 Bounce one track in isolation, listen, decide whether to revise it, and
-roll back through a named checkpoint if the revision misses.
+undo it if the revision misses.
 
 ```bash
 #!/bin/bash
@@ -346,23 +345,21 @@ TRACK_ID=$(sas inspect scene --json | jq -r '.data.changes.tracks[] | select(.na
 # 1. Bounce just the bass track (uses the C++ trackIds filter).
 sas preview --track-id "$TRACK_ID" --json | jq '.data.changes.audio'
 
-# 2. Save a checkpoint, then plan + apply a revision.
-sas history checkpoint pre-bass-revise --notes "before darkening bass"
-
+# 2. Plan + apply a revision (one undo step).
 sas plan "make the bass darker and more sparse" --type track_revise \
   --plan-out /tmp/bass.plan.json
-sas apply /tmp/bass.plan.json --skip-checkpoint   # we already saved one
+sas apply /tmp/bass.plan.json
 
 # 3. Re-bounce the bass to compare.
 sas preview --track-id "$TRACK_ID" --refresh --json | jq '.data.changes.audio'
 
 # 4. If it's worse, undo.
-# sas history undo pre-bass-revise
+# sas run user_undo
 ```
 
-`--skip-checkpoint` is appropriate when the caller has already saved
-its own recovery point. Most flows should let `apply` create one
-automatically.
+Named checkpoints (`sas history checkpoint`, `sas history undo`) are not
+in the 6.0 preview yet; the project's one undo history covers these flows.
+See [Undo: the safety net](./plan-loop.md#undo-the-safety-net).
 
 ## 14. Pipe `plan` straight into `apply` without a temp file
 
@@ -446,6 +443,9 @@ group is generated from the app's tool list). `sas run arrangement_get`
 works either way.
 
 ## 16. Add an effect to one bar
+
+> **Not in the 6.0 preview yet.** Placing an effect (`arrangement_place_treatment`) answers `unsupported_in_core_project`
+> in Studio 6.0; `sas run app_preview_limitations` lists what is not ported yet.
 
 The user says: *"Add a reverse on the bass in bar 4 of the second chorus."*
 
@@ -537,7 +537,20 @@ each layer plays too, in audio frames. Every export's `export.json` follows a
 published format, so other tools can read the song's tempo, sections and files
 from it: see [the arrangement export format](/contract/arrangement-export/).
 
+Handing the stems to another tool? Add `--stempack`: a `<name> stempack`
+folder inside the export holds one continuous 48 kHz 24-bit FLAC per panel
+stem with its role, the Mix as a fallback, the sections and the tempo and
+meter map in frames, and a `manifest.json` in the open `stempack/0` format
+with a SHA-256 per file. Before it renders, the export waits (at most 30 s)
+for the arrangement's stems to finish loading.
+
 ## 19. Match the scene levels
+
+> **Not in the 6.0 preview yet.** **Match scene levels** (`arrangement_normalize_kick_levels`) answers `unsupported_in_core_project`
+> in Studio 6.0; `sas run app_preview_limitations` lists what is not ported yet.
+
+Setting one scene's level by hand (`scene_set_level`, at the end of this
+example) works.
 
 The user says: *"The chorus is louder than the verse. Make every scene equally
 loud."*
@@ -564,7 +577,7 @@ sas job wait "$JOB" --timeout 300
 Each scene gets one level (`gain_db`), as loud as they can all go without any
 scene peaking above the song's current ceiling. It is the scene's own level,
 the one its card's fader shows, so the scene sounds the same in the scene
-editor, on the decks and in exports. Like a fader, the match is not an undo
+editor, on the deck and in exports. Like a fader, the match is not an undo
 step: each matched scene's previous level is replaced, which is why the dry run
 comes first. Running it again replaces the previous match instead of adding to
 it.
@@ -585,6 +598,9 @@ sas run scene_set_level -p scene=Chorus -p levelDb=-2
 A later match replaces a hand-set level, unless that scene is in `--exclude`.
 
 ## 20. Sing the first verse again
+
+> **Not in the 6.0 preview yet.** Choosing takes (`arrangement_assign_takes`) answers `unsupported_in_core_project`
+> in Studio 6.0; `sas run app_preview_limitations` lists what is not ported yet.
 
 The user says: *"The last verse should sing the first verse's words again."*
 

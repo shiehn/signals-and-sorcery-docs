@@ -30,7 +30,7 @@ If you only want to use an existing plugin, skip this page and read
 
 ## Prerequisites
 
-- **Studio** v4.2.0 or later (plugin SDK contract 3.x); install the SDK with `npm install @signalsandsorcery/plugin-sdk` (currently v3.24.2; the `PLUGIN_SDK_VERSION` constant in that release reads `3.24.0`, the contract version)
+- **Studio** v4.2.0 or later (plugin SDK contract 3.x); install the SDK with `npm install @signalsandsorcery/plugin-sdk` (currently v3.24.3; the `PLUGIN_SDK_VERSION` constant in that release reads `3.24.0`, the contract version)
 - **Node.js** 18+ (for building your plugin)
 - **TypeScript** recommended but not required
 

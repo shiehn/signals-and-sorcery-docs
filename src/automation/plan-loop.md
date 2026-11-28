@@ -17,7 +17,7 @@ executor, and undo cleanly if the result misses the mark.
 
 This page is the agent-facing reference. It covers when to use the loop,
 the six verbs, the Plan and PlanValidationResult shapes, error recovery
-via `suggestedFix`, and the relationship to checkpoints.
+via `suggestedFix`, and how undo works.
 
 ## When to use the loop
 
@@ -25,16 +25,16 @@ via `suggestedFix`, and the relationship to checkpoints.
 |---|---|
 | Multi-step musical change ("make a beat", "add bass + drums + keys") | Plan loop |
 | One-shot read ("what scenes exist?") | `sas inspect …` directly |
-| One-shot mutation already covered by a composite (`compose_scene`) | Either. The creative shortcuts (`sas make beat`, `revise_track`, `revise_scene`) run the loop for you, checkpoint included; `compose_scene` and the other composites don't checkpoint |
+| One-shot mutation already covered by a composite (`compose_scene`) | Either. The creative shortcuts (`sas make beat`, `revise_track`, `revise_scene`) run the loop for you, so the change is one undo step |
 | Pure transport ("play", "stop") | Direct tool call (`sas dsl_play`). While tracks are being frozen, Play returns `FREEZE_IN_PROGRESS`; while audio is rendering, it fails with remediation `render_in_progress`. Both are retryable: wait, then call it again |
 | Anything you might want to undo | Plan loop |
 | State-dependent change ("revise the bass darker") | Plan loop; the validator catches missing preconditions |
-| Arranging scenes into a song ("the chorus twice after the verse"), matching its scene levels ("the chorus is louder than the verse"), or choosing which take a section sings ("verse 3 should sing the first verse's words again") | The [arrangement tools](./for-agents.md#arrangement-tools) directly (`arrangement_normalize_kick_levels` for the levels, `arrangement_assign_takes` for a take; takes otherwise follow their section's position by themselves); they keep their own undo history (`arrangement_undo`) and never touch scenes or tracks. A scene's level is set like a fader, outside that history |
+| Arranging scenes into a song ("the chorus twice after the verse"), matching its scene levels ("the chorus is louder than the verse"), or choosing which take a section sings ("verse 3 should sing the first verse's words again") | The [arrangement tools](./for-agents.md#arrangement-tools) directly (`arrangement_normalize_kick_levels` for the levels, `arrangement_assign_takes` for a take; takes otherwise follow their section's position by themselves); they keep their own undo history (`arrangement_undo`) and never touch scenes or tracks. A scene's level is set like a fader, outside that history. Match scene levels and choosing takes are not in the 6.0 preview yet |
 | A request that spans many turns, or that you must check before you report back | Keep a [goal](./for-agents.md#goals-and-memory) and resume it from `goal_briefing`; judge the result with [`sas_verify_outcome`](./for-agents.md#measure-and-verify) |
 
 The non-loop tools are still there. The loop is a *higher-leverage* path
 for changes the agent expects to think about: it forces a state check,
-saves a recovery point automatically, and gives the agent a structured
+makes the whole change one undo step, and gives the agent a structured
 preview of what would happen before the engine touches anything.
 
 ## The six verbs
@@ -54,7 +54,7 @@ preview of what would happen before the engine touches anything.
                           valid │
                                 ▼
                  ┌─────────────────────────────┐
-                 │       sas apply <plan>       │  Auto-checkpoint + execute
+                 │       sas apply <plan>       │  Execute as one undo step
                  └──────────────┬──────────────┘
                                 ▼
                  ┌─────────────────────────────┐
@@ -64,13 +64,13 @@ preview of what would happen before the engine touches anything.
                        ┌────────┴───────┐
                        ▼                ▼
        ┌────────────────────────┐   ┌─────────────────┐
-       │  sas history undo      │   │  next iteration │
-       │  → back to checkpoint  │   │  (revise / add) │
+       │  sas run user_undo     │   │  next iteration │
+       │  → the plan undone     │   │  (revise / add) │
        └────────────────────────┘   └─────────────────┘
 ```
 
 Every verb is read-only or reversible. The only step that writes is
-`apply`, and it always saves a checkpoint first.
+`apply`, and the whole plan is one undo step.
 
 ## A worked example
 
@@ -86,9 +86,9 @@ sas plan "make a chill 4-bar lo-fi beat in A minor at 85 BPM" \
 sas validate /tmp/lofi.plan.json
 # → { "valid": true, "preview": { "wouldCreate": { "scenes": 1, "tracks": 4 }, ... } }
 
-# 4. Apply with auto-checkpoint
-sas apply /tmp/lofi.plan.json --checkpoint pre-lofi
-# → "Applied 5/5 steps · Checkpoint: pre-lofi"
+# 4. Apply it: the whole plan is one undo step
+sas apply /tmp/lofi.plan.json
+# → "Applied 5/5 steps as one undo step"
 
 # 5. Listen
 sas preview --json | jq '.data.changes.audio.url'
@@ -98,8 +98,8 @@ sas preview --json | jq '.data.changes.audio.url'
 sas plan "make the keys jazzier" --plan-out /tmp/jazzier.plan.json
 sas apply /tmp/jazzier.plan.json
 
-# 6b. Or roll back to the pre-lofi state
-sas history undo pre-lofi
+# 6b. Or undo the plan
+sas run user_undo
 ```
 
 Every line is one `sas` invocation. No engine state-machine to track,
@@ -274,40 +274,31 @@ The pattern is: **read errors → apply suggested fixes → re-validate →
 repeat → apply when valid**. The agent never has to guess what state
 the engine needs.
 
-## Checkpoints: the safety net
+## Undo: the safety net
 
-Every `apply` call auto-creates a checkpoint named
-`pre-apply-<plan.id>` (plan ids already carry a timestamp). Override the
-name with `--checkpoint <name>`. Disable with `--skip-checkpoint` (rare; use
-when the caller is itself a higher-level reversible flow).
+In Studio 6.0 every project runs on the new audio engine, which keeps **one
+undo history** per project: every edit, the user's and the agent's, lands on
+it, and it survives reopening the project. `apply` makes the whole plan **one
+undo step**:
 
-What's captured:
+- `user_undo` (`sas run user_undo`) reverts the plan in one go, and
+  `user_redo` brings it back. `sas_history_list` (`sas history list`) shows
+  the steps; the newest is what `user_undo` undoes.
+- A plan that fails part-way is rolled back by undoing its step
+  (`rollback.strategy` `checkpoint_undo`, the default). If someone else's edit
+  landed in the middle, only the plan's own changes are undone and the reply
+  says which steps were kept. `no_rollback` keeps the applied steps (one
+  `user_undo` still reverts them), and `compensate_per_step` is refused.
+- Named checkpoints are not in the 6.0 preview yet: `apply` makes none (a
+  `--checkpoint` name or `--skip-checkpoint` is reported as ignored), and
+  `sas history checkpoint`, `sas history undo`, `sas history prune` and
+  `sas history delete` answer `unsupported_in_core_project`.
+- Inside an agent run (a plan in progress) `user_undo` is refused: make the
+  inverse edit with the tool that made the change.
 
-| Layer | What's snapshotted | Why |
-|-------|--------------------|-----|
-| `scenes` rows (scoped to `project_id`) | Full row | Scene structure + key + BPM |
-| `tracks` / `audio_tracks` / `sample_tracks` rows | Full rows | Track inventory + role + ordering |
-| MIDI clips per track | Notes payload + serialized clip | Restoring a track means restoring its clip |
-| `plugin_data` rows for the project | Full | Plugin settings, samples, audio textures |
-| Engine surface state per track | mute, solo, volume_db, pan, plugin_state base64 | Live-mix state |
-
-What's **not** captured:
-
-- Full audio bounces: they're content-addressable and survive in the
-  render cache independently. To preserve a specific render before a
-  checkpoint, run `sas preview` (or `render_to_performance`) first.
-- Raw plugin DLL state beyond serialized form. If a plugin doesn't
-  support state serialization, expect drift on restore.
-
-Restoration is a single SQLite transaction + sequence of engine RPCs.
-Total time target: <2s for typical projects (≤20 tracks). In-flight
-renders are cancelled.
-
-Checkpoints from the CLI and from `apply` expire after 24 h; checkpoints
-made through MCP expire after 1 h, and workflow checkpoints after 6 h.
-`sas history prune` evicts expired ones; eviction also runs at app
-startup. A checkpoint pinned by a goal (`sas goal park --checkpoint-id`) or by a
-run is never evicted.
+Files imported into the project and audio renders are not part of the undo:
+renders are content-addressable and stay in the render cache, so a
+`sas preview` after an undo hits the cache when the state matches.
 
 ## Where each verb fits
 
@@ -320,7 +311,7 @@ sas inspect project --include scenes,tracks,musical_context
 ```
 
 Returns scenes, tracks, key/BPM/chord progression, and recent
-checkpoints. Use this to fill in precondition fields when authoring a
+history. Use this to fill in precondition fields when authoring a
 plan by hand, or just to ground the agent's reasoning.
 
 ### Plan with `plan`
@@ -345,10 +336,8 @@ and tracks a plan names exist.
 ### Apply with `apply`
 
 ```bash
-sas apply plan.json                        # auto-checkpoint
-sas apply plan.json --checkpoint mine      # named checkpoint
+sas apply plan.json                        # one undo step
 sas apply plan.json --dry-run              # validate-only
-sas apply plan.json --skip-checkpoint      # caller handles undo
 ```
 
 Idempotent: re-running a partially-failed plan replays from the last
@@ -366,27 +355,25 @@ sas preview --track-id <trackId>           # bounce one track
 Returns `audio.url`, `durationSeconds`, `cacheHit`, and `staleness`.
 Per-track preview uses the C++ `trackIds` filter in `SceneRenderer.cpp`.
 
-### Undo with `history undo`
+### Undo with `user_undo`
 
 ```bash
-sas history list                           # find a checkpoint
-sas history undo <name>                    # restore
+sas history list                           # the undo steps, newest first
+sas run user_undo                          # undo the newest step
+sas run user_redo                          # bring it back
 ```
 
-After undo, the project is byte-identical to the state at checkpoint
-creation. Render cache entries from after the checkpoint are preserved
-(content-addressable + immutable), so re-applying the same plan would
-hit the cache.
+Render cache entries are content-addressable and immutable, so
+re-applying the same plan hits the cache. See
+[Undo: the safety net](#undo-the-safety-net).
 
 ## Composite tools: same loop, less typing
 
 The creative shortcuts `make_beat` (`sas make beat`), `revise_track` and
 `revise_scene` follow the same pattern under the hood: they emit a plan,
-validate it, auto-checkpoint, apply, and report. The other composites
-(`compose_scene`, `compose_contract`, `add_instrument`, `play_scene`,
-`render_to_performance`) call the tools directly and don't create a
-checkpoint; save one first with `sas history checkpoint <name>` if you
-may want to go back.
+validate it, apply it as one undo step, and report. The other composites
+(`compose_scene`, `compose_contract`, `add_instrument`, `play_scene`) call
+the tools directly; their edits land on the same undo history.
 
 Use composites when the workflow is well-trodden. Drop down to the
 plan loop when:

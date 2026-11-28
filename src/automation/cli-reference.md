@@ -107,8 +107,8 @@ service), `3` if the app isn't running:
 sas status --json | jq '.data.engine.connected'
 ```
 
-If either command fails with *"Connection refused: is the Signals & Sorcery app
-running?"*, launch the app and retry. The CLI is a thin HTTP client; it
+If either command fails with *"Connection refused: is the Signals & Sorcery
+Studio app running?"*, launch the app and retry. The CLI is a thin HTTP client; it
 needs the in-app API server on `http://localhost:7655`.
 
 ## Usage shape
@@ -133,16 +133,13 @@ sas job cancel <id>                  Cancel a running job
 sas inspect project [--include …]    Read-only project snapshot
 sas inspect scene [sceneId]          One scene + its tracks
 sas inspect track <trackId>          One track's mute/solo/vol/pan
-sas inspect history [--limit n]      Recent checkpoints
+sas inspect history [--limit n]      Recent undo steps
 sas plan <intent…> [--plan-out f]    Free-text → typed JSON Plan
 sas validate <plan-file|->           Validate a plan against current state
-sas apply <plan-file|-> [--checkpoint name|--dry-run|--skip-checkpoint]
+sas apply <plan-file|-> [--dry-run]     Apply a plan as one undo step
 sas preview [scene] [--track-id …] [--refresh] [--bpm …] [--bars …]
-sas history list [--limit n]         List checkpoints (newest first)
-sas history checkpoint <name> [--notes …]   Manual checkpoint
-sas history undo <name>              Restore to checkpoint
-sas history delete <name>            Drop one checkpoint
-sas history prune                    Drop expired checkpoints
+sas history list [--limit n]         List the undo steps (newest first)
+sas run user_undo                    Undo the newest step (user_redo brings it back)
 ```
 
 > **Async jobs are the default.** Every state-mutating tool now wraps
@@ -222,6 +219,13 @@ Conventions:
 | `3` | Connection refused (the app isn't running on `http://localhost:7655`) |
 | `4` | Timeout; also any `sas job wait` that could not wait (unknown job, app unreachable) |
 | `5` | Job terminated with `status: 'failed'` (`sas job wait` only) |
+
+An action the open project cannot run is left out of `sas list-actions`, but
+calling it by name still reaches the app: you get its typed refusal (`error:
+"unsupported_in_core_project"`, with the words why) and exit `1`, instead of
+"unknown action". In Studio 6.0 that is how `recording_start` answers, for
+example. `sas about limitations` (`app_preview_limitations`) lists what the
+6.0 preview does not do yet.
 
 This means `set -e` works in shell scripts: a failing tool stops the
 script unless you explicitly handle it. For async-aware scripting:
@@ -323,7 +327,7 @@ Event types include: `scene:created`, `scene:activated`, `track:created`,
 > alongside the universal async-job rollout. Update scripts accordingly.
 
 Every state-mutating tool (`compose_scene`, `make_beat`, `dsl_generate_midi`,
-`render_to_performance`, `export_audio`, `sas_split_stems`, …) now wraps
+`export_audio`, `sas_split_stems`, …) now wraps
 its workflow in an async job and **returns a `jobId` immediately**. The
 work continues in the background.
 
@@ -650,6 +654,26 @@ export SAS_RUN_ID="$RUN"      # every later call is recorded in this run
 sas runs end --run-id "$RUN"
 ```
 
+## Deck, render and recording: `sas deck`, `sas render`, `sas recording`
+
+| Command | Tool | Does |
+|---|---|---|
+| `sas deck play loop-a` · `sas deck stop loop-a` | `deck_play`, `deck_stop` | Start or stop the scene deck |
+| `sas deck stop-all` | `deck_stop_all` | Stop everything the UI's Stop does: the scene deck, the transport, a MIDI panic (not the arrangement: `sas arrangement stop`) |
+| `sas deck mute loop-a --muted true` | `deck_set_mute` | Mute the deck without stopping it |
+| `sas deck watch` | (the event stream) | Stream live deck and track events as NDJSON (`sas deck status` only points here) |
+| `sas render export` | `export_audio` | Render a scene to a WAV |
+| `sas recording start [--device-id <id>]` · `sas recording stop` | `recording_start`, `recording_stop` | Record from the audio input (platform default device when `--device-id` is omitted) |
+| `sas about limitations` · `sas about update` | `app_preview_limitations`, `app_update_status` | What this release does not do yet; what the update check last saw |
+
+Deck B (`loop-b`, the performance deck) is retired: `sas deck play loop-b`
+exits `2` with a message saying so, and the app refuses a `loop-b` call with
+`DECK_B_RETIRED`. `sas render create` and `sas render performance` went with
+it (use `sas render export`, or `sas scene play` to hear a scene). Recording
+is not in the 6.0 preview: `sas recording start` returns the app's refusal,
+`unsupported_in_core_project` with *"Recording is coming in the next
+update"*.
+
 ## Visible commands: `sas ui`
 
 The `ui_*` tools, which have the app do things on screen the way a click does.
@@ -664,7 +688,7 @@ each step) or `--performance instant`.
 | `sas ui panel prompt type --panel-id P --text "…"` · `sas ui panel generate click --panel-id P` | `ui_panel_prompt_type`, `ui_panel_generate_click` |
 | `sas ui track reveal --track-id T` · `sas ui track fader set --track-id T --value V` | `ui_track_reveal`, `ui_track_fader_set` |
 | `sas ui track mute --track-id T` · `sas ui track solo --track-id T` | `ui_track_mute`, `ui_track_solo` |
-| `sas ui deck play` · `sas ui deck stop` | `ui_deck_play`, `ui_deck_stop` |
+| `sas ui deck play` · `sas ui deck stop` | `ui_deck_play`, `ui_deck_stop` (`loop-a`; Deck B is retired) |
 | `sas ui transport toggle [--context auto\|arrangement\|scene]` | `ui_transport_toggle` (the Space key) |
 | `sas ui arrangement play` · `stop` · `toggle` | `ui_arrangement_play`, `ui_arrangement_stop`, `ui_arrangement_toggle` |
 | `sas ui view-state` · `sas ui find --test-id …` · `sas ui screenshot` | `ui_view_state`, `ui_find`, `ui_screenshot` (read-only) |
@@ -701,7 +725,7 @@ sas inspect project --include scenes,tracks
 sas inspect scene                       # active scene
 sas inspect scene <sceneId>             # specific scene
 sas inspect track <trackId>             # one track's surface state
-sas inspect history --limit 10          # recent checkpoints
+sas inspect history --limit 10          # recent undo steps
 ```
 
 `inspect` never mutates. The output is structured JSON in `--json` mode;
@@ -799,17 +823,11 @@ can self-correct without re-prompting the user.
 ### `sas apply <plan-file|->`: execute reversibly
 
 ```bash
-# Auto-checkpoint pre-apply (default). Restorable via `sas history undo`.
+# Apply: the whole plan is one undo step (`sas run user_undo` reverts it)
 sas apply beat.plan.json
-
-# Override the checkpoint name
-sas apply beat.plan.json --checkpoint pre-techno
 
 # Validate-only mode; print the preview block, don't mutate
 sas apply beat.plan.json --dry-run
-
-# Skip the checkpoint entirely (caller handles undo themselves)
-sas apply beat.plan.json --skip-checkpoint
 
 # Pipe from `plan` directly
 sas plan "make me a beat" --json | jq '.data.changes.plan' | sas apply -
@@ -818,14 +836,17 @@ sas plan "make me a beat" --json | jq '.data.changes.plan' | sas apply -
 Default behavior:
 
 1. Validate the plan. If invalid, exit `1` with the error list.
-2. **Auto-create a checkpoint** named `pre-apply-<plan.id>` (the plan id
-   carries its own timestamp) capturing
-   DB rows + engine surface state (mute/solo/volume/pan/plugin state).
-3. Execute steps sequentially. Each step's `outputs` resolve `${steps.<id>.outputs.<key>}`
-   references in later step `inputs`.
-4. On any step failure, fire `compensate` hooks LIFO and return
-   `failed_step_id` + `rolled_back_to`. The checkpoint is preserved so
-   the user can recover with `sas history undo`.
+2. Execute steps sequentially, as **one undo step**. Each step's
+   `outputs` resolve `${steps.<id>.outputs.<key>}` references in later
+   step `inputs`.
+3. On any step failure, roll the plan back by undoing its step (the
+   default `checkpoint_undo` strategy) and return `failed_step_id`. If
+   someone else's edit landed in the middle, only the plan's own changes
+   are undone and the reply names the steps that were kept.
+   `compensate_per_step` is refused.
+
+No checkpoint is made in Studio 6.0: `--checkpoint <name>` and
+`--skip-checkpoint` are accepted and reported as ignored.
 
 Idempotent: re-running an interrupted plan replays from the last
 non-completed step. Step ids are deterministic (`${plan.id}.${idx}.${type}`).
@@ -869,25 +890,22 @@ Per-track preview uses the C++ `trackIds` filter in `SceneRenderer.cpp`
 to bounce one track in isolation, handy for A/B-ing a `track_revise`
 plan before applying it.
 
-### `sas history …`: checkpoints + undo
+### `sas history …` and undo
 
 ```bash
-sas history list --limit 10                       # newest first
-sas history checkpoint pre-experiment             # manual save point
-sas history checkpoint pre-experiment --notes "before mix tweaks"
-sas history undo pre-experiment                   # restore
-sas history delete pre-experiment                 # drop one
-sas history prune                                 # drop expired (CLI checkpoints last 24 h)
+sas history list --limit 10                       # the undo steps, newest first
+sas run user_undo                                 # undo the newest step
+sas run user_redo                                 # bring it back
 ```
 
-`undo` runs in a single SQLite transaction + sequence of engine RPCs.
-Render cache entries are content-addressable and survive undo
-independently; restoring scene state hits the cache immediately when
-you `sas preview` after the undo.
-
-Audio bounces are **not** included in checkpoints. To preserve a render
-explicitly, run `sas preview` (or `render_to_performance`) before the
-checkpoint; it lands in the cache and stays there.
+In Studio 6.0 every project keeps **one undo history**: every edit, yours
+and an agent's, lands on it, and it survives reopening the project.
+`sas apply` makes a whole plan one step of it. Named checkpoints are not in
+the 6.0 preview yet: `sas history checkpoint`, `sas history undo`,
+`sas history delete` and `sas history prune` answer
+`unsupported_in_core_project`. Render cache entries are content-addressable
+and survive undo, so `sas preview` after an undo hits the cache when the
+state matches.
 
 ### Universal flags for plan/apply/preview
 
@@ -900,8 +918,8 @@ Following [clig.dev][clig], every plan-shaped command accepts:
 | `--verbose` | yes | yes | yes |
 | `--dry-run` | no | yes | yes |
 | `--plan-out <file>` | no | yes (`plan`) | no |
-| `--checkpoint <name>` | no | no | yes |
-| `--skip-checkpoint` | no | no | yes |
+| `--checkpoint <name>` | no | no | yes (ignored in 6.0: no checkpoints) |
+| `--skip-checkpoint` | no | no | yes (ignored in 6.0) |
 
 [template]: https://github.com/shiehn/sas-platform/blob/main/sas-app/docs-ai-planning/ai-orchestration-design.md#236-tool-description-template
 [design]: https://github.com/shiehn/sas-platform/blob/main/sas-app/docs-ai-planning/ai-orchestration-design.md

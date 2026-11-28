@@ -17,11 +17,15 @@ If your runtime supports a shell, **prefer the
 sas inspect → sas plan → sas validate → sas apply → sas preview → sas history undo
 ```
 
-It's six typed verbs, every mutation is reversible via auto-saved
-checkpoints, and the validator's `suggestedFix` tells the agent exactly
+It's six typed verbs, every applied plan can be undone, and the validator's `suggestedFix` tells the agent exactly
 how to recover from a missing precondition. Direct tool calls (the
 catalog further down) still work, but the loop is the
 recommended path for any change you might want to undo or iterate on.
+
+> **Undo in Studio 6.0.** An applied plan is **one undo step**: undo it with
+> `user_undo` (`sas run user_undo`). Named checkpoints (`sas history
+> checkpoint` / `sas history undo`) are not in the 6.0 preview yet. See
+> [The new engine (6.0 preview)](#the-new-engine-6-0-preview).
 
 > **Async-by-default.** Every state-mutating tool now returns
 > `changes.jobId` immediately and finishes in the background. Before
@@ -47,10 +51,10 @@ Preferred path for any non-trivial change: the plan-as-artifact loop.
   sas inspect project          # see current state
   sas plan "<intent>" --plan-out plan.json
   sas validate plan.json       # check, read errors[].suggestedFix
-  sas apply plan.json          # auto-checkpoint pre-apply, returns jobId
+  sas apply plan.json          # one undo step, returns jobId
   sas job wait <jobId>         # block until apply finishes
   sas preview                  # hear it
-  sas history undo <name>      # revert if needed
+  sas run user_undo            # revert if needed
 
 Async-by-default: every state-mutating tool returns `changes.jobId`. Call
 `sas job wait <jobId>` (or `wait_for_job` via `sas run`) before any tool
@@ -121,9 +125,9 @@ surfaces.
 | `sas_inspect` | Read-only view; `resource: project\|scene\|track\|history` | No (sub-second) |
 | `sas_create_plan` | Free-text intent → typed JSON Plan | No |
 | `sas_validate_plan` | Validate a Plan; errors carry `suggestedFix` | No |
-| `sas_apply_plan` | Execute Plan reversibly (auto-checkpoint) | **Yes, returns `jobId`** |
+| `sas_apply_plan` | Execute a Plan reversibly (the whole plan is one undo step) | **Yes, returns `jobId`** |
 | `sas_render_preview` | Content-addressed audio preview | No (cache-aware) |
-| `sas_undo_checkpoint` | Restore to a named checkpoint | No |
+| `sas_undo_checkpoint` | Restore to a named checkpoint (not in the 6.0 preview: undo with `sas_run` and `user_undo`) | No |
 | `sas_wait_for_job` | Block until an async job finishes (`jobId`, optional `timeoutMs`) | No (long-poll) |
 | `tool_search` | Find a tool by keyword in the granular catalog | No |
 | `sas_run` | Invoke any registered action by name (post-discovery) | Depends on action |
@@ -136,7 +140,8 @@ The flow for an MCP-only agent:
    `changes.jobId`. Call `sas_wait_for_job` with that `jobId` to block
    until the work is done.
 4. `sas_render_preview` to hear the result.
-5. `sas_undo_checkpoint` if the result missed.
+5. `sas_run` with `user_undo` if the result missed (the plan is one undo
+   step).
 
 Granular tools (`scene_create`, `dsl_track_create`, `make_beat`, etc.)
 are discoverable via `tool_search` and invokable via `sas_run`. Each
@@ -198,7 +203,6 @@ MCP-only agents aren't stuck chaining 10+ tool calls:
   the user wants to nail the contract before committing to instruments.
 - `add_instrument` instead of `dsl_track_create` + `dsl_generate_midi`
 - `play_scene` instead of `scene_activate` + `dsl_play`
-- `render_to_performance` to render a scene offline and play the baked loop (it stops the live scene; there is one shared output)
 - `create_transition_scene` for a bridge scene between two scenes (it
   starts empty: add parts with `add_instrument`)
 
@@ -287,19 +291,19 @@ with. Tools marked **deferred** require `tool_search` to discover.
 | Category | Tools (default surface unless noted) |
 |---|---|
 | **MCP primitives** (always visible to MCP clients) | `sas_inspect`, `sas_create_plan`, `sas_validate_plan`, `sas_apply_plan`, `sas_render_preview`, `sas_undo_checkpoint`, `sas_wait_for_job`, `tool_search`, `sas_run`. See [MCP-capable agents](#mcp-capable-agents) for routing details |
-| **Plan loop** (CLI surface) | `sas inspect project\|scene\|track\|history`, `sas plan`, `sas validate`, `sas apply` (async), `sas preview`, `sas history list\|checkpoint\|undo\|delete\|prune` |
+| **Plan loop** (CLI surface) | `sas inspect project\|scene\|track\|history`, `sas plan`, `sas validate`, `sas apply` (async), `sas preview`, `sas history list`, `user_undo` / `user_redo` (named checkpoints are not in the 6.0 preview) |
 | **Async job control** | `sas job list\|status\|wait\|cancel` (CLI) · `wait_for_job` (via `sas_run` for MCP). See [Status & async jobs](./status-and-jobs.md) |
-| **Project** | `project_get_status`, `list_projects` |
+| **Project** | `project_get_status`, `list_projects` (deferred: `project_close`, which commits the open project and closes it; reopen with `project_open`) |
 | **Scene navigation** | `scene_get_all`, `scene_activate`, `scene_duplicate`, `scene_delete`, `create_transition_scene` (deferred: `scene_find_by_name`) |
 | **Scene plumbing** *(deferred)* | `scene_create`, `scene_get_tracks`, `scene_set_mute`, `scene_add_track`, `scene_move_track`, `scene_queue`, `scene_set_collapsed` |
-| **Tracks** | `dsl_track_create`, `dsl_list_tracks`, `dsl_track_delete`, `dsl_track_mute`, `dsl_track_solo`, `dsl_track_volume`, `dsl_track_pan`, `dsl_track_rename` |
+| **Tracks** | `dsl_track_create`, `dsl_list_tracks`, `dsl_track_delete`, `dsl_track_mute`, `dsl_track_solo`, `dsl_track_volume`, `dsl_track_pan`, `dsl_track_rename` (deferred: `panel_duplicate_track`, the track row's **Copy** button: the owning panel copies the track right after it as `<name>-copy`) |
 | **Transport** | `dsl_play`, `dsl_stop`, `dsl_set_tempo` (deferred: `dsl_get_tempo_info`) |
 | **MIDI generation** | `dsl_generate_midi` (deferred: `dsl_generate_drums`) |
 | **FX** (3rd-party VST3/AU inserts) | `dsl_fx_remove`, `dsl_fx_set_bypass`, `dsl_fx_set_param`, `dsl_sweep` (deferred: `fx_list_plugins`, `fx_add_plugin`, `fx_remove_plugin`, `fx_move_plugin`, `fx_set_bypass`, `fx_set_param`, `dsl_load_fx_chain`, `rack_apply_random_fx`) |
 | **Musical context** *(deferred)* | `get_musical_context`, `set_musical_context` |
-| **Samples** *(deferred)* | `search_samples`, `import_samples`, `add_sample_track` |
+| **Samples** *(deferred)* | `search_samples`, `import_samples`, `add_sample_track`, `track_place_audio_clip` (put an audio file on a panel's track as its clip; one undo step), `remove_project_sample` (remove an imported sample the project no longer uses; refused with `sample_in_use`, naming the tracks, while anything still uses it) |
 | **Export** *(deferred)* | `export_audio` (a whole scene), `export_track_audio` (exactly one track, rendered from its own scene at that scene's length and time signature, with its fader, pan and effects; the app asks for approval first, as it does for `export_audio`) |
-| **Composites** | `compose_scene`, `compose_contract`, `add_instrument`, `generate_track`, `play_scene`, `render_to_performance` |
+| **Composites** | `compose_scene`, `compose_contract`, `add_instrument`, `generate_track`, `play_scene` |
 | **Preset shuffle** | `dsl_shuffle_preset`: re-roll the Surge XT preset on a track without touching MIDI (agent parity with the UI 🎲 button) |
 | **Capability tools** (consent-gated) | `fs_list_directory`, `fs_read_file`, `fs_search`, `fs_write_file`, `shell_exec`. See [Capability tools](./capability-tools.md). Every call asks the user first, in a consent dialog on their machine. |
 | **Discovery** | `tool_search` (always visible; finds any registered tool, deferred or not) |
@@ -311,7 +315,8 @@ with. Tools marked **deferred** require `tool_search` to discover.
 | **Runs** *(deferred)* | `run_start`, `run_end`, `run_get`, `run_list`. See [Runs and the intent log](#runs-and-the-intent-log) |
 | **Visible commands** *(deferred)* | The `ui_*` tools: the app performs a command on screen the way a click does (`ui_scene_select`, `ui_track_fader_set`, `ui_transport_toggle`, …), plus `ui_view_state`, `ui_find`, `ui_screenshot`. See [Visible commands](#visible-commands) |
 | **Skills** *(deferred)* | `skill_search`, `skill_load`: the app's how-to notes (terms, recipes). See [Skills](#skills) |
-| **New engine** *(experimental, deferred)* | `project_create_new_engine`, plus `scene_generate_contract`, `panel_create_track`, `project_document_read`, `project_intent_log` while a project made with the new engine is open. See [Projects made with the new engine](#projects-made-with-the-new-engine-experimental) |
+| **New engine** *(deferred)* | `project_create_new_engine`, `scene_generate_contract`, `panel_create_track`, `project_document_read`, `project_intent_log`. See [The new engine (6.0 preview)](#the-new-engine-6-0-preview) |
+| **This release** *(deferred)* | `app_preview_limitations` (what the 6.0 preview does not do yet), `app_update_status` (what the update check last saw: the offered version, its download and release notes links; it never contacts the network) |
 
 ## Arrangement tools
 
@@ -324,6 +329,12 @@ sings, match the scene levels, undo, and export. They are deferred, so find them
 `tool_search` (query `arrangement`), or call them by name. In the CLI they
 are the [`sas arrangement` group](./cli-reference.md#arrange-a-song-sas-arrangement).
 The in-app chat assistant uses the same tools.
+
+In the 6.0 preview, placing effects (`arrangement_place_treatment`), choosing
+takes (`arrangement_assign_takes`), **Match scene levels**
+(`arrangement_normalize_kick_levels`) and the cloud tools (sync, share, push,
+drafts) are not ported yet: they answer `unsupported_in_core_project`. See
+[The new engine (6.0 preview)](#the-new-engine-6-0-preview).
 
 How they behave:
 
@@ -544,9 +555,8 @@ and default):
 How they behave:
 
 - **One level per scene.** A scene has one level, heard wherever it plays: the
-  scene editor, either deck, the arrangement, and scene WAV and Ableton exports.
-  `sas_inspect_scene` reports it as `levelDb`. `deck_set_volume` on loop-b is a
-  performance trim on top of it and never changes it.
+  scene editor, the deck, the arrangement, and scene WAV and Ableton exports.
+  `sas_inspect_scene` reports it as `levelDb`.
 - **Not undo steps.** Like a fader, a level change (by hand or by a match) is
   not in the arrangement's undo history: a matched scene's previous level is
   replaced. Run the match as a dry run first to see what it would change.
@@ -808,7 +818,7 @@ recorded as an intent with who made it. `GET /api/v1/intents` reads it
 `/api/v1/events/stream` carry a sequence number and replay from
 `Last-Event-ID` or `?since=` after a reconnect. A project made with the new
 engine also keeps its own log of changes, read with `project_intent_log` (see
-[Projects made with the new engine](#projects-made-with-the-new-engine-experimental)).
+[The new engine (6.0 preview)](#the-new-engine-6-0-preview)).
 
 **The tool list says more.** Each entry from `/api/v1/actions` also carries
 `readOnly`, `consentClass` (see [Capability tools](./capability-tools.md)),
@@ -836,7 +846,7 @@ The CLI groups them under `sas ui` (`ui_scene_select` is
 | `ui_track_mute` / `ui_track_solo` | `sas ui track mute` / `solo` | Click the row's **M** or **S**; `muted` / `soloed` sets the state, omitted toggles | `trackId`; `muted` or `soloed` |
 | `ui_panel_prompt_type` | `sas ui panel prompt type` | Type into a panel's prompt field | `panelId`, `text`; `trackId` |
 | `ui_panel_generate_click` | `sas ui panel generate click` | Click a row's **Create** and wait until it finishes generating | `panelId`; `trackId` |
-| `ui_deck_play` / `ui_deck_stop` | `sas ui deck play` / `stop` | Press a deck's Play or Stop | `deckId` (`loop-a` or `loop-b`) |
+| `ui_deck_play` / `ui_deck_stop` | `sas ui deck play` / `stop` | Press the deck's Play or Stop | `deckId` (`loop-a`; Deck B, `loop-b`, is retired and refused with `DECK_B_RETIRED`) |
 | `ui_transport_toggle` | `sas ui transport toggle` | Play or stop, as the **Space** key does: `context` `auto` (the default: the row the user last clicked or focused), `arrangement` or `scene` | `context` |
 | `ui_arrangement_play` / `ui_arrangement_stop` / `ui_arrangement_toggle` | `sas ui arrangement play` / `stop` / `toggle` | The arrangement row's Play, Stop and Play/Stop button, with its rules: Play waits for the audio to be ready and starts by itself, is refused while a freeze runs; Stop also cancels a queued Play | none |
 | `ui_scene_play_toggle` | `sas ui scene play-toggle` | Play or stop the selected scene on loop-a (a double Space). `sceneId` selects that scene first; `playing` sets the state, omitted toggles | `sceneId`, `playing` |
@@ -869,40 +879,71 @@ sas skill search --query "key detection"
 sas skill load --name sas-terminology
 ```
 
-## Projects made with the new engine (experimental)
+## The new engine (6.0 preview)
 
-Studio is trialling a new audio engine. It is **experimental and
-off by default**: it is turned on in **Settings > Advanced > Engine
-(experimental)**, and even then a plain New still makes a normal project. Only
-**File > New project (new engine)**, or the tool below, makes a project that
-uses the new engine. Everything else on this page describes normal projects.
+Since 6.0.0, Studio runs on its own new audio engine, and every project
+uses it: **New Project...**, `create_project` and `project_create_new_engine`
+all make the same kind of project. The release is a **preview**: a few things
+are not ported yet, and a few tools answer with a refusal instead of running.
 
-A few tools exist only for these projects. `project_create_new_engine` is
-deferred and always listed; the other four are listed only while a project
-made with the new engine is open, and are refused before they run otherwise.
+**Ask the app what this release does not do.** `app_preview_limitations`
+returns the same list the app shows in Settings and the release notes print:
+each item has an `id`, a `kind` (`not-yet`, `removed` or `known-issue`), its
+words and the tools it covers. In 6.0 that includes recording, the sample
+library's pack downloads and imports, the arranger cloud, arrangement
+treatments, takes and **Match scene levels**, the Ableton Live hand-off,
+parameter sweeps (`dsl_sweep`), output routing beyond outputs 1-2, named
+checkpoints and project export to one file. Projects made with version 5.1
+and earlier (`.sasproj`) do not open. Deck B and the performance stack are
+removed.
+
+**A tool this release cannot run** answers `error:
+"unsupported_in_core_project"` with remediation category
+`engine_feature_unavailable` and `retryable: false`: tell the user, don't
+retry. A recording tool's refusal also carries
+`changes.previewLimitation: "recording"`, the id of the item in
+`app_preview_limitations` that explains it. `/api/v1/actions` leaves these
+tools out of its list; the CLI still asks the app when you call one by name,
+so you get the typed refusal instead of "unknown action".
+
+**Undo is one history.** Every edit, the user's and yours, lands on the
+project's one undo history, which survives reopening the project:
+`user_undo` and `user_redo` walk it, and `sas_history_list` shows the steps.
+`sas_apply_plan` makes the whole plan **one undo step** (a failed plan is
+rolled back by undoing that step, and `compensate_per_step` is refused). It
+makes no checkpoint: `checkpointName` and `skipCheckpoint` are reported as
+ignored, and `sas_history_checkpoint`, `sas_history_undo` (and so
+`sas_undo_checkpoint`), `sas_history_prune` and `sas_history_delete` are
+refused.
+
+**Close a project** with `project_close`: the engine commits it, then
+releases it, and no project is left open (`changes.unsaved: true`, with the
+words why, when that commit did not land). Reopen it with `project_open`.
+
+These tools work on the project the new engine holds:
 
 | Tool | What it does | Inputs |
 |---|---|---|
-| `project_create_new_engine` | Create a project that uses the new engine and open it, as File > New project (new engine) does. It replaces the open project (its edits are kept). Refused with `CORE_DISABLED`, naming the setting, while the new engine is off. **Async**: the result has `projectId`, `name`, `path` and `kind: "core"`, and the project opens with one empty scene | `name` (default `"Untitled"`), `dependsOn` |
+| `project_create_new_engine` | Create a project and open it, as **New Project...** does (`create_project` makes the same project); the package goes in the default folder, with a number added when the name is taken. It replaces the open project (its edits are kept). **Async**: the result has `projectId`, `name`, `path` and `kind: "core"`, and the project opens with one empty scene | `name` (default `"Untitled"`), `dependsOn` |
 | `scene_generate_contract` | Generate a scene's musical contract (key, chords, tempo, genre) from a description, as typing it into the scene's Contract box does. The scene must have no tracks yet. A bar count (`"8 bars"`) or a meter (`"in 3/4"`) in the prompt is taken by the scene. The tempo follows the contract only while the project has one scene; one undo step reverts the whole contract | `prompt` (required), `sceneId` (default: the active scene) |
 | `panel_create_track` | Make a track in a panel the way the panel's own "add track" does: the track belongs to that panel, joins its bus when it has one, and gets an instrument when `loadSynth` is true (Surge XT unless you name one). A failed instrument load takes the new track out again and says why | `panel` (required: `drums`, `instruments`, `synths`, `bass`, `pads`, `arps`, `ensemble`, `loops`, or a generator plugin id), `name`, `role`, `loadSynth`, `synthName` or `instrumentPluginId`, `trackIndex`, `sceneId` (the active scene only) |
+| `panel_duplicate_track` | Copy a panel's track as the track row's **Copy** button does: the panel that owns it makes the copy right after it, named `<name>-copy`, with the same MIDI and role. A track on the default Surge XT synth gets a different preset (a new sound); any other instrument or a sampler keeps its sound. One undo step reverts it | `track` (required: name or id) |
+| `track_place_audio_clip` | Put an audio file on a panel's track as its audio clip, the way the stems, recorder and voice panels place audio: the file is copied into the project and replaces the track's audio. One undo step reverts it | `trackId` (required: id or name), `filePath` (required: wav, aiff, flac, mp3 or ogg), `position` (seconds from the scene's start, default 0) |
+| `remove_project_sample` | Remove a sample imported into the project (`import_samples`). Refused with `sample_in_use` while a track or clip still uses it (`changes.uses` names them), `sample_not_found` when there is no such sample. Not an undo step; importing the file again brings it back | `sampleId` (required: `core-sample:<sha256>`, as `import_samples` answered it) |
 | `project_document_read` | Read-only: the project as the new engine holds it. With no `path`, a summary (scenes, track ids, session); `path` as `scene:<id>`, `track:<id>` or `clip:<id>` for one item; `full: true` for the whole document (refused past 256 KiB). Clip notes are in ticks, 48000 per quarter note | `path`, `full` |
 | `project_intent_log` | Read-only: the changes the new engine logged for the project, each with who made it (`app`, `agent:<run>`, `cli`, `mcp`, `plugin:<id>`), the command and what it touched. An entry with command `intent.skipped` is an edit set aside when the project opened because a file it needs is missing; it changed nothing and is never undone | `fromSeq` (default: the last 50), `limit` (1 to 1000, default 50) |
-
-On a normal project the same jobs are done by `create_project`,
-`compose_contract` or `set_musical_context`, and `dsl_track_create` or
-`add_instrument`.
 
 ```bash
 sas run project_create_new_engine -p name="Trial Song"
 sas run scene_generate_contract -p prompt="a waltz in 3/4, dreamy"
 sas run panel_create_track -p panel=synths -p name="Lead" -p loadSynth=true
 sas run project_intent_log -p limit=20
+sas run app_preview_limitations
 ```
 
-`arrangement_start` works on these projects too: it creates the arrangement
-when there is none, then renders the layers that are missing or out of date,
-and the new engine builds the arrangement for playback itself.
+`arrangement_start` creates the arrangement when there is none, then renders
+the layers that are missing or out of date, and the new engine builds the
+arrangement for playback itself.
 
 ## Pattern: observe → reason → act
 
@@ -988,7 +1029,10 @@ tool asked, `remediation.category` and `retryable` tell the cases apart:
   before you re-issue the call; a blind retry can apply it twice.
 - `engine_feature_unavailable` with `retryable: false`: the engine answered,
   but this build of it does not offer that operation. Retrying can never
-  succeed; tell the user instead.
+  succeed; tell the user instead. A tool the 6.0 preview cannot run answers
+  this way with `error: "unsupported_in_core_project"`;
+  `app_preview_limitations` says what is not there yet (see
+  [The new engine (6.0 preview)](#the-new-engine-6-0-preview)).
 
 **A failed read changes nothing.** When a tool has to read the engine's
 current state before it acts and that read fails, it stops there instead of
@@ -1008,14 +1052,16 @@ composition (`deck_stop` with `deckId: "loop-a"`, or `dsl_stop`) and call it
 again; by then it opens at once. A playing arrangement doesn't block it.
 
 **Which stop stops what.** `dsl_stop` is the transport bar's Stop: it stops
-the composition (loop-a). `deck_stop` stops one deck, and `deck_stop_all`
-stops both decks (loop-a and loop-b's baked loop), like the UI's Stop All.
+the composition (loop-a). `deck_stop` stops the deck, and `deck_stop_all`
+stops everything the UI's Stop does: the scene deck (loop-a), the transport and
+a MIDI panic. Deck B (`loop-b`, the performance deck) is retired: a call that
+names it is refused with `DECK_B_RETIRED`.
 None of these stop the arrangement; `arrangement_stop` does. For total
 silence, call `deck_stop_all` and `arrangement_stop`.
 
 **Play waits while tracks freeze.** While a freeze runs (one track or a whole
 scene, from its first track to its last), Play is refused: `dsl_play`,
-`deck_play`, `deck_queue_scene` and `arrangement_play` fail with
+`deck_play` and `arrangement_play` fail with
 `FREEZE_IN_PROGRESS`, and the remediation has `retryable: true`. Nothing was
 started or changed. Wait for the freeze to finish, then make the same call
 again; the message says how far the freeze has got.
@@ -1030,8 +1076,8 @@ broken: wait a few seconds, then make the same call again. Check
 `sample_preview` that waits for the next bar has already returned when its
 start is refused, so the app shows the user a notice instead.
 
-**Some samples are too long to preview.** On a project made with the
-[new engine](#projects-made-with-the-new-engine-experimental),
+**Some samples are too long to preview.** On the
+[new engine](#the-new-engine-6-0-preview),
 `sample_preview` refuses a file longer than about 87 seconds with error
 `FILE_TOO_LONG_FOR_PREVIEW`, remediation category `unsupported_value` and
 `retryable: false`. The sample is untouched and still plays in the project:

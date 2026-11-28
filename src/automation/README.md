@@ -92,19 +92,23 @@ CLI and the MCP server wrap.
 - **A six-verb plan-as-artifact loop**:
   [`inspect → plan → validate → apply → preview → undo`](./plan-loop.md).
   Every mutation begins life as a typed JSON Plan the agent can read,
-  edit, and validate before touching the engine. Mutations are reversible
-  via auto-saved checkpoints.
+  edit, and validate before touching the engine. An applied plan is one
+  undo step (`user_undo` reverts it).
 - **More than 300 typed tools**: scene/track CRUD, FX, MIDI generation, transport,
   composition, arrangement, lyrics, rendering, samples, export, goals. Every tool has a
   4-section description (`WHEN TO USE` / `WHEN NOT TO USE` / `INPUTS` /
   `OUTPUTS`) the agent reads to pick the right one.
 - **Composite tools** that wrap multi-step flows: `compose_scene`,
-  `compose_contract`, `add_instrument`, `generate_track`, `play_scene`,
-  `render_to_performance`.
+  `compose_contract`, `add_instrument`, `generate_track`, `play_scene`.
 - **[Arrangement tools](./for-agents.md#arrangement-tools)**: the
   `arrangement_*` tools lay your scenes out as a song, edit it, mute and
   solo its tracks, add effects, match its scene levels, loop it, play it,
   export it and sync it, the same things you do in [Arrange mode](/arrange/).
+- **[A list of what this release does not do yet](./for-agents.md#the-new-engine-6-0-preview)**:
+  Studio 6.0 is a preview on the new audio engine. `app_preview_limitations`
+  names what is not ported yet (recording, cloud sync, arrangement effects,
+  takes and Match scene levels, among others), and a tool that cannot run here
+  answers `unsupported_in_core_project` instead of failing silently.
 - **[Goals and memory](./for-agents.md#goals-and-memory)**: a request that
   takes many steps becomes a goal kept with the project (the user's words, what
   "done" means, the decisions made, what to remember), so any agent can pick it
@@ -150,7 +154,7 @@ CLI and the MCP server wrap.
 ## Quick start
 
 ```bash
-# 1. Launch Signals & Sorcery (the app must be running; the CLI is a thin
+# 1. Launch Signals & Sorcery Studio (the app must be running; the CLI is a thin
 #    wrapper around a local HTTP server that only exists while the app is up).
 #
 # 2. On macOS first launch the app offers to install `sas` to your PATH;
