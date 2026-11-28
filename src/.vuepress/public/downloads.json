@@ -1,9 +1,20 @@
 {
   "latest": {
-    "version": "6.0.0",
-    "date": "2026-11-26T22:02:31.621Z"
+    "version": "6.0.1",
+    "date": "2026-11-28T03:11:50.097Z"
   },
   "versions": [
+    {
+      "version": "6.0.1",
+      "date": "2026-11-28T03:11:50.098Z",
+      "downloads": {
+        "mac": {
+          "arm64": "https://storage.googleapis.com/docs-assets/signals-and-sorcery-6_0_1-arm64.dmg"
+        }
+      },
+      "changelog": "Version 6.0.1 release. Release notes: https://signalsandsorcery.com/release-notes/6.0.1.html",
+      "releaseNotesUrl": "https://signalsandsorcery.com/release-notes/6.0.1.html"
+    },
     {
       "version": "6.0.0",
       "date": "2026-11-26T22:02:31.622Z",
@@ -94,28 +105,18 @@
         }
       },
       "changelog": "Version 4.0.0 release"
-    },
-    {
-      "version": "3.19.0",
-      "date": "2026-08-01T03:37:16.610Z",
-      "downloads": {
-        "windows": {
-          "x64": "https://storage.googleapis.com/docs-assets/signals-and-sorcery-3_19_0-win-x64.exe"
-        }
-      },
-      "changelog": "Version 3.19.0 release"
     }
   ],
   "platforms": {
     "mac": {
       "arm64": {
-        "url": "https://storage.googleapis.com/docs-assets/signals-and-sorcery-6_0_0-arm64.dmg",
-        "version": "6.0.0",
-        "sha256": "db45e956c3017e3686b3947b3e12d1942f2ef22740125956b842130b5a2f50f1",
-        "bytes": 1139153395,
-        "size": "1086.4 MB",
-        "date": "2026-11-26T22:02:31.622Z",
-        "releaseNotesUrl": "https://signalsandsorcery.com/release-notes/6.0.0.html"
+        "url": "https://storage.googleapis.com/docs-assets/signals-and-sorcery-6_0_1-arm64.dmg",
+        "version": "6.0.1",
+        "sha256": "599dc5f7dd1236f5133792bd5278436923ee14cf28eeb6f5989a1477032734a7",
+        "bytes": 1139607853,
+        "size": "1086.8 MB",
+        "date": "2026-11-28T03:11:50.098Z",
+        "releaseNotesUrl": "https://signalsandsorcery.com/release-notes/6.0.1.html"
       },
       "x64": {
         "url": "https://storage.googleapis.com/docs-assets/signals-and-sorcery-3_14_0-x64.dmg",
