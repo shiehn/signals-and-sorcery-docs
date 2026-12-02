@@ -98,6 +98,11 @@ CLI and the MCP server wrap.
   composition, arrangement, lyrics, rendering, samples, export, goals. Every tool has a
   4-section description (`WHEN TO USE` / `WHEN NOT TO USE` / `INPUTS` /
   `OUTPUTS`) the agent reads to pick the right one.
+- **What is installed, before any project is open**: `plugin_list` names
+  the app's panel plugins (`plugin_get_skills` says what each one offers an
+  agent), and `list_effects` lists the effect plugins installed on this
+  machine, the same list the FX pickers show, with the `pluginId` that
+  `fx_add_plugin` takes. None of them needs an open project.
 - **Composite tools** that wrap multi-step flows: `compose_scene`,
   `compose_contract`, `add_instrument`, `generate_track`, `play_scene`.
 - **[Arrangement tools](./for-agents.md#arrangement-tools)**: the

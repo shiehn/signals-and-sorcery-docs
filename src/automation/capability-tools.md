@@ -241,6 +241,11 @@ internally queries without a scope filter, so it sees them too.
 sas list-actions | grep -E 'fs_|shell_exec'
 ```
 
+"Project-scoped" here names the discovery view, not a need for an open
+project. `plugin_list` sits in the same view and answers before any
+project is open, as does the deferred `list_effects` (the effect plugins
+installed on this machine).
+
 If you're writing your own agent integration, just call these like any
 other action. The consent dialog will pop on the user's machine; your
 agent receives the structured result when they decide.

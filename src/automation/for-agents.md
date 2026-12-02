@@ -299,7 +299,8 @@ with. Tools marked **deferred** require `tool_search` to discover.
 | **Tracks** | `dsl_track_create`, `dsl_list_tracks`, `dsl_track_delete`, `dsl_track_mute`, `dsl_track_solo`, `dsl_track_volume`, `dsl_track_pan`, `dsl_track_rename` (deferred: `panel_duplicate_track`, the track row's **Copy** button: the owning panel copies the track right after it as `<name>-copy`) |
 | **Transport** | `dsl_play`, `dsl_stop`, `dsl_set_tempo` (deferred: `dsl_get_tempo_info`) |
 | **MIDI generation** | `dsl_generate_midi` (deferred: `dsl_generate_drums`) |
-| **FX** (3rd-party VST3/AU inserts) | `dsl_fx_remove`, `dsl_fx_set_bypass`, `dsl_fx_set_param`, `dsl_sweep` (deferred: `fx_list_plugins`, `fx_add_plugin`, `fx_remove_plugin`, `fx_move_plugin`, `fx_set_bypass`, `fx_set_param`, `dsl_load_fx_chain`, `rack_apply_random_fx`) |
+| **FX** (3rd-party VST3/AU inserts) | `dsl_fx_remove`, `dsl_fx_set_bypass`, `dsl_fx_set_param`, `dsl_sweep` (deferred: `list_effects`, the effect plugins installed on this machine and the ids `fx_add_plugin` takes, with no project needed; `fx_list_plugins`, `fx_add_plugin`, `fx_remove_plugin`, `fx_move_plugin`, `fx_set_bypass`, `fx_set_param`, `dsl_load_fx_chain`, `rack_apply_random_fx`) |
+| **Panel plugins** | `plugin_list` (the app's panel plugins, enabled or not; works before any project is open) (deferred: `plugin_get_skills`, the skills one plugin offers an agent, also with no project needed) |
 | **Musical context** *(deferred)* | `get_musical_context`, `set_musical_context` |
 | **Samples** *(deferred)* | `search_samples`, `import_samples`, `add_sample_track`, `track_place_audio_clip` (put an audio file on a panel's track as its clip; one undo step), `remove_project_sample` (remove an imported sample the project no longer uses; refused with `sample_in_use`, naming the tracks, while anything still uses it) |
 | **Export** *(deferred)* | `export_audio` (a whole scene), `export_track_audio` (exactly one track, rendered from its own scene at that scene's length and time signature, with its fader, pan and effects; the app asks for approval first, as it does for `export_audio`) |
@@ -916,6 +917,14 @@ ignored, and `sas_history_checkpoint`, `sas_history_undo` (and so
 `sas_undo_checkpoint`), `sas_history_prune` and `sas_history_delete` are
 refused.
 
+**Some tools need no project at all.** What is installed on the machine is
+not part of a project, so these answer before any project is open and on
+every project the same way: `plugin_list` and `plugin_get_skills` (the
+app's panel plugins and their skills) and `list_effects` (the VST3/AU
+effects the FX pickers show, each with the `pluginId` that `fx_add_plugin`
+takes). `list_effects` answers `notReady: true` while the new engine's
+first plugin scan is still running.
+
 **Close a project** with `project_close`: the engine commits it, then
 releases it, and no project is left open (`changes.unsaved: true`, with the
 words why, when that commit did not land). Reopen it with `project_open`.
@@ -939,6 +948,7 @@ sas run scene_generate_contract -p prompt="a waltz in 3/4, dreamy"
 sas run panel_create_track -p panel=synths -p name="Lead" -p loadSynth=true
 sas run project_intent_log -p limit=20
 sas run app_preview_limitations
+sas run list_effects -p query=reverb
 ```
 
 `arrangement_start` creates the arrangement when there is none, then renders

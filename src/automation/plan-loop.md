@@ -314,6 +314,16 @@ Returns scenes, tracks, key/BPM/chord progression, and recent
 history. Use this to fill in precondition fields when authoring a
 plan by hand, or just to ground the agent's reasoning.
 
+`inspect` reads the project. What is installed on the machine comes
+from reads that need no project at all: `plugin_list` (the app's panel
+plugins) and `list_effects` (the installed VST3/AU effects, each with
+the exact `pluginId` that `fx_add_plugin` takes). Look an effect up
+before you add it rather than guessing an id:
+
+```bash
+sas list_effects --query reverb
+```
+
 ### Plan with `plan`
 
 ```bash

@@ -89,21 +89,31 @@ sas add_instrument \
 ## 4. Apply reverb to everything
 
 FX are 3rd-party VST3/AU inserts on each track's rack, so a scene-wide
-effect is a per-track loop: list the tracks, then add the same reverb
-plugin to each one.
+effect is a per-track loop: find an installed reverb, list the tracks,
+then add the same reverb plugin to each one.
 
 ```bash
 #!/bin/bash
 
+# The effects installed on this machine, the same list the FX pickers show.
+# list_effects needs no open project; pluginId is what fx_add_plugin takes.
+REVERB=$(sas list_effects --query reverb --json | jq -r '.data.changes.effects[0].pluginId // empty')
+[ -z "$REVERB" ] && { echo "No reverb installed (or the first plugin scan is still running)"; exit 1; }
+
 FAILED=()
 for TRACK in $(sas dsl_list_tracks --json | jq -r '.data.changes.tracks[].id'); do
-  sas fx_add_plugin --track "$TRACK" --plugin-id "VST3/ValhallaSupermassive" \
+  sas fx_add_plugin --track "$TRACK" --plugin-id "$REVERB" \
     && sas dsl_fx_set_param --track "$TRACK" --fx reverb --param-name wet --value 0.35 \
     || FAILED+=("$TRACK")
 done
 
 [ ${#FAILED[@]} -gt 0 ] && echo "FX failed on: ${FAILED[*]}"
 ```
+
+`list_effects` answers `count: 0` instead of failing when nothing
+matches; `notReady: true` means the new engine's first plugin scan has
+not finished, so an empty list means "not scanned yet", not "no effects
+installed".
 
 Each `fx_add_plugin` call succeeds or fails independently, so one bad
 track doesn't abort the batch: the script collects failures and reports
@@ -247,7 +257,8 @@ sas compose_scene \
     {"name":"Lead","role":"lead","prompt":"ominous brass stabs"}
   ]'
 
-# 2. Tweak the mix. FX are 3rd-party inserts; plugin ids come from your scan
+# 2. Tweak the mix. FX are 3rd-party inserts; plugin ids come from
+#    `sas list_effects` (the effects installed on this machine)
 sas fx_add_plugin --track "808" --plugin-id "VST3/TDR Kotelnikov"          # compressor
 sas fx_add_plugin --track "Lead" --plugin-id "VST3/ValhallaSupermassive"   # reverb
 sas dsl_fx_set_param --track "Lead" --fx reverb --param-name wet --value 0.2
