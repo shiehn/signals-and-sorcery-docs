@@ -104,6 +104,57 @@ const DownloadLinks = defineComponent({
 });
 
 // ---------------------------------------------------------------------------
+// The downloads page (/downloads/): one <StudioDownload platform="..."/> per
+// platform, rendered at build time from downloads.json (config.js defines
+// __SAS_DOWNLOAD_PLATFORMS__), so the HTML carries the links. A platform with
+// no manifest entry renders "Coming soon".
+// ---------------------------------------------------------------------------
+
+const DOWNLOAD_PLATFORMS = typeof __SAS_DOWNLOAD_PLATFORMS__ === 'undefined' ? {} : __SAS_DOWNLOAD_PLATFORMS__;
+const published = (entry) => (entry && typeof entry.url === 'string' && /^https:\/\//.test(entry.url) ? entry : null);
+const versionText = (entry) => [entry.version && `v${entry.version}`, entry.size].filter(Boolean).join(', ');
+const comingSoon = () => h('p', [h('strong', 'Coming soon.')]);
+const installer = (entry, label, note) => h('li', { class: 'sas-download' }, [
+  h('a', { href: entry.url }, label),
+  versionText(entry) ? ` (${versionText(entry)})` : '',
+  h('br'),
+  note,
+]);
+
+const StudioDownload = defineComponent({
+  name: 'StudioDownload',
+  props: { platform: { type: String, required: true } },
+  setup(props) {
+    return () => {
+      if (props.platform === 'mac') {
+        const mac = published(DOWNLOAD_PLATFORMS.mac?.arm64);
+        if (!mac) return comingSoon();
+        return h('ul', { class: 'sas-downloads' }, [
+          installer(mac, 'Download Signals & Sorcery Studio for Mac (.dmg)', 'For Macs with Apple silicon (M1 or later).'),
+        ]);
+      }
+      if (props.platform === 'linux') {
+        const deb = published(DOWNLOAD_PLATFORMS.linux?.x64);
+        const appImage = published(DOWNLOAD_PLATFORMS.linux?.x64AppImage);
+        if (!deb && !appImage) return comingSoon();
+        return h('ul', { class: 'sas-downloads' }, [
+          deb && installer(deb, 'Debian package (.deb)', 'Recommended for Ubuntu and Debian: install it with your software installer or apt.'),
+          appImage && installer(appImage, 'AppImage', 'For other distributions. It runs only with its security sandbox on; where the system refuses the sandbox it stops and points you to the .deb.'),
+        ].filter(Boolean));
+      }
+      if (props.platform === 'windows') {
+        const win = published(DOWNLOAD_PLATFORMS.windows?.x64);
+        if (!win) return comingSoon();
+        return h('ul', { class: 'sas-downloads' }, [
+          installer(win, 'Windows (64-bit installer, .exe)', 'The current Windows release; a new Windows build is coming.'),
+        ]);
+      }
+      return comingSoon();
+    };
+  },
+});
+
+// ---------------------------------------------------------------------------
 // The component pages: shared building blocks rendered at build time (SSR), so
 // the HTML carries every link for crawlers and agents.
 // ---------------------------------------------------------------------------
@@ -216,7 +267,7 @@ const LayerStack = defineComponent({
   },
 });
 
-const DOWNLOAD_HREF_PATTERN = /storage\.googleapis\.com\/docs-assets\/signals-and-sorcery-/;
+const DOWNLOAD_HREF_PATTERN = /storage\.googleapis\.com\/docs-assets\/signals-and-sorcery[-_]/;
 
 function findDownloadAnchor(target) {
   // Walk up to 3 ancestors looking for an <a> with a matching href. Three is
@@ -240,9 +291,12 @@ function extractPlatformInfo(href) {
     os = 'mac';
   } else if (lower.endsWith('.exe') || lower.endsWith('.msi') || lower.includes('win')) {
     os = 'windows';
+  } else if (lower.endsWith('.deb') || lower.endsWith('.appimage')) {
+    os = 'linux';
   }
   const arch = lower.includes('arm64') ? 'arm64' : 'x64';
-  const versionMatch = /signals-and-sorcery-([\d_]+)/.exec(href);
+  // signals-and-sorcery-6_0_1-arm64.dmg, signals-and-sorcery_6.0.4_amd64.deb, signals-and-sorcery-6.0.4-x86_64.AppImage
+  const versionMatch = /signals-and-sorcery[-_](\d+[._]\d+[._]\d+)/.exec(href);
   const appVersion = versionMatch ? versionMatch[1].replace(/_/g, '.') : 'unknown';
   return { os, arch, appVersion };
 }
@@ -269,6 +323,7 @@ function handleDownloadInteraction(event) {
 export default defineClientConfig({
   enhance({ app, router }) {
     app.component('DownloadLinks', DownloadLinks);
+    app.component('StudioDownload', StudioDownload);
     app.component('ComponentHero', ComponentHero);
     app.component('ComponentFacts', ComponentFacts);
     app.component('ComponentGrid', ComponentGrid);

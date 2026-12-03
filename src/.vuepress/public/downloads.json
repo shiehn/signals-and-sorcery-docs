@@ -1,112 +1,4 @@
 {
-  "latest": {
-    "version": "6.0.1",
-    "date": "2026-11-28T03:11:50.097Z"
-  },
-  "versions": [
-    {
-      "version": "6.0.1",
-      "date": "2026-11-28T03:11:50.098Z",
-      "downloads": {
-        "mac": {
-          "arm64": "https://storage.googleapis.com/docs-assets/signals-and-sorcery-6_0_1-arm64.dmg"
-        }
-      },
-      "changelog": "Version 6.0.1 release. Release notes: https://signalsandsorcery.com/release-notes/6.0.1.html",
-      "releaseNotesUrl": "https://signalsandsorcery.com/release-notes/6.0.1.html"
-    },
-    {
-      "version": "6.0.0",
-      "date": "2026-11-26T22:02:31.622Z",
-      "downloads": {
-        "mac": {
-          "arm64": "https://storage.googleapis.com/docs-assets/signals-and-sorcery-6_0_0-arm64.dmg"
-        }
-      },
-      "changelog": "Version 6.0.0 release. Release notes: https://signalsandsorcery.com/release-notes/6.0.0.html",
-      "releaseNotesUrl": "https://signalsandsorcery.com/release-notes/6.0.0.html"
-    },
-    {
-      "version": "5.1.0",
-      "date": "2026-10-20T01:46:59.900Z",
-      "downloads": {
-        "windows": {
-          "x64": "https://storage.googleapis.com/docs-assets/signals-and-sorcery-5_1_0-win-x64.exe"
-        }
-      },
-      "changelog": "Version 5.1.0 release"
-    },
-    {
-      "version": "5.1.0",
-      "date": "2026-10-17T01:39:05.247Z",
-      "downloads": {
-        "mac": {
-          "arm64": "https://storage.googleapis.com/docs-assets/signals-and-sorcery-5_1_0-arm64.dmg"
-        }
-      },
-      "changelog": "Version 5.1.0 release"
-    },
-    {
-      "version": "5.0.0",
-      "date": "2026-10-09T16:17:30.860Z",
-      "downloads": {
-        "mac": {
-          "arm64": "https://storage.googleapis.com/docs-assets/signals-and-sorcery-5_0_0-arm64.dmg"
-        }
-      },
-      "changelog": "Version 5.0.0 release"
-    },
-    {
-      "version": "4.2.0",
-      "date": "2026-08-26T11:43:20.556Z",
-      "downloads": {
-        "windows": {
-          "x64": "https://storage.googleapis.com/docs-assets/signals-and-sorcery-4_2_0-win-x64.exe"
-        }
-      },
-      "changelog": "Version 4.2.0 release"
-    },
-    {
-      "version": "4.2.0",
-      "date": "2026-08-25T21:32:19.956Z",
-      "downloads": {
-        "mac": {
-          "arm64": "https://storage.googleapis.com/docs-assets/signals-and-sorcery-4_2_0-arm64.dmg"
-        }
-      },
-      "changelog": "Version 4.2.0 release"
-    },
-    {
-      "version": "4.1.0",
-      "date": "2026-08-16T19:03:55.839Z",
-      "downloads": {
-        "windows": {
-          "x64": "https://storage.googleapis.com/docs-assets/signals-and-sorcery-4_1_0-win-x64.exe"
-        }
-      },
-      "changelog": "Version 4.1.0 release"
-    },
-    {
-      "version": "4.1.0",
-      "date": "2026-08-15T23:13:48.839Z",
-      "downloads": {
-        "mac": {
-          "arm64": "https://storage.googleapis.com/docs-assets/signals-and-sorcery-4_1_0-arm64.dmg"
-        }
-      },
-      "changelog": "Version 4.1.0 release"
-    },
-    {
-      "version": "4.0.0",
-      "date": "2026-08-08T19:49:24.706Z",
-      "downloads": {
-        "mac": {
-          "arm64": "https://storage.googleapis.com/docs-assets/signals-and-sorcery-4_0_0-arm64.dmg"
-        }
-      },
-      "changelog": "Version 4.0.0 release"
-    }
-  ],
   "platforms": {
     "mac": {
       "arm64": {
@@ -132,6 +24,122 @@
         "size": "1039.6 MB",
         "date": "2026-10-20T01:46:59.901Z"
       }
+    },
+    "linux": {
+      "x64": {
+        "url": "https://storage.googleapis.com/docs-assets/signals-and-sorcery_6.0.4_amd64.deb",
+        "version": "6.0.4",
+        "sha256": "cfaa87785159ee6aaec06263e497a83c7434653eee054f862d1d1d2f6b10dcac",
+        "bytes": 766250428,
+        "size": "730.8 MB",
+        "date": "2026-12-03T14:28:00.497Z"
+      },
+      "x64AppImage": {
+        "url": "https://storage.googleapis.com/docs-assets/signals-and-sorcery-6.0.4-x86_64.AppImage",
+        "version": "6.0.4",
+        "sha256": "69c2e73087657b3221b27605550a7990926a37fd4dc169bb13755dfe37bfebd9",
+        "bytes": 839129458,
+        "size": "800.3 MB",
+        "date": "2026-12-03T14:28:00.497Z"
+      }
     }
+  },
+  "versions": [
+    {
+      "version": "6.0.4",
+      "date": "2026-12-03T14:28:00.497Z",
+      "downloads": {
+        "linux": {
+          "x64AppImage": "https://storage.googleapis.com/docs-assets/signals-and-sorcery-6.0.4-x86_64.AppImage",
+          "x64": "https://storage.googleapis.com/docs-assets/signals-and-sorcery_6.0.4_amd64.deb"
+        }
+      },
+      "changelog": "Version 6.0.4 release"
+    },
+    {
+      "version": "6.0.1",
+      "date": "2026-11-28T03:11:50.098Z",
+      "downloads": {
+        "mac": {
+          "arm64": "https://storage.googleapis.com/docs-assets/signals-and-sorcery-6_0_1-arm64.dmg"
+        }
+      },
+      "changelog": "Version 6.0.1 release. Release notes: https://signalsandsorcery.com/release-notes/6.0.1.html",
+      "releaseNotesUrl": "https://signalsandsorcery.com/release-notes/6.0.1.html"
+    },
+    {
+      "version": "6.0.0",
+      "date": "2026-11-26T22:02:31.622Z",
+      "downloads": {
+        "mac": {
+          "arm64": "https://storage.googleapis.com/docs-assets/signals-and-sorcery-6_0_0-arm64.dmg"
+        }
+      },
+      "changelog": "Version 6.0.0 release. Release notes: https://signalsandsorcery.com/release-notes/6.0.0.html",
+      "releaseNotesUrl": "https://signalsandsorcery.com/release-notes/6.0.0.html"
+    },
+    {
+      "version": "5.1.0",
+      "date": "2026-10-17T01:39:05.247Z",
+      "downloads": {
+        "windows": {
+          "x64": "https://storage.googleapis.com/docs-assets/signals-and-sorcery-5_1_0-win-x64.exe"
+        },
+        "mac": {
+          "arm64": "https://storage.googleapis.com/docs-assets/signals-and-sorcery-5_1_0-arm64.dmg"
+        }
+      },
+      "changelog": "Version 5.1.0 release"
+    },
+    {
+      "version": "5.0.0",
+      "date": "2026-10-09T16:17:30.860Z",
+      "downloads": {
+        "mac": {
+          "arm64": "https://storage.googleapis.com/docs-assets/signals-and-sorcery-5_0_0-arm64.dmg"
+        }
+      },
+      "changelog": "Version 5.0.0 release"
+    },
+    {
+      "version": "4.2.0",
+      "date": "2026-08-25T21:32:19.956Z",
+      "downloads": {
+        "windows": {
+          "x64": "https://storage.googleapis.com/docs-assets/signals-and-sorcery-4_2_0-win-x64.exe"
+        },
+        "mac": {
+          "arm64": "https://storage.googleapis.com/docs-assets/signals-and-sorcery-4_2_0-arm64.dmg"
+        }
+      },
+      "changelog": "Version 4.2.0 release"
+    },
+    {
+      "version": "4.1.0",
+      "date": "2026-08-15T23:13:48.839Z",
+      "downloads": {
+        "windows": {
+          "x64": "https://storage.googleapis.com/docs-assets/signals-and-sorcery-4_1_0-win-x64.exe"
+        },
+        "mac": {
+          "arm64": "https://storage.googleapis.com/docs-assets/signals-and-sorcery-4_1_0-arm64.dmg"
+        }
+      },
+      "changelog": "Version 4.1.0 release"
+    },
+    {
+      "version": "4.0.0",
+      "date": "2026-08-08T19:49:24.706Z",
+      "downloads": {
+        "mac": {
+          "arm64": "https://storage.googleapis.com/docs-assets/signals-and-sorcery-4_0_0-arm64.dmg"
+        }
+      },
+      "changelog": "Version 4.0.0 release"
+    }
+  ],
+  "latest": {
+    "version": "6.0.4",
+    "date": "2026-12-03T14:28:00.497Z"
   }
 }
