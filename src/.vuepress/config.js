@@ -1,4 +1,5 @@
 import {defineUserConfig} from 'vuepress'
+import { readFileSync } from 'node:fs'
 import { fileURLToPath, URL } from 'node:url'
 
 import { defaultTheme } from 'vuepress'
@@ -6,6 +7,20 @@ import {sitemapPlugin} from "vuepress-plugin-sitemap2";
 import { COMPONENTS, ROWS } from './components-data.js';
 
 const SITE_URL = 'https://signalsandsorcery.com';
+
+// Studio installers. sas-app's release script writes public/downloads.json and
+// nothing else on this site, and its version check refuses a versioned
+// installer URL in the markdown. So every download link is read from the
+// manifest at build time: the home hero action with `download: <os>.<arch>`
+// gets that entry's URL (else it keeps its own link, the downloads page), and
+// <StudioDownload/> renders the downloads page. CI rebuilds on each release push.
+const readDownloadPlatforms = () =>
+    JSON.parse(readFileSync(new URL('./public/downloads.json', import.meta.url), 'utf8')).platforms || {};
+const manifestEntry = (platforms, key) => {
+    const [os, arch] = String(key).split('.');
+    const entry = platforms[os]?.[arch];
+    return entry && typeof entry.url === 'string' && /^https:\/\//.test(entry.url) ? entry : null;
+};
 const SITE_NAME = 'Signals & Sorcery';
 const SITE_DESCRIPTION = 'Rust audio building blocks: MIT-licensed components for DAWs, plugins, players and audio apps. A VST3 plugin host, audio graph, DSP and a headless DAW engine.';
 // The home <title> keeps the primary phrase first and the brand last.
@@ -88,6 +103,7 @@ export default {
     // Client-side enhancement: signup-funnel telemetry on the download buttons.
     // See client.js for the implementation.
     clientConfigFile: fileURLToPath(new URL('./client.js', import.meta.url)),
+    define: () => ({ __SAS_DOWNLOAD_PLATFORMS__: readDownloadPlatforms() }),
     theme: defaultTheme({
         // logo: "/sas_sm_logo.png",
         // alt: "Signals & Sorcery",
@@ -173,6 +189,13 @@ export default {
     extendsPage: (page) => {
         if (!page.path) return;
         const fm = page.frontmatter;
+        if (Array.isArray(fm.actions) && fm.actions.some((a) => a.download)) {
+            const platforms = readDownloadPlatforms();
+            fm.actions = fm.actions.map(({ download, ...action }) => {
+                const entry = download && manifestEntry(platforms, download);
+                return entry ? { ...action, link: entry.url } : action;
+            });
+        }
         const url = SITE_URL + page.path;
         const title = page.path === '/' || !page.title ? SITE_TITLE_FULL(page) : `${page.title} | ${SITE_NAME}`;
         const description = fm.description || SITE_DESCRIPTION;

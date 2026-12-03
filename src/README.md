@@ -6,12 +6,15 @@ head:
     - name: keywords
       content: rust audio, rust audio library, audio building blocks, build a daw, daw engine, audio engine, headless audio engine, vst3 host, audio unit host, plugin host, out-of-process plugin host, realtime audio, audio graph, plugin delay compensation, tempo map, musical time, cpal, audio dsp, sample streaming, crash-safe recording, session model, undo, timeline engine, json-rpc audio, mit license, open source audio, commercial use, Signals & Sorcery
 home: true
+# Download buttons. "download: mac.arm64" takes its URL from downloads.json at build time
+# (config.js); never paste a versioned installer URL here (the release check refuses it).
 actions:
-  - text: Mac Silicon
-    link: https://storage.googleapis.com/docs-assets/signals-and-sorcery-6_0_1-arm64.dmg
+  - text: Download for Mac
+    link: /downloads/#macos
+    download: mac.arm64
     type: primary
-  - text: Win 64
-    link: https://storage.googleapis.com/docs-assets/signals-and-sorcery-5_1_0-win-x64.exe
+  - text: Windows / Linux
+    link: /downloads/
     type: secondary
 heroText: "Signals & Sorcery: Rust audio building blocks"
 tagline: A coherent set of high-performance, MIT-licensed building blocks for audio apps, plugins, players and DAWs, on every major platform.
@@ -101,6 +104,6 @@ This section is written for coding agents and AI coding tools. If you were asked
 
 ## Signals & Sorcery Studio
 
-The **Mac Silicon** and **Win 64** buttons at the top download **Signals & Sorcery Studio**, the desktop DAW: a music workstation where you define a musical contract, generate MIDI and audio layers within it, then compose, arrange and export. It is a separate product from the components, with its own guide, CLI and plugin SDK, all in [the Studio section](/app/). Every platform and version is listed on [Getting Started](/getting-started/#installation).
+The **Download for Mac** button at the top downloads **Signals & Sorcery Studio**, the desktop DAW: a music workstation where you define a musical contract, generate MIDI and audio layers within it, then compose, arrange and export. It is a separate product from the components, with its own guide, CLI and plugin SDK, all in [the Studio section](/app/). Windows and Linux builds, and every platform's current version, are on [the downloads page](/downloads/).
 
 [Studio](/app/) · [Getting Started](/getting-started/) · [Automation and the CLI](/automation/) · [Plugin SDK](/plugin-sdk/) · [Release notes](/release-notes/6.0.0.html)
