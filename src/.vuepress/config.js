@@ -140,6 +140,7 @@ export default {
                             { text: 'Studio home and download', link: '/app/' },
                             { text: 'Overview', link: '/prologue/' },
                             { text: 'Getting Started', link: '/getting-started/' },
+                            { text: 'System requirements', link: '/system-requirements/' },
                             { text: 'Tutorials', link: '/tutorials/' },
                             { text: 'Release Notes', link: '/release-notes/6.0.0.html' },
                         ],

@@ -18,7 +18,7 @@ Studio is the new name; the app's own windows still say Signals & Sorcery until 
 
 ### System Requirements
 
-- **macOS** with an Apple M-Series chip, or **Windows 10/11** (64-bit)
+- **macOS 13** or newer on Apple silicon, **Windows 10/11** (64-bit, beta), or **Ubuntu 22.04** or newer on x86_64 (beta): see [System requirements](/system-requirements/)
 - **Surge XT** synthesizer plugin (auto-installed by setup wizard)
 - **Internet connection** for generation features
 - **A free account** (email or Google sign-in)
