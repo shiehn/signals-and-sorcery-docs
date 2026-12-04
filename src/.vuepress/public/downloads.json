@@ -19,10 +19,12 @@
     },
     "windows": {
       "x64": {
-        "url": "https://storage.googleapis.com/docs-assets/signals-and-sorcery-5_1_0-win-x64.exe",
-        "version": "5.1.0",
-        "size": "1039.6 MB",
-        "date": "2026-10-20T01:46:59.901Z"
+        "url": "https://storage.googleapis.com/docs-assets/signals-and-sorcery-6_0_5-win-x64.exe",
+        "version": "6.0.5",
+        "sha256": "ee78e30b86afc59ba89039818834c040be38a6e126f98df2d5aeb2db033c9044",
+        "bytes": 831165567,
+        "size": "792.7 MB",
+        "date": "2026-12-04T05:23:36Z"
       }
     },
     "linux": {
@@ -45,6 +47,16 @@
     }
   },
   "versions": [
+    {
+      "version": "6.0.5",
+      "date": "2026-12-04T05:23:36Z",
+      "downloads": {
+        "windows": {
+          "x64": "https://storage.googleapis.com/docs-assets/signals-and-sorcery-6_0_5-win-x64.exe"
+        }
+      },
+      "changelog": "Version 6.0.5 release"
+    },
     {
       "version": "6.0.4",
       "date": "2026-12-03T14:28:00.497Z",
@@ -139,7 +151,7 @@
     }
   ],
   "latest": {
-    "version": "6.0.4",
-    "date": "2026-12-03T14:28:00.497Z"
+    "version": "6.0.5",
+    "date": "2026-12-04T05:23:36Z"
   }
 }
