@@ -44,7 +44,7 @@ sas-platform/                   # monorepo root
 │   │   ├── plugins/            # Built-in plugin registration (plugins/index.ts)
 │   │   └── shared/             # Shared types
 │   └── resources/              # Bundled native binaries
-├── sas-audio-engine/           # Native C++ audio engine (Tracktion Engine)
+├── sas-audio-engine/           # The previous native C++ audio engine
 │   ├── src/
 │   │   ├── main.cpp            # Entry point (JSON-RPC over TCP, port 9998)
 │   │   ├── DeckManager.cpp     # Multi-deck coordination
@@ -61,14 +61,14 @@ sas-platform/                   # monorepo root
 - **Electron** - Desktop application framework
 - **React 18** - UI framework
 - **TypeScript** - Type-safe JavaScript
-- **Tracktion Engine** - Native C++ audio engine
+- **The previous C++ engine** - Native audio engine (since replaced by the Rust engine core)
 - **MCP** - Model Context Protocol for LLM tools
 - **Tailwind CSS** - Utility-first CSS
 - **Zod** - Runtime type validation
 
 ## Audio Engine Architecture
 
-The audio engine is a native C++ process built on Tracktion Engine, communicating via JSON-RPC over TCP (port 9998).
+The audio engine is a native C++ process built on a third-party C++ engine framework, communicating via JSON-RPC over TCP (port 9998).
 
 ### Key Concepts
 
@@ -93,7 +93,7 @@ export const createTrackTool = {
     index: z.number().optional().describe("Insert position")
   }),
   execute: async (params) => {
-    const engine = await getSharedTracktionEngine();
+    const engine = await getSharedEngine();
     return await engine.createTrack(params);
   }
 };
