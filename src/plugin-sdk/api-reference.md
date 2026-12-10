@@ -2147,7 +2147,7 @@ class PluginError extends Error {
 | `TRACK_NOT_FOUND` | Track ID doesn't exist in engine |
 | `TRACK_LIMIT_EXCEEDED` | Plugin has too many tracks (default: 16 per scene) |
 | `NO_ACTIVE_SCENE` | No scene is selected |
-| `ENGINE_ERROR` | Tracktion engine call failed |
+| `ENGINE_ERROR` | The engine call failed |
 | `INVALID_MIDI` | Malformed MIDI data |
 | `FILE_NOT_FOUND` | Audio file doesn't exist |
 | `INVALID_FORMAT` | Unsupported audio format |
