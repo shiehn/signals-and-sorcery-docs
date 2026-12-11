@@ -29,7 +29,7 @@ It has four parts:
 Most users meet Runecraft through a component above it. You use it directly when you write your own realtime code and want the same guarantees.
 
 ::: warning Illustrative sketch
-This is the planned shape of the public API, taken from the [README](https://github.com/shiehn/runecraft-audio-core#how-it-is-used). It is not final.
+This is the planned shape of the public API, taken from the [README](https://github.com/signalsandsorcery/runecraft-audio-core#how-it-is-used). It is not final.
 :::
 
 ```rust
@@ -76,11 +76,11 @@ Runecraft is the bottom row, **the floor**, next to [Orrery](/components/orrery-
 
 **Above it:** everything else may depend on it.
 
-- [Summoner](/components/summoner-plugin-host/) ([repo](https://github.com/shiehn/summoner-plugin-host)) uses the contracts, the realtime helpers and the whole process-isolation part today.
-- [Leyline](/components/leyline-audio-graph/) ([repo](https://github.com/shiehn/leyline-audio-graph)) will use the arena and the handoffs to publish new graphs without locks.
-- [Aethergate](/components/aethergate-audio-platform/) ([repo](https://github.com/shiehn/aethergate-audio-platform)) will use the floating-point scopes and thread calls in its device callbacks.
+- [Summoner](/components/summoner-plugin-host/) ([repo](https://github.com/signalsandsorcery/summoner-plugin-host)) uses the contracts, the realtime helpers and the whole process-isolation part today.
+- [Leyline](/components/leyline-audio-graph/) ([repo](https://github.com/signalsandsorcery/leyline-audio-graph)) will use the arena and the handoffs to publish new graphs without locks.
+- [Aethergate](/components/aethergate-audio-platform/) ([repo](https://github.com/signalsandsorcery/aethergate-audio-platform)) will use the floating-point scopes and thread calls in its device callbacks.
 - [Cantrips](/components/cantrips-audio-dsp/), [Scriptorium](/components/scriptorium-audio-media/), [Tapestry](/components/tapestry-session-model/) and [Procession](/components/procession-timeline-engine/) will build on its rules and handoffs.
-- [Grimoire](/components/grimoire-daw-engine/) ([repo](https://github.com/shiehn/grimoire-daw-engine)) will install the log and wire every component's records to it.
+- [Grimoire](/components/grimoire-daw-engine/) ([repo](https://github.com/signalsandsorcery/grimoire-daw-engine)) will install the log and wire every component's records to it.
 
 Because unsafe code lives here and only here, the components above can be `#![forbid(unsafe_code)]`.
 
@@ -103,7 +103,7 @@ Because unsafe code lives here and only here, the components above can be `#![fo
 
 ## Links
 
-- Repository: [github.com/shiehn/runecraft-audio-core](https://github.com/shiehn/runecraft-audio-core) ([README](https://github.com/shiehn/runecraft-audio-core#readme), [LICENSE](https://github.com/shiehn/runecraft-audio-core/blob/main/LICENSE))
-- Beside it on the floor: [orrery-musical-time](https://github.com/shiehn/orrery-musical-time)
-- Used by: [summoner-plugin-host](https://github.com/shiehn/summoner-plugin-host), [aethergate-audio-platform](https://github.com/shiehn/aethergate-audio-platform), [leyline-audio-graph](https://github.com/shiehn/leyline-audio-graph), [cantrips-audio-dsp](https://github.com/shiehn/cantrips-audio-dsp), [scriptorium-audio-media](https://github.com/shiehn/scriptorium-audio-media), [tapestry-session-model](https://github.com/shiehn/tapestry-session-model), [procession-timeline-engine](https://github.com/shiehn/procession-timeline-engine), [grimoire-daw-engine](https://github.com/shiehn/grimoire-daw-engine)
+- Repository: [github.com/signalsandsorcery/runecraft-audio-core](https://github.com/signalsandsorcery/runecraft-audio-core) ([README](https://github.com/signalsandsorcery/runecraft-audio-core#readme), [LICENSE](https://github.com/signalsandsorcery/runecraft-audio-core/blob/main/LICENSE))
+- Beside it on the floor: [orrery-musical-time](https://github.com/signalsandsorcery/orrery-musical-time)
+- Used by: [summoner-plugin-host](https://github.com/signalsandsorcery/summoner-plugin-host), [aethergate-audio-platform](https://github.com/signalsandsorcery/aethergate-audio-platform), [leyline-audio-graph](https://github.com/signalsandsorcery/leyline-audio-graph), [cantrips-audio-dsp](https://github.com/signalsandsorcery/cantrips-audio-dsp), [scriptorium-audio-media](https://github.com/signalsandsorcery/scriptorium-audio-media), [tapestry-session-model](https://github.com/signalsandsorcery/tapestry-session-model), [procession-timeline-engine](https://github.com/signalsandsorcery/procession-timeline-engine), [grimoire-daw-engine](https://github.com/signalsandsorcery/grimoire-daw-engine)
 - [All twelve components](/#components) · [For agents](/#for-agents) · [llms.txt](/llms.txt)

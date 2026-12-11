@@ -27,7 +27,7 @@ Media answers one question: "give me this range of this source, in time". Script
 ## Usage example
 
 ::: warning Illustrative sketch
-Planned, not final. Taken from the [README](https://github.com/shiehn/scriptorium-audio-media#how-it-will-be-used).
+Planned, not final. Taken from the [README](https://github.com/signalsandsorcery/scriptorium-audio-media#how-it-will-be-used).
 :::
 
 ```rust
@@ -55,14 +55,14 @@ let recovered = scriptorium::recover("takes/take-01.wav")?;
 
 Scriptorium is in the **sound and devices** row. Dependencies point down, never up.
 
-**Below it:** [Runecraft](/components/runecraft-audio-core/) ([repo](https://github.com/shiehn/runecraft-audio-core)) for rings and thread rules.
+**Below it:** [Runecraft](/components/runecraft-audio-core/) ([repo](https://github.com/signalsandsorcery/runecraft-audio-core)) for rings and thread rules.
 
 **Above it:**
 
-- [Leyline](/components/leyline-audio-graph/) ([repo](https://github.com/shiehn/leyline-audio-graph))'s players read its voices.
-- [Procession](/components/procession-timeline-engine/) ([repo](https://github.com/shiehn/procession-timeline-engine)) decides when a region plays and asks for that range.
-- [Tapestry](/components/tapestry-session-model/) ([repo](https://github.com/shiehn/tapestry-session-model)) refers to media by content.
-- [Grimoire](/components/grimoire-daw-engine/) ([repo](https://github.com/shiehn/grimoire-daw-engine)) runs recording and bounces through it.
+- [Leyline](/components/leyline-audio-graph/) ([repo](https://github.com/signalsandsorcery/leyline-audio-graph))'s players read its voices.
+- [Procession](/components/procession-timeline-engine/) ([repo](https://github.com/signalsandsorcery/procession-timeline-engine)) decides when a region plays and asks for that range.
+- [Tapestry](/components/tapestry-session-model/) ([repo](https://github.com/signalsandsorcery/tapestry-session-model)) refers to media by content.
+- [Grimoire](/components/grimoire-daw-engine/) ([repo](https://github.com/signalsandsorcery/grimoire-daw-engine)) runs recording and bounces through it.
 - [Glyphwork](/components/glyphwork-audio-ui/) waveform views draw its peaks.
 
 **What it deliberately doesn't do:** no scheduling, no device input (capturing from hardware is [Aethergate](/components/aethergate-audio-platform/)'s job; Scriptorium writes what it is given), no competing codecs beyond the small built-in formats, and no time-stretch of its own.
@@ -73,13 +73,13 @@ Scriptorium is in the **sound and devices** row. Dependencies point down, never 
 
 ## Status
 
-**Planned.** No code yet. The [repository](https://github.com/shiehn/scriptorium-audio-media) holds the design.
+**Planned.** No code yet. The [repository](https://github.com/signalsandsorcery/scriptorium-audio-media) holds the design.
 
 Target platforms: macOS, Windows and Linux. A WebAssembly build that decodes into Web Audio buffers is a later exploration.
 
 ## Links
 
-- Repository: [github.com/shiehn/scriptorium-audio-media](https://github.com/shiehn/scriptorium-audio-media) ([README](https://github.com/shiehn/scriptorium-audio-media#readme), [LICENSE](https://github.com/shiehn/scriptorium-audio-media/blob/main/LICENSE))
-- Depends on: [runecraft-audio-core](https://github.com/shiehn/runecraft-audio-core)
-- Used by: [leyline-audio-graph](https://github.com/shiehn/leyline-audio-graph), [procession-timeline-engine](https://github.com/shiehn/procession-timeline-engine), [tapestry-session-model](https://github.com/shiehn/tapestry-session-model), [grimoire-daw-engine](https://github.com/shiehn/grimoire-daw-engine), [glyphwork-audio-ui](https://github.com/shiehn/glyphwork-audio-ui)
+- Repository: [github.com/signalsandsorcery/scriptorium-audio-media](https://github.com/signalsandsorcery/scriptorium-audio-media) ([README](https://github.com/signalsandsorcery/scriptorium-audio-media#readme), [LICENSE](https://github.com/signalsandsorcery/scriptorium-audio-media/blob/main/LICENSE))
+- Depends on: [runecraft-audio-core](https://github.com/signalsandsorcery/runecraft-audio-core)
+- Used by: [leyline-audio-graph](https://github.com/signalsandsorcery/leyline-audio-graph), [procession-timeline-engine](https://github.com/signalsandsorcery/procession-timeline-engine), [tapestry-session-model](https://github.com/signalsandsorcery/tapestry-session-model), [grimoire-daw-engine](https://github.com/signalsandsorcery/grimoire-daw-engine), [glyphwork-audio-ui](https://github.com/signalsandsorcery/glyphwork-audio-ui)
 - [All twelve components](/#components) · [For agents](/#for-agents) · [llms.txt](/llms.txt)

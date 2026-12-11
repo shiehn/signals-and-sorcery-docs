@@ -203,7 +203,7 @@ They are restored when you reopen the scene, save and reload the project, or imp
 ---
 
 ::: tip Plugins run out of process
-Studio loads VST3 and AU instruments in a separate helper process, so a misbehaving plugin can't take Studio down with it. That approach is being packaged as [Summoner](/components/summoner-plugin-host/) ([repo](https://github.com/shiehn/summoner-plugin-host)), an open-source, MIT-licensed plugin host.
+Studio loads VST3 and AU instruments in a separate helper process, so a misbehaving plugin can't take Studio down with it. That approach is being packaged as [Summoner](/components/summoner-plugin-host/) ([repo](https://github.com/signalsandsorcery/summoner-plugin-host)), an open-source, MIT-licensed plugin host.
 :::
 
 ## Next steps

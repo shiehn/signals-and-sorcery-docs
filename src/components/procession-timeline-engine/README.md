@@ -28,7 +28,7 @@ Its input is a **compact playback description** (regions, notes, curves and laun
 ## Usage example
 
 ::: warning Illustrative sketch
-Planned, not final. Taken from the [README](https://github.com/shiehn/procession-timeline-engine#how-it-will-be-used).
+Planned, not final. Taken from the [README](https://github.com/signalsandsorcery/procession-timeline-engine#how-it-will-be-used).
 :::
 
 ```rust
@@ -53,11 +53,11 @@ for e in events.iter() {
 
 Procession is in the **musical structure** row, beside [Tapestry](/components/tapestry-session-model/). Dependencies point down, never up.
 
-**Below it:** [Orrery](/components/orrery-musical-time/) ([repo](https://github.com/shiehn/orrery-musical-time)) for tempo maps and transports, and [Runecraft](/components/runecraft-audio-core/) ([repo](https://github.com/shiehn/runecraft-audio-core)) for the handoffs that bring a new description to the audio thread. Its events drive the players in [Leyline](/components/leyline-audio-graph/) ([repo](https://github.com/shiehn/leyline-audio-graph))'s graph and the sources in [Scriptorium](/components/scriptorium-audio-media/) ([repo](https://github.com/shiehn/scriptorium-audio-media)).
+**Below it:** [Orrery](/components/orrery-musical-time/) ([repo](https://github.com/signalsandsorcery/orrery-musical-time)) for tempo maps and transports, and [Runecraft](/components/runecraft-audio-core/) ([repo](https://github.com/signalsandsorcery/runecraft-audio-core)) for the handoffs that bring a new description to the audio thread. Its events drive the players in [Leyline](/components/leyline-audio-graph/) ([repo](https://github.com/signalsandsorcery/leyline-audio-graph))'s graph and the sources in [Scriptorium](/components/scriptorium-audio-media/) ([repo](https://github.com/signalsandsorcery/scriptorium-audio-media)).
 
-**Beside it:** [Tapestry](/components/tapestry-session-model/) ([repo](https://github.com/shiehn/tapestry-session-model)). The two don't depend on each other.
+**Beside it:** [Tapestry](/components/tapestry-session-model/) ([repo](https://github.com/signalsandsorcery/tapestry-session-model)). The two don't depend on each other.
 
-**Above it:** [Grimoire](/components/grimoire-daw-engine/) ([repo](https://github.com/shiehn/grimoire-daw-engine)) builds the playback description from a Tapestry project and runs one playback per transport.
+**Above it:** [Grimoire](/components/grimoire-daw-engine/) ([repo](https://github.com/signalsandsorcery/grimoire-daw-engine)) builds the playback description from a Tapestry project and runs one playback per transport.
 
 **What it deliberately doesn't do:** no editing (that is Tapestry's job), no audio processing (Leyline and [Cantrips](/components/cantrips-audio-dsp/) make the sound), no file reading (it asks Scriptorium for ranges), and no time-stretch algorithm.
 
@@ -67,13 +67,13 @@ Procession is in the **musical structure** row, beside [Tapestry](/components/ta
 
 ## Status
 
-**Planned.** No code yet. The [repository](https://github.com/shiehn/procession-timeline-engine) holds the design.
+**Planned.** No code yet. The [repository](https://github.com/signalsandsorcery/procession-timeline-engine) holds the design.
 
 Pure Rust: macOS, Windows and Linux. WebAssembly is a natural fit for web and mobile players and is a planned exploration.
 
 ## Links
 
-- Repository: [github.com/shiehn/procession-timeline-engine](https://github.com/shiehn/procession-timeline-engine) ([README](https://github.com/shiehn/procession-timeline-engine#readme), [LICENSE](https://github.com/shiehn/procession-timeline-engine/blob/main/LICENSE))
-- Depends on: [orrery-musical-time](https://github.com/shiehn/orrery-musical-time), [runecraft-audio-core](https://github.com/shiehn/runecraft-audio-core); drives [leyline-audio-graph](https://github.com/shiehn/leyline-audio-graph) and [scriptorium-audio-media](https://github.com/shiehn/scriptorium-audio-media)
-- Used by: [grimoire-daw-engine](https://github.com/shiehn/grimoire-daw-engine)
+- Repository: [github.com/signalsandsorcery/procession-timeline-engine](https://github.com/signalsandsorcery/procession-timeline-engine) ([README](https://github.com/signalsandsorcery/procession-timeline-engine#readme), [LICENSE](https://github.com/signalsandsorcery/procession-timeline-engine/blob/main/LICENSE))
+- Depends on: [orrery-musical-time](https://github.com/signalsandsorcery/orrery-musical-time), [runecraft-audio-core](https://github.com/signalsandsorcery/runecraft-audio-core); drives [leyline-audio-graph](https://github.com/signalsandsorcery/leyline-audio-graph) and [scriptorium-audio-media](https://github.com/signalsandsorcery/scriptorium-audio-media)
+- Used by: [grimoire-daw-engine](https://github.com/signalsandsorcery/grimoire-daw-engine)
 - [All twelve components](/#components) · [For agents](/#for-agents) · [llms.txt](/llms.txt)

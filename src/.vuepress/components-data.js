@@ -3,11 +3,11 @@
 // <ComponentHero/> and <ComponentFacts/> components (see client.js).
 //
 // Source of truth: each component's public README at
-// https://github.com/shiehn/<repo>. Keep role and status in step with them.
+// https://github.com/signalsandsorcery/<repo>. Keep role and status in step with them.
 // The page for a component lives at /components/<repo>/ (a stable URL the
 // repos link back to).
 
-export const GITHUB = 'https://github.com/shiehn';
+export const GITHUB = 'https://github.com/signalsandsorcery';
 
 export const ROWS = [
   'Extend and display',

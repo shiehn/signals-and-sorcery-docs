@@ -178,4 +178,4 @@ Arrangement releases while 1.0.0 was current:
 ---
 
 The format itself: [Arrangement export format](/contract/arrangement-export/). The source:
-[github.com/shiehn/sas-arrangement-export-contract](https://github.com/shiehn/sas-arrangement-export-contract).
+[github.com/signalsandsorcery/sas-arrangement-export-contract](https://github.com/signalsandsorcery/sas-arrangement-export-contract).

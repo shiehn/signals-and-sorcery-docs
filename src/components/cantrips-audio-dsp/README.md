@@ -31,7 +31,7 @@ Each unit is a plain Rust type with `prepare`, `process` and parameter methods, 
 ## Usage example
 
 ::: warning Illustrative sketch
-Planned, not final. Taken from the [README](https://github.com/shiehn/cantrips-audio-dsp#how-it-will-be-used).
+Planned, not final. Taken from the [README](https://github.com/signalsandsorcery/cantrips-audio-dsp#how-it-will-be-used).
 :::
 
 ```rust
@@ -56,12 +56,12 @@ Used standalone, these are functions on buffers. Used through Leyline, they are 
 
 Cantrips is in the **sound and devices** row. Dependencies point down, never up.
 
-**Below it:** only [Runecraft](/components/runecraft-audio-core/) ([repo](https://github.com/shiehn/runecraft-audio-core)), whose floating-point scopes keep denormals from costing a spike. The sampler and clip player read plain sample buffers, so they work with audio from [Scriptorium](/components/scriptorium-audio-media/) ([repo](https://github.com/shiehn/scriptorium-audio-media)) or anywhere else without depending on it.
+**Below it:** only [Runecraft](/components/runecraft-audio-core/) ([repo](https://github.com/signalsandsorcery/runecraft-audio-core)), whose floating-point scopes keep denormals from costing a spike. The sampler and clip player read plain sample buffers, so they work with audio from [Scriptorium](/components/scriptorium-audio-media/) ([repo](https://github.com/signalsandsorcery/scriptorium-audio-media)) or anywhere else without depending on it.
 
 **Above it:**
 
-- [Leyline](/components/leyline-audio-graph/) ([repo](https://github.com/shiehn/leyline-audio-graph)) uses these units as its built-in nodes.
-- [Grimoire](/components/grimoire-daw-engine/) ([repo](https://github.com/shiehn/grimoire-daw-engine)) assembles mixer channels from them.
+- [Leyline](/components/leyline-audio-graph/) ([repo](https://github.com/signalsandsorcery/leyline-audio-graph)) uses these units as its built-in nodes.
+- [Grimoire](/components/grimoire-daw-engine/) ([repo](https://github.com/signalsandsorcery/grimoire-daw-engine)) assembles mixer channels from them.
 
 **What it deliberately doesn't do:** no synths, effects suites or creative DSP (that is what plugins through [Summoner](/components/summoner-plugin-host/), and crates such as fundsp, are for), no time-stretch or pitch-shift engine, and no routing (where a signal goes is the graph's decision).
 
@@ -71,13 +71,13 @@ Cantrips is in the **sound and devices** row. Dependencies point down, never up.
 
 ## Status
 
-**Planned.** No code yet. The [repository](https://github.com/shiehn/cantrips-audio-dsp) holds the design.
+**Planned.** No code yet. The [repository](https://github.com/signalsandsorcery/cantrips-audio-dsp) holds the design.
 
 Pure Rust: macOS, Windows and Linux. A WebAssembly build for Web Audio worklets is a later exploration that fits this crate well. Each unit has a short written spec that its tests check, and gives the same output bit for bit, live or offline.
 
 ## Links
 
-- Repository: [github.com/shiehn/cantrips-audio-dsp](https://github.com/shiehn/cantrips-audio-dsp) ([README](https://github.com/shiehn/cantrips-audio-dsp#readme), [LICENSE](https://github.com/shiehn/cantrips-audio-dsp/blob/main/LICENSE))
-- Depends on: [runecraft-audio-core](https://github.com/shiehn/runecraft-audio-core)
-- Used by: [leyline-audio-graph](https://github.com/shiehn/leyline-audio-graph), [grimoire-daw-engine](https://github.com/shiehn/grimoire-daw-engine)
+- Repository: [github.com/signalsandsorcery/cantrips-audio-dsp](https://github.com/signalsandsorcery/cantrips-audio-dsp) ([README](https://github.com/signalsandsorcery/cantrips-audio-dsp#readme), [LICENSE](https://github.com/signalsandsorcery/cantrips-audio-dsp/blob/main/LICENSE))
+- Depends on: [runecraft-audio-core](https://github.com/signalsandsorcery/runecraft-audio-core)
+- Used by: [leyline-audio-graph](https://github.com/signalsandsorcery/leyline-audio-graph), [grimoire-daw-engine](https://github.com/signalsandsorcery/grimoire-daw-engine)
 - [All twelve components](/#components) · [For agents](/#for-agents) · [llms.txt](/llms.txt)

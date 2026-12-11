@@ -28,7 +28,7 @@ A graph describes nodes (a sampler, a plugin chain, a fader, a bus) and the conn
 ## Usage example
 
 ::: warning Illustrative sketch
-Planned, not final. Taken from the [README](https://github.com/shiehn/leyline-audio-graph#how-it-will-be-used).
+Planned, not final. Taken from the [README](https://github.com/signalsandsorcery/leyline-audio-graph#how-it-will-be-used).
 :::
 
 ```rust
@@ -62,13 +62,13 @@ let wav = graph.render_offline(&desc, 0..total_frames)?;
 
 Leyline is the **signal flow** row. Dependencies point down, never up.
 
-**Below it:** its core depends only on the floor: [Runecraft](/components/runecraft-audio-core/) ([repo](https://github.com/shiehn/runecraft-audio-core)) for the handoffs and arena, and [Orrery](/components/orrery-musical-time/) ([repo](https://github.com/shiehn/orrery-musical-time)) for transports. Its built-in mixer nodes wrap [Cantrips](/components/cantrips-audio-dsp/) ([repo](https://github.com/shiehn/cantrips-audio-dsp)), and an optional adapter turns a [Summoner](/components/summoner-plugin-host/) ([repo](https://github.com/shiehn/summoner-plugin-host)) chain into a plugin node, so the graph's own code names neither. It runs inside a device callback such as [Aethergate](/components/aethergate-audio-platform/)'s ([repo](https://github.com/shiehn/aethergate-audio-platform)).
+**Below it:** its core depends only on the floor: [Runecraft](/components/runecraft-audio-core/) ([repo](https://github.com/signalsandsorcery/runecraft-audio-core)) for the handoffs and arena, and [Orrery](/components/orrery-musical-time/) ([repo](https://github.com/signalsandsorcery/orrery-musical-time)) for transports. Its built-in mixer nodes wrap [Cantrips](/components/cantrips-audio-dsp/) ([repo](https://github.com/signalsandsorcery/cantrips-audio-dsp)), and an optional adapter turns a [Summoner](/components/summoner-plugin-host/) ([repo](https://github.com/signalsandsorcery/summoner-plugin-host)) chain into a plugin node, so the graph's own code names neither. It runs inside a device callback such as [Aethergate](/components/aethergate-audio-platform/)'s ([repo](https://github.com/signalsandsorcery/aethergate-audio-platform)).
 
 **Above it:**
 
-- [Procession](/components/procession-timeline-engine/) ([repo](https://github.com/shiehn/procession-timeline-engine)) feeds it what plays.
-- [Tapestry](/components/tapestry-session-model/) ([repo](https://github.com/shiehn/tapestry-session-model)) produces the mixer description its compiler reads.
-- [Grimoire](/components/grimoire-daw-engine/) ([repo](https://github.com/shiehn/grimoire-daw-engine)) owns its life.
+- [Procession](/components/procession-timeline-engine/) ([repo](https://github.com/signalsandsorcery/procession-timeline-engine)) feeds it what plays.
+- [Tapestry](/components/tapestry-session-model/) ([repo](https://github.com/signalsandsorcery/tapestry-session-model)) produces the mixer description its compiler reads.
+- [Grimoire](/components/grimoire-daw-engine/) ([repo](https://github.com/signalsandsorcery/grimoire-daw-engine)) owns its life.
 - [Familiar](/components/familiar-plugin-sdk/) processors are written against its `Node` trait.
 
 **What it deliberately doesn't do:** no tracks or clips (those are Tapestry's, and the compiler between them is replaceable), no scheduling of musical events (Procession's job), no devices, and no large DSP library (fundsp, dasp and others are welcome as custom nodes).
@@ -79,13 +79,13 @@ Leyline is the **signal flow** row. Dependencies point down, never up.
 
 ## Status
 
-**Planned.** No code yet. The [repository](https://github.com/shiehn/leyline-audio-graph) holds the design.
+**Planned.** No code yet. The [repository](https://github.com/signalsandsorcery/leyline-audio-graph) holds the design.
 
 Target platforms: macOS, Windows and Linux. Running a graph inside a Web Audio worklet through WebAssembly is a later exploration.
 
 ## Links
 
-- Repository: [github.com/shiehn/leyline-audio-graph](https://github.com/shiehn/leyline-audio-graph) ([README](https://github.com/shiehn/leyline-audio-graph#readme), [LICENSE](https://github.com/shiehn/leyline-audio-graph/blob/main/LICENSE))
-- Depends on: [runecraft-audio-core](https://github.com/shiehn/runecraft-audio-core), [orrery-musical-time](https://github.com/shiehn/orrery-musical-time); wraps [cantrips-audio-dsp](https://github.com/shiehn/cantrips-audio-dsp) and, through an adapter, [summoner-plugin-host](https://github.com/shiehn/summoner-plugin-host)
-- Used by: [procession-timeline-engine](https://github.com/shiehn/procession-timeline-engine), [grimoire-daw-engine](https://github.com/shiehn/grimoire-daw-engine), [familiar-plugin-sdk](https://github.com/shiehn/familiar-plugin-sdk)
+- Repository: [github.com/signalsandsorcery/leyline-audio-graph](https://github.com/signalsandsorcery/leyline-audio-graph) ([README](https://github.com/signalsandsorcery/leyline-audio-graph#readme), [LICENSE](https://github.com/signalsandsorcery/leyline-audio-graph/blob/main/LICENSE))
+- Depends on: [runecraft-audio-core](https://github.com/signalsandsorcery/runecraft-audio-core), [orrery-musical-time](https://github.com/signalsandsorcery/orrery-musical-time); wraps [cantrips-audio-dsp](https://github.com/signalsandsorcery/cantrips-audio-dsp) and, through an adapter, [summoner-plugin-host](https://github.com/signalsandsorcery/summoner-plugin-host)
+- Used by: [procession-timeline-engine](https://github.com/signalsandsorcery/procession-timeline-engine), [grimoire-daw-engine](https://github.com/signalsandsorcery/grimoire-daw-engine), [familiar-plugin-sdk](https://github.com/signalsandsorcery/familiar-plugin-sdk)
 - [All twelve components](/#components) · [For agents](/#for-agents) · [llms.txt](/llms.txt)

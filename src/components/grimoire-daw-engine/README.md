@@ -29,7 +29,7 @@ Each component is useful alone. Grimoire is for people who want the whole thing:
 ## Usage example
 
 ::: warning Illustrative sketch
-Planned, not final. Taken from the [README](https://github.com/shiehn/grimoire-daw-engine#how-it-will-be-used).
+Planned, not final. Taken from the [README](https://github.com/signalsandsorcery/grimoire-daw-engine#how-it-will-be-used).
 :::
 
 As a library:
@@ -62,12 +62,12 @@ Grimoire is **the engine** row. Dependencies point down, never up.
 
 **Below it:** every other engine component, each reached through its published interface, so any one can be replaced with your own:
 
-- [Tapestry](/components/tapestry-session-model/) ([repo](https://github.com/shiehn/tapestry-session-model)) and [Procession](/components/procession-timeline-engine/) ([repo](https://github.com/shiehn/procession-timeline-engine)) for musical structure;
-- [Leyline](/components/leyline-audio-graph/) ([repo](https://github.com/shiehn/leyline-audio-graph)) for signal flow;
-- [Cantrips](/components/cantrips-audio-dsp/) ([repo](https://github.com/shiehn/cantrips-audio-dsp)), [Scriptorium](/components/scriptorium-audio-media/) ([repo](https://github.com/shiehn/scriptorium-audio-media)), [Aethergate](/components/aethergate-audio-platform/) ([repo](https://github.com/shiehn/aethergate-audio-platform)) and [Summoner](/components/summoner-plugin-host/) ([repo](https://github.com/shiehn/summoner-plugin-host)) for sound and devices;
-- [Runecraft](/components/runecraft-audio-core/) ([repo](https://github.com/shiehn/runecraft-audio-core)) and [Orrery](/components/orrery-musical-time/) ([repo](https://github.com/shiehn/orrery-musical-time)) for the floor.
+- [Tapestry](/components/tapestry-session-model/) ([repo](https://github.com/signalsandsorcery/tapestry-session-model)) and [Procession](/components/procession-timeline-engine/) ([repo](https://github.com/signalsandsorcery/procession-timeline-engine)) for musical structure;
+- [Leyline](/components/leyline-audio-graph/) ([repo](https://github.com/signalsandsorcery/leyline-audio-graph)) for signal flow;
+- [Cantrips](/components/cantrips-audio-dsp/) ([repo](https://github.com/signalsandsorcery/cantrips-audio-dsp)), [Scriptorium](/components/scriptorium-audio-media/) ([repo](https://github.com/signalsandsorcery/scriptorium-audio-media)), [Aethergate](/components/aethergate-audio-platform/) ([repo](https://github.com/signalsandsorcery/aethergate-audio-platform)) and [Summoner](/components/summoner-plugin-host/) ([repo](https://github.com/signalsandsorcery/summoner-plugin-host)) for sound and devices;
+- [Runecraft](/components/runecraft-audio-core/) ([repo](https://github.com/signalsandsorcery/runecraft-audio-core)) and [Orrery](/components/orrery-musical-time/) ([repo](https://github.com/signalsandsorcery/orrery-musical-time)) for the floor.
 
-**Above it:** only applications, [Familiar](/components/familiar-plugin-sdk/) ([repo](https://github.com/shiehn/familiar-plugin-sdk)) extensions, and user interfaces built with [Glyphwork](/components/glyphwork-audio-ui/) ([repo](https://github.com/shiehn/glyphwork-audio-ui)).
+**Above it:** only applications, [Familiar](/components/familiar-plugin-sdk/) ([repo](https://github.com/signalsandsorcery/familiar-plugin-sdk)) extensions, and user interfaces built with [Glyphwork](/components/glyphwork-audio-ui/) ([repo](https://github.com/signalsandsorcery/glyphwork-audio-ui)).
 
 **Headless first.** Everything a user interface can do, the protocol can do. Scripts, tests, command-line tools and automated agents are first-class clients.
 
@@ -79,13 +79,13 @@ Grimoire is **the engine** row. Dependencies point down, never up.
 
 ## Status
 
-**Planned.** No code yet. The [repository](https://github.com/shiehn/grimoire-daw-engine) holds the design.
+**Planned.** No code yet. The [repository](https://github.com/signalsandsorcery/grimoire-daw-engine) holds the design.
 
 macOS first, then Windows and Linux as the components below support them. Driving a native engine from a browser through the protocol works anywhere; running the engine itself in WebAssembly is a later exploration.
 
 ## Links
 
-- Repository: [github.com/shiehn/grimoire-daw-engine](https://github.com/shiehn/grimoire-daw-engine) ([README](https://github.com/shiehn/grimoire-daw-engine#readme), [LICENSE](https://github.com/shiehn/grimoire-daw-engine/blob/main/LICENSE))
-- Depends on: [tapestry-session-model](https://github.com/shiehn/tapestry-session-model), [procession-timeline-engine](https://github.com/shiehn/procession-timeline-engine), [leyline-audio-graph](https://github.com/shiehn/leyline-audio-graph), [cantrips-audio-dsp](https://github.com/shiehn/cantrips-audio-dsp), [scriptorium-audio-media](https://github.com/shiehn/scriptorium-audio-media), [aethergate-audio-platform](https://github.com/shiehn/aethergate-audio-platform), [summoner-plugin-host](https://github.com/shiehn/summoner-plugin-host), [runecraft-audio-core](https://github.com/shiehn/runecraft-audio-core), [orrery-musical-time](https://github.com/shiehn/orrery-musical-time)
-- Used by: [familiar-plugin-sdk](https://github.com/shiehn/familiar-plugin-sdk), [glyphwork-audio-ui](https://github.com/shiehn/glyphwork-audio-ui)
+- Repository: [github.com/signalsandsorcery/grimoire-daw-engine](https://github.com/signalsandsorcery/grimoire-daw-engine) ([README](https://github.com/signalsandsorcery/grimoire-daw-engine#readme), [LICENSE](https://github.com/signalsandsorcery/grimoire-daw-engine/blob/main/LICENSE))
+- Depends on: [tapestry-session-model](https://github.com/signalsandsorcery/tapestry-session-model), [procession-timeline-engine](https://github.com/signalsandsorcery/procession-timeline-engine), [leyline-audio-graph](https://github.com/signalsandsorcery/leyline-audio-graph), [cantrips-audio-dsp](https://github.com/signalsandsorcery/cantrips-audio-dsp), [scriptorium-audio-media](https://github.com/signalsandsorcery/scriptorium-audio-media), [aethergate-audio-platform](https://github.com/signalsandsorcery/aethergate-audio-platform), [summoner-plugin-host](https://github.com/signalsandsorcery/summoner-plugin-host), [runecraft-audio-core](https://github.com/signalsandsorcery/runecraft-audio-core), [orrery-musical-time](https://github.com/signalsandsorcery/orrery-musical-time)
+- Used by: [familiar-plugin-sdk](https://github.com/signalsandsorcery/familiar-plugin-sdk), [glyphwork-audio-ui](https://github.com/signalsandsorcery/glyphwork-audio-ui)
 - [All twelve components](/#components) · [For agents](/#for-agents) · [llms.txt](/llms.txt)

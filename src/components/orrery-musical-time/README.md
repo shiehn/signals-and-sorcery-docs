@@ -32,7 +32,7 @@ Every function is pure and safe to call from the audio callback: no allocation, 
 ## Usage example
 
 ::: warning Illustrative sketch
-The shape of today's types under their planned public names, taken from the [README](https://github.com/shiehn/orrery-musical-time#how-it-is-used). It is not final.
+The shape of today's types under their planned public names, taken from the [README](https://github.com/signalsandsorcery/orrery-musical-time#how-it-is-used). It is not final.
 :::
 
 ```rust
@@ -75,10 +75,10 @@ Orrery is in the bottom row, **the floor**, beside [Runecraft](/components/runec
 
 **Above it:**
 
-- [Summoner](/components/summoner-plugin-host/) ([repo](https://github.com/shiehn/summoner-plugin-host)) uses `Tempo`, `Transport` and the chase offsets today, to give hosted plugins the transport and to chase notes.
-- [Procession](/components/procession-timeline-engine/) ([repo](https://github.com/shiehn/procession-timeline-engine)) will use the tempo and meter maps to decide what falls in each block.
-- [Tapestry](/components/tapestry-session-model/) ([repo](https://github.com/shiehn/tapestry-session-model)) will store a project's tempo and meter maps in Orrery's types.
-- [Leyline](/components/leyline-audio-graph/) ([repo](https://github.com/shiehn/leyline-audio-graph)) and [Grimoire](/components/grimoire-daw-engine/) ([repo](https://github.com/shiehn/grimoire-daw-engine)) will run one or more transports through it.
+- [Summoner](/components/summoner-plugin-host/) ([repo](https://github.com/signalsandsorcery/summoner-plugin-host)) uses `Tempo`, `Transport` and the chase offsets today, to give hosted plugins the transport and to chase notes.
+- [Procession](/components/procession-timeline-engine/) ([repo](https://github.com/signalsandsorcery/procession-timeline-engine)) will use the tempo and meter maps to decide what falls in each block.
+- [Tapestry](/components/tapestry-session-model/) ([repo](https://github.com/signalsandsorcery/tapestry-session-model)) will store a project's tempo and meter maps in Orrery's types.
+- [Leyline](/components/leyline-audio-graph/) ([repo](https://github.com/signalsandsorcery/leyline-audio-graph)) and [Grimoire](/components/grimoire-daw-engine/) ([repo](https://github.com/signalsandsorcery/grimoire-daw-engine)) will run one or more transports through it.
 
 **What it deliberately doesn't do:** no scheduling (deciding what plays is [Procession](/components/procession-timeline-engine/)'s job; Orrery answers "what time is it"), no clocks or threads of its own, no MIDI I/O (crates such as midir do that), and no project data.
 
@@ -94,7 +94,7 @@ Pure Rust, so it builds anywhere Rust does: macOS, Windows and Linux. It is a na
 
 ## Links
 
-- Repository: [github.com/shiehn/orrery-musical-time](https://github.com/shiehn/orrery-musical-time) ([README](https://github.com/shiehn/orrery-musical-time#readme), [LICENSE](https://github.com/shiehn/orrery-musical-time/blob/main/LICENSE))
-- Beside it on the floor: [runecraft-audio-core](https://github.com/shiehn/runecraft-audio-core)
-- Used by: [summoner-plugin-host](https://github.com/shiehn/summoner-plugin-host), [procession-timeline-engine](https://github.com/shiehn/procession-timeline-engine), [tapestry-session-model](https://github.com/shiehn/tapestry-session-model), [leyline-audio-graph](https://github.com/shiehn/leyline-audio-graph), [grimoire-daw-engine](https://github.com/shiehn/grimoire-daw-engine)
+- Repository: [github.com/signalsandsorcery/orrery-musical-time](https://github.com/signalsandsorcery/orrery-musical-time) ([README](https://github.com/signalsandsorcery/orrery-musical-time#readme), [LICENSE](https://github.com/signalsandsorcery/orrery-musical-time/blob/main/LICENSE))
+- Beside it on the floor: [runecraft-audio-core](https://github.com/signalsandsorcery/runecraft-audio-core)
+- Used by: [summoner-plugin-host](https://github.com/signalsandsorcery/summoner-plugin-host), [procession-timeline-engine](https://github.com/signalsandsorcery/procession-timeline-engine), [tapestry-session-model](https://github.com/signalsandsorcery/tapestry-session-model), [leyline-audio-graph](https://github.com/signalsandsorcery/leyline-audio-graph), [grimoire-daw-engine](https://github.com/signalsandsorcery/grimoire-daw-engine)
 - [All twelve components](/#components) · [For agents](/#for-agents) · [llms.txt](/llms.txt)

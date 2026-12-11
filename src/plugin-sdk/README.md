@@ -9,7 +9,7 @@ Signals & Sorcery Studio has an extensible plugin system that lets you build cus
 Each plugin gets its own accordion section in the workstation UI and a scoped `PluginHost` API for interacting with tracks, MIDI, audio, and more. Plugins never access the audio engine directly; all interaction goes through the `PluginHost`, which enforces ownership scoping, capability gating, and track limits.
 
 ::: tip Part of Signals & Sorcery Studio
-This SDK builds panels for [Studio](/app/), and works today. For extensions of an engine built from the open-source [components](/components/), see the planned [Familiar](/components/familiar-plugin-sdk/) SDK ([repo](https://github.com/shiehn/familiar-plugin-sdk)) and the [Glyphwork](/components/glyphwork-audio-ui/) widgets ([repo](https://github.com/shiehn/glyphwork-audio-ui)).
+This SDK builds panels for [Studio](/app/), and works today. For extensions of an engine built from the open-source [components](/components/), see the planned [Familiar](/components/familiar-plugin-sdk/) SDK ([repo](https://github.com/signalsandsorcery/familiar-plugin-sdk)) and the [Glyphwork](/components/glyphwork-audio-ui/) widgets ([repo](https://github.com/signalsandsorcery/glyphwork-audio-ui)).
 :::
 
 ## Start Here

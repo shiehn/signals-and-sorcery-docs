@@ -4,7 +4,7 @@ import { fileURLToPath, URL } from 'node:url'
 
 import { defaultTheme } from 'vuepress'
 import {sitemapPlugin} from "vuepress-plugin-sitemap2";
-import { COMPONENTS, ROWS } from './components-data.js';
+import { COMPONENTS, GITHUB, ROWS, repoUrl } from './components-data.js';
 
 const SITE_URL = 'https://signalsandsorcery.com';
 
@@ -36,7 +36,7 @@ const componentSource = (c) => ({
     name: c.name,
     description: `${c.tagline} ${statusText(c)}`,
     url: `${SITE_URL}/components/${c.repo}/`,
-    codeRepository: `https://github.com/shiehn/${c.repo}`,
+    codeRepository: repoUrl(c),
     programmingLanguage: c.repo === 'glyphwork-audio-ui' ? 'TypeScript' : 'Rust',
     license: 'https://opensource.org/licenses/MIT',
     isPartOf: { '@id': `${SITE_URL}/#toolkit` },
@@ -50,7 +50,7 @@ const homeJsonLd = () => ({
             name: SITE_NAME,
             url: `${SITE_URL}/`,
             logo: `${SITE_URL}/sas_logo_two.png`,
-            sameAs: ['https://github.com/shiehn'],
+            sameAs: [GITHUB],
         },
         {
             '@type': 'WebSite',
@@ -67,7 +67,7 @@ const homeJsonLd = () => ({
             name: 'Signals & Sorcery: Rust audio building blocks',
             description: 'A coherent set of high-performance, MIT-licensed Rust building blocks for audio apps, plugins, players and DAWs. Three components are in preparation and nine are planned.',
             url: `${SITE_URL}/`,
-            codeRepository: 'https://github.com/shiehn',
+            codeRepository: GITHUB,
             programmingLanguage: 'Rust',
             license: 'https://opensource.org/licenses/MIT',
             author: { '@id': `${SITE_URL}/#organization` },
@@ -168,7 +168,7 @@ export default {
                 text: 'About',
                 children: [
                     { text: 'About Signals & Sorcery', link: '/guild/' },
-                    { text: 'GitHub', link: 'https://github.com/shiehn?tab=repositories' },
+                    { text: 'GitHub', link: GITHUB },
                     { text: 'Privacy Policy', link: '/privacy-policy/' },
                     { text: 'Terms of Service', link: '/terms-of-service/' },
                 ],

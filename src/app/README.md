@@ -59,9 +59,9 @@ Anything Studio can do, a script or an agent can drive through the `sas` CLI and
 
 Some Studio features use the same ideas the open-source components package for everyone:
 
-- **Plugins run out of process.** Studio loads VST3 and AU instruments in a helper process, the approach [Summoner](/components/summoner-plugin-host/) ([repo](https://github.com/shiehn/summoner-plugin-host)) is being prepared to package.
-- **Everything is scriptable.** Studio's automation surface follows the headless-first rule that [Grimoire](/components/grimoire-daw-engine/) ([repo](https://github.com/shiehn/grimoire-daw-engine)) is designed around.
-- **Panels extend Studio.** Studio's [Plugin SDK](/plugin-sdk/) is its own; [Familiar](/components/familiar-plugin-sdk/) ([repo](https://github.com/shiehn/familiar-plugin-sdk)) is the planned SDK for engines built from the components.
+- **Plugins run out of process.** Studio loads VST3 and AU instruments in a helper process, the approach [Summoner](/components/summoner-plugin-host/) ([repo](https://github.com/signalsandsorcery/summoner-plugin-host)) is being prepared to package.
+- **Everything is scriptable.** Studio's automation surface follows the headless-first rule that [Grimoire](/components/grimoire-daw-engine/) ([repo](https://github.com/signalsandsorcery/grimoire-daw-engine)) is designed around.
+- **Panels extend Studio.** Studio's [Plugin SDK](/plugin-sdk/) is its own; [Familiar](/components/familiar-plugin-sdk/) ([repo](https://github.com/signalsandsorcery/familiar-plugin-sdk)) is the planned SDK for engines built from the components.
 
 ## About
 

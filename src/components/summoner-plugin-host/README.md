@@ -37,7 +37,7 @@ What it handles:
 Your application talks to Summoner through two bounded queues: **commands** in and **events** out. Sending a command never waits. A full queue returns "busy" at once.
 
 ::: warning Illustrative sketch
-This is the planned shape of the public API, taken from the [README](https://github.com/shiehn/summoner-plugin-host#how-it-is-used). It is not final.
+This is the planned shape of the public API, taken from the [README](https://github.com/signalsandsorcery/summoner-plugin-host#how-it-is-used). It is not final.
 :::
 
 ```rust
@@ -94,13 +94,13 @@ Summoner sits in the **sound and devices** row. Dependencies point down, never u
 
 **Below it** (what it depends on), only the floor:
 
-- [Runecraft](/components/runecraft-audio-core/) ([repo](https://github.com/shiehn/runecraft-audio-core)) for the log contract, the realtime helpers and the process and shared-memory primitives. Every Summoner crate is `#![forbid(unsafe_code)]`; the system calls live in Runecraft.
-- [Orrery](/components/orrery-musical-time/) ([repo](https://github.com/shiehn/orrery-musical-time)) for the transport it passes to plugins: tempo, position, loop points and bar start.
+- [Runecraft](/components/runecraft-audio-core/) ([repo](https://github.com/signalsandsorcery/runecraft-audio-core)) for the log contract, the realtime helpers and the process and shared-memory primitives. Every Summoner crate is `#![forbid(unsafe_code)]`; the system calls live in Runecraft.
+- [Orrery](/components/orrery-musical-time/) ([repo](https://github.com/signalsandsorcery/orrery-musical-time)) for the transport it passes to plugins: tempo, position, loop points and bar start.
 
 **Above it** (what can use it):
 
-- [Leyline](/components/leyline-audio-graph/) ([repo](https://github.com/shiehn/leyline-audio-graph)) wraps a chain link as a graph node, through an optional adapter.
-- [Grimoire](/components/grimoire-daw-engine/) ([repo](https://github.com/shiehn/grimoire-daw-engine)) wires plugin chains into a full engine, with Summoner as its default `PluginHost`.
+- [Leyline](/components/leyline-audio-graph/) ([repo](https://github.com/signalsandsorcery/leyline-audio-graph)) wraps a chain link as a graph node, through an optional adapter.
+- [Grimoire](/components/grimoire-daw-engine/) ([repo](https://github.com/signalsandsorcery/grimoire-daw-engine)) wires plugin chains into a full engine, with Summoner as its default `PluginHost`.
 
 Neither is required. An effects rack, a batch processor or a plugin test rig can use Summoner with nothing else from Signals & Sorcery.
 
@@ -112,7 +112,7 @@ Neither is required. An effects rack, a batch processor or a plugin test rig can
 
 ## Status
 
-**In preparation.** The crates exist and are tested, but they live in another repository today. The [repository](https://github.com/shiehn/summoner-plugin-host) holds the README until the first public release. The public API is still being reviewed, so names and signatures may change.
+**In preparation.** The crates exist and are tested, but they live in another repository today. The [repository](https://github.com/signalsandsorcery/summoner-plugin-host) holds the README until the first public release. The public API is still being reviewed, so names and signatures may change.
 
 | Platform | Plugin formats | Status |
 |---|---|---|
@@ -125,9 +125,9 @@ An in-process mode, for simple tools that would rather trade isolation for simpl
 
 ## Links
 
-- Repository: [github.com/shiehn/summoner-plugin-host](https://github.com/shiehn/summoner-plugin-host) ([README](https://github.com/shiehn/summoner-plugin-host#readme), [LICENSE](https://github.com/shiehn/summoner-plugin-host/blob/main/LICENSE))
-- Depends on: [runecraft-audio-core](https://github.com/shiehn/runecraft-audio-core), [orrery-musical-time](https://github.com/shiehn/orrery-musical-time)
-- Used by: [leyline-audio-graph](https://github.com/shiehn/leyline-audio-graph), [grimoire-daw-engine](https://github.com/shiehn/grimoire-daw-engine)
+- Repository: [github.com/signalsandsorcery/summoner-plugin-host](https://github.com/signalsandsorcery/summoner-plugin-host) ([README](https://github.com/signalsandsorcery/summoner-plugin-host#readme), [LICENSE](https://github.com/signalsandsorcery/summoner-plugin-host/blob/main/LICENSE))
+- Depends on: [runecraft-audio-core](https://github.com/signalsandsorcery/runecraft-audio-core), [orrery-musical-time](https://github.com/signalsandsorcery/orrery-musical-time)
+- Used by: [leyline-audio-graph](https://github.com/signalsandsorcery/leyline-audio-graph), [grimoire-daw-engine](https://github.com/signalsandsorcery/grimoire-daw-engine)
 - [All twelve components](/#components) · [For agents](/#for-agents) · [llms.txt](/llms.txt)
 
 VST is a registered trademark of Steinberg Media Technologies GmbH. Audio Unit is a trademark of Apple Inc.

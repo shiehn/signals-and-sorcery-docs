@@ -27,7 +27,7 @@ It also holds **shared-memory meters**. An engine whose user interface runs in a
 ## Usage example
 
 ::: warning Illustrative sketch
-Planned, not final. Taken from the [README](https://github.com/shiehn/aethergate-audio-platform#how-it-will-be-used).
+Planned, not final. Taken from the [README](https://github.com/signalsandsorcery/aethergate-audio-platform#how-it-will-be-used).
 :::
 
 ```rust
@@ -61,13 +61,13 @@ let level = meters.group("tracks").get(3)?;   // peak and RMS, already with ball
 
 Aethergate is in the **sound and devices** row. Dependencies point down, never up.
 
-**Below it:** [Runecraft](/components/runecraft-audio-core/) ([repo](https://github.com/shiehn/runecraft-audio-core)) for the realtime floor (thread priority and floating-point modes are set before your callback runs), and cpal behind a feature.
+**Below it:** [Runecraft](/components/runecraft-audio-core/) ([repo](https://github.com/signalsandsorcery/runecraft-audio-core)) for the realtime floor (thread priority and floating-point modes are set before your callback runs), and cpal behind a feature.
 
 **Above it:**
 
-- [Leyline](/components/leyline-audio-graph/) ([repo](https://github.com/shiehn/leyline-audio-graph)) runs its graph inside Aethergate's callback.
-- [Grimoire](/components/grimoire-daw-engine/) ([repo](https://github.com/shiehn/grimoire-daw-engine)) chooses and configures the device, and captures recordings through it.
-- [Glyphwork](/components/glyphwork-audio-ui/) ([repo](https://github.com/shiehn/glyphwork-audio-ui)) meter widgets, and any other user interface, read the shared-memory meters.
+- [Leyline](/components/leyline-audio-graph/) ([repo](https://github.com/signalsandsorcery/leyline-audio-graph)) runs its graph inside Aethergate's callback.
+- [Grimoire](/components/grimoire-daw-engine/) ([repo](https://github.com/signalsandsorcery/grimoire-daw-engine)) chooses and configures the device, and captures recordings through it.
+- [Glyphwork](/components/glyphwork-audio-ui/) ([repo](https://github.com/signalsandsorcery/glyphwork-audio-ui)) meter widgets, and any other user interface, read the shared-memory meters.
 - [Cantrips](/components/cantrips-audio-dsp/) meters feed the same layout.
 
 **What it deliberately doesn't do:** no processing (it moves buffers; the graph fills them), no replacing cpal (cpal stays the portable backend), no MIDI hardware (crates such as midir), and no file I/O (that is [Scriptorium](/components/scriptorium-audio-media/)).
@@ -78,13 +78,13 @@ Aethergate is in the **sound and devices** row. Dependencies point down, never u
 
 ## Status
 
-**Planned.** No code yet. The [repository](https://github.com/shiehn/aethergate-audio-platform) holds the design.
+**Planned.** No code yet. The [repository](https://github.com/signalsandsorcery/aethergate-audio-platform) holds the design.
 
 Target platforms: macOS, Windows and Linux through cpal, with the optional CoreAudio backend on macOS. Web Audio as a backend (an audio worklet calling the same trait) is a later exploration.
 
 ## Links
 
-- Repository: [github.com/shiehn/aethergate-audio-platform](https://github.com/shiehn/aethergate-audio-platform) ([README](https://github.com/shiehn/aethergate-audio-platform#readme), [LICENSE](https://github.com/shiehn/aethergate-audio-platform/blob/main/LICENSE))
-- Depends on: [runecraft-audio-core](https://github.com/shiehn/runecraft-audio-core)
-- Used by: [leyline-audio-graph](https://github.com/shiehn/leyline-audio-graph), [grimoire-daw-engine](https://github.com/shiehn/grimoire-daw-engine), [glyphwork-audio-ui](https://github.com/shiehn/glyphwork-audio-ui)
+- Repository: [github.com/signalsandsorcery/aethergate-audio-platform](https://github.com/signalsandsorcery/aethergate-audio-platform) ([README](https://github.com/signalsandsorcery/aethergate-audio-platform#readme), [LICENSE](https://github.com/signalsandsorcery/aethergate-audio-platform/blob/main/LICENSE))
+- Depends on: [runecraft-audio-core](https://github.com/signalsandsorcery/runecraft-audio-core)
+- Used by: [leyline-audio-graph](https://github.com/signalsandsorcery/leyline-audio-graph), [grimoire-daw-engine](https://github.com/signalsandsorcery/grimoire-daw-engine), [glyphwork-audio-ui](https://github.com/signalsandsorcery/glyphwork-audio-ui)
 - [All twelve components](/#components) · [For agents](/#for-agents) · [llms.txt](/llms.txt)

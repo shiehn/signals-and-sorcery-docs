@@ -197,7 +197,7 @@ const ComponentFacts = defineComponent({
       const c = byRepo(props.repo);
       const row = (k, v) => h('tr', [h('th', k), h('td', v)]);
       return h('table', { class: 'sas-facts' }, [h('tbody', [
-        row('Repository', ext(repoUrl(c), `github.com/shiehn/${c.repo}`)),
+        row('Repository', ext(repoUrl(c), repoUrl(c).replace('https://', ''))),
         row('License', [ext(licenseUrl(c), 'MIT'), ', free for commercial and closed-source use']),
         row('Status', statusBadge(c)),
         row('Layer', [c.row, ' (', link('/components/#how-they-stack', 'how the layers stack'), ')']),

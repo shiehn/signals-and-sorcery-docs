@@ -29,7 +29,7 @@ The first target is web technology (TypeScript, for browser and Electron user in
 ## Usage example
 
 ::: warning Illustrative sketch
-Planned, not final. Taken from the [README](https://github.com/shiehn/glyphwork-audio-ui#how-it-will-be-used).
+Planned, not final. Taken from the [README](https://github.com/signalsandsorcery/glyphwork-audio-ui#how-it-will-be-used).
 :::
 
 ```tsx
@@ -49,11 +49,11 @@ Glyphwork is in the **extend and display** row, beside [Familiar](/components/fa
 
 **Below it** (optional, when used with the rest of Signals & Sorcery):
 
-- its meters read [Aethergate](/components/aethergate-audio-platform/) ([repo](https://github.com/shiehn/aethergate-audio-platform))'s shared-memory meters;
-- its waveforms draw [Scriptorium](/components/scriptorium-audio-media/) ([repo](https://github.com/shiehn/scriptorium-audio-media))'s peaks;
-- its edits go through [Grimoire](/components/grimoire-daw-engine/) ([repo](https://github.com/shiehn/grimoire-daw-engine))'s protocol.
+- its meters read [Aethergate](/components/aethergate-audio-platform/) ([repo](https://github.com/signalsandsorcery/aethergate-audio-platform))'s shared-memory meters;
+- its waveforms draw [Scriptorium](/components/scriptorium-audio-media/) ([repo](https://github.com/signalsandsorcery/scriptorium-audio-media))'s peaks;
+- its edits go through [Grimoire](/components/grimoire-daw-engine/) ([repo](https://github.com/signalsandsorcery/grimoire-daw-engine))'s protocol.
 
-**Beside it:** [Familiar](/components/familiar-plugin-sdk/) ([repo](https://github.com/shiehn/familiar-plugin-sdk)) panels use it for their controls.
+**Beside it:** [Familiar](/components/familiar-plugin-sdk/) ([repo](https://github.com/signalsandsorcery/familiar-plugin-sdk)) panels use it for their controls.
 
 **Above it:** your user interface.
 
@@ -65,13 +65,13 @@ Glyphwork is in the **extend and display** row, beside [Familiar](/components/fa
 
 ## Status
 
-**Planned.** No code yet. The [repository](https://github.com/shiehn/glyphwork-audio-ui) holds the design.
+**Planned.** No code yet. The [repository](https://github.com/signalsandsorcery/glyphwork-audio-ui) holds the design.
 
 Anywhere a modern browser engine runs: macOS, Windows, Linux and the web. Keyboard control, focus and screen reader labels are part of each widget, and colours, sizes and fonts are themeable tokens.
 
 ## Links
 
-- Repository: [github.com/shiehn/glyphwork-audio-ui](https://github.com/shiehn/glyphwork-audio-ui) ([README](https://github.com/shiehn/glyphwork-audio-ui#readme), [LICENSE](https://github.com/shiehn/glyphwork-audio-ui/blob/main/LICENSE))
-- Reads from: [aethergate-audio-platform](https://github.com/shiehn/aethergate-audio-platform), [scriptorium-audio-media](https://github.com/shiehn/scriptorium-audio-media), [grimoire-daw-engine](https://github.com/shiehn/grimoire-daw-engine)
-- Beside it: [familiar-plugin-sdk](https://github.com/shiehn/familiar-plugin-sdk)
+- Repository: [github.com/signalsandsorcery/glyphwork-audio-ui](https://github.com/signalsandsorcery/glyphwork-audio-ui) ([README](https://github.com/signalsandsorcery/glyphwork-audio-ui#readme), [LICENSE](https://github.com/signalsandsorcery/glyphwork-audio-ui/blob/main/LICENSE))
+- Reads from: [aethergate-audio-platform](https://github.com/signalsandsorcery/aethergate-audio-platform), [scriptorium-audio-media](https://github.com/signalsandsorcery/scriptorium-audio-media), [grimoire-daw-engine](https://github.com/signalsandsorcery/grimoire-daw-engine)
+- Beside it: [familiar-plugin-sdk](https://github.com/signalsandsorcery/familiar-plugin-sdk)
 - [All twelve components](/#components) · [For agents](/#for-agents) · [llms.txt](/llms.txt)

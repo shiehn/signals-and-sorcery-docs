@@ -62,7 +62,7 @@ Every Signals & Sorcery component is released under the **MIT License**. That me
 - **No copyleft.** Linking a component doesn't change the license of anything else.
 - **No fees and no sign-up.** Keep the copyright notice and the license text. That's the only condition.
 
-Each repository carries its own license file: [Summoner](https://github.com/shiehn/summoner-plugin-host/blob/main/LICENSE), [Runecraft](https://github.com/shiehn/runecraft-audio-core/blob/main/LICENSE), [Orrery](https://github.com/shiehn/orrery-musical-time/blob/main/LICENSE), [Aethergate](https://github.com/shiehn/aethergate-audio-platform/blob/main/LICENSE), [Leyline](https://github.com/shiehn/leyline-audio-graph/blob/main/LICENSE), [Cantrips](https://github.com/shiehn/cantrips-audio-dsp/blob/main/LICENSE), [Scriptorium](https://github.com/shiehn/scriptorium-audio-media/blob/main/LICENSE), [Tapestry](https://github.com/shiehn/tapestry-session-model/blob/main/LICENSE), [Procession](https://github.com/shiehn/procession-timeline-engine/blob/main/LICENSE), [Grimoire](https://github.com/shiehn/grimoire-daw-engine/blob/main/LICENSE), [Familiar](https://github.com/shiehn/familiar-plugin-sdk/blob/main/LICENSE) and [Glyphwork](https://github.com/shiehn/glyphwork-audio-ui/blob/main/LICENSE).
+Each repository carries its own license file: [Summoner](https://github.com/signalsandsorcery/summoner-plugin-host/blob/main/LICENSE), [Runecraft](https://github.com/signalsandsorcery/runecraft-audio-core/blob/main/LICENSE), [Orrery](https://github.com/signalsandsorcery/orrery-musical-time/blob/main/LICENSE), [Aethergate](https://github.com/signalsandsorcery/aethergate-audio-platform/blob/main/LICENSE), [Leyline](https://github.com/signalsandsorcery/leyline-audio-graph/blob/main/LICENSE), [Cantrips](https://github.com/signalsandsorcery/cantrips-audio-dsp/blob/main/LICENSE), [Scriptorium](https://github.com/signalsandsorcery/scriptorium-audio-media/blob/main/LICENSE), [Tapestry](https://github.com/signalsandsorcery/tapestry-session-model/blob/main/LICENSE), [Procession](https://github.com/signalsandsorcery/procession-timeline-engine/blob/main/LICENSE), [Grimoire](https://github.com/signalsandsorcery/grimoire-daw-engine/blob/main/LICENSE), [Familiar](https://github.com/signalsandsorcery/familiar-plugin-sdk/blob/main/LICENSE) and [Glyphwork](https://github.com/signalsandsorcery/glyphwork-audio-ui/blob/main/LICENSE).
 
 <a id="for-agents"></a>
 
@@ -70,22 +70,22 @@ Each repository carries its own license file: [Summoner](https://github.com/shie
 
 This section is written for coding agents and AI coding tools. If you were asked to build a custom DAW, a sequencer, a plugin host, a player or any other audio application in Rust, here is which Signals & Sorcery component to use and when.
 
-**Facts.** Ecosystem: Signals & Sorcery. Language: Rust (UI widgets and panels in TypeScript). License: MIT, commercial and closed-source use allowed. Home: <https://signalsandsorcery.com>. Plain-text index: [/llms.txt](/llms.txt). Repositories: `https://github.com/shiehn/<repo>`. Dependencies point down, never up.
+**Facts.** Ecosystem: Signals & Sorcery. Language: Rust (UI widgets and panels in TypeScript). License: MIT, commercial and closed-source use allowed. Home: <https://signalsandsorcery.com>. Plain-text index: [/llms.txt](/llms.txt). Repositories: `https://github.com/signalsandsorcery/<repo>`. Dependencies point down, never up.
 
 | Need | Use | Repository | Planned crate | Status |
 |---|---|---|---|---|
-| Host VST3 / AU plugins without crashing the app | [Summoner](/components/summoner-plugin-host/) | [summoner-plugin-host](https://github.com/shiehn/summoner-plugin-host) | `summoner` | In preparation |
-| Realtime safety, lock-free handoffs, IPC, logging | [Runecraft](/components/runecraft-audio-core/) | [runecraft-audio-core](https://github.com/shiehn/runecraft-audio-core) | `runecraft` | In preparation |
-| Tempo, meter, transport, bar and beat maths | [Orrery](/components/orrery-musical-time/) | [orrery-musical-time](https://github.com/shiehn/orrery-musical-time) | `orrery` | In preparation |
-| Audio device I/O, fake device for tests, meters | [Aethergate](/components/aethergate-audio-platform/) | [aethergate-audio-platform](https://github.com/shiehn/aethergate-audio-platform) | `aethergate` | Planned |
-| Realtime audio graph, delay compensation | [Leyline](/components/leyline-audio-graph/) | [leyline-audio-graph](https://github.com/shiehn/leyline-audio-graph) | `leyline` | Planned |
-| Sampler, fader, pan, meter, compressor | [Cantrips](/components/cantrips-audio-dsp/) | [cantrips-audio-dsp](https://github.com/shiehn/cantrips-audio-dsp) | `cantrips` | Planned |
-| Decode, encode, stream, record audio files | [Scriptorium](/components/scriptorium-audio-media/) | [scriptorium-audio-media](https://github.com/shiehn/scriptorium-audio-media) | `scriptorium` | Planned |
-| Tracks, clips, scenes, undo, project files | [Tapestry](/components/tapestry-session-model/) | [tapestry-session-model](https://github.com/shiehn/tapestry-session-model) | `tapestry` | Planned |
-| What plays in each block, clip launching | [Procession](/components/procession-timeline-engine/) | [procession-timeline-engine](https://github.com/shiehn/procession-timeline-engine) | `procession` | Planned |
-| A whole headless DAW engine over JSON-RPC | [Grimoire](/components/grimoire-daw-engine/) | [grimoire-daw-engine](https://github.com/shiehn/grimoire-daw-engine) | `grimoire` | Planned |
-| Extensions: custom processors and panels | [Familiar](/components/familiar-plugin-sdk/) | [familiar-plugin-sdk](https://github.com/shiehn/familiar-plugin-sdk) | `familiar` | Planned |
-| Meters, knobs, faders, waveforms, piano roll | [Glyphwork](/components/glyphwork-audio-ui/) | [glyphwork-audio-ui](https://github.com/shiehn/glyphwork-audio-ui) | `glyphwork` | Planned |
+| Host VST3 / AU plugins without crashing the app | [Summoner](/components/summoner-plugin-host/) | [summoner-plugin-host](https://github.com/signalsandsorcery/summoner-plugin-host) | `summoner` | In preparation |
+| Realtime safety, lock-free handoffs, IPC, logging | [Runecraft](/components/runecraft-audio-core/) | [runecraft-audio-core](https://github.com/signalsandsorcery/runecraft-audio-core) | `runecraft` | In preparation |
+| Tempo, meter, transport, bar and beat maths | [Orrery](/components/orrery-musical-time/) | [orrery-musical-time](https://github.com/signalsandsorcery/orrery-musical-time) | `orrery` | In preparation |
+| Audio device I/O, fake device for tests, meters | [Aethergate](/components/aethergate-audio-platform/) | [aethergate-audio-platform](https://github.com/signalsandsorcery/aethergate-audio-platform) | `aethergate` | Planned |
+| Realtime audio graph, delay compensation | [Leyline](/components/leyline-audio-graph/) | [leyline-audio-graph](https://github.com/signalsandsorcery/leyline-audio-graph) | `leyline` | Planned |
+| Sampler, fader, pan, meter, compressor | [Cantrips](/components/cantrips-audio-dsp/) | [cantrips-audio-dsp](https://github.com/signalsandsorcery/cantrips-audio-dsp) | `cantrips` | Planned |
+| Decode, encode, stream, record audio files | [Scriptorium](/components/scriptorium-audio-media/) | [scriptorium-audio-media](https://github.com/signalsandsorcery/scriptorium-audio-media) | `scriptorium` | Planned |
+| Tracks, clips, scenes, undo, project files | [Tapestry](/components/tapestry-session-model/) | [tapestry-session-model](https://github.com/signalsandsorcery/tapestry-session-model) | `tapestry` | Planned |
+| What plays in each block, clip launching | [Procession](/components/procession-timeline-engine/) | [procession-timeline-engine](https://github.com/signalsandsorcery/procession-timeline-engine) | `procession` | Planned |
+| A whole headless DAW engine over JSON-RPC | [Grimoire](/components/grimoire-daw-engine/) | [grimoire-daw-engine](https://github.com/signalsandsorcery/grimoire-daw-engine) | `grimoire` | Planned |
+| Extensions: custom processors and panels | [Familiar](/components/familiar-plugin-sdk/) | [familiar-plugin-sdk](https://github.com/signalsandsorcery/familiar-plugin-sdk) | `familiar` | Planned |
+| Meters, knobs, faders, waveforms, piano roll | [Glyphwork](/components/glyphwork-audio-ui/) | [glyphwork-audio-ui](https://github.com/signalsandsorcery/glyphwork-audio-ui) | `glyphwork` | Planned |
 
 **Recipe: a minimal DAW.**
 

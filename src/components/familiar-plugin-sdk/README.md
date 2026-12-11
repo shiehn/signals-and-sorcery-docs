@@ -25,7 +25,7 @@ For both, Familiar provides a **manifest** (what the extension needs and which p
 ## Usage example
 
 ::: warning Illustrative sketch
-Planned, not final. Taken from the [README](https://github.com/shiehn/familiar-plugin-sdk#how-it-will-be-used).
+Planned, not final. Taken from the [README](https://github.com/signalsandsorcery/familiar-plugin-sdk#how-it-will-be-used).
 :::
 
 A processor:
@@ -62,11 +62,11 @@ Familiar is in the **extend and display** row, beside [Glyphwork](/components/gl
 
 **Below it:**
 
-- [Grimoire](/components/grimoire-daw-engine/) ([repo](https://github.com/shiehn/grimoire-daw-engine))'s protocol, for panels;
-- [Leyline](/components/leyline-audio-graph/) ([repo](https://github.com/shiehn/leyline-audio-graph))'s `Node` trait, for processors;
-- [Tapestry](/components/tapestry-session-model/) ([repo](https://github.com/shiehn/tapestry-session-model))'s app data, for storage.
+- [Grimoire](/components/grimoire-daw-engine/) ([repo](https://github.com/signalsandsorcery/grimoire-daw-engine))'s protocol, for panels;
+- [Leyline](/components/leyline-audio-graph/) ([repo](https://github.com/signalsandsorcery/leyline-audio-graph))'s `Node` trait, for processors;
+- [Tapestry](/components/tapestry-session-model/) ([repo](https://github.com/signalsandsorcery/tapestry-session-model))'s app data, for storage.
 
-**Beside it:** [Glyphwork](/components/glyphwork-audio-ui/) ([repo](https://github.com/shiehn/glyphwork-audio-ui)). Panels can use its widgets.
+**Beside it:** [Glyphwork](/components/glyphwork-audio-ui/) ([repo](https://github.com/signalsandsorcery/glyphwork-audio-ui)). Panels can use its widgets.
 
 **Above it:** your extensions and the applications that load them.
 
@@ -82,13 +82,13 @@ Familiar is in the **extend and display** row, beside [Glyphwork](/components/gl
 
 ## Status
 
-**Planned.** No code yet. The [repository](https://github.com/shiehn/familiar-plugin-sdk) holds the design.
+**Planned.** No code yet. The [repository](https://github.com/signalsandsorcery/familiar-plugin-sdk) holds the design.
 
 Processors will build wherever Rust and the engine build (macOS, Windows, Linux). Panels are web technology and run wherever the user interface does. Running processors in WebAssembly is a later exploration.
 
 ## Links
 
-- Repository: [github.com/shiehn/familiar-plugin-sdk](https://github.com/shiehn/familiar-plugin-sdk) ([README](https://github.com/shiehn/familiar-plugin-sdk#readme), [LICENSE](https://github.com/shiehn/familiar-plugin-sdk/blob/main/LICENSE))
-- Depends on: [grimoire-daw-engine](https://github.com/shiehn/grimoire-daw-engine), [leyline-audio-graph](https://github.com/shiehn/leyline-audio-graph), [tapestry-session-model](https://github.com/shiehn/tapestry-session-model)
-- Beside it: [glyphwork-audio-ui](https://github.com/shiehn/glyphwork-audio-ui)
+- Repository: [github.com/signalsandsorcery/familiar-plugin-sdk](https://github.com/signalsandsorcery/familiar-plugin-sdk) ([README](https://github.com/signalsandsorcery/familiar-plugin-sdk#readme), [LICENSE](https://github.com/signalsandsorcery/familiar-plugin-sdk/blob/main/LICENSE))
+- Depends on: [grimoire-daw-engine](https://github.com/signalsandsorcery/grimoire-daw-engine), [leyline-audio-graph](https://github.com/signalsandsorcery/leyline-audio-graph), [tapestry-session-model](https://github.com/signalsandsorcery/tapestry-session-model)
+- Beside it: [glyphwork-audio-ui](https://github.com/signalsandsorcery/glyphwork-audio-ui)
 - [All twelve components](/#components) · [For agents](/#for-agents) · [llms.txt](/llms.txt)
