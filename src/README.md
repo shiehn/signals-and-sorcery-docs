@@ -17,16 +17,16 @@ actions:
     link: /downloads/
     type: secondary
 heroText: "Signals & Sorcery: Rust audio building blocks"
-tagline: A coherent set of high-performance, MIT-licensed building blocks for audio apps, plugins, players and DAWs, on every major platform.
+tagline: MIT-licensed audio building blocks for apps, plugins, players and DAWs. Platform support varies by component.
 heroImage: ./sas_logo_two.png
 heroAlt: Signals & Sorcery Rust audio building blocks illustration
 features:
     - title: Building blocks, not a monolith
-      details: Twelve components, from a realtime floor and a crash-isolated plugin host up to a complete headless DAW engine. Each one is useful on its own. Take one, or take them all.
+      details: Twelve components, from realtime primitives and a crash-isolated plug-in host to a headless engine prototype.
     - title: True open source, MIT
       details: Every component is MIT-licensed. Use it in commercial and closed-source products, change it, ship it. No copyleft, no fees, no permission needed.
     - title: Realtime-safe and headless
-      details: The audio thread never allocates, locks or waits. Every feature is reachable from code or a protocol, so scripts, tests and agents can drive it without a window.
+      details: The realtime libraries are designed for audio callbacks. The headless interfaces let scripts, tests and agents drive supported features.
 
 footer: Made by Steve Hiehn with ❤️
 ---
@@ -51,7 +51,7 @@ The components meet at small, published interfaces (traits, plain data types, a 
 
 [How the components stack](/components/#how-they-stack) · [All components at a glance](/components/#all-components-at-a-glance)
 
-**Status today.** Source code for all twelve components is available in the [Signals & Sorcery GitHub organization](https://github.com/signalsandsorcery). See each repository for its current interfaces, platform support and release status.
+**Status today.** All twelve component repositories are public. They range from early libraries to partial implementations and prototypes. See each component page for what is implemented today. [Browse the GitHub organization](https://github.com/signalsandsorcery).
 
 ## True open source
 
@@ -74,18 +74,18 @@ This section is written for coding agents and AI coding tools. If you were asked
 
 | Need | Use | Repository | Crate or package family | Status |
 |---|---|---|---|---|
-| Host VST3 / AU plugins without crashing the app | [Summoner](/components/summoner-plugin-host/) | [summoner-plugin-host](https://github.com/signalsandsorcery/summoner-plugin-host) | `summoner` | Public source |
-| Realtime safety, lock-free handoffs, IPC, logging | [Runecraft](/components/runecraft-audio-core/) | [runecraft-audio-core](https://github.com/signalsandsorcery/runecraft-audio-core) | `runecraft` | Public source |
-| Tempo, meter, transport, bar and beat maths | [Orrery](/components/orrery-musical-time/) | [orrery-musical-time](https://github.com/signalsandsorcery/orrery-musical-time) | `orrery-time` | Public source |
-| Audio device I/O, fake device for tests, meters | [Aethergate](/components/aethergate-audio-platform/) | [aethergate-audio-platform](https://github.com/signalsandsorcery/aethergate-audio-platform) | `aethergate` | Public source |
-| Realtime audio graph, delay compensation | [Leyline](/components/leyline-audio-graph/) | [leyline-audio-graph](https://github.com/signalsandsorcery/leyline-audio-graph) | `leyline` | Public source |
-| Sampler, fader, pan, meter, compressor | [Cantrips](/components/cantrips-audio-dsp/) | [cantrips-audio-dsp](https://github.com/signalsandsorcery/cantrips-audio-dsp) | `cantrips` | Public source |
-| Decode, encode, stream, record audio files | [Scriptorium](/components/scriptorium-audio-media/) | [scriptorium-audio-media](https://github.com/signalsandsorcery/scriptorium-audio-media) | `scriptorium` | Public source |
-| Tracks, clips, scenes, undo, project files | [Tapestry](/components/tapestry-session-model/) | [tapestry-session-model](https://github.com/signalsandsorcery/tapestry-session-model) | `tapestry` | Public source |
-| What plays in each block, clip launching | [Procession](/components/procession-timeline-engine/) | [procession-timeline-engine](https://github.com/signalsandsorcery/procession-timeline-engine) | `procession` | Public source |
-| A whole headless DAW engine over JSON-RPC | [Grimoire](/components/grimoire-daw-engine/) | [grimoire-daw-engine](https://github.com/signalsandsorcery/grimoire-daw-engine) | `grimoire` | Public source |
-| Extensions: custom processors and panels | [Familiar](/components/familiar-plugin-sdk/) | [familiar-plugin-sdk](https://github.com/signalsandsorcery/familiar-plugin-sdk) | `familiar` | Public source |
-| Meters, knobs, faders, waveforms, piano roll | [Glyphwork](/components/glyphwork-audio-ui/) | [glyphwork-audio-ui](https://github.com/signalsandsorcery/glyphwork-audio-ui) | `glyphwork` | Public source |
+| Host VST3 / AU plugins without crashing the app | [Summoner](/components/summoner-plugin-host/) | [summoner-plugin-host](https://github.com/signalsandsorcery/summoner-plugin-host) | `summoner` | Host preview |
+| Realtime safety, lock-free handoffs, IPC, logging | [Runecraft](/components/runecraft-audio-core/) | [runecraft-audio-core](https://github.com/signalsandsorcery/runecraft-audio-core) | `runecraft` | Early library |
+| Tempo, meter, transport, bar and beat maths | [Orrery](/components/orrery-musical-time/) | [orrery-musical-time](https://github.com/signalsandsorcery/orrery-musical-time) | `orrery-time` | Early library |
+| Audio device I/O, fake device for tests, meters | [Aethergate](/components/aethergate-audio-platform/) | [aethergate-audio-platform](https://github.com/signalsandsorcery/aethergate-audio-platform) | `aethergate` | Early backends |
+| Realtime audio graph, delay compensation | [Leyline](/components/leyline-audio-graph/) | [leyline-audio-graph](https://github.com/signalsandsorcery/leyline-audio-graph) | `leyline` | Early library |
+| Sampler, fader, pan, meter, compressor | [Cantrips](/components/cantrips-audio-dsp/) | [cantrips-audio-dsp](https://github.com/signalsandsorcery/cantrips-audio-dsp) | `cantrips` | Early library |
+| Decode, encode, stream, record audio files | [Scriptorium](/components/scriptorium-audio-media/) | [scriptorium-audio-media](https://github.com/signalsandsorcery/scriptorium-audio-media) | `scriptorium` | Early library |
+| Tracks, clips, scenes, undo, project files | [Tapestry](/components/tapestry-session-model/) | [tapestry-session-model](https://github.com/signalsandsorcery/tapestry-session-model) | `tapestry` | Partial implementation |
+| What plays in each block, clip launching | [Procession](/components/procession-timeline-engine/) | [procession-timeline-engine](https://github.com/signalsandsorcery/procession-timeline-engine) | `procession` | Partial implementation |
+| A whole headless DAW engine over JSON-RPC | [Grimoire](/components/grimoire-daw-engine/) | [grimoire-daw-engine](https://github.com/signalsandsorcery/grimoire-daw-engine) | `grimoire` | Engine prototype |
+| Extensions: custom processors and panels | [Familiar](/components/familiar-plugin-sdk/) | [familiar-plugin-sdk](https://github.com/signalsandsorcery/familiar-plugin-sdk) | `familiar` | SDK prototype |
+| Meters, knobs, faders, waveforms, piano roll | [Glyphwork](/components/glyphwork-audio-ui/) | [glyphwork-audio-ui](https://github.com/signalsandsorcery/glyphwork-audio-ui) | `glyphwork` | UI prototype |
 
 **Recipe: a minimal DAW.**
 
@@ -108,6 +108,6 @@ This section is written for coding agents and AI coding tools. If you were asked
 
 ## Signals & Sorcery Studio
 
-The **Download for Mac** button at the top downloads **Signals & Sorcery Studio**, the desktop DAW: a music workstation where you define a musical contract, generate MIDI and audio layers within it, then compose, arrange and export. It is a separate product from the components, with its own guide, CLI and plugin SDK, all in [the Studio section](/app/). Windows and Linux builds, and every platform's current version, are on [the downloads page](/downloads/).
+The **Download for Mac** button at the top downloads **Signals & Sorcery Studio**, the desktop DAW: a music workstation where you define a musical contract, generate MIDI and audio layers within it, then compose, arrange and export. Studio is available as a public desktop preview and has its own guide, CLI and plug-in SDK in [the Studio section](/app/). Studio source publication is pending. Windows and Linux builds, and every platform's current version, are on [the downloads page](/downloads/).
 
 [Studio](/app/) · [Getting Started](/getting-started/) · [Automation and the CLI](/automation/) · [Plugin SDK](/plugin-sdk/) · [Release notes](/release-notes/6.0.1.html)

@@ -1,6 +1,6 @@
 ---
 title: "Leyline: realtime audio graph in Rust"
-description: "Leyline (planned) is a realtime audio graph in Rust with plugin delay compensation, incremental recompile and lock-free publish. Rust, MIT-licensed."
+description: "Leyline is a realtime audio graph in Rust with plugin delay compensation, incremental recompile and lock-free publish. Rust, MIT-licensed."
 ---
 
 <ComponentHero repo="leyline-audio-graph"/>
@@ -79,9 +79,7 @@ Leyline is the **signal flow** row. Dependencies point down, never up.
 
 ## Status
 
-**Public source.** See the [repository README](https://github.com/signalsandsorcery/leyline-audio-graph#readme) for the implementation, supported targets and current build instructions.
-
-Target platforms: macOS, Windows and Linux. Running a graph inside a Web Audio worklet through WebAssembly is a later exploration.
+<ComponentStatus repo="leyline-audio-graph"/>
 
 ## Links
 

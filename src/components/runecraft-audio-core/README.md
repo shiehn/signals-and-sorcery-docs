@@ -92,14 +92,7 @@ Because unsafe code lives here and only here, the components above can be `#![fo
 
 ## Status
 
-**Public source.** See the [repository README](https://github.com/signalsandsorcery/runecraft-audio-core#readme) for the implementation, supported targets and current build instructions.
-
-| Part | macOS | Linux | Windows |
-|---|---|---|---|
-| Shared contracts | yes | yes | yes |
-| Realtime safety | yes, used daily on Apple silicon | code paths exist, compile-checked | code paths exist |
-| Process isolation | yes | compile-checked; the doorbell falls back to polling for now | planned |
-| Logging | yes | not yet tested | not yet tested |
+<ComponentStatus repo="runecraft-audio-core"/>
 
 ## Links
 

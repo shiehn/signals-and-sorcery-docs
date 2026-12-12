@@ -28,7 +28,7 @@ const SITE_TITLE_FULL = (page) => (page.title ? `${page.title} | ${SITE_NAME}` :
 const componentKind = (c) => c.repo.split('-').slice(1).join(' ')
     .replace(/\bdaw\b/, 'DAW').replace(/\bdsp\b/, 'DSP').replace(/\bui\b/, 'UI').replace(/\bsdk\b/, 'SDK');
 const jsonLd = (data) => ['script', { type: 'application/ld+json' }, JSON.stringify(data)];
-const statusText = (c) => `Status: ${c.status.toLowerCase()}.`;
+const statusText = (c) => `Status: ${c.status.toLowerCase()}. ${c.statusDetail}`;
 const componentSource = (c) => ({
     '@type': 'SoftwareSourceCode',
     name: c.name,
@@ -63,7 +63,7 @@ const homeJsonLd = () => ({
             '@type': 'SoftwareSourceCode',
             '@id': `${SITE_URL}/#toolkit`,
             name: 'Signals & Sorcery: Rust audio building blocks',
-            description: 'A coherent set of high-performance, MIT-licensed Rust building blocks for audio apps, plugins, players and DAWs. Source code for all twelve components is available on GitHub.',
+            description: 'A coherent set of high-performance, MIT-licensed Rust building blocks for audio apps, plugins, players and DAWs. Source code for all twelve components is available on GitHub. The libraries, partial implementations and prototypes are at different stages.',
             url: `${SITE_URL}/`,
             codeRepository: GITHUB,
             programmingLanguage: 'Rust',

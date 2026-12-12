@@ -1,6 +1,6 @@
 ---
 title: "Grimoire: headless Rust DAW engine over JSON-RPC"
-description: "Grimoire (planned) assembles the Rust audio building blocks into a headless DAW engine that any UI, script or agent drives over JSON-RPC. MIT-licensed."
+description: "Grimoire assembles the Rust audio building blocks into a headless DAW engine that any UI, script or agent drives over JSON-RPC. MIT-licensed."
 ---
 
 <ComponentHero repo="grimoire-daw-engine"/>
@@ -79,9 +79,7 @@ Grimoire is **the engine** row. Dependencies point down, never up.
 
 ## Status
 
-**Public source.** See the [repository README](https://github.com/signalsandsorcery/grimoire-daw-engine#readme) for the implementation, supported targets and current build instructions.
-
-macOS first, then Windows and Linux as the components below support them. Driving a native engine from a browser through the protocol works anywhere; running the engine itself in WebAssembly is a later exploration.
+<ComponentStatus repo="grimoire-daw-engine"/>
 
 ## Links
 

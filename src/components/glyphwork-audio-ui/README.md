@@ -1,6 +1,6 @@
 ---
 title: "Glyphwork: audio UI widgets (meters, knobs, faders)"
-description: "Glyphwork (planned) is a set of audio UI widgets: level meters, knobs, faders, waveform views and a piano roll, TypeScript first. MIT-licensed."
+description: "Glyphwork is a set of audio UI widgets: level meters, knobs, faders, waveform views and a piano roll, TypeScript first. MIT-licensed."
 ---
 
 <ComponentHero repo="glyphwork-audio-ui"/>
@@ -65,9 +65,7 @@ Glyphwork is in the **extend and display** row, beside [Familiar](/components/fa
 
 ## Status
 
-**Public source.** See the [repository README](https://github.com/signalsandsorcery/glyphwork-audio-ui#readme) for the implementation, supported targets and current build instructions.
-
-Anywhere a modern browser engine runs: macOS, Windows, Linux and the web. Keyboard control, focus and screen reader labels are part of each widget, and colours, sizes and fonts are themeable tokens.
+<ComponentStatus repo="glyphwork-audio-ui"/>
 
 ## Links
 

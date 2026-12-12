@@ -164,7 +164,7 @@ const ext = (href, children) => h('a', { href, target: '_blank', rel: 'noopener 
 const altText = (c) => `${c.name} ${c.repo.split('-').slice(1).join(' ')
   .replace(/\bdaw\b/, 'DAW').replace(/\bdsp\b/, 'DSP').replace(/\bui\b/, 'UI').replace(/\bsdk\b/, 'SDK')} illustration`;
 const statusBadge = (c) => h('span', {
-  class: ['sas-status', c.status === 'Planned' ? 'sas-status-planned' : 'sas-status-prep'],
+  class: 'sas-status sas-status-prep',
 }, c.status);
 
 // Header image of a component page: blended into the site background.
@@ -203,6 +203,17 @@ const ComponentFacts = defineComponent({
         row('Layer', [c.row, ' (', link('/components/#how-they-stack', 'how the layers stack'), ')']),
         row('Crates or package family', h('code', c.crates)),
       ])]);
+    };
+  },
+});
+
+const ComponentStatus = defineComponent({
+  name: 'ComponentStatus',
+  props: { repo: { type: String, required: true } },
+  setup(props) {
+    return () => {
+      const c = byRepo(props.repo);
+      return h('p', [c.statusDetail, ' ', ext(repoUrl(c) + (c.statusSource || '#readme'), c.statusSource ? 'Implementation source' : 'Repository README')]);
     };
   },
 });
@@ -327,6 +338,7 @@ export default defineClientConfig({
     app.component('ComponentHero', ComponentHero);
     app.component('ComponentFacts', ComponentFacts);
     app.component('ComponentGrid', ComponentGrid);
+    app.component('ComponentStatus', ComponentStatus);
     app.component('ComponentTable', ComponentTable);
     app.component('LayerStack', LayerStack);
 

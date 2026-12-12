@@ -1,6 +1,6 @@
 ---
 title: "Tapestry: DAW session model with undo in Rust"
-description: "Tapestry (planned) is a DAW session model in Rust: tracks, clips, scenes and automation, typed edits with undo and replay, and a crash-safe project store. MIT."
+description: "Tapestry is a DAW session model in Rust: tracks, clips, scenes and automation, typed edits with undo and replay, and a crash-safe project store. MIT."
 ---
 
 <ComponentHero repo="tapestry-session-model"/>
@@ -68,9 +68,7 @@ Tapestry is in the **musical structure** row, beside [Procession](/components/pr
 
 ## Status
 
-**Public source.** See the [repository README](https://github.com/signalsandsorcery/tapestry-session-model#readme) for the implementation, supported targets and current build instructions.
-
-Pure Rust over the file system: macOS, Windows and Linux. A WebAssembly build that edits projects in a browser is a later exploration.
+<ComponentStatus repo="tapestry-session-model"/>
 
 ## Links
 

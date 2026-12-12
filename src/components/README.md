@@ -5,7 +5,7 @@ description: "All twelve Rust audio building blocks: plugin host, musical time, 
 
 # The Rust audio building blocks
 
-Signals & Sorcery is twelve Rust audio components. Each one is useful on its own, and together they make a complete engine for audio applications and DAWs. They meet at small published interfaces (traits, plain data types, a wire protocol and documented file formats), never at each other's internals, so you can replace any one of them with another crate or your own code.
+Signals & Sorcery is twelve Rust audio components. The libraries can be used independently. Grimoire is the prototype that brings them together as a headless engine. They meet at small published interfaces (traits, plain data types, a wire protocol and documented file formats), never at each other's internals, so you can replace any one of them with another crate or your own code.
 
 Every component is [MIT-licensed](/#true-open-source): free to use in commercial and closed-source products.
 
@@ -21,7 +21,7 @@ Dependencies point down, never up. A component may depend on components in the r
 
 <ComponentTable/>
 
-**Status.** All twelve component repositories contain public source code. Check each repository for current APIs, build instructions, supported targets and releases.
+**Status.** All twelve repositories contain public source. The status of each component reflects its current implementation. See the component pages for supported features and platform limitations.
 
 ## Where to start
 

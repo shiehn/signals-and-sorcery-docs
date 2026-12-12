@@ -1,6 +1,6 @@
 ---
 title: "Aethergate: Rust audio device layer over cpal"
-description: "Aethergate (planned) is a Rust audio device layer: one callback trait over cpal, CoreAudio and a fake device for tests, plus shared-memory meters. MIT license."
+description: "Aethergate is a Rust audio device layer: one callback trait over cpal, CoreAudio and a fake device for tests, plus shared-memory meters. MIT license."
 ---
 
 <ComponentHero repo="aethergate-audio-platform"/>
@@ -78,9 +78,7 @@ Aethergate is in the **sound and devices** row. Dependencies point down, never u
 
 ## Status
 
-**Public source.** See the [repository README](https://github.com/signalsandsorcery/aethergate-audio-platform#readme) for the implementation, supported targets and current build instructions.
-
-Target platforms: macOS, Windows and Linux through cpal, with the optional CoreAudio backend on macOS. Web Audio as a backend (an audio worklet calling the same trait) is a later exploration.
+<ComponentStatus repo="aethergate-audio-platform"/>
 
 ## Links
 

@@ -1,6 +1,6 @@
 ---
 title: "Familiar: SDK for engine processors and panels"
-description: "Familiar (planned) is the SDK for extending a Signals & Sorcery engine: Rust processors and TypeScript panels with manifests, a host contract and test tools."
+description: "Familiar is the SDK for extending a Signals & Sorcery engine: Rust processors and TypeScript panels with manifests, a host contract and test tools."
 ---
 
 <ComponentHero repo="familiar-plugin-sdk"/>
@@ -82,9 +82,7 @@ Familiar is in the **extend and display** row, beside [Glyphwork](/components/gl
 
 ## Status
 
-**Public source.** See the [repository README](https://github.com/signalsandsorcery/familiar-plugin-sdk#readme) for the implementation, supported targets and current build instructions.
-
-Processors will build wherever Rust and the engine build (macOS, Windows, Linux). Panels are web technology and run wherever the user interface does. Running processors in WebAssembly is a later exploration.
+<ComponentStatus repo="familiar-plugin-sdk"/>
 
 ## Links
 

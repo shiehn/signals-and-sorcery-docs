@@ -1,6 +1,6 @@
 ---
 title: "Cantrips: mixer DSP in Rust (sampler, fader, pan)"
-description: "Cantrips (planned) is built-in mixer DSP in Rust: sampler voice, clip player, fader, constant-power pan, meters and a compressor. Realtime-safe and MIT."
+description: "Cantrips is built-in mixer DSP in Rust: sampler voice, clip player, fader, constant-power pan, meters and a compressor. Realtime-safe and MIT."
 ---
 
 <ComponentHero repo="cantrips-audio-dsp"/>
@@ -71,9 +71,7 @@ Cantrips is in the **sound and devices** row. Dependencies point down, never up.
 
 ## Status
 
-**Public source.** See the [repository README](https://github.com/signalsandsorcery/cantrips-audio-dsp#readme) for the implementation, supported targets and current build instructions.
-
-Pure Rust: macOS, Windows and Linux. A WebAssembly build for Web Audio worklets is a later exploration that fits this crate well. Each unit has a short written spec that its tests check, and gives the same output bit for bit, live or offline.
+<ComponentStatus repo="cantrips-audio-dsp"/>
 
 ## Links
 

@@ -112,16 +112,7 @@ Neither is required. An effects rack, a batch processor or a plugin test rig can
 
 ## Status
 
-**Public source.** See the [repository README](https://github.com/signalsandsorcery/summoner-plugin-host#readme) for the implementation, supported targets and current build instructions.
-
-| Platform | Plugin formats | Status |
-|---|---|---|
-| macOS (Apple silicon) | VST3, Audio Unit | where it runs today |
-| Windows | VST3 | planned |
-| Linux | VST3 | planned |
-| Any | CLAP | planned |
-
-An in-process mode, for simple tools that would rather trade isolation for simplicity, is planned behind the same API. WebAssembly is out of scope (a browser can't load native plugins), but a web build could drive a native Summoner through Grimoire's protocol.
+<ComponentStatus repo="summoner-plugin-host"/>
 
 ## Links
 

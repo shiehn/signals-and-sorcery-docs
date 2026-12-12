@@ -1,6 +1,6 @@
 ---
 title: "Scriptorium: audio file streaming and recording, Rust"
-description: "Scriptorium (planned) gets audio in and out of a Rust engine: WAV, RF64 and AIFF codecs, a sample store, streaming voices and crash-safe recording. MIT."
+description: "Scriptorium gets audio in and out of a Rust engine: WAV, RF64 and AIFF codecs, a sample store, streaming voices and crash-safe recording. MIT."
 ---
 
 <ComponentHero repo="scriptorium-audio-media"/>
@@ -73,9 +73,7 @@ Scriptorium is in the **sound and devices** row. Dependencies point down, never 
 
 ## Status
 
-**Public source.** See the [repository README](https://github.com/signalsandsorcery/scriptorium-audio-media#readme) for the implementation, supported targets and current build instructions.
-
-Target platforms: macOS, Windows and Linux. A WebAssembly build that decodes into Web Audio buffers is a later exploration.
+<ComponentStatus repo="scriptorium-audio-media"/>
 
 ## Links
 

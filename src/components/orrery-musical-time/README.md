@@ -88,9 +88,7 @@ Orrery is in the bottom row, **the floor**, beside [Runecraft](/components/runec
 
 ## Status
 
-**Public source.** See the [repository README](https://github.com/signalsandsorcery/orrery-musical-time#readme) for the implementation, supported targets and current build instructions.
-
-Pure Rust, so it builds anywhere Rust does: macOS, Windows and Linux. It is a natural fit for WebAssembly and Web Audio players; a `no_std` build is a later exploration.
+<ComponentStatus repo="orrery-musical-time"/>
 
 ## Links
 

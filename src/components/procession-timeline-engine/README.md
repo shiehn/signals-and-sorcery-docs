@@ -1,6 +1,6 @@
 ---
 title: "Procession: sample-accurate timeline engine in Rust"
-description: "Procession (planned) decides what plays in each audio block, sample-accurately: regions, notes, automation and quantised clip launching. MIT-licensed Rust."
+description: "Procession decides what plays in each audio block, sample-accurately: regions, notes, automation and quantised clip launching. MIT-licensed Rust."
 ---
 
 <ComponentHero repo="procession-timeline-engine"/>
@@ -67,9 +67,7 @@ Procession is in the **musical structure** row, beside [Tapestry](/components/ta
 
 ## Status
 
-**Public source.** See the [repository README](https://github.com/signalsandsorcery/procession-timeline-engine#readme) for the implementation, supported targets and current build instructions.
-
-Pure Rust: macOS, Windows and Linux. WebAssembly is a natural fit for web and mobile players and is a planned exploration.
+<ComponentStatus repo="procession-timeline-engine"/>
 
 ## Links
 
