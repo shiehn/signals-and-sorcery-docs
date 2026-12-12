@@ -92,7 +92,7 @@ Because unsafe code lives here and only here, the components above can be `#![fo
 
 ## Status
 
-**In preparation.** The parts described above exist and are tested, but they live in another repository today, under working crate names. Published names and some signatures may change before the first release.
+**Public source.** See the [repository README](https://github.com/signalsandsorcery/runecraft-audio-core#readme) for the implementation, supported targets and current build instructions.
 
 | Part | macOS | Linux | Windows |
 |---|---|---|---|

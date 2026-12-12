@@ -26,7 +26,7 @@ Every DAW has a document: tracks in folders, clips on a timeline, automation, a 
 ## Usage example
 
 ::: warning Illustrative sketch
-Planned, not final. Taken from the [README](https://github.com/signalsandsorcery/tapestry-session-model#how-it-will-be-used).
+Illustrative example. See the [repository README](https://github.com/signalsandsorcery/tapestry-session-model#readme) for current interfaces.
 :::
 
 ```rust
@@ -68,7 +68,7 @@ Tapestry is in the **musical structure** row, beside [Procession](/components/pr
 
 ## Status
 
-**Planned.** No code yet. The [repository](https://github.com/signalsandsorcery/tapestry-session-model) holds the design.
+**Public source.** See the [repository README](https://github.com/signalsandsorcery/tapestry-session-model#readme) for the implementation, supported targets and current build instructions.
 
 Pure Rust over the file system: macOS, Windows and Linux. A WebAssembly build that edits projects in a browser is a later exploration.
 

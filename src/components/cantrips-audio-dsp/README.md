@@ -31,7 +31,7 @@ Each unit is a plain Rust type with `prepare`, `process` and parameter methods, 
 ## Usage example
 
 ::: warning Illustrative sketch
-Planned, not final. Taken from the [README](https://github.com/signalsandsorcery/cantrips-audio-dsp#how-it-will-be-used).
+Illustrative example. See the [repository README](https://github.com/signalsandsorcery/cantrips-audio-dsp#readme) for current interfaces.
 :::
 
 ```rust
@@ -71,7 +71,7 @@ Cantrips is in the **sound and devices** row. Dependencies point down, never up.
 
 ## Status
 
-**Planned.** No code yet. The [repository](https://github.com/signalsandsorcery/cantrips-audio-dsp) holds the design.
+**Public source.** See the [repository README](https://github.com/signalsandsorcery/cantrips-audio-dsp#readme) for the implementation, supported targets and current build instructions.
 
 Pure Rust: macOS, Windows and Linux. A WebAssembly build for Web Audio worklets is a later exploration that fits this crate well. Each unit has a short written spec that its tests check, and gives the same output bit for bit, live or offline.
 

@@ -21,7 +21,7 @@ Dependencies point down, never up. A component may depend on components in the r
 
 <ComponentTable/>
 
-**Status.** *In preparation* means the code exists and is tested in another repository and is being made ready for its first public release. *Planned* means the repository holds the design and no code yet. Nothing is published to crates.io yet, and names may change before the first release.
+**Status.** All twelve component repositories contain public source code. Check each repository for current APIs, build instructions, supported targets and releases.
 
 ## Where to start
 

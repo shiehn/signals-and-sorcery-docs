@@ -27,7 +27,7 @@ It also holds **shared-memory meters**. An engine whose user interface runs in a
 ## Usage example
 
 ::: warning Illustrative sketch
-Planned, not final. Taken from the [README](https://github.com/signalsandsorcery/aethergate-audio-platform#how-it-will-be-used).
+Illustrative example. See the [repository README](https://github.com/signalsandsorcery/aethergate-audio-platform#readme) for current interfaces.
 :::
 
 ```rust
@@ -78,7 +78,7 @@ Aethergate is in the **sound and devices** row. Dependencies point down, never u
 
 ## Status
 
-**Planned.** No code yet. The [repository](https://github.com/signalsandsorcery/aethergate-audio-platform) holds the design.
+**Public source.** See the [repository README](https://github.com/signalsandsorcery/aethergate-audio-platform#readme) for the implementation, supported targets and current build instructions.
 
 Target platforms: macOS, Windows and Linux through cpal, with the optional CoreAudio backend on macOS. Web Audio as a backend (an audio worklet calling the same trait) is a later exploration.
 

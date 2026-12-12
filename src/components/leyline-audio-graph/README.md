@@ -28,7 +28,7 @@ A graph describes nodes (a sampler, a plugin chain, a fader, a bus) and the conn
 ## Usage example
 
 ::: warning Illustrative sketch
-Planned, not final. Taken from the [README](https://github.com/signalsandsorcery/leyline-audio-graph#how-it-will-be-used).
+Illustrative example. See the [repository README](https://github.com/signalsandsorcery/leyline-audio-graph#readme) for current interfaces.
 :::
 
 ```rust
@@ -79,7 +79,7 @@ Leyline is the **signal flow** row. Dependencies point down, never up.
 
 ## Status
 
-**Planned.** No code yet. The [repository](https://github.com/signalsandsorcery/leyline-audio-graph) holds the design.
+**Public source.** See the [repository README](https://github.com/signalsandsorcery/leyline-audio-graph#readme) for the implementation, supported targets and current build instructions.
 
 Target platforms: macOS, Windows and Linux. Running a graph inside a Web Audio worklet through WebAssembly is a later exploration.
 

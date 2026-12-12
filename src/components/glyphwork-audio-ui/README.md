@@ -29,7 +29,7 @@ The first target is web technology (TypeScript, for browser and Electron user in
 ## Usage example
 
 ::: warning Illustrative sketch
-Planned, not final. Taken from the [README](https://github.com/signalsandsorcery/glyphwork-audio-ui#how-it-will-be-used).
+Illustrative example. See the [repository README](https://github.com/signalsandsorcery/glyphwork-audio-ui#readme) for current interfaces.
 :::
 
 ```tsx
@@ -65,7 +65,7 @@ Glyphwork is in the **extend and display** row, beside [Familiar](/components/fa
 
 ## Status
 
-**Planned.** No code yet. The [repository](https://github.com/signalsandsorcery/glyphwork-audio-ui) holds the design.
+**Public source.** See the [repository README](https://github.com/signalsandsorcery/glyphwork-audio-ui#readme) for the implementation, supported targets and current build instructions.
 
 Anywhere a modern browser engine runs: macOS, Windows, Linux and the web. Keyboard control, focus and screen reader labels are part of each widget, and colours, sizes and fonts are themeable tokens.
 

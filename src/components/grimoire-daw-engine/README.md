@@ -29,7 +29,7 @@ Each component is useful alone. Grimoire is for people who want the whole thing:
 ## Usage example
 
 ::: warning Illustrative sketch
-Planned, not final. Taken from the [README](https://github.com/signalsandsorcery/grimoire-daw-engine#how-it-will-be-used).
+Illustrative example. See the [repository README](https://github.com/signalsandsorcery/grimoire-daw-engine#readme) for current interfaces.
 :::
 
 As a library:
@@ -79,7 +79,7 @@ Grimoire is **the engine** row. Dependencies point down, never up.
 
 ## Status
 
-**Planned.** No code yet. The [repository](https://github.com/signalsandsorcery/grimoire-daw-engine) holds the design.
+**Public source.** See the [repository README](https://github.com/signalsandsorcery/grimoire-daw-engine#readme) for the implementation, supported targets and current build instructions.
 
 macOS first, then Windows and Linux as the components below support them. Driving a native engine from a browser through the protocol works anywhere; running the engine itself in WebAssembly is a later exploration.
 

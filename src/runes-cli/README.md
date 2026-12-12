@@ -6,28 +6,7 @@ sidebar: auto
 
 # Developer Guide
 
-## Development Setup
-
-### Prerequisites
-
-- **Node.js 18+** - Required for TypeScript development
-- **macOS (Apple Silicon) or Windows 10/11 (64-bit)** - Windows dev setup notes live in the repo's `WINDOWS-PORT.md`
-- **Git** - For version control
-
-### Getting Started
-
-```bash
-# Clone the monorepo
-git clone https://github.com/shiehn/sas-platform.git
-cd sas-platform/sas-app
-
-# Install dependencies
-npm install
-
-# Run in development mode
-npm run start         # Default dev server (safe mode, crash protection)
-npm run dev:smart     # Auto-restarts on crashes
-```
+This page describes the Studio development architecture. Studio source is currently private. To build with the ecosystem, see the [public component repositories](/components/), the [Studio Plugin SDK](/plugin-sdk/), or [Studio automation and the CLI](/automation/).
 
 ## Architecture Overview
 
@@ -247,11 +226,10 @@ test: add unit tests for scene manager
 ## Resources
 
 ### Documentation
-- [Main README](https://github.com/shiehn/sas-platform)
-- [Audio Engine Architecture](https://github.com/shiehn/sas-platform/blob/main/sas-audio-engine/README.md)
+- [Studio guide](/app/)
+- [Signals & Sorcery on GitHub](https://github.com/signalsandsorcery)
 
 ### Support
-- [GitHub Issues](https://github.com/shiehn/sas-platform/issues)
 - [Discord Community](https://discord.gg/UcHCjfpRkV)
 - Email: stevehiehn@gmail.com
 

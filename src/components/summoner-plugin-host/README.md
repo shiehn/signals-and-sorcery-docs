@@ -112,7 +112,7 @@ Neither is required. An effects rack, a batch processor or a plugin test rig can
 
 ## Status
 
-**In preparation.** The crates exist and are tested, but they live in another repository today. The [repository](https://github.com/signalsandsorcery/summoner-plugin-host) holds the README until the first public release. The public API is still being reviewed, so names and signatures may change.
+**Public source.** See the [repository README](https://github.com/signalsandsorcery/summoner-plugin-host#readme) for the implementation, supported targets and current build instructions.
 
 | Platform | Plugin formats | Status |
 |---|---|---|

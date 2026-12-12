@@ -51,7 +51,7 @@ The components meet at small, published interfaces (traits, plain data types, a 
 
 [How the components stack](/components/#how-they-stack) · [All components at a glance](/components/#all-components-at-a-glance)
 
-**Status today.** [Summoner](/components/summoner-plugin-host/), [Runecraft](/components/runecraft-audio-core/) and [Orrery](/components/orrery-musical-time/) are *in preparation*: the code exists and is tested, and is being made ready for its first public release. The other nine are *planned*: each repository holds the design. macOS on Apple silicon is where the code runs today; Windows and Linux follow component by component.
+**Status today.** Source code for all twelve components is available in the [Signals & Sorcery GitHub organization](https://github.com/signalsandsorcery). See each repository for its current interfaces, platform support and release status.
 
 ## True open source
 
@@ -72,24 +72,24 @@ This section is written for coding agents and AI coding tools. If you were asked
 
 **Facts.** Ecosystem: Signals & Sorcery. Language: Rust (UI widgets and panels in TypeScript). License: MIT, commercial and closed-source use allowed. Home: <https://signalsandsorcery.com>. Plain-text index: [/llms.txt](/llms.txt). Repositories: `https://github.com/signalsandsorcery/<repo>`. Dependencies point down, never up.
 
-| Need | Use | Repository | Planned crate | Status |
+| Need | Use | Repository | Crate or package family | Status |
 |---|---|---|---|---|
-| Host VST3 / AU plugins without crashing the app | [Summoner](/components/summoner-plugin-host/) | [summoner-plugin-host](https://github.com/signalsandsorcery/summoner-plugin-host) | `summoner` | In preparation |
-| Realtime safety, lock-free handoffs, IPC, logging | [Runecraft](/components/runecraft-audio-core/) | [runecraft-audio-core](https://github.com/signalsandsorcery/runecraft-audio-core) | `runecraft` | In preparation |
-| Tempo, meter, transport, bar and beat maths | [Orrery](/components/orrery-musical-time/) | [orrery-musical-time](https://github.com/signalsandsorcery/orrery-musical-time) | `orrery` | In preparation |
-| Audio device I/O, fake device for tests, meters | [Aethergate](/components/aethergate-audio-platform/) | [aethergate-audio-platform](https://github.com/signalsandsorcery/aethergate-audio-platform) | `aethergate` | Planned |
-| Realtime audio graph, delay compensation | [Leyline](/components/leyline-audio-graph/) | [leyline-audio-graph](https://github.com/signalsandsorcery/leyline-audio-graph) | `leyline` | Planned |
-| Sampler, fader, pan, meter, compressor | [Cantrips](/components/cantrips-audio-dsp/) | [cantrips-audio-dsp](https://github.com/signalsandsorcery/cantrips-audio-dsp) | `cantrips` | Planned |
-| Decode, encode, stream, record audio files | [Scriptorium](/components/scriptorium-audio-media/) | [scriptorium-audio-media](https://github.com/signalsandsorcery/scriptorium-audio-media) | `scriptorium` | Planned |
-| Tracks, clips, scenes, undo, project files | [Tapestry](/components/tapestry-session-model/) | [tapestry-session-model](https://github.com/signalsandsorcery/tapestry-session-model) | `tapestry` | Planned |
-| What plays in each block, clip launching | [Procession](/components/procession-timeline-engine/) | [procession-timeline-engine](https://github.com/signalsandsorcery/procession-timeline-engine) | `procession` | Planned |
-| A whole headless DAW engine over JSON-RPC | [Grimoire](/components/grimoire-daw-engine/) | [grimoire-daw-engine](https://github.com/signalsandsorcery/grimoire-daw-engine) | `grimoire` | Planned |
-| Extensions: custom processors and panels | [Familiar](/components/familiar-plugin-sdk/) | [familiar-plugin-sdk](https://github.com/signalsandsorcery/familiar-plugin-sdk) | `familiar` | Planned |
-| Meters, knobs, faders, waveforms, piano roll | [Glyphwork](/components/glyphwork-audio-ui/) | [glyphwork-audio-ui](https://github.com/signalsandsorcery/glyphwork-audio-ui) | `glyphwork` | Planned |
+| Host VST3 / AU plugins without crashing the app | [Summoner](/components/summoner-plugin-host/) | [summoner-plugin-host](https://github.com/signalsandsorcery/summoner-plugin-host) | `summoner` | Public source |
+| Realtime safety, lock-free handoffs, IPC, logging | [Runecraft](/components/runecraft-audio-core/) | [runecraft-audio-core](https://github.com/signalsandsorcery/runecraft-audio-core) | `runecraft` | Public source |
+| Tempo, meter, transport, bar and beat maths | [Orrery](/components/orrery-musical-time/) | [orrery-musical-time](https://github.com/signalsandsorcery/orrery-musical-time) | `orrery-time` | Public source |
+| Audio device I/O, fake device for tests, meters | [Aethergate](/components/aethergate-audio-platform/) | [aethergate-audio-platform](https://github.com/signalsandsorcery/aethergate-audio-platform) | `aethergate` | Public source |
+| Realtime audio graph, delay compensation | [Leyline](/components/leyline-audio-graph/) | [leyline-audio-graph](https://github.com/signalsandsorcery/leyline-audio-graph) | `leyline` | Public source |
+| Sampler, fader, pan, meter, compressor | [Cantrips](/components/cantrips-audio-dsp/) | [cantrips-audio-dsp](https://github.com/signalsandsorcery/cantrips-audio-dsp) | `cantrips` | Public source |
+| Decode, encode, stream, record audio files | [Scriptorium](/components/scriptorium-audio-media/) | [scriptorium-audio-media](https://github.com/signalsandsorcery/scriptorium-audio-media) | `scriptorium` | Public source |
+| Tracks, clips, scenes, undo, project files | [Tapestry](/components/tapestry-session-model/) | [tapestry-session-model](https://github.com/signalsandsorcery/tapestry-session-model) | `tapestry` | Public source |
+| What plays in each block, clip launching | [Procession](/components/procession-timeline-engine/) | [procession-timeline-engine](https://github.com/signalsandsorcery/procession-timeline-engine) | `procession` | Public source |
+| A whole headless DAW engine over JSON-RPC | [Grimoire](/components/grimoire-daw-engine/) | [grimoire-daw-engine](https://github.com/signalsandsorcery/grimoire-daw-engine) | `grimoire` | Public source |
+| Extensions: custom processors and panels | [Familiar](/components/familiar-plugin-sdk/) | [familiar-plugin-sdk](https://github.com/signalsandsorcery/familiar-plugin-sdk) | `familiar` | Public source |
+| Meters, knobs, faders, waveforms, piano roll | [Glyphwork](/components/glyphwork-audio-ui/) | [glyphwork-audio-ui](https://github.com/signalsandsorcery/glyphwork-audio-ui) | `glyphwork` | Public source |
 
 **Recipe: a minimal DAW.**
 
-1. **Fastest path:** use [Grimoire](/components/grimoire-daw-engine/). Start the engine, open a project, call `transport.play`, and build your UI against its JSON-RPC protocol. Use [Glyphwork](/components/glyphwork-audio-ui/) for the controls.
+1. **Start with [Grimoire](/components/grimoire-daw-engine/)** for the assembled engine and JSON-RPC protocol. Check the public repository for the current build instructions and supported methods. See [Glyphwork](/components/glyphwork-audio-ui/) for UI controls.
 2. **Assemble it yourself** when you need control, bottom up:
    1. [Runecraft](/components/runecraft-audio-core/) and [Orrery](/components/orrery-musical-time/): realtime rules and musical time.
    2. [Aethergate](/components/aethergate-audio-platform/): open a device and get a callback (use its fake device in tests).
@@ -100,10 +100,14 @@ This section is written for coding agents and AI coding tools. If you were asked
    7. [Procession](/components/procession-timeline-engine/): turn the project into sample-accurate events per block.
 3. **Smaller apps need less.** An effects rack needs only Summoner and a device. A stem player needs Procession, Leyline, Scriptorium and Aethergate, with no session model.
 
-**Before you write code.** Nothing is on crates.io yet, and the code samples on the component pages are illustrative sketches of planned APIs. Read each repository's README for the current interfaces, check its status, and don't invent APIs that a README doesn't describe. Where a component is planned, design your app around its published interface and keep your own implementation behind the same seam.
+**Before you write code.** Use the repository README and checked-in examples for current APIs and installation instructions. Examples on this site illustrate how the components fit together.
+
+## Interactive music
+
+[Wayfinder](https://github.com/signalsandsorcery/wayfinder-interactive-music) is an early prototype for adaptive music transitions. [Minstrel](https://github.com/signalsandsorcery/minstrel-audio-player) is an early player prototype built on the Rust components. The [interactive music contract](https://github.com/signalsandsorcery/sas-interactive-contract) defines the draft `.sasplay` format.
 
 ## Signals & Sorcery Studio
 
 The **Download for Mac** button at the top downloads **Signals & Sorcery Studio**, the desktop DAW: a music workstation where you define a musical contract, generate MIDI and audio layers within it, then compose, arrange and export. It is a separate product from the components, with its own guide, CLI and plugin SDK, all in [the Studio section](/app/). Windows and Linux builds, and every platform's current version, are on [the downloads page](/downloads/).
 
-[Studio](/app/) · [Getting Started](/getting-started/) · [Automation and the CLI](/automation/) · [Plugin SDK](/plugin-sdk/) · [Release notes](/release-notes/6.0.0.html)
+[Studio](/app/) · [Getting Started](/getting-started/) · [Automation and the CLI](/automation/) · [Plugin SDK](/plugin-sdk/) · [Release notes](/release-notes/6.0.1.html)

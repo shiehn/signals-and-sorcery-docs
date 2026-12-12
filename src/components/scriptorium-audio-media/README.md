@@ -27,7 +27,7 @@ Media answers one question: "give me this range of this source, in time". Script
 ## Usage example
 
 ::: warning Illustrative sketch
-Planned, not final. Taken from the [README](https://github.com/signalsandsorcery/scriptorium-audio-media#how-it-will-be-used).
+Illustrative example. See the [repository README](https://github.com/signalsandsorcery/scriptorium-audio-media#readme) for current interfaces.
 :::
 
 ```rust
@@ -73,7 +73,7 @@ Scriptorium is in the **sound and devices** row. Dependencies point down, never 
 
 ## Status
 
-**Planned.** No code yet. The [repository](https://github.com/signalsandsorcery/scriptorium-audio-media) holds the design.
+**Public source.** See the [repository README](https://github.com/signalsandsorcery/scriptorium-audio-media#readme) for the implementation, supported targets and current build instructions.
 
 Target platforms: macOS, Windows and Linux. A WebAssembly build that decodes into Web Audio buffers is a later exploration.
 

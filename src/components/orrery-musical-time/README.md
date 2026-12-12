@@ -88,7 +88,7 @@ Orrery is in the bottom row, **the floor**, beside [Runecraft](/components/runec
 
 ## Status
 
-**In preparation.** The core arithmetic under "What exists today" is written and tested in another repository, under a working crate name. The planned parts are not written yet. Names and signatures may change before the first release.
+**Public source.** See the [repository README](https://github.com/signalsandsorcery/orrery-musical-time#readme) for the implementation, supported targets and current build instructions.
 
 Pure Rust, so it builds anywhere Rust does: macOS, Windows and Linux. It is a natural fit for WebAssembly and Web Audio players; a `no_std` build is a later exploration.
 

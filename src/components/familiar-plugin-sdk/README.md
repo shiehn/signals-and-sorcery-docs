@@ -25,7 +25,7 @@ For both, Familiar provides a **manifest** (what the extension needs and which p
 ## Usage example
 
 ::: warning Illustrative sketch
-Planned, not final. Taken from the [README](https://github.com/signalsandsorcery/familiar-plugin-sdk#how-it-will-be-used).
+Illustrative example. See the [repository README](https://github.com/signalsandsorcery/familiar-plugin-sdk#readme) for current interfaces.
 :::
 
 A processor:
@@ -82,7 +82,7 @@ Familiar is in the **extend and display** row, beside [Glyphwork](/components/gl
 
 ## Status
 
-**Planned.** No code yet. The [repository](https://github.com/signalsandsorcery/familiar-plugin-sdk) holds the design.
+**Public source.** See the [repository README](https://github.com/signalsandsorcery/familiar-plugin-sdk#readme) for the implementation, supported targets and current build instructions.
 
 Processors will build wherever Rust and the engine build (macOS, Windows, Linux). Panels are web technology and run wherever the user interface does. Running processors in WebAssembly is a later exploration.
 

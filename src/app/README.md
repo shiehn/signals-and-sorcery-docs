@@ -9,7 +9,7 @@ description: "Signals & Sorcery Studio, the desktop DAW for Mac and Windows: dow
 
 Signals & Sorcery Studio is a desktop music workstation (a DAW) for Mac and Windows. You define a musical contract (key, chords, tempo, bars), generate MIDI and audio layers within it, preview and refine them, arrange your scenes into a song, then export a mix, a master or stems.
 
-Studio is separate from the open-source [Rust audio building blocks](/components/). It is its own download, with its own [terms](/terms-of-service/) and license (see the [release notes](/release-notes/6.0.0.html)). Since 6.0.0 it runs on its own Rust audio engine, the code base the first components are being prepared from.
+Studio is separate from the open-source [Rust audio building blocks](/components/). It is its own download, with its own [terms](/terms-of-service/) and license (see the [release notes](/release-notes/6.0.0.html)). Studio 6.0 introduced its Rust audio engine. See the component repositories for their current APIs and supported platforms.
 
 ## Download
 
@@ -27,7 +27,7 @@ The **Mac Silicon** and **Win 64** buttons on the [home page](/) download the la
 | [Arrange Mode](/arrange/) | Turning scenes into a full song, and exporting it |
 | [Custom Sounds](/custom-sounds/) | Your own sample libraries and VST3 or AU instruments |
 | [Ableton Live Integration](/ableton/) | Sending scenes and songs to Ableton Live |
-| [Release notes 6.0.0](/release-notes/6.0.0.html) | What is new, and what the preview doesn't do yet |
+| [Release notes 6.0.1](/release-notes/6.0.1.html) | Release notes for the current public Apple Silicon installer |
 
 ## Automation and the CLI
 
@@ -53,15 +53,15 @@ Anything Studio can do, a script or an agent can drive through the `sas` CLI and
 | [Tutorial: Euclidean Rhythm Generator](/plugin-sdk/tutorial.html) | A complete plugin, step by step |
 | [API Reference](/plugin-sdk/api-reference.html) | The full `PluginHost` API |
 | [Arrangement export format](/contract/arrangement-export/) | The open JSON format the arranger exports, with schemas |
-| [Developer Guide](/runes-cli/) | Building Studio from source |
+| [Component source](/components/) | Browse the open-source building blocks |
 
 ## Related components
 
 Some Studio features use the same ideas the open-source components package for everyone:
 
-- **Plugins run out of process.** Studio loads VST3 and AU instruments in a helper process, the approach [Summoner](/components/summoner-plugin-host/) ([repo](https://github.com/signalsandsorcery/summoner-plugin-host)) is being prepared to package.
+- **Plugins run out of process.** Studio loads VST3 and AU instruments in a helper process, an approach also implemented by [Summoner](/components/summoner-plugin-host/) ([source](https://github.com/signalsandsorcery/summoner-plugin-host)).
 - **Everything is scriptable.** Studio's automation surface follows the headless-first rule that [Grimoire](/components/grimoire-daw-engine/) ([repo](https://github.com/signalsandsorcery/grimoire-daw-engine)) is designed around.
-- **Panels extend Studio.** Studio's [Plugin SDK](/plugin-sdk/) is its own; [Familiar](/components/familiar-plugin-sdk/) ([repo](https://github.com/signalsandsorcery/familiar-plugin-sdk)) is the planned SDK for engines built from the components.
+- **Panels extend Studio.** Studio's [Plugin SDK](/plugin-sdk/) is its own; [Familiar](/components/familiar-plugin-sdk/) ([repo](https://github.com/signalsandsorcery/familiar-plugin-sdk)) is the SDK project for engines built from the components.
 
 ## About
 

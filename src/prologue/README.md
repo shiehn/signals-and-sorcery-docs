@@ -28,7 +28,7 @@ Most generative music tools are one-shot: type a prompt, get a finished song, an
 
 ### Core Technology
 
-- **Native Audio Engine**: since 6.0.0, Studio runs on its own audio engine, written in Rust and driven over JSON-RPC. It is the code base the first [components](/components/) are being prepared from (see the [6.0.0 release notes](/release-notes/6.0.0.html))
+- **Native Audio Engine**: since 6.0.0, Studio runs on its own audio engine, written in Rust and driven over JSON-RPC. The [component source repositories](/components/) describe the related building blocks (see the [6.0.0 release notes](/release-notes/6.0.0.html))
 - **Generative Models**: Uses **Gemini** for MIDI generation, and **Stable Audio** and **Lyria** for audio generation
 - **Contract-Based Composing**: Define key, chords, BPM, and bars, and the generators compose within those constraints
 - **Composer + Arranger**: compose scenes on top, arrange them into a song at the bottom ([Arrange mode](/arrange/))

@@ -28,7 +28,7 @@ Its input is a **compact playback description** (regions, notes, curves and laun
 ## Usage example
 
 ::: warning Illustrative sketch
-Planned, not final. Taken from the [README](https://github.com/signalsandsorcery/procession-timeline-engine#how-it-will-be-used).
+Illustrative example. See the [repository README](https://github.com/signalsandsorcery/procession-timeline-engine#readme) for current interfaces.
 :::
 
 ```rust
@@ -67,7 +67,7 @@ Procession is in the **musical structure** row, beside [Tapestry](/components/ta
 
 ## Status
 
-**Planned.** No code yet. The [repository](https://github.com/signalsandsorcery/procession-timeline-engine) holds the design.
+**Public source.** See the [repository README](https://github.com/signalsandsorcery/procession-timeline-engine#readme) for the implementation, supported targets and current build instructions.
 
 Pure Rust: macOS, Windows and Linux. WebAssembly is a natural fit for web and mobile players and is a planned exploration.
 

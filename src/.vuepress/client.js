@@ -201,7 +201,7 @@ const ComponentFacts = defineComponent({
         row('License', [ext(licenseUrl(c), 'MIT'), ', free for commercial and closed-source use']),
         row('Status', statusBadge(c)),
         row('Layer', [c.row, ' (', link('/components/#how-they-stack', 'how the layers stack'), ')']),
-        row('Crates (planned names)', h('code', c.crates)),
+        row('Crates or package family', h('code', c.crates)),
       ])]);
     };
   },
