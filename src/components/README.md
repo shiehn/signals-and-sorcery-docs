@@ -25,6 +25,8 @@ Dependencies point down, never up. A component may depend on components in the r
 
 ## Where to start
 
+The [audio app development guide](/build-audio-apps/) maps common projects to a starting component and includes a working Rust example.
+
 - **Building a whole DAW or a headless engine?** Start with [Grimoire](/components/grimoire-daw-engine/), which assembles everything below it.
 - **Hosting third-party VST3 or AU plugins safely?** [Summoner](/components/summoner-plugin-host/) works on its own.
 - **Writing your own realtime audio code?** [Runecraft](/components/runecraft-audio-core/) and [Orrery](/components/orrery-musical-time/) are the floor.

@@ -22,7 +22,7 @@ const manifestEntry = (platforms, key) => {
     return entry && typeof entry.url === 'string' && /^https:\/\//.test(entry.url) ? entry : null;
 };
 const SITE_NAME = 'Signals & Sorcery';
-const SITE_DESCRIPTION = 'Rust audio building blocks: MIT-licensed components for DAWs, plugins, players and audio apps. A VST3 plugin host, audio graph, DSP and a headless DAW engine.';
+const SITE_DESCRIPTION = 'An open-source Rust audio framework for custom DAWs, plug-in hosts, players and sequencers. Choose libraries for audio I/O, realtime graphs, DSP and musical timing.';
 // The home <title> keeps the primary phrase first and the brand last.
 const SITE_TITLE_FULL = (page) => (page.title ? `${page.title} | ${SITE_NAME}` : `${SITE_NAME}: Rust audio building blocks`);
 const componentKind = (c) => c.repo.split('-').slice(1).join(' ')
@@ -62,7 +62,7 @@ const homeJsonLd = () => ({
         {
             '@type': 'SoftwareSourceCode',
             '@id': `${SITE_URL}/#toolkit`,
-            name: 'Signals & Sorcery: Rust audio building blocks',
+            name: 'Signals & Sorcery Rust Audio Framework',
             description: 'A coherent set of high-performance, MIT-licensed Rust building blocks for audio apps, plugins, players and DAWs. Source code for all twelve components is available on GitHub. The libraries, partial implementations and prototypes are at different stages.',
             url: `${SITE_URL}/`,
             codeRepository: GITHUB,
@@ -97,7 +97,7 @@ gtag('config', '${GA4_ID}');
 export default {
     lang: 'en-US',
     title: 'Signals & Sorcery',
-    description: 'Rust audio building blocks: MIT-licensed components for DAWs, plugins, players and audio apps. A VST3 plugin host, audio graph, DSP and a headless DAW engine.',
+    description: SITE_DESCRIPTION,
     // Client-side enhancement: signup-funnel telemetry on the download buttons.
     // See client.js for the implementation.
     clientConfigFile: fileURLToPath(new URL('./client.js', import.meta.url)),
@@ -108,6 +108,7 @@ export default {
         colorModeSwitch: false,
         colorMode: 'dark',
         navbar: [
+            { text: 'Build audio apps', link: '/build-audio-apps/' },
             {
                 text: 'Components',
                 children: [

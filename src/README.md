@@ -1,22 +1,18 @@
 ---
-title: "Rust audio building blocks for DAWs and plugins"
-description: "Rust audio building blocks: MIT-licensed components for DAWs, plugins, players and audio apps. A VST3 plugin host, audio graph, DSP and a headless DAW engine."
-head:
-  - - meta
-    - name: keywords
-      content: rust audio, rust audio library, audio building blocks, build a daw, daw engine, audio engine, headless audio engine, vst3 host, audio unit host, plugin host, out-of-process plugin host, realtime audio, audio graph, plugin delay compensation, tempo map, musical time, cpal, audio dsp, sample streaming, crash-safe recording, session model, undo, timeline engine, json-rpc audio, mit license, open source audio, commercial use, Signals & Sorcery
+title: "Rust Audio Framework for Custom Audio Apps"
+description: "Build a custom DAW, audio player, sequencer, or plug-in host with MIT-licensed Rust libraries for audio I/O, realtime graphs, DSP, and musical timing."
 home: true
 # Download buttons. "download: mac.arm64" takes its URL from downloads.json at build time
 # (config.js); never paste a versioned installer URL here (the release check refuses it).
 actions:
+  - text: Build an audio app
+    link: /build-audio-apps/
+    type: primary
   - text: Download for Mac
     link: /downloads/#macos
     download: mac.arm64
-    type: primary
-  - text: Windows / Linux
-    link: /downloads/
     type: secondary
-heroText: "Signals & Sorcery: Rust audio building blocks"
+heroText: "Build custom audio apps with Rust"
 tagline: MIT-licensed audio building blocks for apps, plugins, players and DAWs. Platform support varies by component.
 heroImage: ./sas_logo_two.png
 heroAlt: Signals & Sorcery Rust audio building blocks illustration
@@ -33,7 +29,7 @@ footer: Made by Steve Hiehn with ❤️
 
 <div class="sas-lede">
 
-**The goal:** one coherent collection of fast, well-tested audio building blocks for constructing audio applications, plugins, players and DAWs on macOS, Windows, Linux and beyond. When you, or the coding agent beside you, set out to build a custom DAW, these should be the first blocks you reach for.
+Signals & Sorcery is a modular Rust audio framework for custom DAWs, audio players, sequencers and plug-in hosts. Start with the [audio app development guide](/build-audio-apps/) to choose libraries and run a small example. For Studio installers, see [downloads for macOS, Windows and Linux](/downloads/).
 
 </div>
 

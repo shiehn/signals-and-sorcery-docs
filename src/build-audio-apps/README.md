@@ -1,0 +1,43 @@
+---
+title: "Build custom audio apps with Rust"
+description: "Choose Rust libraries for a custom DAW, audio player, sequencer or VST3 host. Compare what is implemented and try a small musical timing example."
+---
+
+# Build custom audio apps with Rust
+
+Signals & Sorcery is a modular, open-source audio framework for building custom DAWs, audio players, sequencers and plug-in hosts. Use an individual Rust library for timing, DSP or audio I/O, or explore the Grimoire engine prototype if you need several components working together.
+
+## Choose a starting point
+
+| I’m building | Start with | What to check |
+| --- | --- | --- |
+| A custom DAW or headless audio engine | [Grimoire](/components/grimoire-daw-engine/) for the engine core and JSON-RPC layer | Check the current workspace and example clients for the methods you need. Project storage is available in [Tapestry](/components/tapestry-session-model/), and the full editable session model is still in development. |
+| A VST3 or Audio Unit host | [Summoner](/components/summoner-plugin-host/) for out-of-process plug-in hosting | Start on Apple silicon for VST3 and Audio Units. Linux x86_64 has build and CI coverage, and Windows VST3 support is in progress. See the repository for current limits. |
+| A sequencer, looper or clip launcher | [Orrery](/components/orrery-musical-time/) for tempo and musical time, then [Procession](/components/procession-timeline-engine/) for timeline events and quantized launches | Add an audio graph and device layer once the timing works in an offline test. |
+| An audio player, recorder or effects app | [Scriptorium](/components/scriptorium-audio-media/) for file I/O, [Aethergate](/components/aethergate-audio-platform/) for devices, and [Cantrips](/components/cantrips-audio-dsp/) for DSP | Aethergate has desktop output across macOS, Windows and Linux. Check codec and input-device support for your target. |
+| A browser audio app | [Grimoire Web](https://github.com/signalsandsorcery/grimoire-daw-engine/tree/main/crates/grimoire-web) for a WebAssembly and AudioWorklet prototype | Start with its developer build and check the available browser features. For UI primitives, see [Glyphwork](/components/glyphwork-audio-ui/). |
+
+For realtime signal routing, use [Leyline](/components/leyline-audio-graph/). Its graph supports delay compensation and frame-timed events. The [component catalog](/components/) lists all twelve projects and their current maturity.
+
+## Run a small Rust audio example
+
+When you need a sequencer to put a note on the right sample, start with the [Orrery tempo-map example](https://github.com/signalsandsorcery/orrery-musical-time/blob/9dbffb5b2e65271396a9f7dd5f95684640b5428f/crates/orrery-time/examples/tempo_map.rs). It changes tempo and time signature and asserts the corresponding sample-frame positions at 48 kHz. It needs Git and Rust via rustup. It runs without an audio device or plug-in.
+
+```sh
+git clone https://github.com/signalsandsorcery/orrery-musical-time.git
+cd orrery-musical-time
+git checkout 9dbffb5b2e65271396a9f7dd5f95684640b5428f
+cargo run --locked -p orrery-time --example tempo_map
+```
+
+A successful run exits after the assertions pass.
+
+## Using a coding agent
+
+Give the agent the component repository links, the target operating system and the specific feature you need. Ask it to use the current public API and pin the revisions it tests. For example, “Build an offline Rust sequencer prototype using Orrery for tempo and Procession for timeline events. Add a test for the first event after a tempo change at 48 kHz.”
+
+The [plain-text component index](/llms.txt) summarizes what is available and links to the source. The [GitHub organization](https://github.com/signalsandsorcery) has the current manifests, code and examples.
+
+## License and release status
+
+The audio components are MIT-licensed. Their maturity ranges from early libraries to partial implementations and prototypes. Check each repository for installation instructions, target support and API changes. [Signals & Sorcery Studio](/app/) is the separate desktop DAW, with its own release and source-publication status.
