@@ -25,7 +25,7 @@ description: "Download and install Signals & Sorcery Studio for macOS, Windows o
 
 #### 1. Download Signals & Sorcery Studio
 
-Choose the version for your system:
+Use the [downloads page](/downloads/) for all supported platforms, including the Linux beta .deb and AppImage.
 
 <DownloadLinks />
 
