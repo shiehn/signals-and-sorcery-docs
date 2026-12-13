@@ -65,4 +65,4 @@ Some Studio features use the same ideas the open-source components package for e
 
 ## About
 
-[About Signals & Sorcery](/guild/) · [Privacy Policy](/privacy-policy/) · [Terms of Service](/terms-of-service/) · [Discord](https://discord.gg/UcHCjfpRkV)
+[About Signals & Sorcery](/guild/) · [Privacy Policy](/privacy-policy/) · [Terms of Service](/terms-of-service/) · [GitHub Discussions](https://github.com/orgs/signalsandsorcery/discussions)

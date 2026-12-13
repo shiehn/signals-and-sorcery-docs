@@ -21,16 +21,11 @@ We believe generative music should keep you *in* the creative process, not repla
 
 ## Community
 
-### Discord Server
+### GitHub Discussions
 
-Join our active Discord community for:
-- Technical support and troubleshooting
-- Feature requests and suggestions
-- Development discussions
-- Sharing your music and workflows
-- Connecting with other generative music performers
+Use our public GitHub forum to ask for help, suggest features, discuss development, and share your music or workflow.
 
-**[Join the Discord](https://discord.gg/UcHCjfpRkV)**
+**[Open GitHub Discussions](https://github.com/orgs/signalsandsorcery/discussions)**
 
 ### Contributing
 
@@ -59,7 +54,7 @@ Forever grateful for any feedback:
 
 1. **Documentation**: Start with our [Getting Started Guide](/getting-started/)
 2. **Video Tutorials**: Watch the [Tutorial Videos](/tutorials/) to see features in action
-3. **Discord**: Ask questions in our [Discord server](https://discord.gg/UcHCjfpRkV)
+3. **Community support**: Ask questions in [GitHub Discussions](https://github.com/orgs/signalsandsorcery/discussions)
 4. **Email**: Contact me at stevehiehn at gmail.com
 
 ### Frequently Asked Questions
@@ -104,7 +99,7 @@ A: **Gemini** for MIDI generation, and **Stable Audio** and **Lyria** for audio 
 ## Contact
 
 - **Email**: stevehiehn@gmail.com
-- **Discord**: [Join our server](https://discord.gg/UcHCjfpRkV)
+- **Community**: [GitHub Discussions](https://github.com/orgs/signalsandsorcery/discussions)
 - **GitHub**: [@shiehn](https://github.com/shiehn)
 
 ---
