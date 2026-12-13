@@ -250,8 +250,7 @@ sas help compose_scene
 sas help fx_add_plugin
 ```
 
-Help output follows the [4-section template][template] every tool is
-enforced to have:
+Tool help uses four sections:
 
 - **WHEN TO USE**: scenarios that fit this tool
 - **WHEN NOT TO USE**: when another tool fits better (named)
@@ -381,8 +380,7 @@ sas dsl_track_create --idempotency-key "retry-abc-1" --name "Bass" --role bass
 ```
 
 Only successful results are cached, so a retry after a failure runs
-again. Safe to retry on transient errors without corrupting state. See
-the [orchestration design doc][design] § 8 for the full spec.
+again. Safe to retry on transient errors without corrupting state. See [Status & async jobs](./status-and-jobs.md) for related runtime behavior.
 
 ## Passing JSON: arrays and objects
 
@@ -921,6 +919,4 @@ Following [clig.dev][clig], every plan-shaped command accepts:
 | `--checkpoint <name>` | no | no | yes (ignored in 6.0: no checkpoints) |
 | `--skip-checkpoint` | no | no | yes (ignored in 6.0) |
 
-[template]: https://github.com/shiehn/sas-platform/blob/main/sas-app/docs-ai-planning/ai-orchestration-design.md#236-tool-description-template
-[design]: https://github.com/shiehn/sas-platform/blob/main/sas-app/docs-ai-planning/ai-orchestration-design.md
 [clig]: https://clig.dev/

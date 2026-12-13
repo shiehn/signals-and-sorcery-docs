@@ -10,8 +10,8 @@ sidebar: auto
 
 Signals & Sorcery is two things:
 
-- **[Rust audio building blocks](/components/)**: twelve MIT-licensed components for building audio apps, plugins, players and DAWs on every major platform. Each one has its own [page](/components/) and [GitHub repository](https://github.com/shiehn?tab=repositories).
-- **[Signals & Sorcery Studio](/app/)**: the downloadable desktop DAW, described below and in [the Studio section](/app/).
+- **[Rust audio building blocks](/components/)**: twelve MIT-licensed components for building audio apps, plugins, players and DAWs with platform support documented per component. Start with [Grimoire](/components/grimoire-daw-engine/) or browse the [GitHub organization](https://github.com/signalsandsorcery).
+- **[Signals & Sorcery Studio](/app/)**: the desktop DAW, available as [platform-specific installers](/downloads/) and [GPL-3.0-only contributor source](https://github.com/signalsandsorcery/studio).
 
 Studio is a **Generative Audio Workstation (GAW)**, a new category of music tool built around contract-based composing. Define musical contracts (key, chords, tempo, bars), then generate MIDI with **Gemini** and audio with **Stable Audio** and **Lyria**. All generators run on an extensible **Plugin SDK**, and an Arrange mode turns your scenes into full songs.
 

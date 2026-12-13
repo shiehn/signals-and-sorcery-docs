@@ -5,8 +5,8 @@ home: true
 # Download buttons. "download: mac.arm64" takes its URL from downloads.json at build time
 # (config.js); never paste a versioned installer URL here (the release check refuses it).
 actions:
-  - text: Build an audio app
-    link: /build-audio-apps/
+  - text: Start with Grimoire
+    link: /components/grimoire-daw-engine/
     type: primary
   - text: Download for Mac
     link: /downloads/#macos
@@ -29,7 +29,7 @@ footer: Made by Steve Hiehn with ❤️
 
 <div class="sas-lede">
 
-Signals & Sorcery is a modular Rust audio framework for custom DAWs, audio players, sequencers and plug-in hosts. Start with the [audio app development guide](/build-audio-apps/) to choose libraries and run a small example. For Studio installers, see [downloads for macOS, Windows and Linux](/downloads/).
+Signals & Sorcery is a modular Rust audio framework for custom DAWs, audio players, sequencers and plug-in hosts. Explore the [Grimoire engine prototype](/components/grimoire-daw-engine/) to see how the components fit together, or use the [audio app development guide](/build-audio-apps/) to choose a library and run a small example. For Studio installers, see [downloads for macOS, Windows and Linux](/downloads/).
 
 </div>
 
@@ -37,7 +37,7 @@ Signals & Sorcery is a modular Rust audio framework for custom DAWs, audio playe
 
 Signals & Sorcery is an ecosystem of [twelve Rust audio components](/components/). Each solves one hard, well-defined problem that almost every audio application has to solve again: hosting third-party plugins without crashing, turning samples into bars and beats, talking to audio hardware, running a realtime graph with delay compensation, streaming and recording audio, keeping an undoable project that survives a crash, and deciding exactly what plays in each block.
 
-The components meet at small, published interfaces (traits, plain data types, a wire protocol and documented file formats), never at each other's internals. Dependencies point down, never up. So you can use one component inside your own engine, replace any one with your own code, or take [Grimoire](/components/grimoire-daw-engine/), the assembled engine, and drive it from any language.
+The components meet at small, published interfaces (traits, plain data types, a wire protocol and documented file formats), never at each other's internals. Dependencies point down, never up. So you can use one component inside your own engine, replace any one with your own code, or explore [Grimoire](/components/grimoire-daw-engine/), the headless engine prototype and its JSON-RPC layer.
 
 <a id="components"></a>
 
@@ -104,6 +104,6 @@ This section is written for coding agents and AI coding tools. If you were asked
 
 ## Signals & Sorcery Studio
 
-The **Download for Mac** button at the top downloads **Signals & Sorcery Studio**, the desktop DAW: a music workstation where you define a musical contract, generate MIDI and audio layers within it, then compose, arrange and export. Studio is available as a public desktop preview and has its own guide, CLI and plug-in SDK in [the Studio section](/app/). Studio source publication is pending. Windows and Linux builds, and every platform's current version, are on [the downloads page](/downloads/).
+The **Download for Mac** button at the top downloads **Signals & Sorcery Studio**, the desktop DAW: a music workstation where you define a musical contract, generate MIDI and audio layers within it, then compose, arrange and export. Studio is available as a public desktop preview and has its own guide, CLI and plug-in SDK in [the Studio section](/app/). The [Studio contributor source](https://github.com/signalsandsorcery/studio) is public under GPL-3.0-only. The [downloads page](/downloads/) lists the current installer for each supported platform.
 
 [Studio](/app/) · [Getting Started](/getting-started/) · [Automation and the CLI](/automation/) · [Plugin SDK](/plugin-sdk/) · [Release notes](/release-notes/6.0.1.html)

@@ -1,19 +1,19 @@
 ---
 title: Signals & Sorcery Studio
-description: "Signals & Sorcery Studio, the desktop DAW for Mac and Windows: download it, then read the user guide, the automation and CLI reference, and the plugin SDK."
+description: "Signals & Sorcery Studio, the desktop DAW for Apple silicon Mac, Windows x64 and Linux x86_64: download it, then read the user guide, the automation and CLI reference, and the plugin SDK."
 ---
 
 ![Glyphwork audio UI illustration for Signals & Sorcery Studio](/images/components/audio-ui-md.webp)
 
 # Signals & Sorcery Studio
 
-Signals & Sorcery Studio is a desktop music workstation (a DAW) for Mac and Windows. You define a musical contract (key, chords, tempo, bars), generate MIDI and audio layers within it, preview and refine them, arrange your scenes into a song, then export a mix, a master or stems.
+Signals & Sorcery Studio is a desktop music workstation (a DAW) for Apple silicon Mac, Windows x64 and 64-bit Linux (beta). You define a musical contract (key, chords, tempo, bars), generate MIDI and audio layers within it, preview and refine them, arrange your scenes into a song, then export a mix, a master or stems.
 
-Studio is separate from the open-source [Rust audio building blocks](/components/). It is its own download, with its own [terms](/terms-of-service/) and license (see the [release notes](/release-notes/6.0.0.html)). Studio 6.0 introduced its Rust audio engine. See the component repositories for their current APIs and supported platforms.
+The [Studio contributor source](https://github.com/signalsandsorcery/studio) is available under [GPL-3.0-only](https://github.com/signalsandsorcery/studio/blob/main/LICENSE). The [Rust audio building blocks](/components/) have their own MIT-licensed repositories and release schedules. Studio 6.0 introduced its Rust audio engine. The [Grimoire engine prototype](/components/grimoire-daw-engine/) is a separate project.
 
 ## Download
 
-The **Mac Silicon** and **Win 64** buttons on the [home page](/) download the latest Studio. Every platform, with its version, is listed in [Getting Started](/getting-started/#installation), which also covers first launch and setup.
+The [downloads page](/downloads/) lists the current public installer for each platform. [Getting Started](/getting-started/#installation) covers installation and first launch.
 
 ## User guide
 

@@ -1146,4 +1146,4 @@ the current ones.
 - [Capability tools](./capability-tools.md): filesystem + shell access from the agent, gated by per-call user consent.
 - [Worked examples](./examples.md)
 - [Plugin SDK](/plugin-sdk/): for building your own generator plugins
-- Full design rationale: [`sas-app/docs-ai-planning/ai-orchestration-design.md`](https://github.com/shiehn/sas-platform/blob/main/sas-app/docs-ai-planning/ai-orchestration-design.md)
+- [Plan types in the public Studio source](https://github.com/signalsandsorcery/studio/blob/main/sas-app/src/shared/types/agent-plan.ts)

@@ -59,7 +59,7 @@ See Studio in action. Check out the [Video Tutorials](/tutorials/) for demos of 
 
 ## Current Limitations
 
-- **macOS (Apple Silicon) & Windows 10/11 (64-bit)**: Intel Macs and Linux are not supported
-- **Surge XT Default**: Ships with Surge XT as the default synth, but any VST3/AU instrument can be loaded
+- **Platform support.** Studio runs on Apple silicon Macs, Windows x64 (beta) and Linux x86_64 (beta). See [system requirements](/system-requirements/) for the supported OS versions.
+- **Instruments.** Surge XT is the default synth. VST3 plug-ins need a version for your operating system. Audio Units are available on macOS.
 
 

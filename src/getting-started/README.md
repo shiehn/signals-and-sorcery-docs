@@ -1,16 +1,12 @@
 ---
 sidebar: auto
 title: "Getting started with Studio"
-description: "Download and install Signals & Sorcery Studio for Mac or Windows, sign in, and learn the core workflow: contract, generate, preview, arrange and export."
+description: "Download and install Signals & Sorcery Studio for macOS, Windows or Linux, sign in, and learn the core workflow: contract, generate, preview, arrange and export."
 ---
 
 ![Aethergate audio platform illustration for getting started with Studio](/images/components/audio-platform-md.webp)
 
 # Getting started with Signals & Sorcery Studio
-
-::: tip The name
-Studio is the new name; the app's own windows still say Signals & Sorcery until the next release.
-:::
 
 ## Quick Start Guide
 
@@ -39,18 +35,19 @@ Choose the version for your system:
 
 1. Double-click the downloaded DMG file to open it
 2. Drag Signals & Sorcery to your Applications folder
-3. **First launch:** right-click the app in Applications → **Open** → **Open** again in the confirmation dialog.
-
-::: tip Why does macOS ask me to confirm?
-macOS shows a one-time confirmation prompt the first time you open the app. After you right-click → **Open** once, future launches work normally with a double-click. This is expected and safe.
-:::
+3. Open Studio from the Applications folder.
 
 **On Windows:**
 
-1. Run the downloaded installer (`signals-and-sorcery-…-win-x64.exe`) and follow the prompts
-2. **If SmartScreen shows "Windows protected your PC":** click **More info** → **Run anyway**. The installer is new and not yet code-signed, so Windows shows this notice until the app builds reputation. This is expected.
+1. Run the downloaded installer (`signals-and-sorcery-…-win-x64.exe`) and follow the prompts.
+2. Open Studio from the Start menu.
 
-**Then, on either platform:**
+**On Linux (beta):**
+
+1. On Debian or Ubuntu, use the `.deb` and open it with your package installer. The `.deb` is the recommended option where available.
+2. For the AppImage, make the downloaded file executable and open it. Check the [Linux requirements](/system-requirements/#linux) if your system restricts unprivileged user namespaces.
+
+**After installing:**
 
 1. **The setup wizard will guide you through installing Surge XT and configuring everything automatically**
 2. **Sign in or create your free account** when prompted; it takes about 30 seconds and no credit card is required
@@ -98,7 +95,7 @@ See [Audio Output](/api-server/audio-routing.html) for details, including a tip 
 
 #### Surge XT Not Loading
 - **Re-run Setup Wizard** - Go to Settings and re-run the plugin installation
-- **Check Platform** - Ensure you installed the version matching your computer (Apple Silicon Mac or Windows 64-bit)
+- **Check Platform** - Ensure you installed the version matching your computer (Apple silicon Mac, Windows x64 or Linux x86_64)
 - **Manual Installation** - See the manual installation section below
 
 #### Clips Not Generating
