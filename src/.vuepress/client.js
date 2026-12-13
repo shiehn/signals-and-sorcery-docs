@@ -112,7 +112,12 @@ const DownloadLinks = defineComponent({
 
 const DOWNLOAD_PLATFORMS = typeof __SAS_DOWNLOAD_PLATFORMS__ === 'undefined' ? {} : __SAS_DOWNLOAD_PLATFORMS__;
 const published = (entry) => (entry && typeof entry.url === 'string' && /^https:\/\//.test(entry.url) ? entry : null);
-const versionText = (entry) => [entry.version && `v${entry.version}`, entry.size].filter(Boolean).join(', ');
+const versionText = (entry) => {
+    const size = Number.isSafeInteger(entry.bytes) && entry.bytes > 0
+        ? `${(entry.bytes / (1024 * 1024)).toFixed(1)} MiB`
+        : entry.size;
+    return [entry.version && `v${entry.version}`, size].filter(Boolean).join(', ');
+};
 const comingSoon = () => h('p', [h('strong', 'Coming soon.')]);
 const installer = (entry, label, note) => h('li', { class: 'sas-download' }, [
   h('a', { href: entry.url }, label),
