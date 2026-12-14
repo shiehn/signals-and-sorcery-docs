@@ -1,34 +1,29 @@
 ---
-title: "The twelve Rust audio building blocks"
-description: "All twelve Rust audio building blocks: plugin host, musical time, devices, audio graph, DSP, media, session model, timeline and a headless DAW engine. MIT."
+title: "Interactive Music Component Map and Rust Audio Libraries"
+description: "Compare how Lab and Minstrel use the shared Rust components across macOS, Windows, Linux, web, Android and iOS. Explore the library catalog and implementation status."
+sidebar: false
+pageClass: music-catalog
 ---
 
-# The Rust audio building blocks
+<a id="the-rust-audio-building-blocks"></a>
 
-Signals & Sorcery is twelve Rust audio components. The libraries can be used independently. Grimoire is the prototype that brings them together as a headless engine. They meet at small published interfaces (traits, plain data types, a wire protocol and documented file formats), never at each other's internals, so you can replace any one of them with another crate or your own code.
+<PlatformMap/>
 
-Every component is [MIT-licensed](/#true-open-source): free to use in commercial and closed-source products.
+## All components at a glance
+
+These twelve [MIT-licensed components](/#true-open-source) are available independently. Open a component to check what works today, what is still in development and where to find the source.
 
 <ComponentGrid/>
 
 ## How they stack
 
-Dependencies point down, never up. A component may depend on components in the rows below it, never on one above it, and most need far less than everything below them. Click a name to open its page.
+The platform map shows what each product uses. This view shows how the libraries depend on one another. Each layer can use the layers below it. Start with the part of your application you need to build.
 
 <LayerStack/>
 
-## All components at a glance
-
-<ComponentTable/>
-
-**Status.** All twelve repositories contain public source. The status of each component reflects its current implementation. See the component pages for supported features and platform limitations.
-
 ## Where to start
 
-The [audio app development guide](/build-audio-apps/) maps common projects to a starting component and includes a working Rust example.
-
-- **Building a whole DAW or a headless engine?** Start with [Grimoire](/components/grimoire-daw-engine/), which assembles everything below it.
-- **Hosting third-party VST3 or AU plugins safely?** [Summoner](/components/summoner-plugin-host/) works on its own.
-- **Writing your own realtime audio code?** [Runecraft](/components/runecraft-audio-core/) and [Orrery](/components/orrery-musical-time/) are the floor.
-- **Building a player, a looper or a game's music system?** [Procession](/components/procession-timeline-engine/), [Leyline](/components/leyline-audio-graph/) and [Aethergate](/components/aethergate-audio-platform/) without a session model.
-- **Using a coding agent?** See [For agents](/#for-agents) and [llms.txt](/llms.txt).
+- **Writing a DAW?** Explore [Grimoire](/components/grimoire-daw-engine/) and the [session model](/components/tapestry-session-model/).
+- **Building an interactive player?** Follow the [song example](/#interactive-music), then look at [Minstrel](https://github.com/signalsandsorcery/minstrel-audio-player) and [Wayfinder](https://github.com/signalsandsorcery/wayfinder-interactive-music).
+- **Building a plug-in host?** Start with [Summoner](/components/summoner-plugin-host/).
+- **Trying your first Rust example?** Follow the [audio app development guide](/build-audio-apps/) or share the [component index](/llms.txt) with a coding agent.

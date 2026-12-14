@@ -1,6 +1,8 @@
-# Signals & Sorcery: Rust audio framework
+# Signals & Sorcery, interactive music and Rust audio components
 
-> Modular MIT-licensed Rust libraries for building custom DAWs, audio players, sequencers and plug-in hosts. Start with the guide to find public source, tested examples and implementation limits.
+> Signals & Sorcery is a platform for authoring and playing back interactive music. The target workflow is Lab → .sasplay → Minstrel. Today Studio exports linear audio. Lab is the planned name, the interactive format is a draft and the player is a prototype.
+
+[Component map](https://signalsandsorcery.com/components/#component-map) compares planned roles. Check each repository for current platform support.
 
 - License: MIT for every component. Commercial and closed-source use allowed. No copyleft, no fees.
 - Language: Rust. UI widgets (Glyphwork) and panels (Familiar) are TypeScript.
@@ -38,7 +40,7 @@
 ## Pages
 
 - [Home and goal](https://signalsandsorcery.com/)
-- [All components, layers and table](https://signalsandsorcery.com/components/)
+- [All components, layers and platforms](https://signalsandsorcery.com/components/)
 - [For agents and AI coding tools](https://signalsandsorcery.com/#for-agents)
 - [True open source (MIT)](https://signalsandsorcery.com/#true-open-source)
 
@@ -48,7 +50,7 @@
 - [Minstrel](https://github.com/signalsandsorcery/minstrel-audio-player): early audio player prototype.
 - [Interactive music contract](https://github.com/signalsandsorcery/sas-interactive-contract): draft .sasplay format.
 
-## Signals & Sorcery Studio (separate product)
+## Signals & Sorcery Studio (current desktop release)
 
 - [Signals & Sorcery Studio: overview, download, guides](https://signalsandsorcery.com/app/): the public desktop preview for macOS, Windows and Linux. The desktop preview and the Rust components have independent release schedules.
 - [Studio contributor source](https://github.com/signalsandsorcery/studio): GPL-3.0-only source, build instructions and focused tests.

@@ -8,16 +8,15 @@ sidebar: auto
 
 ## What is Signals & Sorcery?
 
-Signals & Sorcery is two things:
-
-- **[Rust audio building blocks](/components/)**: twelve MIT-licensed components for building audio apps, plugins, players and DAWs with platform support documented per component. Start with [Grimoire](/components/grimoire-daw-engine/) or browse the [GitHub organization](https://github.com/signalsandsorcery).
-- **[Signals & Sorcery Studio](/app/)**: the desktop DAW, available as [platform-specific installers](/downloads/) and [GPL-3.0-only contributor source](https://github.com/signalsandsorcery/studio).
-
-Studio is a **Generative Audio Workstation (GAW)**, a new category of music tool built around contract-based composing. Define musical contracts (key, chords, tempo, bars), then generate MIDI with **Gemini** and audio with **Stable Audio** and **Lyria**. All generators run on an extensible **Plugin SDK**, and an Arrange mode turns your scenes into full songs.
+Signals & Sorcery is a platform for authoring and playing back interactive music. An artist can write a verse, chorus and break, then decide how each part should lead into the others. A listener can choose a path while the song plays. [Explore the example](/#interactive-music).
 
 ## The Vision
 
-We believe generative music should keep you *in* the creative process, not replace it. Where one-shot tools hand you a finished song, Studio generates infinite MIDI and audio layers within the contract you define, so you stay in control to compose, preview, and perform generated music in real-time. Intuitive and immediate, with the barriers between your ideas and their realization removed.
+- **Author in Lab.** Define the key, chords, tempo and length. Generate MIDI and audio, then refine the parts and the transitions between them.
+- **Share one file.** The [draft `.sasplay` format](https://github.com/signalsandsorcery/sas-interactive-contract) carries the stems, timing and rules for moving between parts.
+- **Listen in Minstrel.** The [player prototype](https://github.com/signalsandsorcery/minstrel-audio-player) explores listener choices and automatic transitions. The target platforms are web, Android and iOS.
+
+The [desktop app](/app/) is available today as Studio. It exports linear audio. Lab is its planned name. The [shared audio components](/components/) are open source and available to other developers, too.
 
 ## Community
 

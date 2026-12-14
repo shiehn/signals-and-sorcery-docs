@@ -32,6 +32,8 @@
 import { defineClientConfig } from '@vuepress/client';
 import { defineComponent, h, onMounted, ref } from 'vue';
 import { RouterLink } from 'vue-router';
+import PlatformMap from './components/PlatformMap.vue';
+import SharedLibraries from './components/SharedLibraries.vue';
 import {
   COMPONENTS, ROWS, byRepo, imageUrl, licenseUrl, pagePath, repoUrl,
 } from './components-data.js';
@@ -340,6 +342,8 @@ export default defineClientConfig({
   enhance({ app, router }) {
     app.component('DownloadLinks', DownloadLinks);
     app.component('StudioDownload', StudioDownload);
+    app.component('PlatformMap', PlatformMap);
+    app.component('SharedLibraries', SharedLibraries);
     app.component('ComponentHero', ComponentHero);
     app.component('ComponentFacts', ComponentFacts);
     app.component('ComponentGrid', ComponentGrid);

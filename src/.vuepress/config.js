@@ -22,7 +22,7 @@ const manifestEntry = (platforms, key) => {
     return entry && typeof entry.url === 'string' && /^https:\/\//.test(entry.url) ? entry : null;
 };
 const SITE_NAME = 'Signals & Sorcery';
-const SITE_DESCRIPTION = 'An open-source Rust audio framework for custom DAWs, plug-in hosts, players and sequencers. Choose libraries for audio I/O, realtime graphs, DSP and musical timing.';
+const SITE_DESCRIPTION = 'Signals & Sorcery is a platform for authoring and playing back interactive music. Explore Lab, the .sasplay format, Minstrel and the open-source Rust audio libraries they share.';
 // The home <title> keeps the primary phrase first and the brand last.
 const SITE_TITLE_FULL = (page) => (page.title ? `${page.title} | ${SITE_NAME}` : `${SITE_NAME}: Rust audio building blocks`);
 const componentKind = (c) => c.repo.split('-').slice(1).join(' ')
@@ -100,6 +100,8 @@ export default {
     description: SITE_DESCRIPTION,
     // Client-side enhancement: signup-funnel telemetry on the download buttons.
     // See client.js for the implementation.
+    // Replace the default hero without changing the theme's navigation or page layouts.
+    alias: { '@theme/HomeHero.vue': fileURLToPath(new URL('./components/MusicFlow.vue', import.meta.url)) },
     clientConfigFile: fileURLToPath(new URL('./client.js', import.meta.url)),
     define: () => ({ __SAS_DOWNLOAD_PLATFORMS__: readDownloadPlatforms() }),
     theme: defaultTheme({
@@ -108,11 +110,12 @@ export default {
         colorModeSwitch: false,
         colorMode: 'dark',
         navbar: [
-            { text: 'Build audio apps', link: '/build-audio-apps/' },
+            { text: 'Interactive music', link: '/#interactive-music', activeMatch: '^/$' },
             {
                 text: 'Components',
                 children: [
-                    { text: 'All components', link: '/components/' },
+                    { text: 'Platform map', link: '/components/' },
+                    { text: 'Component catalog', link: '/components/#all-components-at-a-glance' },
                     ...ROWS.map((row) => ({
                         text: row,
                         children: COMPONENTS.filter((c) => c.row === row)
@@ -121,14 +124,15 @@ export default {
                 ],
             },
             {
-                text: 'For Agents',
-                link: '/#for-agents',
-                activeMatch: '^/#for-agents$',
-            },
-            {
-                text: 'Open Source',
-                link: '/#true-open-source',
-                activeMatch: '^/#true-open-source$',
+                text: 'Developers',
+                children: [
+                    { text: 'Build audio apps', link: '/build-audio-apps/' },
+                    { text: 'Shared Rust components', link: '/#components' },
+                    { text: 'Interactive file format', link: GITHUB + '/sas-interactive-contract' },
+                    { text: 'Minstrel player', link: GITHUB + '/minstrel-audio-player' },
+                    { text: 'For coding agents', link: '/#for-agents' },
+                    { text: 'Open source', link: '/#true-open-source' },
+                ],
             },
             {
                 text: 'Studio',
@@ -136,7 +140,8 @@ export default {
                     {
                         text: 'Signals & Sorcery Studio',
                         children: [
-                            { text: 'Studio home and download', link: '/app/' },
+                            { text: 'Studio and Lab', link: '/app/' },
+                            { text: 'Downloads', link: '/downloads/' },
                             { text: 'Overview', link: '/prologue/' },
                             { text: 'Getting Started', link: '/getting-started/' },
                             { text: 'System requirements', link: '/system-requirements/' },
@@ -245,9 +250,7 @@ export default {
         // the async gtag library loads and drains the queue.
         ['script', {}, GTAG_BOOTSTRAP],
         ['script', { async: true, src: `https://www.googletagmanager.com/gtag/js?id=${GA4_ID}` }],
-        ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
-        ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: true }],
-        ['link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Baloo+2&family=Rye&display=swap' }],
+        ['link', { rel: 'preload', href: '/fonts/Rye-Regular.ttf', as: 'font', type: 'font/ttf', crossorigin: 'anonymous' }],
         // SEO: site-wide tags. Per-page canonical, Open Graph, Twitter card and
         // JSON-LD are added in extendsPage below.
         ['meta', { name: 'theme-color', content: '#22272e' }],

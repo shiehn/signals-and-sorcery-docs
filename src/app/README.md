@@ -11,6 +11,10 @@ Signals & Sorcery Studio is a desktop music workstation (a DAW) for Apple silico
 
 The [Studio contributor source](https://github.com/signalsandsorcery/studio) is available under [GPL-3.0-only](https://github.com/signalsandsorcery/studio/blob/main/LICENSE). The [Rust audio building blocks](/components/) have their own MIT-licensed repositories and release schedules. Studio 6.0 introduced its Rust audio engine. The [Grimoire engine prototype](/components/grimoire-daw-engine/) is a separate project.
 
+## From Studio to Lab
+
+Lab is the planned name for the authoring app. Today Studio exports a fixed performance or individual stems. The next step is to let an artist prepare transitions between parts and export a single `.sasplay` file for Minstrel. [Trace a route through a song](/#interactive-music) or [compare the components behind both products](/components/).
+
 ## Download
 
 The [downloads page](/downloads/) lists the current public installer for each platform. [Getting Started](/getting-started/#installation) covers installation and first launch.

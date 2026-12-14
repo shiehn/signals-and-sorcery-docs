@@ -1,0 +1,121 @@
+{
+  "brand": "Signals & Sorcery",
+  "scope": "TARGET ARCHITECTURE",
+  "lab": {
+    "product": "Lab",
+    "role": "Generative DAW",
+    "platforms": ["macOS", "Windows", "Linux", "Web (Wasm)"],
+    "tracks": ["Keys", "Bass", "Drums"],
+    "action": ["Generate the parts, then build a transition", "from every part to every other part."],
+    "engine": "Grimoire",
+    "engineRole": "Rust DAW engine",
+    "engineAction": "Manages the project, routes audio and renders stems."
+  },
+  "score": {
+    "format": ".sasplay",
+    "role": "Interactive music file",
+    "contents": ["Audio stems, musical timing", "and transition rules"],
+    "parts": {
+      "A": {
+        "name": "Verse",
+        "color": "#98E9C0"
+      },
+      "B": {
+        "name": "Chorus",
+        "color": "#F5F0DF"
+      },
+      "C": {
+        "name": "Break",
+        "color": "#A5D7E3"
+      }
+    },
+    "export": "Export stems, timing and transitions",
+    "load": "Read the same file on web and mobile"
+  },
+  "player": {
+    "product": "Minstrel",
+    "role": "Interactive players",
+    "platforms": ["Web (Wasm)", "Android", "iOS"],
+    "action": ["Choose the next part as the song plays,", "or let the player choose it for you."],
+    "paths": [
+      {
+        "name": "Listener",
+        "order": "ABCA"
+      },
+      {
+        "name": "Automatic",
+        "order": "ACBA"
+      }
+    ],
+    "director": "Wayfinder",
+    "directorRole": "Inside Minstrel’s Rust playback engine",
+    "directorAction": "Chooses when to switch parts with a bridge or crossfade."
+  },
+  "shared": [
+    {
+      "name": "Orrery",
+      "role": "Musical time",
+      "lab": "Set the tempo, meter and beat grid.",
+      "player": "Align a change to the next beat or bar.",
+      "map": ["Define the tempo and meter map", "Find the next beat or bar"]
+    },
+    {
+      "name": "Procession",
+      "role": "Timeline scheduling",
+      "lab": "Schedule clips and launch scenes.",
+      "player": "Schedule clips in arrangement mode.",
+      "map": ["Sequence clips and scenes", "Schedule clips in arrangement mode"]
+    },
+    {
+      "name": "Scriptorium",
+      "role": "Audio files and streams",
+      "lab": "Record audio and encode stems.",
+      "player": "Load and decode the stems.",
+      "map": ["Record, store and encode audio", "Stream and decode stems"]
+    },
+    {
+      "name": "Cantrips",
+      "role": "Audio processing",
+      "lab": "Apply effects and balance tracks.",
+      "player": "Mix stems and limit peaks.",
+      "map": ["Mix tracks and apply effects", "Mix stems and control peaks"]
+    },
+    {
+      "name": "Aethergate",
+      "role": "Audio input and output",
+      "lab": "Capture audio and monitor the mix.",
+      "player": "Send audio to the browser or device.",
+      "map": [
+        "Core Audio",
+        "WASAPI",
+        "ALSA / JACK",
+        "AudioWorklet",
+        "AudioWorklet",
+        "AAudio",
+        "RemoteIO"
+      ]
+    },
+    {
+      "name": "Runecraft",
+      "role": "Real-time safety",
+      "lab": "Apply edits without interrupting audio.",
+      "player": "Pass controls safely to the audio thread.",
+      "map": ["Send edits without blocking audio", "Pass controls and meter readings"]
+    }
+  ],
+  "dedicated": {
+    "engine": ["DAW engine", "Coordinate editing, playback and rendering"],
+    "session": ["Tapestry", "Session model", "Store tracks, clips, scenes and undo history"],
+    "graph": ["Leyline", "Audio graph", "Route signals and compensate for latency"],
+    "host": ["Summoner", "Plug-in host", ["VST3 / AU", "VST3", "WAM / Wasm"]],
+    "sdk": ["Familiar", "Extension SDK", "Build custom processors and panels"],
+    "player": ["Playback engine", "Run the same Rust core on all three"],
+    "director": ["Transition director", "Choose and time the next part"]
+  },
+  "interface": [
+    "Glyphwork",
+    "TypeScript controls",
+    "Display waveforms, transport and meters",
+    "Trigger pads"
+  ]
+}
