@@ -7,13 +7,15 @@ description: "Signals & Sorcery Studio, the desktop DAW for Apple silicon Mac, W
 
 # Signals & Sorcery Studio
 
-Signals & Sorcery Studio is a desktop music workstation (a DAW) for Apple silicon Mac, Windows x64 and 64-bit Linux (beta). You define a musical contract (key, chords, tempo, bars), generate MIDI and audio layers within it, preview and refine them, arrange your scenes into a song, then export a mix, a master or stems.
+Signals & Sorcery Studio is a desktop music workstation (a DAW) for Apple silicon Mac, Windows x64 (beta) and 64-bit Linux (beta). You define a musical contract (key, chords, tempo, bars), generate MIDI and audio layers within it, preview and refine them, arrange your scenes into a song, then export a mix, a master or stems.
 
 The [Studio contributor source](https://github.com/signalsandsorcery/studio) is available under [GPL-3.0-only](https://github.com/signalsandsorcery/studio/blob/main/LICENSE). The [Rust audio building blocks](/components/) have their own MIT-licensed repositories and release schedules. Studio 6.0 introduced its Rust audio engine. The [Grimoire engine prototype](/components/grimoire-daw-engine/) is a separate project.
 
 ## From Studio to Lab
 
-Lab is the planned name for the authoring app. Today Studio exports a fixed performance or individual stems. The next step is to let an artist prepare transitions between parts and export a single `.sasplay` file for Minstrel. [Trace a route through a song](/#interactive-music) or [compare the components behind both products](/components/).
+Lab is the planned name for the authoring app. Today Studio exports a fixed performance or individual stems. The next step is to let an artist prepare transitions between parts and export a single `.sasplay` file for Minstrel. The [draft interactive music contract](https://github.com/signalsandsorcery/sas-interactive-contract) describes the player manifest. The [arrangement export contract](/contract/arrangement-export/) describes the fixed export Studio writes today.
+
+[Trace a route through a song](/#interactive-music) or [compare the components behind both products](/components/).
 
 ## Download
 

@@ -135,6 +135,7 @@ See [Audio Output](/api-server/audio-routing.html) for details, including a tip 
 2. Download the version matching your system:
    - **macOS (Apple Silicon)** for M-Series Macs
    - **Windows (64-bit)** for Windows PCs
+   - **Linux (x86_64)** for the Linux beta. Choose a compatible Linux package with the VST3 plug-in.
 3. Run the installer - it will install the VST3 plugin to the correct location
 
 ![getting-started](/sas_patch_bay.png)

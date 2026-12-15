@@ -109,6 +109,8 @@ function moveTo(key) {
         <h2>What you can use today</h2>
         <p><RouterLink to="/app/">Studio</RouterLink>, the current desktop app, exports linear audio.
           Lab is its planned name. Interactive export is in development and Minstrel is a prototype.</p>
+        <p>The first interactive music made with Lab will be released at
+          <a href="https://terminalcity.music/">Terminal City</a>.</p>
       </div>
       <div class="music-actions">
         <AutoLink v-for="action in frontmatter.actions" :key="action.text"

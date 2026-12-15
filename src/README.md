@@ -5,14 +5,12 @@ home: true
 pageClass: music-home
 heroText: "One song, many paths"
 tagline: "Signals & Sorcery is a platform for authoring and playing back interactive music."
-# config.js resolves the Mac installer from downloads.json at build time.
 actions:
-  - text: Download for Mac
-    link: /downloads/#macos
-    download: mac.arm64
-    type: primary
-  - text: All downloads
+  - text: Download Studio
     link: /downloads/
+    type: primary
+  - text: Explore the components
+    link: /components/
     type: secondary
 footer: Made by Steve Hiehn with ❤️
 ---

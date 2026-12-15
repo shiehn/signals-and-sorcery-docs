@@ -153,7 +153,7 @@ const StudioDownload = defineComponent({
         const win = published(DOWNLOAD_PLATFORMS.windows?.x64);
         if (!win) return comingSoon();
         return h('ul', { class: 'sas-downloads' }, [
-          installer(win, 'Windows (64-bit installer, .exe)', 'The current Windows release; a new Windows build is coming.'),
+          installer(win, 'Windows (64-bit installer, .exe)', 'For 64-bit Windows 10 and 11.'),
         ]);
       }
       return comingSoon();

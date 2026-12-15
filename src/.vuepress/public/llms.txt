@@ -4,7 +4,7 @@
 
 [Component map](https://signalsandsorcery.com/components/#component-map) compares planned roles. Check each repository for current platform support.
 
-- License: MIT for every component. Commercial and closed-source use allowed. No copyleft, no fees.
+- The twelve component repositories use MIT. Studio uses GPL-3.0-only. The Minstrel workspace declares GPL-3.0-or-later. See the individual repositories for license files and notices.
 - Language: Rust. UI widgets (Glyphwork) and panels (Familiar) are TypeScript.
 - Status: all twelve component repositories are public, with early libraries, partial implementations and prototypes. Read each repository README for current APIs, supported platforms and installation instructions.
 - Dependencies point down, never up. Layers, top to bottom: Extend and display (Familiar, Glyphwork); The engine (Grimoire); Musical structure (Tapestry, Procession); Signal flow (Leyline); Sound and devices (Cantrips, Scriptorium, Aethergate, Summoner); The floor (Runecraft, Orrery).
@@ -48,7 +48,8 @@
 
 - [Wayfinder](https://github.com/signalsandsorcery/wayfinder-interactive-music): early adaptive music prototype.
 - [Minstrel](https://github.com/signalsandsorcery/minstrel-audio-player): early audio player prototype.
-- [Interactive music contract](https://github.com/signalsandsorcery/sas-interactive-contract): draft .sasplay format.
+- [Interactive music contract](https://github.com/signalsandsorcery/sas-interactive-contract): draft .sasplay format. [Manifest schema](https://signalsandsorcery.com/contract/interactive/v1/schema.json)
+- [Terminal City](https://terminalcity.music/): planned home of the first interactive music made with Lab.
 
 ## Signals & Sorcery Studio (current desktop release)
 
@@ -58,4 +59,6 @@
 - [For agents driving Studio](https://signalsandsorcery.com/automation/for-agents.html)
 - [Studio plugin SDK](https://signalsandsorcery.com/plugin-sdk/)
 - [Arrangement export format](https://signalsandsorcery.com/contract/arrangement-export/)
+- [Download Studio for macOS, Windows or Linux](https://signalsandsorcery.com/downloads/)
+- [Studio developer guide](https://signalsandsorcery.com/runes-cli/)
 - [Download manifest (JSON)](https://signalsandsorcery.com/downloads.json)

@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://signalsandsorcery.com/contract/interactive/v1/schema.json",
+  "title": "Signals & Sorcery Interactive Music Manifest (Draft v1)",
+  "type": "object",
+  "required": ["contractVersion", "initialTheme", "themes", "transitions"],
+  "properties": {
+    "contractVersion": { "type": "string", "const": "0.1.0-draft" },
+    "title": { "type": "string" },
+    "initialTheme": { "type": "string" },
+    "containerLayout": { "type": "string", "enum": ["loose-files", "interleaved-chunks"] },
+    "themes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["bpm", "meter", "lengthTicks", "defaultSync", "stems"],
+        "properties": {
+          "bpm": { "type": "number", "minimum": 1, "maximum": 999 },
+          "meter": {
+            "type": "object",
+            "required": ["numerator", "denominator"],
+            "properties": {
+              "numerator": { "type": "integer", "minimum": 1 },
+              "denominator": { "type": "integer", "minimum": 1 }
+            }
+          },
+          "lengthTicks": { "type": "integer", "minimum": 1 },
+          "postExitTailFrames": { "type": "integer", "minimum": 0 },
+          "defaultSync": { "type": "string", "enum": ["immediate", "beat", "bar", "themeEnd", "nextCue"] },
+          "exitCues": { "type": "array", "items": { "type": "integer", "minimum": 0 } },
+          "stems": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "role", "uri", "codec"],
+              "properties": {
+                "id": { "type": "string" },
+                "role": { "type": "string" },
+                "uri": { "type": "string" },
+                "codec": { "type": "string", "enum": ["qoa", "opus", "flac", "wav"] }
+              }
+            }
+          }
+        }
+      }
+    },
+    "transitions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["from", "to", "kind"],
+        "properties": {
+          "from": { "type": "string" },
+          "to": { "type": "string" },
+          "sync": { "type": "string", "enum": ["immediate", "beat", "bar", "themeEnd", "nextCue"] },
+          "kind": { "type": "string", "enum": ["bridge", "crossfade"] },
+          "bridgeUri": { "type": "string" },
+          "preEntryTicks": { "type": "integer", "minimum": 0 },
+          "lengthTicks": { "type": "integer", "minimum": 1 },
+          "crossfadeFrames": { "type": "integer", "minimum": 0 }
+        }
+      }
+    }
+  }
+}

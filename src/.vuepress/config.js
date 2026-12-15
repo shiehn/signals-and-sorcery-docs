@@ -146,7 +146,8 @@ export default {
                             { text: 'Getting Started', link: '/getting-started/' },
                             { text: 'System requirements', link: '/system-requirements/' },
                             { text: 'Tutorials', link: '/tutorials/' },
-                            { text: 'Release Notes', link: '/release-notes/6.0.1.html' },
+                            { text: 'Studio developer guide', link: '/runes-cli/' },
+                            { text: '6.0.1 release notes', link: '/release-notes/6.0.1.html' },
                         ],
                     },
                     {
