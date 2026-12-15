@@ -8,6 +8,10 @@ description: "Every feature of Signals & Sorcery Studio in one place: contract-b
 
 # Core features of Signals & Sorcery Studio
 
+::: warning Studio 6.0.1 for Mac
+Recording, microphone input, parameter sweeps and direct Ableton export are unavailable in this preview. Some features below describe other builds. [See all preview limitations.](/release-notes/6.0.1.html#not-in-this-preview-yet)
+:::
+
 ### 🎵 Contract-Based Composing
 Define a musical contract and generate within those constraints:
 

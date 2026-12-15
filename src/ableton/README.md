@@ -10,8 +10,8 @@ head:
 
 # Ableton Live Integration
 
-::: tip The name
-Studio is the new name; the app's own windows still say Signals & Sorcery until the next release.
+::: warning Studio 6.0.1 for Mac
+Direct export to Ableton Live is unavailable in this version. Export audio from Studio and import it into Live. The integration steps below apply only to builds with the extension enabled. [See all preview limitations.](/release-notes/6.0.1.html#not-in-this-preview-yet)
 :::
 
 Signals & Sorcery Studio sends your work **straight into Ableton Live**, two ways:

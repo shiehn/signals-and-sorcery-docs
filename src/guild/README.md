@@ -36,16 +36,11 @@ Forever grateful for any feedback:
 
 ## Download
 
-### Latest Release
-
-<DownloadLinks />
+[Download Studio](/downloads/) for macOS on Apple silicon, Windows x64 (beta) or Linux x86_64 (beta). The downloads page lists the current version for each platform.
 
 ### System Requirements
 
-- macOS (Apple Silicon) or Windows 10/11 (64-bit)
-- 4GB RAM minimum (8GB recommended)
-- Internet connection for generative features
-- Any stereo audio output (built-in audio, headphones or an interface)
+Check the [platform requirements](/system-requirements/) for operating system versions, stem splitting, memory and disk space. You need a stereo audio output and an internet connection for generation.
 
 ## Support
 
@@ -62,7 +57,7 @@ Forever grateful for any feedback:
 A: Yes, you just need a Google account and Surge XT (free synthesizer, auto-installed).
 
 **Q: What audio interfaces work best?**
-A: Any Core Audio (macOS) or WASAPI (Windows) device works, and built-in audio is fine. On a multi-output interface you can pick which stereo pair Studio plays on.
+A: Any Core Audio (macOS) or WASAPI (Windows) device works, and built-in audio is fine. The [Mac 6.0.1 preview](/release-notes/6.0.1.html) uses outputs 1 and 2.
 
 **Q: Can I use it offline?**
 A: No, the app requires an internet connection for music generation.

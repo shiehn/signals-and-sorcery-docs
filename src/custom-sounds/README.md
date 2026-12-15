@@ -7,6 +7,10 @@ title: "Custom Sounds: Bring Your Own"
 
 # Custom Sounds: Bring Your Own
 
+::: warning Studio 6.0.1 for Mac
+You can import individual audio files into a project. Sample pack downloads and importing a whole pack into the library are unavailable in this preview. [See all preview limitations.](/release-notes/6.0.1.html#not-in-this-preview-yet)
+:::
+
 Signals & Sorcery Studio ships with curated sample packs and **Surge XT** as the default
 synth, but you are never limited to what comes in the box. You can bring your own
 sounds in two ways:

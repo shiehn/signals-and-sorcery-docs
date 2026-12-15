@@ -25,47 +25,23 @@ An audio callback counts samples. Musicians count bars and beats. Almost every a
 - **Note chasing offsets**: when playback starts or loops mid-note, the offsets that make a chased note start cleanly and skip notes about to end.
 - **`TimedMidi`**: a short MIDI message at a frame relative to the loop start.
 
-Every function is pure and safe to call from the audio callback: no allocation, no lock, no system call. No dependencies and no unsafe code. A non-finite or zero sample rate or tempo falls back to a sane default instead of producing NaN.
-
-**What is planned:** a tempo map (steps and ramps, frame to quarter note in both directions), a meter map with bar, beat and tick positions for display, many named transports on one timeline, a `Clock` trait with a fake clock for tests, quantisation helpers for launching clips in time, and richer events (longer MIDI messages and MIDI 2.0 style per-note data).
+- **`TempoMap`** converts between musical ticks and audio frames across tempo and meter changes. Build the map off the audio thread because construction allocates memory.
 
 ## Usage example
 
-::: warning Illustrative sketch
-The shape of today's types under their planned public names, taken from the [README](https://github.com/signalsandsorcery/orrery-musical-time#how-it-is-used). It is not final.
-:::
+A sequencer can use the transport to locate the current block within a loop. At 120 BPM, two bars of 4/4 last four seconds. The block below starts halfway through the loop.
 
 ```rust
-use orrery::{Tempo, Transport};
+use orrery_time::{Tempo, Transport, BF_PLAYING};
 
-let tempo = Tempo { bpm: 128.0, numerator: 4, denominator: 4, bar_origin_ppq: 0.0 };
-let sample_rate = 48_000.0;
-
-// The transport for a block starting at frame 96_000, looping over the first 8 bars, while playing.
-let loop_frames = (8.0 * 4.0 * 60.0 / 128.0 * sample_rate) as u64;
-let t = Transport::at(96_000, loop_frames, sample_rate, tempo, true);
-
-assert!(t.is_playing());
-println!("quarter note {:.3}, bar starts at {:.3}", t.ppq, t.bar_start_ppq);
+fn main() {
+    let tempo = Tempo::new(120.0, 4, 4, 0.0);
+    let transport = Transport::at(96_000, 192_000, 48_000.0, tempo, true);
+    assert_ne!(transport.flags & BF_PLAYING, 0);
+}
 ```
 
-A plugin host passes the same `Transport` to a plugin. A sequencer uses it to decide which events fall in the block. A metronome uses `bar_start` to find the downbeat.
-
-The planned tempo map (not written yet):
-
-```rust
-use orrery::{TempoMap, MeterMap};
-
-let mut tempo = TempoMap::constant(120.0);
-tempo.insert_step(Bars(17), 140.0);
-tempo.insert_ramp(Bars(33)..Bars(41), 140.0, 90.0);
-
-let ppq = tempo.frame_to_ppq(frame, sample_rate);
-let back = tempo.ppq_to_frame(ppq, sample_rate);
-
-let meter = MeterMap::new(4, 4).with_change(Bars(25), 7, 8);
-let pos = meter.bar_beat_tick(ppq, 960);   // for a display: 25.3.480
-```
+[Run the tempo-map example](/build-audio-apps/#run-a-small-rust-audio-example) to check the frame positions at a tempo change. The [Orrery repository](https://github.com/signalsandsorcery/orrery-musical-time) documents the current crate layout and tests.
 
 ## How it fits in the ecosystem
 

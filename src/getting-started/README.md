@@ -19,7 +19,7 @@ description: "Download and install Signals & Sorcery Studio for macOS, Windows o
 - **Internet connection** for generation features
 - **A free account** (email or Google sign-in)
 - **Any stereo audio output**: built-in speakers, headphones or an audio interface
-- **Optional [Ableton Live](/ableton/) integration:** Ableton Live 12 Suite (beta build 12.4.5+) to export scenes straight into Live's Session view
+- **Optional [Ableton Live](/ableton/) integration** (unavailable on Mac 6.0.1). Ableton Live 12 Suite (beta build 12.4.5+) is required in supported builds
 
 ### Installation
 
@@ -27,7 +27,7 @@ description: "Download and install Signals & Sorcery Studio for macOS, Windows o
 
 Use the [downloads page](/downloads/) for all supported platforms, including the Linux beta .deb and AppImage.
 
-<DownloadLinks />
+For Mac users, [check the 6.0.1 preview limitations](/release-notes/6.0.1.html#not-in-this-preview-yet) before starting a project.
 
 #### 2. Install and Launch
 
@@ -118,7 +118,7 @@ See [Audio Output](/api-server/audio-routing.html) for details, including a tip 
 - Experiment with different sound descriptions and musical contracts
 - [Arrange your scenes into a song](/arrange/) at the bottom of the workstation, then export it
 - [Bring your own sounds](/custom-sounds/): import your own sample libraries or load your own VST3/AU instruments
-- [Export to Ableton Live](/ableton/): send any scene into Live's Session view as audio + MIDI
+- [Export to Ableton Live](/ableton/): check your build first. On Mac 6.0.1, export audio and import it into Live
 - Set up your [audio output](/api-server/audio-routing.html)
 - Check the [Features](/api-server/) section for advanced capabilities
 - Read the [Plugin SDK](/plugin-sdk/) documentation to build custom generators
