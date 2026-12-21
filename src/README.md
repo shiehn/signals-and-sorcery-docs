@@ -4,7 +4,7 @@ description: "Author interactive music in Lab and explore how Minstrel can play 
 home: true
 pageClass: music-home
 heroText: "One song, many paths"
-tagline: "Signals & Sorcery is a platform for authoring and playing back interactive music."
+tagline: "Signals & Sorcery is a platform for creating and playing interactive music."
 actions:
   - text: Download Studio
     link: /downloads/

@@ -22,7 +22,7 @@ const manifestEntry = (platforms, key) => {
     return entry && typeof entry.url === 'string' && /^https:\/\//.test(entry.url) ? entry : null;
 };
 const SITE_NAME = 'Signals & Sorcery';
-const SITE_DESCRIPTION = 'Signals & Sorcery is a platform for authoring and playing back interactive music. Explore Lab, the .sasplay format, Minstrel and the open-source Rust audio libraries they share.';
+const SITE_DESCRIPTION = 'Signals & Sorcery is a platform for creating and playing interactive music. Explore Lab, the .sasplay format, Minstrel and the open-source Rust audio libraries they share.';
 // The home <title> keeps the primary phrase first and the brand last.
 const SITE_TITLE_FULL = (page) => (page.title ? `${page.title} | ${SITE_NAME}` : `${SITE_NAME}: Rust audio building blocks`);
 const componentKind = (c) => c.repo.split('-').slice(1).join(' ')

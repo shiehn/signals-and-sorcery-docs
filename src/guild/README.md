@@ -8,7 +8,7 @@ sidebar: auto
 
 ## What is Signals & Sorcery?
 
-Signals & Sorcery is a platform for authoring and playing back interactive music. An artist can write a verse, chorus and break, then decide how each part should lead into the others. A listener can choose a path while the song plays. [Explore the example](/#interactive-music).
+Signals & Sorcery is a platform for creating and playing interactive music. An artist can write a verse, chorus and break, then decide how each part should lead into the others. A listener can choose a path while the song plays. [Explore the example](/#interactive-music).
 
 ## The Vision
 
