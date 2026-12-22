@@ -1,0 +1,132 @@
+{
+  "checked": "2026-12-22",
+  "crates": [
+    {
+      "name": "runecraft-contracts",
+      "version": "0.4.1",
+      "repository": "https://github.com/signalsandsorcery/runecraft-audio-core"
+    },
+    {
+      "name": "runecraft-core",
+      "version": "0.4.1",
+      "repository": "https://github.com/signalsandsorcery/runecraft-audio-core"
+    },
+    {
+      "name": "runecraft-ipc",
+      "version": "0.4.1",
+      "repository": "https://github.com/signalsandsorcery/runecraft-audio-core"
+    },
+    {
+      "name": "runecraft-log",
+      "version": "0.4.1",
+      "repository": "https://github.com/signalsandsorcery/runecraft-audio-core"
+    },
+    {
+      "name": "runecraft-rt",
+      "version": "0.4.1",
+      "repository": "https://github.com/signalsandsorcery/runecraft-audio-core"
+    },
+    {
+      "name": "orrery-time",
+      "version": "0.4.0",
+      "repository": "https://github.com/signalsandsorcery/orrery-musical-time"
+    },
+    {
+      "name": "aethergate",
+      "version": "0.1.0",
+      "repository": "https://github.com/signalsandsorcery/aethergate-audio-platform"
+    },
+    {
+      "name": "aethergate-cpal",
+      "version": "0.1.0",
+      "repository": "https://github.com/signalsandsorcery/aethergate-audio-platform"
+    },
+    {
+      "name": "aethergate-coreaudio",
+      "version": "0.1.0",
+      "repository": "https://github.com/signalsandsorcery/aethergate-audio-platform"
+    },
+    {
+      "name": "aethergate-wasapi",
+      "version": "0.1.0",
+      "repository": "https://github.com/signalsandsorcery/aethergate-audio-platform"
+    },
+    {
+      "name": "aethergate-ios",
+      "version": "0.1.0",
+      "repository": "https://github.com/signalsandsorcery/aethergate-audio-platform"
+    },
+    {
+      "name": "aethergate-android",
+      "version": "0.1.0",
+      "repository": "https://github.com/signalsandsorcery/aethergate-audio-platform"
+    },
+    {
+      "name": "aethergate-web",
+      "version": "0.1.0",
+      "repository": "https://github.com/signalsandsorcery/aethergate-audio-platform"
+    },
+    {
+      "name": "cantrips",
+      "version": "0.5.0",
+      "repository": "https://github.com/signalsandsorcery/cantrips-audio-dsp"
+    },
+    {
+      "name": "scriptorium-codec",
+      "version": "0.1.0",
+      "repository": "https://github.com/signalsandsorcery/scriptorium-audio-media"
+    },
+    {
+      "name": "summoner",
+      "version": "0.4.1",
+      "repository": "https://github.com/signalsandsorcery/summoner-plugin-host"
+    },
+    {
+      "name": "summoner-plugin",
+      "version": "0.4.1",
+      "repository": "https://github.com/signalsandsorcery/summoner-plugin-host"
+    },
+    {
+      "name": "summoner-proto",
+      "version": "0.4.1",
+      "repository": "https://github.com/signalsandsorcery/summoner-plugin-host"
+    },
+    {
+      "name": "summoner-rt",
+      "version": "0.4.1",
+      "repository": "https://github.com/signalsandsorcery/summoner-plugin-host"
+    },
+    {
+      "name": "leyline-audio-graph",
+      "version": "0.2.0",
+      "repository": "https://github.com/signalsandsorcery/leyline-audio-graph",
+      "note": "The crate named leyline on crates.io is another project."
+    },
+    {
+      "name": "procession",
+      "version": "0.1.0",
+      "repository": "https://github.com/signalsandsorcery/procession-timeline-engine"
+    },
+    {
+      "name": "tapestry-store",
+      "version": "0.1.0",
+      "repository": "https://github.com/signalsandsorcery/tapestry-session-model"
+    },
+    {
+      "name": "grimoire-core",
+      "version": "0.1.0",
+      "repository": "https://github.com/signalsandsorcery/grimoire-daw-engine"
+    },
+    {
+      "name": "runepact",
+      "version": "0.1.0",
+      "repository": "https://github.com/signalsandsorcery/runepact-contract"
+    },
+    {
+      "name": "wayfinder-music",
+      "version": "0.1.0",
+      "repository": "https://github.com/signalsandsorcery/wayfinder-interactive-music",
+      "note": "The crate named wayfinder on crates.io is another project."
+    }
+  ]
+}

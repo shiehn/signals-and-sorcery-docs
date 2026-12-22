@@ -4,7 +4,7 @@
 
 [Component map](https://signalsandsorcery.com/components/#component-map) compares planned roles. Check each repository for current platform support.
 
-- The twelve component repositories use MIT. Studio uses GPL-3.0-only. The Minstrel workspace declares GPL-3.0-or-later. See the individual repositories for license files and notices.
+- The twelve component repositories use MIT. Minstrel, Wayfinder and the interactive music contract use MIT too. Studio uses GPL-3.0-only. See the individual repositories for license files and notices.
 - Language: Rust. UI widgets (Glyphwork) and panels (Familiar) are TypeScript.
 - Status: all twelve component repositories are public, with early libraries, partial implementations and prototypes. Read each repository README for current APIs, supported platforms and installation instructions.
 - Dependencies point down, never up. Layers, top to bottom: Extend and display (Familiar, Glyphwork); The engine (Grimoire); Musical structure (Tapestry, Procession); Signal flow (Leyline); Sound and devices (Cantrips, Scriptorium, Aethergate, Summoner); The floor (Runecraft, Orrery).
@@ -15,6 +15,36 @@
 - [Rust audio app development guide](https://signalsandsorcery.com/build-audio-apps/): choose components by use case, see platform limits and run a pinned Orrery tempo-map example.
 - [Grimoire on GitHub](https://github.com/signalsandsorcery/grimoire-daw-engine): the engine prototype and entry point to the public component ecosystem.
 - [Current source repositories](https://github.com/signalsandsorcery): use published source and examples to check APIs or choose a tested revision.
+
+## Published on crates.io
+
+Checked 2026-12-22. These are early releases, and a repository's main branch can be ahead of its crate. Components not listed here have no published crate. The same list as data: https://signalsandsorcery.com/crates.json
+
+- `cargo add runecraft-contracts`: 0.4.1. Repository: https://github.com/signalsandsorcery/runecraft-audio-core
+- `cargo add runecraft-core`: 0.4.1. Repository: https://github.com/signalsandsorcery/runecraft-audio-core
+- `cargo add runecraft-ipc`: 0.4.1. Repository: https://github.com/signalsandsorcery/runecraft-audio-core
+- `cargo add runecraft-log`: 0.4.1. Repository: https://github.com/signalsandsorcery/runecraft-audio-core
+- `cargo add runecraft-rt`: 0.4.1. Repository: https://github.com/signalsandsorcery/runecraft-audio-core
+- `cargo add orrery-time`: 0.4.0. Repository: https://github.com/signalsandsorcery/orrery-musical-time
+- `cargo add aethergate`: 0.1.0. Repository: https://github.com/signalsandsorcery/aethergate-audio-platform
+- `cargo add aethergate-cpal`: 0.1.0. Repository: https://github.com/signalsandsorcery/aethergate-audio-platform
+- `cargo add aethergate-coreaudio`: 0.1.0. Repository: https://github.com/signalsandsorcery/aethergate-audio-platform
+- `cargo add aethergate-wasapi`: 0.1.0. Repository: https://github.com/signalsandsorcery/aethergate-audio-platform
+- `cargo add aethergate-ios`: 0.1.0. Repository: https://github.com/signalsandsorcery/aethergate-audio-platform
+- `cargo add aethergate-android`: 0.1.0. Repository: https://github.com/signalsandsorcery/aethergate-audio-platform
+- `cargo add aethergate-web`: 0.1.0. Repository: https://github.com/signalsandsorcery/aethergate-audio-platform
+- `cargo add cantrips`: 0.5.0. Repository: https://github.com/signalsandsorcery/cantrips-audio-dsp
+- `cargo add scriptorium-codec`: 0.1.0. Repository: https://github.com/signalsandsorcery/scriptorium-audio-media
+- `cargo add summoner`: 0.4.1. Repository: https://github.com/signalsandsorcery/summoner-plugin-host
+- `cargo add summoner-plugin`: 0.4.1. Repository: https://github.com/signalsandsorcery/summoner-plugin-host
+- `cargo add summoner-proto`: 0.4.1. Repository: https://github.com/signalsandsorcery/summoner-plugin-host
+- `cargo add summoner-rt`: 0.4.1. Repository: https://github.com/signalsandsorcery/summoner-plugin-host
+- `cargo add leyline-audio-graph`: 0.2.0. Repository: https://github.com/signalsandsorcery/leyline-audio-graph (The crate named leyline on crates.io is another project.)
+- `cargo add procession`: 0.1.0. Repository: https://github.com/signalsandsorcery/procession-timeline-engine
+- `cargo add tapestry-store`: 0.1.0. Repository: https://github.com/signalsandsorcery/tapestry-session-model
+- `cargo add grimoire-core`: 0.1.0. Repository: https://github.com/signalsandsorcery/grimoire-daw-engine
+- `cargo add runepact`: 0.1.0. Repository: https://github.com/signalsandsorcery/runepact-contract
+- `cargo add wayfinder-music`: 0.1.0. Repository: https://github.com/signalsandsorcery/wayfinder-interactive-music (The crate named wayfinder on crates.io is another project.)
 
 ## Components
 

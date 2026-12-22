@@ -1,0 +1,78 @@
+// The "Published on crates.io" section of llms.txt is generated from src/.vuepress/public/crates.json.
+//
+//   node scripts/published-crates.mjs --write      regenerate the section
+//   node scripts/published-crates.mjs --check      fail if the section is not what crates.json gives (offline)
+//   node scripts/published-crates.mjs --registry   fail if crates.json is not what crates.io serves
+import { readFileSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
+const PUBLIC = new URL('../src/.vuepress/public/', import.meta.url);
+const HEADING = '## Published on crates.io\n';
+
+export function section(data) {
+  const lines = data.crates.map((c) => {
+    const note = c.note ? ` (${c.note})` : '';
+    return `- \`cargo add ${c.name}\`: ${c.version}. Repository: ${c.repository}${note}`;
+  });
+  return [
+    HEADING,
+    `Checked ${data.checked}. These are early releases, and a repository's main branch can be ahead of its crate. Components not listed here have no published crate. The same list as data: https://signalsandsorcery.com/crates.json`,
+    '',
+    ...lines,
+    '',
+    '',
+  ].join('\n');
+}
+
+export function replaceSection(text, data) {
+  const start = text.indexOf(HEADING);
+  if (start < 0) throw new Error(`llms.txt has no "${HEADING.trim()}" heading`);
+  const next = text.indexOf('\n## ', start + HEADING.length);
+  return text.slice(0, start) + section(data) + (next < 0 ? '' : text.slice(next + 1));
+}
+
+/** The path of a crate in the crates.io sparse index. */
+export function indexPath(name) {
+  const n = name.toLowerCase();
+  if (n.length <= 2) return `${n.length}/${n}`;
+  if (n.length === 3) return `3/${n[0]}/${n}`;
+  return `${n.slice(0, 2)}/${n.slice(2, 4)}/${n}`;
+}
+
+/** The newest version of an index file that is not yanked. crates.io appends one line per publish. */
+export function latest(index) {
+  const live = index.trim().split('\n').map((l) => JSON.parse(l)).filter((v) => !v.yanked);
+  return live.length ? live[live.length - 1].vers : null;
+}
+
+export async function registryProblems(data, lookup) {
+  const problems = [];
+  for (const c of data.crates) {
+    const index = await lookup(indexPath(c.name));
+    const found = index === null ? null : latest(index);
+    if (found !== c.version) problems.push(`${c.name}: crates.json says ${c.version}, crates.io has ${found ?? 'nothing'}`);
+  }
+  return problems;
+}
+
+async function fetchIndex(path) {
+  const response = await fetch(`https://index.crates.io/${path}`);
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error(`crates.io index answered ${response.status} for ${path}`);
+  return response.text();
+}
+
+async function main(mode) {
+  const file = new URL('llms.txt', PUBLIC);
+  const data = JSON.parse(readFileSync(new URL('crates.json', PUBLIC), 'utf8'));
+  const text = readFileSync(file, 'utf8');
+  if (mode === '--write') return void writeFileSync(file, replaceSection(text, data));
+  let problems;
+  if (mode === '--check') problems = replaceSection(text, data) === text ? [] : ['llms.txt is stale: run node scripts/published-crates.mjs --write'];
+  else if (mode === '--registry') problems = await registryProblems(data, fetchIndex);
+  else throw new Error('usage: published-crates.mjs --write|--check|--registry');
+  problems.forEach((p) => console.error(p));
+  if (problems.length) process.exitCode = 1;
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) await main(process.argv[2]);
