@@ -7,7 +7,7 @@ const { lab, score, player, shared, dedicated, interface: ui } = data
 const products = [lab, player]
 const selected = ref(['', ''])
 const { engine, session, graph, host, sdk, player: core, director } = dedicated
-const contract = GITHUB + '/sas-interactive-contract'
+const contract = GITHUB + '/runepact-contract'
 const external = {
   [score.format]: contract,
   [player.product]: GITHUB + '/minstrel-audio-player',

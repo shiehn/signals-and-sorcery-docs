@@ -56,7 +56,7 @@ function moveTo(key) {
         </section>
 
         <section class="flow-stage format">
-          <h2><a :href="GITHUB + '/sas-interactive-contract'">{{ score.format }}</a></h2>
+          <h2><a :href="GITHUB + '/runepact-contract'">{{ score.format }}</a></h2>
           <p class="stage-role">{{ score.role }}</p>
           <div class="stage-art">
             <div class="route-dial" role="group" aria-label="Trace a path through the song">

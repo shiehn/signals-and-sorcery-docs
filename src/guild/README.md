@@ -10,10 +10,18 @@ sidebar: auto
 
 Signals & Sorcery is a platform for creating and playing interactive music. An artist can write a verse, chorus and break, then decide how each part should lead into the others. A listener can choose a path while the song plays. [Explore the example](/#interactive-music).
 
+## Who it's for
+
+- **Musicians and producers.** [Studio](/app/) is the desktop app available today. Set a key, chords and tempo, generate MIDI and audio parts that fit, then arrange and export the song.
+- **Artists who want listeners to shape a song.** The Lab and Minstrel workflow below is in development. You author the parts and the transitions between them, and each listener chooses a path.
+- **Game and app developers who need adaptive music.** Start with [Wayfinder](https://github.com/signalsandsorcery/wayfinder-interactive-music) for timed transitions, the [`.sasplay` format](https://github.com/signalsandsorcery/runepact-contract) and the [Minstrel](https://github.com/signalsandsorcery/minstrel-audio-player) player prototype.
+- **Audio developers working in Rust.** Take one library or the whole engine from the [component catalog](/components/).
+- **People automating music work with scripts or agents.** Studio is scriptable through [its CLI and local HTTP API](/automation/).
+
 ## The Vision
 
 - **Author in Lab.** Define the key, chords, tempo and length. Generate MIDI and audio, then refine the parts and the transitions between them.
-- **Share one file.** The [draft `.sasplay` format](https://github.com/signalsandsorcery/sas-interactive-contract) carries the stems, timing and rules for moving between parts.
+- **Share one file.** The [draft `.sasplay` format](https://github.com/signalsandsorcery/runepact-contract) carries the stems, timing and rules for moving between parts.
 - **Listen in Minstrel.** The [player prototype](https://github.com/signalsandsorcery/minstrel-audio-player) explores listener choices and automatic transitions. The target platforms are web, Android and iOS.
 
 The [desktop app](/app/) is available today as Studio. It exports linear audio. Lab is its planned name. The [shared audio components](/components/) are open source and available to other developers, too.
@@ -54,7 +62,7 @@ Check the [platform requirements](/system-requirements/) for operating system ve
 ### Frequently Asked Questions
 
 **Q: Is it free to use?**
-A: Yes, you just need a Google account and Surge XT (free synthesizer, auto-installed).
+A: It is free to try, and no credit card is required. The Free plan includes a daily allowance of generations. You need a free account (email or Google sign-in). Surge XT, a free synthesizer, is installed for you.
 
 **Q: What audio interfaces work best?**
 A: Any Core Audio (macOS) or WASAPI (Windows) device works, and built-in audio is fine. The [Mac 6.0.1 preview](/release-notes/6.0.1.html) uses outputs 1 and 2.
@@ -63,7 +71,7 @@ A: Any Core Audio (macOS) or WASAPI (Windows) device works, and built-in audio i
 A: No, the app requires an internet connection for music generation.
 
 **Q: Is my data secure?**
-A: I'm not doing anything weird. May add basic analytics for crash reporting.
+A: Signals & Sorcery collects the minimum needed to run your account and the generative features, and does not sell or share personal information with advertisers. The [Privacy Policy](/privacy-policy/) lists what is collected and why.
 
 **Q: What synthesizers are supported?**
 A: Surge XT ships as the default. Any VST3/AU instrument plugin can be loaded per track.
@@ -98,4 +106,4 @@ A: **Gemini** for MIDI generation, and **Stable Audio** and **Lyria** for audio 
 
 ---
 
-Made with ❤️ for generative music performers
+Made by Steve Hiehn with ❤️

@@ -24,6 +24,29 @@ footer: Made by Steve Hiehn with ❤️
 
 <div>
 
+## For musicians and artists
+
+[Studio](/app/) is the desktop app available today. Set a key, chords and tempo, generate MIDI and audio parts that fit, then arrange and export the song. Artists who want listeners to shape a song can follow the [Lab and Minstrel workflow](/app/#from-studio-to-lab) as it arrives.
+
+[Download Studio](/downloads/)
+
+</div>
+
+<div>
+
+## For game and audio developers
+
+Need adaptive music in a game or app? Start with [Wayfinder](https://github.com/signalsandsorcery/wayfinder-interactive-music) for timed transitions, the [`.sasplay` format](https://github.com/signalsandsorcery/runepact-contract) and the [Minstrel](https://github.com/signalsandsorcery/minstrel-audio-player) player prototype. Building an audio app in Rust? Take one library or the whole engine.
+
+[Build an audio app](/build-audio-apps/)
+
+</div>
+</div>
+
+<div class="music-resources">
+
+<div>
+
 ## True open source
 
 Use the [MIT-licensed audio components](/components/#all-components-at-a-glance) in your own DAW, player or plug-in host. Start with a single library or explore [Grimoire](/components/grimoire-daw-engine/), the headless engine prototype. Each project documents its current platform support.
