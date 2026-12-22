@@ -459,7 +459,7 @@ $display: Rye, Georgia, serif;
   .music-paths { max-width: 20rem; }
   .music-path { font-size: .9rem; }
   .signal-traces { max-width: 14rem; }
-  .music-resources, .music-shared .music-engines { grid-template-columns: 1fr; gap: 0; }
+  .theme-default-content .music-resources, .music-shared .music-engines { grid-template-columns: 1fr; gap: 0; }
   .music-shared .music-engines > div + div { border-left: 0; border-top: 1px solid $line; }
   .music-shared .music-roles {
     display: block;
