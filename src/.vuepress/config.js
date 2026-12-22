@@ -24,7 +24,7 @@ const manifestEntry = (platforms, key) => {
 const SITE_NAME = 'Signals & Sorcery';
 const SITE_DESCRIPTION = 'Signals & Sorcery is a platform for creating and playing interactive music. Explore Lab, the .sasplay format, Minstrel and the open-source Rust audio libraries they share.';
 // The home <title> keeps the primary phrase first and the brand last.
-const SITE_TITLE_FULL = (page) => (page.title ? `${page.title} | ${SITE_NAME}` : `${SITE_NAME}: Rust audio building blocks`);
+const SITE_TITLE_FULL = (page) => (page.title ? `${page.title} | ${SITE_NAME}` : `${SITE_NAME}: interactive music and Rust audio components`);
 const componentKind = (c) => c.repo.split('-').slice(1).join(' ')
     .replace(/\bdaw\b/, 'DAW').replace(/\bdsp\b/, 'DSP').replace(/\bui\b/, 'UI').replace(/\bsdk\b/, 'SDK');
 const jsonLd = (data) => ['script', { type: 'application/ld+json' }, JSON.stringify(data)];
@@ -62,7 +62,7 @@ const homeJsonLd = () => ({
         {
             '@type': 'SoftwareSourceCode',
             '@id': `${SITE_URL}/#toolkit`,
-            name: 'Signals & Sorcery Rust Audio Framework',
+            name: 'Signals & Sorcery audio components',
             description: 'A coherent set of high-performance, MIT-licensed Rust building blocks for audio apps, plugins, players and DAWs. Source code for all twelve components is available on GitHub. The libraries, partial implementations and prototypes are at different stages.',
             url: `${SITE_URL}/`,
             codeRepository: GITHUB,
@@ -128,7 +128,7 @@ export default {
                 children: [
                     { text: 'Build audio apps', link: '/build-audio-apps/' },
                     { text: 'Shared Rust components', link: '/#components' },
-                    { text: 'Interactive file format', link: GITHUB + '/sas-interactive-contract' },
+                    { text: 'Interactive file format', link: GITHUB + '/runepact-contract' },
                     { text: 'Minstrel player', link: GITHUB + '/minstrel-audio-player' },
                     { text: 'For coding agents', link: '/#for-agents' },
                     { text: 'Open source', link: '/#true-open-source' },

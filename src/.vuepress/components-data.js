@@ -25,7 +25,7 @@ export const COMPONENTS = [
     image: 'audio-core',
     row: 'The floor',
     status: "Early library",
-    statusDetail: "The realtime, IPC and logging crates are available from Git. The project documents macOS, Linux and Windows coverage. Linux uses a polling wake-up fallback and lacks the child OS sandbox.",
+    statusDetail: "The realtime, IPC and logging crates are on crates.io. The project documents macOS, Linux and Windows coverage. Linux uses a polling wake-up fallback and lacks the child OS sandbox.",
     tagline: 'The realtime floor: shared contracts, realtime safety, process isolation and logging.',
     role: 'Shared contracts, realtime safety, process isolation and realtime-safe logging: the floor every other component stands on',
     short: 'Contracts, realtime safety, process isolation, logging',
