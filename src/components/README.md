@@ -11,7 +11,7 @@ pageClass: music-catalog
 
 ## All components at a glance
 
-These twelve [MIT-licensed components](/#true-open-source) are available independently. Open a component to check what works today, what is still in development and where to find the source.
+These twelve [MIT-licensed components](/#true-open-source) are available independently. Open a component to check what works today, what is still in development and where to find the source, or see [what works today](/components/works-today/) for all of them, platform by platform.
 
 <ComponentGrid/>
 

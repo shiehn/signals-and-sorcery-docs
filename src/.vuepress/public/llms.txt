@@ -10,6 +10,26 @@
 - Dependencies point down, never up. Layers, top to bottom: Extend and display (Familiar, Glyphwork); The engine (Grimoire); Musical structure (Tapestry, Procession); Signal flow (Leyline); Sound and devices (Cantrips, Scriptorium, Aethergate, Summoner); The floor (Runecraft, Orrery).
 - Platforms: support varies by component. Some libraries cover macOS, Windows and Linux. Grimoire has a browser prototype using WebAssembly and AudioWorklet.
 
+## Plain names
+
+- Aethergate = audio device layer. Talks to the sound card on each platform.
+- Cantrips = audio effects (DSP). Gain, pan, compressor, limiter, EQ and meters over plain buffers.
+- Familiar = plug-in SDK. The interface a processor or panel is written against.
+- Glyphwork = audio UI helpers. Meter, transport and waveform functions in TypeScript.
+- Grimoire = DAW engine. A headless engine driven by JSON-RPC.
+- Leyline = audio graph. Orders the processing, compensates delay and swaps graphs without locks.
+- Minstrel = interactive music player. Plays .sasplay songs.
+- Orrery = musical time. Tempo, meter, bars and beats as arithmetic.
+- Procession = timeline engine. Turns a timeline into exactly timed events.
+- Runecraft = realtime foundation. Lock-free handovers, shared memory, logging.
+- Runepact = interactive music format. The .sasplay file format and its reader.
+- Scriptorium = audio files and streaming. Reads and writes WAV, RF64 and AIFF, streams and records.
+- Summoner = plug-in host. Runs VST3 and Audio Unit plug-ins in a separate process.
+- Tapestry = project storage. Saves a project so that a crash cannot damage it.
+- Wayfinder = interactive music director. Decides what plays next and how to get there.
+
+What works today on each platform, with the test that shows it: https://signalsandsorcery.com/components/works-today/
+
 ## Build a custom audio app
 
 - [Rust audio app development guide](https://signalsandsorcery.com/build-audio-apps/): choose components by use case, see platform limits and run a pinned Orrery tempo-map example.

@@ -59,7 +59,7 @@ Restart Studio; your plugin appears in the workstation. Edit the source, rebuild
 |----------|------|
 | Plugin Template | [github.com/shiehn/sas-plugin-template](https://github.com/shiehn/sas-plugin-template) |
 | Plugin SDK (npm) | [@signalsandsorcery/plugin-sdk](https://www.npmjs.com/package/@signalsandsorcery/plugin-sdk) |
-| SDK Source | [github.com/shiehn/sas-plugin-sdk](https://github.com/shiehn/sas-plugin-sdk) |
+| SDK Source | [studio/sas-plugin-sdk](https://github.com/signalsandsorcery/studio/tree/main/sas-plugin-sdk) |
 
 ### Reference Plugins
 
@@ -67,10 +67,10 @@ Built-in plugins that ship with Studio. Source is open for study or forking.
 
 | Plugin | Link |
 |--------|------|
-| Synth Plugin | [github.com/shiehn/sas-synth-plugin](https://github.com/shiehn/sas-synth-plugin) |
-| Loops Plugin | [github.com/shiehn/sas-loops-plugin](https://github.com/shiehn/sas-loops-plugin) |
-| Stems Plugin | [github.com/shiehn/sas-stems-plugin](https://github.com/shiehn/sas-stems-plugin) |
-| Chat Plugin | [github.com/shiehn/sas-chat-plugin](https://github.com/shiehn/sas-chat-plugin) |
+| Synth Plugin | [studio/sas-synth-plugin](https://github.com/signalsandsorcery/studio/tree/main/sas-synth-plugin) |
+| Loops Plugin | [studio/sas-loops-plugin](https://github.com/signalsandsorcery/studio/tree/main/sas-loops-plugin) |
+| Stems Plugin | [studio/sas-stems-plugin](https://github.com/signalsandsorcery/studio/tree/main/sas-stems-plugin) |
+| Chat Plugin | [studio/sas-chat-plugin](https://github.com/signalsandsorcery/studio/tree/main/sas-chat-plugin) |
 
 ### Additional Plugins
 

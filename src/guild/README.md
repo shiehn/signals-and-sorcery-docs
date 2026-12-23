@@ -102,7 +102,7 @@ A: **Gemini** for MIDI generation, and **Stable Audio** and **Lyria** for audio 
 
 - **Email**: stevehiehn@gmail.com
 - **Community**: [GitHub Discussions](https://github.com/orgs/signalsandsorcery/discussions)
-- **GitHub**: [@shiehn](https://github.com/shiehn)
+- **GitHub**: [signalsandsorcery](https://github.com/signalsandsorcery)
 
 ---
 
