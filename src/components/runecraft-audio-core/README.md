@@ -15,7 +15,7 @@ Runecraft is the component that holds the shared contracts and the realtime and 
 
 ## What it is
 
-Every audio component needs the same small, sharp set of tools: types that two crates (or two processes) agree on, a way to prove the audio thread never allocates, a way to hand data to and from that thread without locks, and a way to talk to a helper process without sharing its fate. Runecraft is that set, written once, with every `unsafe` block in one place and every safety contract written down.
+Every audio component needs the same small, sharp set of tools: types that two crates (or two processes) agree on, a way to prove the audio thread never allocates, a way to hand data to and from that thread without locks, and a way to talk to a helper process without sharing its fate. Runecraft is that set, written once, with every safety contract written down.
 
 It has four parts:
 
@@ -28,45 +28,84 @@ It has four parts:
 
 Most users meet Runecraft through a component above it. You use it directly when you write your own realtime code and want the same guarantees.
 
-::: warning Illustrative sketch
-This is the planned shape of the public API, taken from the [README](https://github.com/signalsandsorcery/runecraft-audio-core#how-it-is-used). It is not final.
+::: tip Compiled code
+This is the repository's [`meter_ring` example](https://github.com/signalsandsorcery/runecraft-audio-core/blob/main/crates/runecraft-rt/examples/meter_ring.rs) at commit `11eff78`, without its test. The API may still change.
 :::
 
 ```rust
-use runecraft::alloc_guard::{GuardedAlloc, RealtimeScope};
-use runecraft::fpu::FzScope;
-use runecraft::handoff::ring;
+//! A realtime handover: an audio-style thread hands each block's peak to a control thread through the wait-free
+//! single-producer, single-consumer ring (`handoff::ring`), never blocking and never allocating on its side; a full
+//! ring drops the reading rather than wait. Run it with `cargo run -p runecraft-rt --example meter_ring`.
+use runecraft_rt::handoff::ring;
+use std::sync::Arc;
+use std::sync::atomic::{AtomicBool, Ordering};
 
-// Opt in to the allocation guard (it only checks in debug and test builds).
-#[global_allocator]
-static ALLOC: GuardedAlloc = GuardedAlloc;
+/// One block's reading, a plain `Copy` value (nothing to free on either side).
+#[derive(Clone, Copy, Debug)]
+struct Peak {
+    block: u64,
+    peak: f32,
+}
 
-// A ring from the control thread to the audio thread.
-let (mut to_audio, mut from_control) = ring::<ParamChange>(4096);
+const BLOCKS: u64 = 2_000;
 
-// Control thread: push changes; a full ring is the caller's decision, never a wait.
-to_audio.push(ParamChange { id, value })?;
-
-// Audio callback:
-fn callback(&mut self, out: &mut [f32]) {
-    let _rt = RealtimeScope::enter();   // any allocation in here now stops the process in tests
-    let _fz = FzScope::enter();         // denormals flush to zero, restored on return
-    from_control.drain(|change| self.apply(change));
-    self.render(out);
+fn main() {
+    // The ring is made on the control side, before the realtime thread starts: its one allocation.
+    let (mut tx, mut rx) = ring::<Peak>(256);
+    let done = Arc::new(AtomicBool::new(false));
+    let producer_done = done.clone();
+    let audio = std::thread::spawn(move || {
+        let mut buf = [0.0f32; 64];
+        let mut dropped = 0u64;
+        for block in 0..BLOCKS {
+            // "Render" a block: a ramp whose height follows the block number.
+            let h = (block % 100) as f32 / 100.0;
+            for (i, s) in buf.iter_mut().enumerate() {
+                *s = h * i as f32 / 63.0;
+            }
+            let peak = buf.iter().fold(0.0f32, |m, s| m.max(s.abs()));
+            // Wait-free: a full ring gives the value back instead of blocking.
+            if tx.push(Peak { block, peak }).is_err() {
+                dropped += 1;
+            }
+            if block % 64 == 0 {
+                std::thread::yield_now();
+            }
+        }
+        producer_done.store(true, Ordering::Release);
+        dropped
+    });
+    let (mut got, mut last, mut max) = (0u64, None::<u64>, 0.0f32);
+    loop {
+        let finished = done.load(Ordering::Acquire);
+        while let Some(p) = rx.pop() {
+            // Readings arrive in order; a dropped one leaves a gap, never a reorder.
+            assert!(
+                last.is_none_or(|l| p.block > l),
+                "out of order at {}",
+                p.block
+            );
+            last = Some(p.block);
+            max = max.max(p.peak);
+            got += 1;
+        }
+        // `finished` was read before this drain, so every reading pushed before it was set has been taken.
+        if finished {
+            break;
+        }
+        std::thread::yield_now();
+    }
+    let dropped = audio.join().expect("the audio thread");
+    assert_eq!(
+        got + dropped,
+        BLOCKS,
+        "every block is either received or counted as dropped"
+    );
+    println!("{got} readings received, {dropped} dropped by a full ring, the loudest {max:.2}");
 }
 ```
 
-A supervisor of a helper process uses the isolation part:
-
-```rust
-use runecraft::ipc::{channel_pair, Mapping, spawn};
-
-let (region, fd) = Mapping::create(region_len)?;        // unlinked shared memory
-let (parent, child_end) = channel_pair()?;               // the control channel
-let child = spawn(&program, &args, child_end)?;          // the child gets its end, nothing else
-let (mut tx, mut rx) = parent.bind(child.pid())?;        // owned halves for two threads
-tx.send(&hello_frame, &[&fd.into()])?;                   // hand the region to the child
-```
+The process-isolation parts (shared memory, a control channel, child processes) are in `runecraft-ipc`.
 
 ## How it fits in the ecosystem
 
@@ -77,12 +116,9 @@ Runecraft is the bottom row, **the floor**, next to [Orrery](/components/orrery-
 **Above it:** everything else may depend on it.
 
 - [Summoner](/components/summoner-plugin-host/) ([repo](https://github.com/signalsandsorcery/summoner-plugin-host)) uses the contracts, the realtime helpers and the whole process-isolation part today.
-- [Leyline](/components/leyline-audio-graph/) ([repo](https://github.com/signalsandsorcery/leyline-audio-graph)) will use the arena and the handoffs to publish new graphs without locks.
-- [Aethergate](/components/aethergate-audio-platform/) ([repo](https://github.com/signalsandsorcery/aethergate-audio-platform)) will use the floating-point scopes and thread calls in its device callbacks.
-- [Cantrips](/components/cantrips-audio-dsp/), [Scriptorium](/components/scriptorium-audio-media/), [Tapestry](/components/tapestry-session-model/) and [Procession](/components/procession-timeline-engine/) will build on its rules and handoffs.
-- [Grimoire](/components/grimoire-daw-engine/) ([repo](https://github.com/signalsandsorcery/grimoire-daw-engine)) will install the log and wire every component's records to it.
-
-Because unsafe code lives here and only here, the components above can be `#![forbid(unsafe_code)]`.
+- [Leyline](/components/leyline-audio-graph/) ([repo](https://github.com/signalsandsorcery/leyline-audio-graph)) could use the arena and the handoffs. It depends on no other component today.
+- [Aethergate](/components/aethergate-audio-platform/) ([repo](https://github.com/signalsandsorcery/aethergate-audio-platform)) uses its realtime helpers in its device backends.
+- [Grimoire](/components/grimoire-daw-engine/) ([repo](https://github.com/signalsandsorcery/grimoire-daw-engine)) is meant to install the log and collect every component's records.
 
 **What it deliberately doesn't do:** no audio processing (not even a gain), no devices, files or projects, no async runtime, and no competing with good crates. Where rtrb, basedrop or assert_no_alloc does the job, use it; Runecraft's parts exist so the components share one set of rules.
 
@@ -98,5 +134,5 @@ Because unsafe code lives here and only here, the components above can be `#![fo
 
 - Repository: [github.com/signalsandsorcery/runecraft-audio-core](https://github.com/signalsandsorcery/runecraft-audio-core) ([README](https://github.com/signalsandsorcery/runecraft-audio-core#readme), [LICENSE](https://github.com/signalsandsorcery/runecraft-audio-core/blob/main/LICENSE))
 - Beside it on the floor: [orrery-musical-time](https://github.com/signalsandsorcery/orrery-musical-time)
-- Used by: [summoner-plugin-host](https://github.com/signalsandsorcery/summoner-plugin-host), [aethergate-audio-platform](https://github.com/signalsandsorcery/aethergate-audio-platform), [leyline-audio-graph](https://github.com/signalsandsorcery/leyline-audio-graph), [cantrips-audio-dsp](https://github.com/signalsandsorcery/cantrips-audio-dsp), [scriptorium-audio-media](https://github.com/signalsandsorcery/scriptorium-audio-media), [tapestry-session-model](https://github.com/signalsandsorcery/tapestry-session-model), [procession-timeline-engine](https://github.com/signalsandsorcery/procession-timeline-engine), [grimoire-daw-engine](https://github.com/signalsandsorcery/grimoire-daw-engine)
+- Used by: [summoner-plugin-host](https://github.com/signalsandsorcery/summoner-plugin-host), [aethergate-audio-platform](https://github.com/signalsandsorcery/aethergate-audio-platform)
 - [All twelve components](/#components) · [For agents](/#for-agents) · [llms.txt](/llms.txt)

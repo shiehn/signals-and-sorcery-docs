@@ -15,55 +15,71 @@ Scriptorium is the component that gets audio from files into an engine and from 
 
 ## What it is
 
-Media answers one question: "give me this range of this source, in time". Scriptorium answers it for files of any size, under a memory budget, without the audio thread ever touching the disk.
+Media answers one question: "give me this range of this source, in time". Scriptorium answers it for files of any size, under a memory limit, without the audio thread ever touching the disk.
 
-- **Codecs.** A `Codec` trait. Built in: a small, dependency-free, fuzzed WAV, RF64 and AIFF decoder and a WAV and RF64 encoder (16-bit, 24-bit and 32-bit float). Optional adapters for symphonia (more formats) and rubato (sample-rate conversion).
-- **A resident sample store.** Short samples are decoded once and shared between every voice that plays them, under a memory budget with clear eviction rules.
+- **Codecs.** A small, dependency-free, fuzzed WAV, RF64 and AIFF decoder and a WAV and RF64 encoder, in `scriptorium-codec`.
+- **A resident sample store.** Short samples are decoded once and shared between every voice that plays them. Over the memory limit, sounds nobody holds are dropped, least recently used first.
 - **Streaming voices.** Long files are read ahead on a background thread into a ring a realtime voice reads from. A seek is a request, not a wait. An underrun is reported, never hidden.
-- **Waveform peaks** at several zoom levels, computed off the audio thread.
-- **Crash-safe recording.** A take writer streams input to disk from a non-realtime thread, with a sidecar journal. After a crash, the take is recovered up to the last journal point and its header fixed. Large takes become RF64 automatically.
-- **Missing media reports** with a reason, so an application can show it or offer to relink.
+- **Crash-safe recording.** A writer streams a take to disk from a non-realtime thread. After a crash, `recover` finishes the take the next time the app starts. Large takes become RF64 automatically.
+
+**Planned:** waveform peaks at several zoom levels.
 
 ## Usage example
 
-::: warning Illustrative sketch
-Illustrative example. See the [repository README](https://github.com/signalsandsorcery/scriptorium-audio-media#readme) for current interfaces.
+::: tip Compiled code
+Copied from the [README](https://github.com/signalsandsorcery/scriptorium-audio-media#readme) at commit `07888ff`, where the repository's tests compile it. The API may still change.
 :::
 
+Write one second of a tone to a WAV file:
+
 ```rust
-use scriptorium::{SampleStore, StoreBudget, Stream, TakeWriter, TakeFormat};
+use scriptorium_codec::{SampleFormat, encode_wav};
+use std::error::Error;
 
-// Load short samples into a shared store.
-let store = SampleStore::new(StoreBudget::megabytes(512));
-let kick = store.load("samples/kick.wav")?;          // decoded once, shared
-
-// Stream a long file into a realtime voice.
-let (mut feeder, mut voice) = Stream::open("stems/vocals.wav", 48_000.0)?;
-std::thread::spawn(move || feeder.run());             // reads ahead off the audio thread
-// audio thread: voice.read(&mut out) never blocks; a miss is counted and reported
-
-// Record a take.
-let mut take = TakeWriter::create("takes/take-01.wav", TakeFormat::f32(2, 48_000))?;
-take.write_from(&capture_ring)?;                      // on a writer thread
-take.finish()?;
-
-// After a crash:
-let recovered = scriptorium::recover("takes/take-01.wav")?;
+fn main() -> Result<(), Box<dyn Error>> {
+    // One second of a 440 Hz tone, the same on both sides.
+    let tone: Vec<f32> = (0..48_000)
+        .map(|n| 0.5 * (n as f32 * 440.0 / 48_000.0 * std::f32::consts::TAU).sin())
+        .collect();
+    let file = encode_wav(&[&tone, &tone], 48_000, SampleFormat::I24)?;
+    std::fs::write("tone.wav", file)?;
+    Ok(())
+}
 ```
+
+Decode it once and share it in memory:
+
+```rust
+use scriptorium_store::Store;
+use std::error::Error;
+
+fn main() -> Result<(), Box<dyn Error>> {
+    let store = Store::new(Some(64 * 1024 * 1024)); // at most 64 MB of samples
+
+    // Reads and decodes the file only if it is not in the store yet.
+    let tone = store.get_or_decode(&"tone", 2, || std::fs::read("tone.wav"))?;
+    let same = store.get(&"tone").ok_or("not stored")?;
+
+    println!("{} frames, {} sound stored", tone.frames(), store.stats().sounds);
+    drop((tone, same)); // allowed on the audio thread
+    Ok(())
+}
+```
+
+The README also shows how to stream a long file and how to record a take that survives a crash.
 
 ## How it fits in the ecosystem
 
 Scriptorium is in the **sound and devices** row. Dependencies point down, never up.
 
-**Below it:** [Runecraft](/components/runecraft-audio-core/) ([repo](https://github.com/signalsandsorcery/runecraft-audio-core)) for rings and thread rules.
+**Below it:** no other component.
 
 **Above it:**
 
-- [Leyline](/components/leyline-audio-graph/) ([repo](https://github.com/signalsandsorcery/leyline-audio-graph))'s players read its voices.
-- [Procession](/components/procession-timeline-engine/) ([repo](https://github.com/signalsandsorcery/procession-timeline-engine)) decides when a region plays and asks for that range.
-- [Tapestry](/components/tapestry-session-model/) ([repo](https://github.com/signalsandsorcery/tapestry-session-model)) refers to media by content.
-- [Grimoire](/components/grimoire-daw-engine/) ([repo](https://github.com/signalsandsorcery/grimoire-daw-engine)) runs recording and bounces through it.
-- [Glyphwork](/components/glyphwork-audio-ui/) waveform views draw its peaks.
+- [Leyline](/components/leyline-audio-graph/) ([repo](https://github.com/signalsandsorcery/leyline-audio-graph)) nodes can read its voices.
+- [Procession](/components/procession-timeline-engine/) ([repo](https://github.com/signalsandsorcery/procession-timeline-engine)) decides when a region plays; your application reads that range.
+- [Tapestry](/components/tapestry-session-model/) ([repo](https://github.com/signalsandsorcery/tapestry-session-model)) stores media by content.
+- [Grimoire](/components/grimoire-daw-engine/) ([repo](https://github.com/signalsandsorcery/grimoire-daw-engine)) uses its codecs in its browser prototype.
 
 **What it deliberately doesn't do:** no scheduling, no device input (capturing from hardware is [Aethergate](/components/aethergate-audio-platform/)'s job; Scriptorium writes what it is given), no competing codecs beyond the small built-in formats, and no time-stretch of its own.
 
@@ -78,6 +94,6 @@ Scriptorium is in the **sound and devices** row. Dependencies point down, never 
 ## Links
 
 - Repository: [github.com/signalsandsorcery/scriptorium-audio-media](https://github.com/signalsandsorcery/scriptorium-audio-media) ([README](https://github.com/signalsandsorcery/scriptorium-audio-media#readme), [LICENSE](https://github.com/signalsandsorcery/scriptorium-audio-media/blob/main/LICENSE))
-- Depends on: [runecraft-audio-core](https://github.com/signalsandsorcery/runecraft-audio-core)
-- Used by: [leyline-audio-graph](https://github.com/signalsandsorcery/leyline-audio-graph), [procession-timeline-engine](https://github.com/signalsandsorcery/procession-timeline-engine), [tapestry-session-model](https://github.com/signalsandsorcery/tapestry-session-model), [grimoire-daw-engine](https://github.com/signalsandsorcery/grimoire-daw-engine), [glyphwork-audio-ui](https://github.com/signalsandsorcery/glyphwork-audio-ui)
+- Depends on: no other component
+- Used by: [grimoire-daw-engine](https://github.com/signalsandsorcery/grimoire-daw-engine)
 - [All twelve components](/#components) · [For agents](/#for-agents) · [llms.txt](/llms.txt)

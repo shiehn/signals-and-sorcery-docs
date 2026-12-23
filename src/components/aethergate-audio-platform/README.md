@@ -1,13 +1,13 @@
 ---
 title: "Aethergate: Rust audio device layer over cpal"
-description: "Aethergate is a Rust audio device layer: one callback trait over cpal, CoreAudio and a fake device for tests, plus shared-memory meters. MIT license."
+description: "Aethergate is a Rust audio device layer: one callback trait over cpal, CoreAudio and WASAPI, plus a simulated device for tests. MIT license."
 ---
 
 <ComponentHero repo="aethergate-audio-platform"/>
 
 # Aethergate
 
-**The audio device layer, plus meters other processes can read.**
+**The audio device layer: one callback for real devices, simulated devices and offline render.**
 
 Aethergate is the component that connects an engine to real audio hardware, and to a fake device for tests. It is part of [Signals & Sorcery](/), a coherent set of [Rust audio building blocks](/components/) for audio apps, plugins, players and DAWs.
 
@@ -15,60 +15,76 @@ Aethergate is the component that connects an engine to real audio hardware, and 
 
 ## What it is
 
-An engine needs a callback that runs once per hardware block, with input and output buffers and an accurate idea of when that block will be heard. Aethergate gives every component above it one trait for that, with several backends behind it:
+An engine needs a callback that runs once per hardware block, with input and output buffers and an accurate idea of when that block will be heard. Aethergate gives every component above it one trait for that, `Process`, with several backends behind it:
 
-- **A cpal backend**, the default on every platform.
-- **A CoreAudio backend** for macOS, optional, for direct control: realtime thread policy, paired input and output devices, and the device's own timing.
-- **A fake device** that runs the callback from a plain thread, or step by step from a test, with no hardware.
-- **No device at all**, for offline render: the engine drives the callback as fast as it can.
+- **macOS:** output and input through CoreAudio, in `aethergate-coreaudio`.
+- **Windows:** output through cpal, in `aethergate-cpal`, and input through WASAPI, in `aethergate-wasapi`.
+- **Linux:** output through cpal.
+- **A simulated device**, `FakeHost`, for tests with no hardware.
+- **No device at all**, `Offline`, for offline render: the callback runs as fast as the computer allows.
 
-It also holds **shared-memory meters**. An engine whose user interface runs in another process (a web view, an Electron shell, a Python notebook) needs levels at display rate without a round trip per frame. The meter layout is a block of shared memory described by a descriptor, written by the audio side with a sequence lock and read by any process that maps it. Ballistics (peak hold, decay) are part of the contract, so every reader shows the same thing. A small C header lets non-Rust readers join in.
+**Planned: shared-memory meters.** An engine whose user interface runs in another process (a web view, an Electron shell, a Python notebook) needs levels at display rate without a round trip per frame. The plan is a block of shared memory written by the audio side and read by any process that maps it. None of this exists yet.
 
 ## Usage example
 
-::: warning Illustrative sketch
-Illustrative example. See the [repository README](https://github.com/signalsandsorcery/aethergate-audio-platform#readme) for current interfaces.
+::: tip Compiled code
+Copied from the [README](https://github.com/signalsandsorcery/aethergate-audio-platform#readme) at commit `1de1095`, where the repository's tests compile it. The API may still change.
 :::
 
+Play a tone for two seconds on Linux or Windows:
+
 ```rust
-use aethergate::{AudioDevice, CpalBackend, DeviceConfig, IoCallback, IoTime};
+use aethergate::{Direction, Granted, Host, Io, OpenRequest, Process};
+use aethergate_cpal::CpalHost;
+use std::{error::Error, thread, time::Duration};
 
-struct Player { /* your engine */ }
+struct Sine {
+    phase: f32,
+    step: f32,
+}
 
-impl IoCallback for Player {
-    // Called on the device's realtime thread: no allocation, no lock, no blocking.
-    fn process(&mut self, input: &[&[f32]], output: &mut [&mut [f32]], time: &IoTime) {
-        self.render(output, time.sample_position);
+impl Process for Sine {
+    // Before the first call: what the device granted.
+    fn prepare(&mut self, granted: &Granted) {
+        self.step = 440.0 / granted.rate as f32;
+    }
+
+    // On the audio thread: no allocation, lock or system call.
+    fn process(&mut self, io: &mut Io<'_>) {
+        for frame in io.output.chunks_mut(io.channels) {
+            frame.fill(0.1 * (self.phase * std::f32::consts::TAU).sin());
+            self.phase = (self.phase + self.step).fract();
+        }
     }
 }
 
-let mut device = CpalBackend::default_output()?;
-let running = device.open(&DeviceConfig { sample_rate: 48_000, block: 256, ..Default::default() },
-                          Box::new(Player::new()))?;
-// Dropping `running` stops the device.
+fn main() -> Result<(), Box<dyn Error>> {
+    let sine = Sine {
+        phase: 0.0,
+        step: 0.0,
+    };
+    let request = OpenRequest::new(Direction::Output);
+    let stream = CpalHost::new().open(&request, Box::new(sine))?;
+    println!("playing at {} Hz", stream.granted().rate);
+    thread::sleep(Duration::from_secs(2));
+    stream.close();
+    Ok(())
+}
 ```
 
-Swap `CpalBackend` for `FakeDevice` in a test and the same engine runs with no sound card, block by block, under your control.
-
-Meters, from the reading side:
-
-```rust
-let meters = aethergate::meters::Reader::open(&shared_name, &expected_layout)?;
-let level = meters.group("tracks").get(3)?;   // peak and RMS, already with ballistics
-```
+Swap `CpalHost` for `FakeHost` in a test, or render with `Offline`, and the same callback runs with no sound card.
 
 ## How it fits in the ecosystem
 
 Aethergate is in the **sound and devices** row. Dependencies point down, never up.
 
-**Below it:** [Runecraft](/components/runecraft-audio-core/) ([repo](https://github.com/signalsandsorcery/runecraft-audio-core)) for the realtime floor (thread priority and floating-point modes are set before your callback runs), and cpal behind a feature.
+**Below it:** [Runecraft](/components/runecraft-audio-core/) ([repo](https://github.com/signalsandsorcery/runecraft-audio-core)) for the realtime floor (thread priority and floating-point modes), and cpal in the `aethergate-cpal` crate.
 
 **Above it:**
 
-- [Leyline](/components/leyline-audio-graph/) ([repo](https://github.com/signalsandsorcery/leyline-audio-graph)) runs its graph inside Aethergate's callback.
-- [Grimoire](/components/grimoire-daw-engine/) ([repo](https://github.com/signalsandsorcery/grimoire-daw-engine)) chooses and configures the device, and captures recordings through it.
-- [Glyphwork](/components/glyphwork-audio-ui/) ([repo](https://github.com/signalsandsorcery/glyphwork-audio-ui)) meter widgets, and any other user interface, read the shared-memory meters.
-- [Cantrips](/components/cantrips-audio-dsp/) meters feed the same layout.
+- [Leyline](/components/leyline-audio-graph/) ([repo](https://github.com/signalsandsorcery/leyline-audio-graph)) can run its graph inside Aethergate's callback.
+- [Grimoire](/components/grimoire-daw-engine/) ([repo](https://github.com/signalsandsorcery/grimoire-daw-engine)) is the engine meant to choose the device and record through it. Its current code does not use Aethergate yet.
+- [Glyphwork](/components/glyphwork-audio-ui/) ([repo](https://github.com/signalsandsorcery/glyphwork-audio-ui)) and other user interfaces will read the shared-memory meters once those exist.
 
 **What it deliberately doesn't do:** no processing (it moves buffers; the graph fills them), no replacing cpal (cpal stays the portable backend), no MIDI hardware (crates such as midir), and no file I/O (that is [Scriptorium](/components/scriptorium-audio-media/)).
 
@@ -84,5 +100,5 @@ Aethergate is in the **sound and devices** row. Dependencies point down, never u
 
 - Repository: [github.com/signalsandsorcery/aethergate-audio-platform](https://github.com/signalsandsorcery/aethergate-audio-platform) ([README](https://github.com/signalsandsorcery/aethergate-audio-platform#readme), [LICENSE](https://github.com/signalsandsorcery/aethergate-audio-platform/blob/main/LICENSE))
 - Depends on: [runecraft-audio-core](https://github.com/signalsandsorcery/runecraft-audio-core)
-- Used by: [leyline-audio-graph](https://github.com/signalsandsorcery/leyline-audio-graph), [grimoire-daw-engine](https://github.com/signalsandsorcery/grimoire-daw-engine), [glyphwork-audio-ui](https://github.com/signalsandsorcery/glyphwork-audio-ui)
+- Used by: no other component yet
 - [All twelve components](/#components) · [For agents](/#for-agents) · [llms.txt](/llms.txt)

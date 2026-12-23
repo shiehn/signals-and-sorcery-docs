@@ -1,13 +1,13 @@
 ---
-title: "Cantrips: mixer DSP in Rust (sampler, fader, pan)"
-description: "Cantrips is built-in mixer DSP in Rust: sampler voice, clip player, fader, constant-power pan, meters and a compressor. Realtime-safe and MIT."
+title: "Cantrips: mixer DSP in Rust (sampler, gain, pan)"
+description: "Cantrips is mixer DSP in Rust: sampler voices, gain, constant-power pan, meters, a compressor and a limiter. Realtime-safe and MIT."
 ---
 
 <ComponentHero repo="cantrips-audio-dsp"/>
 
 # Cantrips
 
-**Built-in mixer DSP: sampler, fader, pan, meters, compressor.**
+**Mixer DSP: sampler, gain, pan, meters, compressor, limiter.**
 
 Cantrips is the component that provides the small set of processors every mixer needs. It is part of [Signals & Sorcery](/), a coherent set of [Rust audio building blocks](/components/) for audio apps, plugins, players and DAWs.
 
@@ -17,53 +17,77 @@ Cantrips is the component that provides the small set of processors every mixer 
 
 A DAW doesn't need a huge DSP library to work. It needs a handful of units that are correct, cheap, click-free and predictable, on every track. Cantrips is that handful:
 
-- **Sampler voice**: plays a region of a sample with start offset, fades, looping and pitch, at sample-accurate positions.
-- **Clip player**: plays an audio clip with fades and a short ramp on mute and stop, so nothing clicks.
-- **Fader**: gain in decibels with smoothing, so automation never zippers.
-- **Pan**: a documented constant-power pan law for mono and stereo sources.
-- **VCA and sum**: gain groups and bus summing.
-- **Meter**: peak and RMS with defined ballistics, feeding [Aethergate](/components/aethergate-audio-platform/)'s shared-memory meters.
-- **Latency**: a delay line used by delay compensation.
-- **Compressor**: a simple, transparent channel compressor with threshold, ratio, attack, release, knee and makeup.
+- **Sampler:** a pool of voices that plays recorded sounds at any pitch, with an envelope, loops, velocity, pan, choke groups and voice stealing.
+- **Gain:** a level in decibels that glides, so a moving fader never zippers.
+- **Pan and balance:** a constant-power pan for mono sources and a balance control for stereo ones.
+- **Meters:** sample peak and RMS, true peak, and loudness.
+- **Compressor:** threshold, ratio, a soft knee and a side-chain.
+- **Limiter:** a peak limiter with a guaranteed ceiling.
+- **Smaller parts:** a biquad filter, a stereo send delay with feedback, and one small dual-oscillator MIDI synth, `cantrips::synth`.
 
-Each unit is a plain Rust type with `prepare`, `process` and parameter methods, and each can also be a node in [Leyline](/components/leyline-audio-graph/)'s graph.
+Each unit is a plain Rust type that works on `f32` buffers you own. An application can wrap a unit in its own [Leyline](/components/leyline-audio-graph/) node.
 
 ## Usage example
 
-::: warning Illustrative sketch
-Illustrative example. See the [repository README](https://github.com/signalsandsorcery/cantrips-audio-dsp#readme) for current interfaces.
+::: tip Compiled code
+Copied from the [README](https://github.com/signalsandsorcery/cantrips-audio-dsp#readme) at commit `a3bfe54`, where the repository's tests compile it. The API may still change.
 :::
 
+Pan a mono sound and turn it down by 6 dB:
+
 ```rust
-use cantrips::{Fader, Pan, PanLaw, Compressor};
+use cantrips::gain::{Gain, GainConfig, Pan, PanConfig};
+use std::error::Error;
 
-let mut fader = Fader::new(48_000.0).smoothing_ms(10.0);
-let mut pan = Pan::new(PanLaw::ConstantPower);
-let mut comp = Compressor::new(48_000.0);
-comp.set_threshold_db(-18.0);
-comp.set_ratio(3.0);
+fn main() -> Result<(), Box<dyn Error>> {
+    let mono = [0.5_f32; 480];
+    let (mut left, mut right) = ([0.0_f32; 480], [0.0_f32; 480]);
 
-// On the audio thread, per block:
-fader.set_gain_db(-6.0);          // smoothed over the next few milliseconds
-comp.process(&mut left, &mut right);
-fader.process(&mut left, &mut right);
-pan.process(0.25, &mut left, &mut right);
+    let mut pan = Pan::new(48_000, PanConfig::default())?;
+    pan.process(&mono, &mut left, &mut right)?;
+
+    let mut gain = Gain::new(48_000, 2, GainConfig::default())?;
+    gain.set_level_db(-6.0);
+    gain.process(&mut [&mut left[..], &mut right[..]])?;
+
+    println!("left {:.3}, right {:.3}", left[0], right[0]);
+    Ok(())
+}
 ```
 
-Used standalone, these are functions on buffers. Used through Leyline, they are built-in nodes the graph compiler places for you.
+Compress a stereo buffer:
+
+```rust
+use cantrips::compressor::{Compressor, CompressorConfig};
+use std::error::Error;
+
+fn main() -> Result<(), Box<dyn Error>> {
+    let mut left = vec![0.8_f32; 4800];
+    let mut right = vec![0.8_f32; 4800];
+
+    let mut config = CompressorConfig::new();
+    config.threshold_db = -20.0;
+    config.ratio = 4.0;
+    let mut compressor = Compressor::new(48_000, 2, config)?;
+    compressor.process(&mut [&mut left[..], &mut right[..]])?;
+
+    println!("turned down by {:.1} dB", compressor.gain_reduction_db());
+    Ok(())
+}
+```
 
 ## How it fits in the ecosystem
 
 Cantrips is in the **sound and devices** row. Dependencies point down, never up.
 
-**Below it:** only [Runecraft](/components/runecraft-audio-core/) ([repo](https://github.com/signalsandsorcery/runecraft-audio-core)), whose floating-point scopes keep denormals from costing a spike. The sampler and clip player read plain sample buffers, so they work with audio from [Scriptorium](/components/scriptorium-audio-media/) ([repo](https://github.com/signalsandsorcery/scriptorium-audio-media)) or anywhere else without depending on it.
+**Below it:** no other component. The sampler reads plain sample buffers, so it works with audio from [Scriptorium](/components/scriptorium-audio-media/) ([repo](https://github.com/signalsandsorcery/scriptorium-audio-media)) or anywhere else without depending on it.
 
 **Above it:**
 
-- [Leyline](/components/leyline-audio-graph/) ([repo](https://github.com/signalsandsorcery/leyline-audio-graph)) uses these units as its built-in nodes.
-- [Grimoire](/components/grimoire-daw-engine/) ([repo](https://github.com/signalsandsorcery/grimoire-daw-engine)) assembles mixer channels from them.
+- [Leyline](/components/leyline-audio-graph/) ([repo](https://github.com/signalsandsorcery/leyline-audio-graph)) ships no DSP of its own, so an application can use these units inside its nodes.
+- [Grimoire](/components/grimoire-daw-engine/) ([repo](https://github.com/signalsandsorcery/grimoire-daw-engine)) uses them in its browser prototype.
 
-**What it deliberately doesn't do:** no synths, effects suites or creative DSP (that is what plugins through [Summoner](/components/summoner-plugin-host/), and crates such as fundsp, are for), no time-stretch or pitch-shift engine, and no routing (where a signal goes is the graph's decision).
+**What it deliberately doesn't do:** no effects suites or large instruments (that is what plugins through [Summoner](/components/summoner-plugin-host/), and crates such as fundsp, are for), no time-stretch or pitch-shift engine, and no routing (where a signal goes is the graph's decision).
 
 <LayerStack current="cantrips-audio-dsp"/>
 
@@ -76,6 +100,6 @@ Cantrips is in the **sound and devices** row. Dependencies point down, never up.
 ## Links
 
 - Repository: [github.com/signalsandsorcery/cantrips-audio-dsp](https://github.com/signalsandsorcery/cantrips-audio-dsp) ([README](https://github.com/signalsandsorcery/cantrips-audio-dsp#readme), [LICENSE](https://github.com/signalsandsorcery/cantrips-audio-dsp/blob/main/LICENSE))
-- Depends on: [runecraft-audio-core](https://github.com/signalsandsorcery/runecraft-audio-core)
-- Used by: [leyline-audio-graph](https://github.com/signalsandsorcery/leyline-audio-graph), [grimoire-daw-engine](https://github.com/signalsandsorcery/grimoire-daw-engine)
+- Depends on: no other component
+- Used by: [grimoire-daw-engine](https://github.com/signalsandsorcery/grimoire-daw-engine)
 - [All twelve components](/#components) · [For agents](/#for-agents) · [llms.txt](/llms.txt)

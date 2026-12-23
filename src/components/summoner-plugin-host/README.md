@@ -36,44 +36,89 @@ What it handles:
 
 Your application talks to Summoner through two bounded queues: **commands** in and **events** out. Sending a command never waits. A full queue returns "busy" at once.
 
-::: warning Illustrative sketch
-This is the planned shape of the public API, taken from the [README](https://github.com/signalsandsorcery/summoner-plugin-host#how-it-is-used). It is not final.
+::: tip Compiled code
+This is the repository's [`summoner_quickstart` example](https://github.com/signalsandsorcery/summoner-plugin-host/blob/main/crates/summoner/examples/summoner_quickstart.rs) at commit `7857216`. The API may still change.
 :::
 
 ```rust
-use std::sync::{mpsc, Arc};
-use summoner::{ChainSpec, Command, Config, Event, Host, PluginRef};
+//! Start the supervisor, load one chain and watch its events. The supervisor spawns the host program (the helper
+//! process that loads the plugins), does the handshake, and reports what happens as events on a channel you own.
+//!
+//! ```sh
+//! cargo build -p summoner-host
+//! cargo run -p summoner --example summoner_quickstart -- target/debug/summoner-host [<bundle.vst3> <class id>]
+//! ```
+//!
+//! With no plugin named, the chain holds one empty slot, which passes its input through.
+use std::sync::Arc;
+use std::sync::mpsc::{RecvTimeoutError, sync_channel};
+use std::time::{Duration, Instant};
 
-// Start the supervisor. It spawns the helper process and does the handshake.
-let (events_tx, events) = mpsc::sync_channel(4096);
-let config = Config::new("path/to/summoner-host".into(), 48_000.0, Arc::new(MyStateHasher));
-let host = Host::start(config, events_tx)?;
+use runecraft_contracts::digest::NoStateHash;
+use summoner::supervisor::{Bridge, ChainSpec, Command, Config, Event};
+use summoner_proto::codec::Role;
+use summoner_proto::layout::Geometry;
+use summoner_proto::plugin::PluginRef;
 
-// Ask for a chain: one instrument followed by one effect.
-let spec = ChainSpec::stereo()
-    .slot(PluginRef::vst3("/Library/Audio/Plug-Ins/VST3/MySynth.vst3", synth_class_id))
-    .slot(PluginRef::audio_unit(effect_type, effect_subtype, effect_manufacturer));
-host.send(Command::Load { key: 1, spec, states: vec![] })?;
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let mut args = std::env::args().skip(1);
+    let Some(program) = args.next() else {
+        eprintln!("usage: summoner_quickstart <host program> [<bundle.vst3> <class id>]");
+        return Ok(());
+    };
+    let plugin = match (args.next(), args.next()) {
+        (Some(bundle), Some(class_id)) => Some(PluginRef::vst3(bundle, class_id, "plugin")?),
+        _ => None,
+    };
 
-// React to what happens, on your control thread.
-for event in events {
-    match event {
-        Event::ChainReady { key, link, slots, .. } => audio.install(key, link, slots),
-        Event::ChainDown { key, reason } => audio.silence(key, reason),
-        Event::StateRead { key, slot, blob, .. } => project.store_state(key, slot, blob),
-        _ => {}
+    // The state hasher is your application's choice; NoStateHash reports no digest.
+    let config = Config::new(program.into(), 48_000.0, Arc::new(NoStateHash));
+    let (events_tx, events) = sync_channel(config.event_bound);
+    let bridge = Bridge::start(config, events_tx)?;
+
+    // One live stereo chain of one slot, for blocks of up to 512 frames. Sending never waits: a full command queue
+    // hands the command back (`Busy`) for you to retry.
+    let spec = ChainSpec::new(Geometry::stereo(512), Role::Live, vec![plugin]);
+    if let Err(busy) = bridge.send(Command::Load {
+        key: 1,
+        spec,
+        states: vec![],
+    }) {
+        eprintln!("the command queue is full: {:?}", busy.0);
     }
+
+    // React on your control thread. `ChainReady` carries the link your audio callback exchanges blocks through.
+    let deadline = Instant::now() + Duration::from_secs(10);
+    while Instant::now() < deadline {
+        match events.recv_timeout(Duration::from_millis(100)) {
+            Ok(Event::ChildUp {
+                pid, incarnation, ..
+            }) => println!("host program up: pid {pid}, incarnation {incarnation}"),
+            Ok(Event::ChainReady {
+                key, slots, link, ..
+            }) => {
+                println!(
+                    "chain {key} ready: {} slot(s), delay compensation {} frames",
+                    slots.len(),
+                    link.pdc_latency(512)
+                );
+                break;
+            }
+            Ok(Event::ChainDown { key, reason }) => {
+                println!("chain {key} down: {reason:?}");
+                break;
+            }
+            Ok(other) => println!("event: {other:?}"),
+            Err(RecvTimeoutError::Timeout) => {}
+            Err(RecvTimeoutError::Disconnected) => break,
+        }
+    }
+    bridge.shutdown();
+    Ok(())
 }
 ```
 
-On the audio thread, a chain's link is called once per block:
-
-```rust
-fn process(&mut self, io: &mut AudioIo, midi: &[TimedMidi], transport: &Transport) {
-    // No allocation, no lock, no blocking: one shared-memory exchange and at most one wake.
-    self.link.exchange(io, midi, transport);
-}
-```
+On the audio thread, the link that `ChainReady` carries exchanges one block at a time through shared memory: no allocation, no lock, no blocking.
 
 If the helper misses a deadline, the block is filled with silence (or the dry input, for an effect) and counted. Your audio thread is never held up.
 
@@ -99,8 +144,8 @@ Summoner sits in the **sound and devices** row. Dependencies point down, never u
 
 **Above it** (what can use it):
 
-- [Leyline](/components/leyline-audio-graph/) ([repo](https://github.com/signalsandsorcery/leyline-audio-graph)) wraps a chain link as a graph node, through an optional adapter.
-- [Grimoire](/components/grimoire-daw-engine/) ([repo](https://github.com/signalsandsorcery/grimoire-daw-engine)) wires plugin chains into a full engine, with Summoner as its default `PluginHost`.
+- [Leyline](/components/leyline-audio-graph/) ([repo](https://github.com/signalsandsorcery/leyline-audio-graph)) can carry a chain inside a node your application writes. No ready-made adapter exists yet.
+- [Grimoire](/components/grimoire-daw-engine/) ([repo](https://github.com/signalsandsorcery/grimoire-daw-engine)) is the engine meant to use it as its plugin host. Today it uses only a small web crate from this repository.
 
 Neither is required. An effects rack, a batch processor or a plugin test rig can use Summoner with nothing else from Signals & Sorcery.
 
@@ -118,7 +163,7 @@ Neither is required. An effects rack, a batch processor or a plugin test rig can
 
 - Repository: [github.com/signalsandsorcery/summoner-plugin-host](https://github.com/signalsandsorcery/summoner-plugin-host) ([README](https://github.com/signalsandsorcery/summoner-plugin-host#readme), [LICENSE](https://github.com/signalsandsorcery/summoner-plugin-host/blob/main/LICENSE))
 - Depends on: [runecraft-audio-core](https://github.com/signalsandsorcery/runecraft-audio-core), [orrery-musical-time](https://github.com/signalsandsorcery/orrery-musical-time)
-- Used by: [leyline-audio-graph](https://github.com/signalsandsorcery/leyline-audio-graph), [grimoire-daw-engine](https://github.com/signalsandsorcery/grimoire-daw-engine)
+- Used by: [grimoire-daw-engine](https://github.com/signalsandsorcery/grimoire-daw-engine) (the web crate only)
 - [All twelve components](/#components) · [For agents](/#for-agents) · [llms.txt](/llms.txt)
 
 VST is a registered trademark of Steinberg Media Technologies GmbH. Audio Unit is a trademark of Apple Inc.

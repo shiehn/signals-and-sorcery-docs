@@ -1,63 +1,75 @@
 ---
-title: "Glyphwork: audio UI widgets (meters, knobs, faders)"
-description: "Glyphwork is a set of audio UI widgets: level meters, knobs, faders, waveform views and a piano roll, TypeScript first. MIT-licensed."
+title: "Glyphwork: audio UI helpers in TypeScript"
+description: "Glyphwork is a set of TypeScript helpers for audio user interfaces: meter scaling, transport text and waveform peaks. Widgets are planned. MIT-licensed."
 ---
 
 <ComponentHero repo="glyphwork-audio-ui"/>
 
 # Glyphwork
 
-**Generic audio UI widgets: meters, knobs, faders, waveforms.**
+**Audio UI helpers in TypeScript. Widgets are planned.**
 
-Glyphwork is the component that provides the familiar controls and displays of an audio application. It is part of [Signals & Sorcery](/), a coherent set of [Rust audio building blocks](/components/) for audio apps, plugins, players and DAWs.
+Glyphwork is the component for the familiar controls and displays of an audio application. It is part of [Signals & Sorcery](/), a coherent set of [Rust audio building blocks](/components/) for audio apps, plugins, players and DAWs.
 
 <ComponentFacts repo="glyphwork-audio-ui"/>
 
 ## What it is
 
-Every audio application redraws the same controls: a level meter that doesn't flicker, a knob that drags the right way, a fader with a sensible taper, a waveform that zooms smoothly. Glyphwork is a set of these widgets, done once and done carefully:
+Every audio application redraws the same controls: a level meter that doesn't flicker, a fader with a sensible taper, a waveform that zooms smoothly. Glyphwork is meant to be a set of these, done once and done carefully.
 
-- **Level meters**: peak and RMS, with peak hold and clip indicators, fed by data rather than by polling.
-- **Knobs and sliders**: drag, fine adjust, double-click to reset, keyboard and scroll, with value formatting from the parameter's own units.
-- **Faders and pan controls**: decibel tapers that match the mixer's law.
-- **Waveform views**: precomputed peaks at any zoom, with selection and a play head.
-- **A piano roll**: notes on a grid, with selection, moving, resizing and velocity.
-- **Transport displays**: bars, beats and time, from the engine's transport.
+**What exists today** is TypeScript types and small functions with no dependencies, for a browser, Electron or Tauri:
 
-The first target is web technology (TypeScript, for browser and Electron user interfaces). A Rust-native widget set may follow if Rust user interfaces ask for it.
+- **Meters:** turn a linear level into decibels and into how full a meter bar is.
+- **Transport:** format bar, beat and tempo as text.
+- **Waveforms:** reduce samples to the lowest and highest value per column.
+- **Stems and trigger pads:** work out which stems are heard under mute and solo, and whether a pad is active, waiting or idle.
+
+**Planned:** the widgets themselves: level meters, knobs, faders, waveform views and a piano roll.
 
 ## Usage example
 
-::: warning Illustrative sketch
-Illustrative example. See the [repository README](https://github.com/signalsandsorcery/glyphwork-audio-ui#readme) for current interfaces.
+::: tip Runs as shown
+Checked against [src/index.ts](https://github.com/signalsandsorcery/glyphwork-audio-ui/blob/main/src/index.ts) at commit `c8384b6`. The API may still change.
 :::
 
-```tsx
-import { LevelMeter, Knob, Fader, WaveformView } from "glyphwork";
+```ts
+import {
+  downsamplePeaks,
+  formatTransport,
+  isStemAudiblyActive,
+  linearToDbfs,
+  meterFillRatio,
+} from "@signalsandsorcery/glyphwork";
 
-<LevelMeter source={meters.track(3)} />
-<Knob param={cutoff} onChange={(v) => client.setParam(cutoff.id, v)} />
-<Fader valueDb={-6} law="mixer" onChange={(db) => client.call("intent.apply", setVolume(track, db))} />
-<WaveformView peaks={peaks} playhead={position} onSelect={(range) => setSelection(range)} />
+// A meter for a peak of 0.5: about -6 dBFS, so the bar is 90 % full.
+console.log(linearToDbfs(0.5).toFixed(1), meterFillRatio(0.5).toFixed(2)); // -6.0 0.90
+
+// The transport as text.
+console.log(formatTransport({ playing: true, bar: 9, beat: 1, bpm: 120 })); // 9.1 @ 120.0 BPM
+
+// One second of a 440 Hz tone as 200 columns of a waveform.
+const tone = Float32Array.from({ length: 48_000 }, (_, i) => Math.sin((2 * Math.PI * 440 * i) / 48_000));
+console.log(downsamplePeaks(tone, 200).length); // 200
+
+// With one stem soloed, the others are silent.
+const drums = { muted: false, soloed: true };
+const bass = { muted: false, soloed: false };
+console.log(isStemAudiblyActive(bass, [drums, bass])); // false
 ```
 
-Widgets take display data in and emit editing intentions out. A piano roll doesn't change notes itself: it says "move these notes by one beat", and your application (or an adapter over [Grimoire](/components/grimoire-daw-engine/)'s protocol) turns that into an edit.
+Helpers take display data in. Editing goes the other way: a control reports what the user did as a `GlyphworkIntent`, and your application decides what that edit means.
 
 ## How it fits in the ecosystem
 
 Glyphwork is in the **extend and display** row, beside [Familiar](/components/familiar-plugin-sdk/). It needs no other component to run. Dependencies point down, never up.
 
-**Below it** (optional, when used with the rest of Signals & Sorcery):
+**Below it:** nothing. Two connections are planned: meters that read [Aethergate](/components/aethergate-audio-platform/)'s shared-memory meters, and edits that go through [Grimoire](/components/grimoire-daw-engine/)'s protocol.
 
-- its meters read [Aethergate](/components/aethergate-audio-platform/) ([repo](https://github.com/signalsandsorcery/aethergate-audio-platform))'s shared-memory meters;
-- its waveforms draw [Scriptorium](/components/scriptorium-audio-media/) ([repo](https://github.com/signalsandsorcery/scriptorium-audio-media))'s peaks;
-- its edits go through [Grimoire](/components/grimoire-daw-engine/) ([repo](https://github.com/signalsandsorcery/grimoire-daw-engine))'s protocol.
-
-**Beside it:** [Familiar](/components/familiar-plugin-sdk/) ([repo](https://github.com/signalsandsorcery/familiar-plugin-sdk)) panels use it for their controls.
+**Beside it:** [Familiar](/components/familiar-plugin-sdk/) ([repo](https://github.com/signalsandsorcery/familiar-plugin-sdk)) panels are meant to use it for their controls.
 
 **Above it:** your user interface.
 
-**What it deliberately doesn't do:** no audio, no application framework (it is widgets, not a layout system or a state manager), and no engine logic (it reports what the user did; it doesn't decide what an edit means).
+**What it deliberately doesn't do:** no audio, no application framework (no layout system or state manager), and no engine logic (it reports what the user did; it doesn't decide what an edit means).
 
 <LayerStack current="glyphwork-audio-ui"/>
 
@@ -70,6 +82,6 @@ Glyphwork is in the **extend and display** row, beside [Familiar](/components/fa
 ## Links
 
 - Repository: [github.com/signalsandsorcery/glyphwork-audio-ui](https://github.com/signalsandsorcery/glyphwork-audio-ui) ([README](https://github.com/signalsandsorcery/glyphwork-audio-ui#readme), [LICENSE](https://github.com/signalsandsorcery/glyphwork-audio-ui/blob/main/LICENSE))
-- Reads from: [aethergate-audio-platform](https://github.com/signalsandsorcery/aethergate-audio-platform), [scriptorium-audio-media](https://github.com/signalsandsorcery/scriptorium-audio-media), [grimoire-daw-engine](https://github.com/signalsandsorcery/grimoire-daw-engine)
+- Depends on: no other component
 - Beside it: [familiar-plugin-sdk](https://github.com/signalsandsorcery/familiar-plugin-sdk)
 - [All twelve components](/#components) · [For agents](/#for-agents) · [llms.txt](/llms.txt)
