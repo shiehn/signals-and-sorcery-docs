@@ -780,8 +780,8 @@ The **Arrangement** tab is the arranger described on this page. The **Cloud** ta
 the older cloud arranger, which needs you to sign in; it is separate from your
 project's arrangement.
 
-::: tip Coming soon
-Share links, so anyone can listen to your latest synced mix, are on the way.
+::: info Not in Studio 6.x
+Share links and cloud sync are not available in Studio 6.x (see the release notes' "Not in this preview yet").
 :::
 
 ---

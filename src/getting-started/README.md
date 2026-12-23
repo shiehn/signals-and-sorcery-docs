@@ -117,7 +117,7 @@ See [Audio Output](/api-server/audio-routing.html) for details, including a tip 
 - Watch the [Video Tutorials](/tutorials/) to see each feature in action
 - Experiment with different sound descriptions and musical contracts
 - [Arrange your scenes into a song](/arrange/) at the bottom of the workstation, then export it
-- [Bring your own sounds](/custom-sounds/): import your own sample libraries or load your own VST3/AU instruments
+- [Bring your own sounds](/custom-sounds/): add your own sample files to a track or load your own VST3/AU instruments (importing a whole sample library is not available in Studio 6.x yet)
 - [Export to Ableton Live](/ableton/): check your build first. On Mac 6.0.1, export audio and import it into Live
 - Set up your [audio output](/api-server/audio-routing.html)
 - Check the [Features](/api-server/) section for advanced capabilities
