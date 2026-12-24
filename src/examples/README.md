@@ -80,6 +80,30 @@ Open some WAV or AIFF files and play them: no gap between them, no click when yo
 
 What plays next, and on which frame, is the app's own part.
 
+## Wave editor
+
+<a href="/examples/wave-editor/"><img src="/examples/wave-editor/wave-editor.jpg" width="1200" height="630" style="height:auto" alt="The wave editor: a guitar take with a noise marked to be deleted"></a>
+
+Cut, copy, paste, fade and repair a recording, down to the single sample. Every step can be undone exactly, and your files stay on your device. A take with things to repair is open to begin with.
+
+<div class="music-actions"><a class="music-button primary" href="/examples/wave-editor/">Try it</a></div>
+
+- **Checked in:** Chrome, and WebKit (Safari's engine) on macOS. It has not been tried on a real phone yet.
+- **Not in it yet:** MP3 and FLAC, and files longer than about ten minutes.
+- **Source:** [the wave editor on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/blueprints/01-wave-editor). It also runs in a terminal.
+- **Tutorial:** [build it in seven steps](https://github.com/signalsandsorcery/blueprints/blob/main/blueprints/01-wave-editor/TUTORIAL.md), one component at a time.
+
+### How it is made
+
+| Part of the app | Component |
+| --- | --- |
+| Reading WAV and AIFF, saving WAV | [Scriptorium](/components/scriptorium-audio-media/) (`scriptorium-codec`) |
+| Sample rates, and the largest sample for Normalize | [Cantrips](/components/cantrips-audio-dsp/) (`cantrips`) |
+| Each new edit to the audio thread | [Runecraft](/components/runecraft-audio-core/) (`runecraft-core`) |
+| Sound in the browser | [Aethergate](/components/aethergate-audio-platform/) (`aethergate`, `aethergate-web`) |
+
+The list of pieces that makes up an edit, and Undo, are the app's own part.
+
 ## Count-in recorder
 
 A metronome counts in, the input is recorded from the downbeat and lined up with what was heard. Every missing frame is counted and named. It runs in a terminal and has no web page.
