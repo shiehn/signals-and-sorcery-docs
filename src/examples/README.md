@@ -17,7 +17,7 @@ Nothing to install and no account. Each app is one page, and each has its source
 
 <a href="/examples/drum-machine/"><img src="/examples/drum-machine/drum-machine.jpg" width="1200" height="630" style="height:auto" alt="The drum machine playing a beat: eight drums by sixteen steps, with tempo, swing and volume"></a>
 
-Eight drums, sixteen steps, swing, 4/4 or 7/8. Four kits, three of them made of our own drum samples. Shuffle gives one drum, or all of them, another sound while the beat goes on, and Undo brings the last one back. Tempo, pattern and sounds can change while it plays. The engine is Rust, compiled to WebAssembly, and runs in the page. The whole app is one file that loads nothing else and sends nothing.
+Eight drums, sixteen steps, swing, 4/4 or 7/8. Five styles bring a beat with its own drum sounds: rock, house, hip hop, swing and one in seven. Four sets of drum sounds, three of them made of our own samples, go with any beat. Shuffle gives one drum, or all of them, another sound while the beat goes on, and Undo brings the last one back. Tempo, pattern and sounds can change while it plays. The engine is Rust, compiled to WebAssembly, and runs in the page. The whole app is one file that loads nothing else and sends nothing.
 
 <div class="music-actions"><a class="music-button primary" href="/examples/drum-machine/">Play it</a></div>
 
