@@ -135,4 +135,5 @@ Runecraft is the bottom row, **the floor**, next to [Orrery](/components/orrery-
 - Repository: [github.com/signalsandsorcery/runecraft-audio-core](https://github.com/signalsandsorcery/runecraft-audio-core) ([README](https://github.com/signalsandsorcery/runecraft-audio-core#readme), [LICENSE](https://github.com/signalsandsorcery/runecraft-audio-core/blob/main/LICENSE))
 - Beside it on the floor: [orrery-musical-time](https://github.com/signalsandsorcery/orrery-musical-time)
 - Used by: [summoner-plugin-host](https://github.com/signalsandsorcery/summoner-plugin-host), [aethergate-audio-platform](https://github.com/signalsandsorcery/aethergate-audio-platform)
+- In use: [the drum machine and the count-in recorder](/examples/), small apps you can copy
 - [All twelve components](/#components) · [For agents](/#for-agents) · [llms.txt](/llms.txt)

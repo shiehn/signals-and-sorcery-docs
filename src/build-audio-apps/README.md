@@ -20,6 +20,8 @@ Lab and Minstrel share Rust libraries that you can use in your own DAW, player, 
 
 For realtime signal routing, use [Leyline](/components/leyline-audio-graph/). Its graph supports delay compensation and frame-timed events. The [component catalog](/components/) lists all twelve projects and their current maturity.
 
+The [example apps](/examples/) are complete and small: play the drum machine in your browser, then read its source.
+
 ## Run a small Rust audio example
 
 When you need a sequencer to put a note on the right sample, start with the [Orrery tempo-map example](https://github.com/signalsandsorcery/orrery-musical-time/blob/9dbffb5b2e65271396a9f7dd5f95684640b5428f/crates/orrery-time/examples/tempo_map.rs). It changes tempo and time signature and asserts the corresponding sample-frame positions at 48 kHz. It needs Git and Rust via rustup. It runs without an audio device or plug-in.

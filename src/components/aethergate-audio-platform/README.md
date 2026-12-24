@@ -101,4 +101,5 @@ Aethergate is in the **sound and devices** row. Dependencies point down, never u
 - Repository: [github.com/signalsandsorcery/aethergate-audio-platform](https://github.com/signalsandsorcery/aethergate-audio-platform) ([README](https://github.com/signalsandsorcery/aethergate-audio-platform#readme), [LICENSE](https://github.com/signalsandsorcery/aethergate-audio-platform/blob/main/LICENSE))
 - Depends on: [runecraft-audio-core](https://github.com/signalsandsorcery/runecraft-audio-core)
 - Used by: no other component yet
+- In use: [the drum machine and the count-in recorder](/examples/), small apps you can copy
 - [All twelve components](/#components) · [For agents](/#for-agents) · [llms.txt](/llms.txt)

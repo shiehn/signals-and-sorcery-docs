@@ -38,7 +38,7 @@ footer: Made by Steve Hiehn with ❤️
 
 Need adaptive music in a game or app? Start with [Wayfinder](https://github.com/signalsandsorcery/wayfinder-interactive-music) for timed transitions, the [`.sasplay` format](https://github.com/signalsandsorcery/runepact-contract) and the [Minstrel](https://github.com/signalsandsorcery/minstrel-audio-player) player prototype. Building an audio app in Rust? Take one library or the whole engine.
 
-[Build an audio app](/build-audio-apps/)
+[Build an audio app](/build-audio-apps/) · [Play the example apps](/examples/)
 
 </div>
 </div>

@@ -1,5 +1,5 @@
 import {defineUserConfig} from 'vuepress'
-import { readFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath, URL } from 'node:url'
 
 import { defaultTheme } from 'vuepress'
@@ -22,6 +22,35 @@ const manifestEntry = (platforms, key) => {
     return entry && typeof entry.url === 'string' && /^https:\/\//.test(entry.url) ? entry : null;
 };
 const SITE_NAME = 'Signals & Sorcery';
+
+// The example apps: each is one finished HTML file in public/examples/<name>/index.html, kept exactly as it was built.
+// To renew one, replace the file. What a shared link shows (address, title, picture) is added to the built site here.
+const EXAMPLE_APPS = {
+    'drum-machine': { picture: 'drum-machine.jpg', alt: 'The drum machine playing a beat: eight drums by sixteen steps' },
+};
+const exampleHeads = () => ({
+    name: 'example-heads',
+    onGenerated: (app) => {
+        for (const [name, { picture, alt }] of Object.entries(EXAMPLE_APPS)) {
+            const file = app.dir.dest(`examples/${name}/index.html`);
+            const html = readFileSync(file, 'utf8');
+            const title = html.match(/<title>([^<]+)<\/title>/)?.[0];
+            const description = html.match(/<meta name="description" content="([^"]+)">/)?.[1];
+            if (!title || !description) throw new Error(`examples/${name}/index.html needs a title and a description`);
+            const url = `${SITE_URL}/examples/${name}/`;
+            const og = {
+                site_name: 'Signals &amp; Sorcery', type: 'website', url, title: title.replace(/<[^>]+>/g, ''), description,
+                image: url + picture, 'image:width': 1200, 'image:height': 630, 'image:alt': alt,
+            };
+            writeFileSync(file, html.replace(title, () => [
+                title,
+                `<link rel="canonical" href="${url}">`,
+                ...Object.entries(og).map(([key, value]) => `<meta property="og:${key}" content="${value}">`),
+                '<meta name="twitter:card" content="summary_large_image">',
+            ].join('\n')));
+        }
+    },
+});
 const SITE_DESCRIPTION = 'Signals & Sorcery is a platform for creating and playing interactive music. Explore Lab, the .sasplay format, Minstrel and the open-source Rust audio libraries they share.';
 // The home <title> keeps the primary phrase first and the brand last.
 const SITE_TITLE_FULL = (page) => (page.title ? `${page.title} | ${SITE_NAME}` : `${SITE_NAME}: interactive music and Rust audio components`);
@@ -127,6 +156,7 @@ export default {
                 text: 'Developers',
                 children: [
                     { text: 'Build audio apps', link: '/build-audio-apps/' },
+                    { text: 'Example apps', link: '/examples/' },
                     { text: 'Shared Rust components', link: '/#components' },
                     { text: 'Interactive file format', link: GITHUB + '/runepact-contract' },
                     { text: 'Minstrel player', link: GITHUB + '/minstrel-audio-player' },
@@ -207,11 +237,14 @@ export default {
         const description = fm.description || SITE_DESCRIPTION;
         const repo = (page.path.match(/^\/components\/([a-z-]+)\/$/) || [])[1];
         const component = repo && COMPONENTS.find((c) => c.repo === repo);
+        const example = page.path === '/examples/';
         const image = component
             ? `${SITE_URL}/images/components/${component.image}-og.jpg`
+            : example ? `${SITE_URL}/examples/drum-machine/drum-machine.jpg`
             : `${SITE_URL}/images/components/og-home.jpg`;
         const imageAlt = component
             ? `${component.name} ${componentKind(component)} illustration`
+            : example ? 'A drum machine playing a beat: eight drums by sixteen steps'
             : 'Signals & Sorcery Rust audio building blocks illustration';
         const head = [
             ['link', { rel: 'canonical', href: url }],
@@ -244,7 +277,9 @@ export default {
     plugins: [
         sitemapPlugin({
             hostname: 'https://signalsandsorcery.com',
+            extraUrls: Object.keys(EXAMPLE_APPS).map((name) => `/examples/${name}/`),
         }),
+        exampleHeads(),
     ],
     head: [
         // The inline bootstrap defines dataLayer + runs gtag('config') before

@@ -129,4 +129,5 @@ Procession is in the **musical structure** row, beside [Tapestry](/components/ta
 - Repository: [github.com/signalsandsorcery/procession-timeline-engine](https://github.com/signalsandsorcery/procession-timeline-engine) ([README](https://github.com/signalsandsorcery/procession-timeline-engine#readme), [LICENSE](https://github.com/signalsandsorcery/procession-timeline-engine/blob/main/LICENSE))
 - Depends on: [orrery-musical-time](https://github.com/signalsandsorcery/orrery-musical-time)
 - Used by: [grimoire-daw-engine](https://github.com/signalsandsorcery/grimoire-daw-engine)
+- In use: [the drum machine](/examples/), a small app you can play and copy
 - [All twelve components](/#components) · [For agents](/#for-agents) · [llms.txt](/llms.txt)

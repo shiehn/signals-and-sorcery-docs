@@ -32,6 +32,7 @@ What works today on each platform, with the test that shows it: https://signalsa
 
 ## Build a custom audio app
 
+- [Example audio apps](https://signalsandsorcery.com/examples/): complete small Rust apps built from the published crates, a drum machine that plays in the browser among them, with links to their source.
 - [Rust audio app development guide](https://signalsandsorcery.com/build-audio-apps/): choose components by use case, see platform limits and run a pinned Orrery tempo-map example.
 - [Grimoire on GitHub](https://github.com/signalsandsorcery/grimoire-daw-engine): the engine prototype and entry point to the public component ecosystem.
 - [Current source repositories](https://github.com/signalsandsorcery): use published source and examples to check APIs or choose a tested revision.

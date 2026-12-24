@@ -96,4 +96,5 @@ Scriptorium is in the **sound and devices** row. Dependencies point down, never 
 - Repository: [github.com/signalsandsorcery/scriptorium-audio-media](https://github.com/signalsandsorcery/scriptorium-audio-media) ([README](https://github.com/signalsandsorcery/scriptorium-audio-media#readme), [LICENSE](https://github.com/signalsandsorcery/scriptorium-audio-media/blob/main/LICENSE))
 - Depends on: no other component
 - Used by: [grimoire-daw-engine](https://github.com/signalsandsorcery/grimoire-daw-engine)
+- In use: [the drum machine and the count-in recorder](/examples/), small apps you can copy
 - [All twelve components](/#components) · [For agents](/#for-agents) · [llms.txt](/llms.txt)
