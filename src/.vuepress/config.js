@@ -37,6 +37,8 @@ const EXAMPLE_APPS = {
     'arranger': { picture: 'arranger.jpg', alt: 'The arranger: coloured clips with their waves on five tracks, a line where it plays, and fades where two clips meet' },
     'pedalboard': { picture: 'pedalboard.jpg', alt: 'The pedalboard: four guitar pedals in a row, Squeeze, Echo, Drive and Tone, each with its sliders and a switch' },
     'mixer': { picture: 'mixer.jpg', alt: 'The mixer: eight strips and a master, each with a fader, a meter, pan, mute, solo, an effect and two sends' },
+    'clip-launcher': { picture: 'clip-launcher.jpg', alt: 'The clip launcher: twenty loops in a grid of five tracks and five scenes, three playing and two waiting for the next bar' },
+    'song-inspector': { picture: 'song-inspector.jpg', alt: 'The song inspector: a whole song with its five scenes, their length, tempo and loudness' },
     'sound-check': { picture: 'sound-check.jpg', alt: 'The sound check counting down, with a quiet tone and no late call so far' },
 };
 const exampleHeads = () => ({

@@ -7,7 +7,7 @@ description: "Small, complete audio apps built from the published Signals & Sorc
 
 A blueprint is a complete small app built only from the published Signals & Sorcery Rust crates, so you can read it, copy it and start your own from it.
 
-**Click and play:** [drum machine](/examples/drum-machine/) · [music theory explorer](/examples/music-theory-explorer/) · [media player](/examples/media-player/) · [wave editor](/examples/wave-editor/) · [adaptive soundtrack](/examples/adaptive-soundtrack/) · [build your own synth](/examples/build-your-own-synth/) · [sampler](/examples/sampler/) · [piano roll](/examples/piano-roll/) · [arranger](/examples/arranger/) · [pedalboard](/examples/pedalboard/) · [mixer](/examples/mixer/) · [sound check](/examples/sound-check/)
+**Click and play:** [drum machine](/examples/drum-machine/) · [music theory explorer](/examples/music-theory-explorer/) · [media player](/examples/media-player/) · [wave editor](/examples/wave-editor/) · [adaptive soundtrack](/examples/adaptive-soundtrack/) · [build your own synth](/examples/build-your-own-synth/) · [sampler](/examples/sampler/) · [piano roll](/examples/piano-roll/) · [arranger](/examples/arranger/) · [pedalboard](/examples/pedalboard/) · [mixer](/examples/mixer/) · [clip launcher](/examples/clip-launcher/) · [song inspector](/examples/song-inspector/) · [sound check](/examples/sound-check/)
 
 ## In your browser
 
@@ -286,6 +286,52 @@ Eight tracks play a small song in a loop. Pull it apart: solo the bass, throw th
 | Sound in the browser | [Aethergate](/components/aethergate-audio-platform/) (`aethergate`, `aethergate-web`) |
 
 What the hands can set, what mute and solo mean, Undo and the song are the app's own part.
+
+### Clip launcher
+
+<a href="/examples/clip-launcher/"><img src="/examples/clip-launcher/clip-launcher.jpg" width="1200" height="630" style="height:auto" alt="The clip launcher: twenty loops in a grid of five tracks and five scenes, three playing and two waiting for the next bar"></a>
+
+Twenty loops in a grid. Press one while the others play: it waits, counts down, and begins on the next bar, exactly in time. A whole row starts with one press. So you build a song out of pieces, live. Save writes what you have played as a WAV file.
+
+<div class="music-actions"><a class="music-button primary" href="/examples/clip-launcher/">Play it</a></div>
+
+- **Checked in:** Chrome, and WebKit (Safari's engine) on macOS. It has not been tried on a real phone yet.
+- **Not in it yet:** loops of your own, and a grid that is kept when you close the page.
+- **Source:** [the clip launcher on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/30-clip-launcher). It also runs in a terminal. It is in the folder `next`, for examples that use parts not yet on crates.io.
+- **Tutorial:** [build it in nine steps](https://github.com/signalsandsorcery/blueprints/blob/main/next/30-clip-launcher/TUTORIAL.md), one component at a time.
+
+#### How it is made
+
+| Part of the app | Component |
+| --- | --- |
+| Musical time: on which frame a bar begins, at any tempo | [Orrery](/components/orrery-musical-time/) (`orrery-time`) |
+| Each round of a loop, and the fade of the one that goes | [Cantrips](/components/cantrips-audio-dsp/) (`cantrips`) |
+| Presses to the audio thread, and back what waits, begins and ends | [Runecraft](/components/runecraft-audio-core/) (`runecraft-core`) |
+| The WAV file | [Scriptorium](/components/scriptorium-audio-media/) (`scriptorium-codec`) |
+| Sound in the browser | [Aethergate](/components/aethergate-audio-platform/) (`aethergate`, `aethergate-web`) |
+
+What happens on the bar, the grid with its twenty loops, and a performance as a list of presses are the app's own part.
+
+### Song inspector
+
+<a href="/examples/song-inspector/"><img src="/examples/song-inspector/song-inspector.jpg" width="1200" height="630" style="height:auto" alt="The song inspector: a song that is whole, with its five scenes drawn from beginning to end, and their length, tempo and loudness"></a>
+
+Drop in a song that was published with Signals & Sorcery Studio, a file that ends in `.sasplay`. If it is whole, you see its scenes, its transitions, how long they are and how loud. If it is not, you get the reason. One changed bit anywhere in the file is found. No song at hand? The page has an example, and a damaged one. It makes no sound, and your file stays on your device.
+
+<div class="music-actions"><a class="music-button primary" href="/examples/song-inspector/">Open it</a></div>
+
+- **Checked in:** Chrome, and WebKit (Safari's engine) on macOS. It has not been tried on a real phone yet.
+- **Not in it yet:** listening to the song, and separate tracks: a published song holds scenes that are already mixed.
+- **Source:** [the song inspector on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/21-song-inspector). It also runs in a terminal. It is in the folder `next`, for examples that use parts not yet on crates.io.
+- **Tutorial:** [build it in six steps](https://github.com/signalsandsorcery/blueprints/blob/main/next/21-song-inspector/TUTORIAL.md), one component at a time.
+
+#### How it is made
+
+| Part of the app | Component |
+| --- | --- |
+| Reads the song: checks the archive, every hash and every transition, and decodes every sound | [Runepact](https://github.com/signalsandsorcery/runepact-contract) (`runepact-reader`) |
+
+The figures, the words and the picture of the song are the app's own part.
 
 ### Sound check
 
