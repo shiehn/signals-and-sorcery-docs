@@ -19,7 +19,7 @@ An engine needs a callback that runs once per hardware block, with input and out
 
 - **macOS:** output and input through CoreAudio, in `aethergate-coreaudio`.
 - **Windows:** output through cpal, in `aethergate-cpal`, and input through WASAPI, in `aethergate-wasapi`.
-- **Linux:** output through cpal.
+- **Linux:** output and input through cpal. The input has not been tried on a real microphone.
 - **A simulated device**, `FakeHost`, for tests with no hardware.
 - **No device at all**, `Offline`, for offline render: the callback runs as fast as the computer allows.
 

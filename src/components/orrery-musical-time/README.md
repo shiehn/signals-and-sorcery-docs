@@ -52,9 +52,9 @@ Orrery is in the bottom row, **the floor**, beside [Runecraft](/components/runec
 **Above it:**
 
 - [Summoner](/components/summoner-plugin-host/) ([repo](https://github.com/signalsandsorcery/summoner-plugin-host)) uses `Tempo`, `Transport` and the chase offsets today, to give hosted plugins the transport and to chase notes.
-- [Procession](/components/procession-timeline-engine/) ([repo](https://github.com/signalsandsorcery/procession-timeline-engine)) will use the tempo and meter maps to decide what falls in each block.
+- [Procession](/components/procession-timeline-engine/) ([repo](https://github.com/signalsandsorcery/procession-timeline-engine)) uses the tempo and meter map today, to decide what falls in each block.
 - [Tapestry](/components/tapestry-session-model/) ([repo](https://github.com/signalsandsorcery/tapestry-session-model)) will store a project's tempo and meter maps in Orrery's types.
-- [Leyline](/components/leyline-audio-graph/) ([repo](https://github.com/signalsandsorcery/leyline-audio-graph)) and [Grimoire](/components/grimoire-daw-engine/) ([repo](https://github.com/signalsandsorcery/grimoire-daw-engine)) will run one or more transports through it.
+- [Grimoire](/components/grimoire-daw-engine/) ([repo](https://github.com/signalsandsorcery/grimoire-daw-engine)) builds its tempo map with it today.
 
 **What it deliberately doesn't do:** no scheduling (deciding what plays is [Procession](/components/procession-timeline-engine/)'s job; Orrery answers "what time is it"), no clocks or threads of its own, no MIDI I/O (crates such as midir do that), and no project data.
 

@@ -61,7 +61,7 @@ export const COMPONENTS = [
     image: 'audio-platform',
     row: 'Sound and devices',
     status: "Early backends",
-    statusDetail: "Desktop output is implemented on macOS, Windows and Linux. Input is implemented on macOS and Windows. The repository also has simulated and offline devices.",
+    statusDetail: "Desktop output is implemented on macOS, Windows and Linux. Input is implemented on macOS, Windows and Linux; on Linux it has not been tried on a real microphone. The repository also has simulated and offline devices.",
     tagline: 'The audio device layer: one callback for real devices, simulated devices and offline render.',
     role: 'Audio devices: CoreAudio, cpal, WASAPI and simulated devices (shared-memory meters planned)',
     short: 'Audio devices, real and simulated',
