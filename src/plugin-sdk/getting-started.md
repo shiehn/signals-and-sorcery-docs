@@ -230,7 +230,7 @@ Your entry point module implements the `GeneratorPlugin` interface in a class an
 
 The next Studio release takes a class too, and shows the component that `getUIComponent()` returns when there is no
 `renderer`, and finds the panel of a scoped ID. The [Plugin Template](https://github.com/shiehn/sas-plugin-template) does all
-three, and works in every release.
+three.
 :::
 
 ```typescript
