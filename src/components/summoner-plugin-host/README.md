@@ -40,6 +40,14 @@ Your application talks to Summoner through two bounded queues: **commands** in a
 This is the repository's [`summoner_quickstart` example](https://github.com/signalsandsorcery/summoner-plugin-host/blob/main/crates/summoner/examples/summoner_quickstart.rs) at commit `7857216`. The API may still change.
 :::
 
+The helper program is one command in a clone of the repository, on macOS and Windows, in any shell. It needs git and a C++ compiler; it fetches Steinberg's VST3 SDK once, at a pinned version, and prints where the program is:
+
+```sh
+cargo build-host
+```
+
+Give that path to the example in place of the `cargo build` line in its first comment.
+
 ```rust
 //! Start the supervisor, load one chain and watch its events. The supervisor spawns the host program (the helper
 //! process that loads the plugins), does the handshake, and reports what happens as events on a channel you own.

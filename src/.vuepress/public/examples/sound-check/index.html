@@ -334,7 +334,10 @@ function open() {
     node.port.onmessage = ({ data }) => {
       if (data.refused) say('The engine refused that change.');
       else if (data.from !== undefined) coming = coming.filter(({ frame }) => frame < data.from);
-      else coming.push(data);
+      else {
+        coming.push(data);
+        followUnseen();
+      }
     };
     node.onprocessorerror = () => say('The sound stopped. Reload the page to start it again.');
     live = { context, node, volume };
@@ -363,6 +366,10 @@ document.addEventListener('click', () => { if (context && context.state !== 'run
 // A locked phone, a call or another app can stop the sound, and not every browser starts it again. When the page is
 // looked at, ask for it. If it still stands still, let go of it: the next press makes a new one, inside that press.
 document.addEventListener('visibilitychange', async () => {
+  if (document.hidden) {
+    sendLast();
+    followUnseen();
+  }
   if (document.hidden || !live) return;
   const was = live;
   was.context.resume();
@@ -390,9 +397,16 @@ function setLevel() {
 // Tell a running engine about a change. If there is none yet, it gets first() when it starts.
 let sending;
 function tell(message) {
+  if (!live) return;
   // At most one message for each picture, the last one: a slider can move many times between two.
-  if (live && !sending) requestAnimationFrame(() => { live?.node.port.postMessage(sending()); sending = undefined; });
-  if (live) sending = message;
+  if (!sending) requestAnimationFrame(sendLast);
+  sending = message;
+  // A hidden page gets no pictures.
+  if (document.hidden) sendLast();
+}
+function sendLast() {
+  if (sending) live?.node.port.postMessage(sending());
+  sending = undefined;
 }
 
 // The context's time at the loudspeaker, in seconds, less the page's own clock. The context renders ahead of what is
@@ -431,15 +445,31 @@ function move(step, message) {
   lit = step;
 }
 
-// Move the light to the step that is heard now.
-function follow() {
-  if (live) {
-    const heard = heardFrame(live);
-    let next;
-    while (coming.length && coming[0].frame <= heard) next = coming.shift();
-    if (next) move(next.step, next);
+// Move the light to the step that is heard now, over each one before it: a page may have work to do at every step.
+function catchUp() {
+  if (!live) return;
+  const heard = heardFrame(live);
+  while (coming.length && coming[0].frame <= heard) {
+    const next = coming.shift();
+    move(next.step, next);
   }
+}
+
+function follow() {
+  catchUp();
   if (playing || lit >= 0 || coming.length) requestAnimationFrame(follow);
+}
+
+// The sound of a hidden page goes on, but it gets no pictures. Then a timer does what follow() does. Browsers let it run
+// about once a second, which is enough when nobody looks.
+let unseen;
+function followUnseen() {
+  if (!document.hidden || !coming.length) return;
+  unseen ??= setTimeout(() => {
+    unseen = undefined;
+    catchUp();
+    followUnseen();
+  }, 100);
 }
 
 // The engine's module is used twice: by the browser's audio thread, and here, to put what was measured into words.

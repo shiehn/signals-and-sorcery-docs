@@ -7,7 +7,7 @@ description: "Small, complete audio apps built from the published Signals & Sorc
 
 A blueprint is a complete small app built only from the published Signals & Sorcery Rust crates, so you can read it, copy it and start your own from it.
 
-**Click and play:** [drum machine](/examples/drum-machine/) · [music theory explorer](/examples/music-theory-explorer/) · [media player](/examples/media-player/) · [wave editor](/examples/wave-editor/) · [adaptive soundtrack](/examples/adaptive-soundtrack/) · [build your own synth](/examples/build-your-own-synth/) · [sound check](/examples/sound-check/)
+**Click and play:** [drum machine](/examples/drum-machine/) · [music theory explorer](/examples/music-theory-explorer/) · [media player](/examples/media-player/) · [wave editor](/examples/wave-editor/) · [adaptive soundtrack](/examples/adaptive-soundtrack/) · [build your own synth](/examples/build-your-own-synth/) · [sampler](/examples/sampler/) · [sound check](/examples/sound-check/)
 
 ## In your browser
 
@@ -160,6 +160,31 @@ A classic synthesizer to play and to change: an oscillator with four waves, nois
 | Sound in the browser | [Aethergate](/components/aethergate-audio-platform/) (`aethergate`, `aethergate-web`) |
 
 How the parts are joined to one voice, and the table of knobs, are the app's own part. Change them and you have a synth of your own.
+
+### Sampler
+
+<a href="/examples/sampler/"><img src="/examples/sampler/sampler.jpg" width="1200" height="630" style="height:auto" alt="The sampler: the wave of a reed with a green stretch that repeats, the join drawn large, sliders for fades and tuning, and piano keys"></a>
+
+Drop a sound onto the page and play it over the keys. Set where it starts and ends, and let a part of it repeat while a key is held. "Find a smooth loop" moves the end to where the join is heard least, and the page draws the join so that you can see it. Three sounds come with it, and your own WAV and AIFF files stay on your device.
+
+<div class="music-actions"><a class="music-button primary" href="/examples/sampler/">Play it</a></div>
+
+- **Checked in:** Chrome, and WebKit (Safari's engine) on macOS. It has not been tried on a real phone yet.
+- **Not in it yet:** more than one sound at a time, FLAC and MP3 files, a MIDI keyboard, and saving what you made.
+- **Source:** [the sampler on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/blueprints/27-sampler). It also runs in a terminal.
+- **Tutorial:** [build it in seven steps](https://github.com/signalsandsorcery/blueprints/blob/main/blueprints/27-sampler/TUTORIAL.md), one component at a time.
+
+#### How it is made
+
+| Part of the app | Component |
+| --- | --- |
+| A pitch, a loop and fades for each key, 48 notes at once, and the limiter | [Cantrips](/components/cantrips-audio-dsp/) (`cantrips`) |
+| Reading WAV and AIFF files, a quarter of a second at a time | [Scriptorium](/components/scriptorium-audio-media/) (`scriptorium-codec`) |
+| Keys, sounds and settings on their way to the sound | [Runecraft](/components/runecraft-audio-core/) (`runecraft-core`) |
+| Sound in the browser | [Aethergate](/components/aethergate-audio-platform/) (`aethergate`, `aethergate-web`) |
+| The sliders | [Glyphwork](/components/glyphwork-audio-ui/) |
+
+Finding a smooth loop, the tune and the three sounds are the app's own part.
 
 ### Sound check
 

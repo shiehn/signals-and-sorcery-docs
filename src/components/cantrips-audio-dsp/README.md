@@ -25,6 +25,10 @@ A DAW doesn't need a huge DSP library to work. It needs a handful of units that 
 - **Limiter:** a peak limiter with a guaranteed ceiling.
 - **Equaliser:** 1 to 8 bands (shelves, peaks and passes) whose settings glide. In the repository, newer than the published 0.5.0.
 - **Analysis of a recording:** where it sounds, and how strong the music is over time. Also newer than 0.5.0.
+- **Reverb:** a stereo room from its size, decay, damping and pre-delay, whose settings can change while it sounds. Newer than 0.5.0.
+- **Drive:** a soft clipper from 0 to 60 dB that keeps its false tones low. Newer than 0.5.0.
+- **Clips:** a piece of a recording on a timeline, cut without losing a sample, faded, turned round. Newer than 0.5.0.
+- **Loops that change while a note sounds,** and a search for a good place to loop. Newer than 0.5.0.
 - **Smaller parts:** a biquad filter, a stereo send delay with feedback, and one small dual-oscillator MIDI synth, `cantrips::synth`.
 
 **To build a synth of your own** there is a second crate in the repository, `cantrips-synth`: oscillators, noise, a filter, an envelope, an LFO, and a frame that makes one voice you write an instrument with many notes. It is not on crates.io yet. [Play the example](/examples/build-your-own-synth/), and read how it is made.

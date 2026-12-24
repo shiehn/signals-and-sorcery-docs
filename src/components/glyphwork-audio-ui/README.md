@@ -30,7 +30,9 @@ Every audio application redraws the same controls: a level meter that doesn't fl
 
 The knob, the keys and the line view are in the [build your own synth](/examples/build-your-own-synth/) example, and the slider is in most of the [others](/examples/). They were tried there in Chrome and in WebKit (Safari's engine), not yet in Firefox or on a real phone.
 
-**Planned:** the other widgets: level meters, faders, waveform views and a piano roll.
+**A piano roll** is in the repository too: notes on a grid that a person draws, moves, lengthens and shapes, with a mouse, with fingers and with the keyboard. **A fader and a level meter** as on a mixing desk are there as well: the fader is fine around 0 dB, the meter shows average, peak and overload. Examples with both are on their way.
+
+**Planned:** waveform views.
 
 ## Usage example
 
