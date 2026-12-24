@@ -7,7 +7,13 @@ description: "Small, complete audio apps built from the published Signals & Sorc
 
 A blueprint is a complete small app built only from the published Signals & Sorcery Rust crates, so you can read it, copy it and start your own from it.
 
-## Drum machine
+**Click and play:** [drum machine](/examples/drum-machine/) · [music theory explorer](/examples/music-theory-explorer/) · [media player](/examples/media-player/) · [wave editor](/examples/wave-editor/)
+
+## In your browser
+
+Nothing to install and no account. Each app is one page, and each has its source and a tutorial.
+
+### Drum machine
 
 <a href="/examples/drum-machine/"><img src="/examples/drum-machine/drum-machine.jpg" width="1200" height="630" style="height:auto" alt="The drum machine playing a beat: eight drums by sixteen steps, with tempo, swing and volume"></a>
 
@@ -19,7 +25,7 @@ Eight drums, sixteen steps, swing, 4/4 or 7/8. Four kits, three of them made of 
 - **Source:** [the drum machine on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/blueprints/05-all-platform-drum-machine). It also runs in a terminal.
 - **Tutorial:** [build it in nine steps](https://github.com/signalsandsorcery/blueprints/blob/main/blueprints/05-all-platform-drum-machine/TUTORIAL.md), one component at a time, each with something to hear or see.
 
-### How it is made
+#### How it is made
 
 | Part of the app | Component |
 | --- | --- |
@@ -32,7 +38,7 @@ Eight drums, sixteen steps, swing, 4/4 or 7/8. Four kits, three of them made of 
 
 The terminal version adds `aethergate-cpal` for the sound device and `runecraft-rt` to guard its audio thread. It can also write the beat to a WAV file, with Scriptorium.
 
-## Music theory explorer
+### Music theory explorer
 
 <a href="/examples/music-theory-explorer/"><img src="/examples/music-theory-explorer/music-theory-explorer.jpg" width="1200" height="630" style="height:auto" alt="The music theory explorer: the seven chords of C major, a piano, and G leading home to C"></a>
 
@@ -44,7 +50,7 @@ Press a chord, hear it, and see which chords it leads to and why. Twelve keys, f
 - **Source:** [the music theory explorer on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/blueprints/12-music-theory-explorer). It also runs in a terminal.
 - **Tutorial:** [build it step by step](https://github.com/signalsandsorcery/blueprints/blob/main/blueprints/12-music-theory-explorer/TUTORIAL.md), one component at a time.
 
-### How it is made
+#### How it is made
 
 | Part of the app | Component |
 | --- | --- |
@@ -56,7 +62,7 @@ Press a chord, hear it, and see which chords it leads to and why. Twelve keys, f
 
 The chords, their names and what leads where are the app's own part: plain Rust that you can read and change.
 
-## Media player
+### Media player
 
 <a href="/examples/media-player/"><img src="/examples/media-player/media-player.jpg" width="1200" height="630" style="height:auto" alt="The media player: the wave of a file with a stretch marked to repeat, and a list of three files"></a>
 
@@ -69,7 +75,7 @@ Open some WAV or AIFF files and play them: no gap between them, no click when yo
 - **Source:** [the media player on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/blueprints/03-media-player). It also runs in a terminal.
 - **Tutorial:** [build it in seven steps](https://github.com/signalsandsorcery/blueprints/blob/main/blueprints/03-media-player/TUTORIAL.md), one component at a time.
 
-### How it is made
+#### How it is made
 
 | Part of the app | Component |
 | --- | --- |
@@ -80,7 +86,7 @@ Open some WAV or AIFF files and play them: no gap between them, no click when yo
 
 What plays next, and on which frame, is the app's own part.
 
-## Wave editor
+### Wave editor
 
 <a href="/examples/wave-editor/"><img src="/examples/wave-editor/wave-editor.jpg" width="1200" height="630" style="height:auto" alt="The wave editor: a guitar take with a noise marked to be deleted"></a>
 
@@ -93,7 +99,7 @@ Cut, copy, paste, fade and repair a recording, down to the single sample. Every 
 - **Source:** [the wave editor on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/blueprints/01-wave-editor). It also runs in a terminal.
 - **Tutorial:** [build it in seven steps](https://github.com/signalsandsorcery/blueprints/blob/main/blueprints/01-wave-editor/TUTORIAL.md), one component at a time.
 
-### How it is made
+#### How it is made
 
 | Part of the app | Component |
 | --- | --- |
@@ -104,7 +110,11 @@ Cut, copy, paste, fade and repair a recording, down to the single sample. Every 
 
 The list of pieces that makes up an edit, and Undo, are the app's own part.
 
-## Count-in recorder
+## On your computer
+
+You build these with Rust and run them in a terminal, on macOS, Windows or Linux. The four apps above run there too.
+
+### Count-in recorder
 
 A metronome counts in, the input is recorded from the downbeat and lined up with what was heard. Every missing frame is counted and named. It runs in a terminal and has no web page.
 
