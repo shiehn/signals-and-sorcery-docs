@@ -24,8 +24,8 @@ via `suggestedFix`, and how undo works.
 | Situation | Recommended path |
 |---|---|
 | Multi-step musical change ("make a beat", "add bass + drums + keys") | Plan loop |
-| One-shot read ("what scenes exist?") | `sas inspect …` directly |
-| One-shot mutation already covered by a composite (`compose_scene`) | Either. The creative shortcuts (`sas make beat`, `revise_track`, `revise_scene`) run the loop for you, so the change is one undo step |
+| One-shot read ("what scenes exist?") | `sas_inspect_project` directly |
+| One-shot mutation already covered by a composite (`compose_scene`) | Either. The creative shortcuts (`sas make_beat`, `revise_track`, `revise_scene`) run the loop for you, so the change is one undo step |
 | Pure transport ("play", "stop") | Direct tool call (`sas dsl_play`). While tracks are being frozen, Play returns `FREEZE_IN_PROGRESS`; while audio is rendering, it fails with remediation `render_in_progress`. Both are retryable: wait, then call it again |
 | Anything you might want to undo | Plan loop |
 | State-dependent change ("revise the bass darker") | Plan loop; the validator catches missing preconditions |
@@ -40,33 +40,30 @@ preview of what would happen before the engine touches anything.
 ## The six verbs
 
 ```
-                 ┌─────────────────────────────┐
-                 │       sas inspect …          │  Read current state
-                 └──────────────┬──────────────┘
-                                ▼
-                 ┌─────────────────────────────┐
-                 │       sas plan <intent>      │  Intent → typed Plan
-                 └──────────────┬──────────────┘
-                                ▼
-                 ┌─────────────────────────────┐
-                 │       sas validate <plan>    │  Schema + preconditions
-                 └──────────────┬──────────────┘
-                          valid │
-                                ▼
-                 ┌─────────────────────────────┐
-                 │       sas apply <plan>       │  Execute as one undo step
-                 └──────────────┬──────────────┘
-                                ▼
-                 ┌─────────────────────────────┐
-                 │       sas preview            │  Hear the result
-                 └──────────────┬──────────────┘
-                       miss     │     hit
-                       ┌────────┴───────┐
-                       ▼                ▼
-       ┌────────────────────────┐   ┌─────────────────┐
-       │  sas run user_undo     │   │  next iteration │
-       │  → the plan undone     │   │  (revise / add) │
-       └────────────────────────┘   └─────────────────┘
+        ┌───────────────────────────────┐
+        │ sas_inspect_project           │  Read current state
+        └──────────────┬────────────────┘
+                       ▼
+        ┌───────────────────────────────┐
+        │ sas_create_plan               │  Intent → typed Plan
+        └──────────────┬────────────────┘
+                       ▼
+        ┌───────────────────────────────┐
+        │ sas_validate_plan             │  Schema + preconditions
+        └──────────────┬────────────────┘
+                       ▼
+        ┌───────────────────────────────┐
+        │ sas_apply_plan                │  Execute as one undo step
+        └──────────────┬────────────────┘
+                       ▼
+        ┌───────────────────────────────┐
+        │ sas_render_preview            │  Hear the result
+        └──────────────┬────────────────┘
+               miss    │    hit
+               ┌───────┴───────┐
+               ▼               ▼
+           user_undo     next iteration
+         (the plan undone)  (revise / add)
 ```
 
 Every verb is read-only or reversible. The only step that writes is
@@ -76,30 +73,31 @@ Every verb is read-only or reversible. The only step that writes is
 
 ```bash
 # 1. See what we're working with
-sas inspect project --json | jq .
+sas sas_inspect_project | jq .
 
 # 2. Ask for a plan
-sas plan "make a chill 4-bar lo-fi beat in A minor at 85 BPM" \
-  --plan-out /tmp/lofi.plan.json
+sas sas_create_plan --intent "make a chill 4-bar lo-fi beat in A minor at 85 BPM" \
+  | jq '{plan: .changes.plan}' > /tmp/lofi.plan.json
 
 # 3. Sanity-check the plan against current state
-sas validate /tmp/lofi.plan.json
+sas sas_validate_plan --json "$(cat /tmp/lofi.plan.json)" | jq '.changes.validation'
 # → { "valid": true, "preview": { "wouldCreate": { "scenes": 1, "tracks": 4 }, ... } }
 
 # 4. Apply it: the whole plan is one undo step
-sas apply /tmp/lofi.plan.json
+JOB=$(sas sas_apply_plan --json "$(cat /tmp/lofi.plan.json)" | jq -r '.changes.jobId')
+sas jobs wait "$JOB"
 # → "Applied 5/5 steps as one undo step"
 
 # 5. Listen
-sas preview --json | jq '.data.changes.audio.url'
+sas sas_render_preview | jq '.changes.audio.url'
 # → "file:///.../render-cache/<hash>.wav"
 
 # 6a. Happy with it? Iterate.
-sas plan "make the keys jazzier" --plan-out /tmp/jazzier.plan.json
-sas apply /tmp/jazzier.plan.json
+sas sas_create_plan --intent "make the keys jazzier" | jq '{plan: .changes.plan}' > /tmp/jazzier.plan.json
+sas sas_apply_plan --json "$(cat /tmp/jazzier.plan.json)"
 
 # 6b. Or undo the plan
-sas run user_undo
+sas user_undo
 ```
 
 Every line is one `sas` invocation. No engine state-machine to track,
@@ -189,7 +187,7 @@ even before the engine has assigned IDs.
 
 ## The PlanValidationResult shape
 
-`sas validate` returns:
+`sas_validate_plan` answers with this under `.changes.validation`:
 
 ```jsonc
 {
@@ -236,7 +234,7 @@ to the user.
 | Code | Meaning | Typical `suggestedFix` |
 |------|---------|------------------------|
 | `missing_field` | A required Plan field is absent | None; fix the Plan |
-| `unsupported_schema_version` | `metadata.plan_schema_version` isn't one this app reads | Re-create the plan with `sas plan` |
+| `unsupported_schema_version` | `metadata.plan_schema_version` isn't one this app reads | Re-create the plan with `sas_create_plan` |
 | `empty_steps` | The Plan has no steps | None; re-plan |
 | `duplicate_step_id` | Two steps share the same id | Regenerate ids; the convention is `${plan.id}.${idx}.${type}` |
 | `unknown_step_type` | Step `type` not registered in ToolRegistry | None; the agent should pick a different action |
@@ -258,15 +256,15 @@ re-parsing the error message:
 
 ```bash
 # Extract suggested fixes the agent would call next
-sas validate /tmp/plan.json --json | jq '.data.changes.validation.errors[].suggestedFix'
+sas sas_validate_plan --json "$(cat /tmp/plan.json)" | jq '.changes.validation.errors[].suggestedFix'
 
 # Apply the first suggested fix automatically:
-FIX=$(sas validate /tmp/plan.json --json \
-  | jq -c '.data.changes.validation.errors[0].suggestedFix // empty')
+FIX=$(sas sas_validate_plan --json "$(cat /tmp/plan.json)" \
+  | jq -c '.changes.validation.errors[0].suggestedFix // empty')
 if [ -n "$FIX" ]; then
   TOOL=$(echo "$FIX" | jq -r .tool)
-  sas run "$TOOL" --json-body "$(echo "$FIX" | jq -c .args)"
-  sas validate /tmp/plan.json    # re-check
+  sas "$TOOL" --json "$(echo "$FIX" | jq -c .args)"
+  sas sas_validate_plan --json "$(cat /tmp/plan.json)"    # re-check
 fi
 ```
 
@@ -281,8 +279,8 @@ undo history** per project: every edit, the user's and the agent's, lands on
 it, and it survives reopening the project. `apply` makes the whole plan **one
 undo step**:
 
-- `user_undo` (`sas run user_undo`) reverts the plan in one go, and
-  `user_redo` brings it back. `sas_history_list` (`sas history list`) shows
+- `user_undo` (`sas user_undo`) reverts the plan in one go, and
+  `user_redo` brings it back. `sas_history_list` shows
   the steps; the newest is what `user_undo` undoes.
 - A plan that fails part-way is rolled back by undoing its step
   (`rollback.strategy` `checkpoint_undo`, the default). If someone else's edit
@@ -290,24 +288,22 @@ undo step**:
   says which steps were kept. `no_rollback` keeps the applied steps (one
   `user_undo` still reverts them), and `compensate_per_step` is refused.
 - Named checkpoints are not in the 6.0 preview yet: `apply` makes none (a
-  `--checkpoint` name or `--skip-checkpoint` is reported as ignored), and
-  `sas history checkpoint`, `sas history undo`, `sas history prune` and
-  `sas history delete` answer `unsupported_in_core_project`.
+  `--checkpoint-name` or `--skip-checkpoint` is reported as ignored).
 - Inside an agent run (a plan in progress) `user_undo` is refused: make the
   inverse edit with the tool that made the change.
 
 Files imported into the project and audio renders are not part of the undo:
 renders are content-addressable and stay in the render cache, so a
-`sas preview` after an undo hits the cache when the state matches.
+`sas sas_render_preview` after an undo hits the cache when the state matches.
 
 ## Where each verb fits
 
-### Read with `inspect`
+### Read with `sas_inspect_project`
 
 Before planning, the agent typically inspects state to ground its plan:
 
 ```bash
-sas inspect project --include scenes,tracks,musical_context
+sas sas_inspect_project --include scenes --include tracks --include musical_context
 ```
 
 Returns scenes, tracks, key/BPM/chord progression, and recent
@@ -324,42 +320,42 @@ before you add it rather than guessing an id:
 sas list_effects --query reverb
 ```
 
-### Plan with `plan`
+### Plan with `sas_create_plan`
 
 ```bash
-sas plan "make a beat" --plan-out plan.json
+sas sas_create_plan --intent "make a beat" | jq '{plan: .changes.plan}' > plan.json
 ```
 
 The router maps the free-text intent to a `PlanType` and dispatches to
 a builder. To override the router's guess:
 
 ```bash
-sas plan "add a sub bass" --type track_revise --plan-out plan.json
+sas sas_create_plan --intent "add a sub bass" --type track_revise | jq '{plan: .changes.plan}' > plan.json
 ```
 
-### Validate with `validate`
+### Validate with `sas_validate_plan`
 
 Always validate before `apply`. Validation is fast (no engine RPCs); it
 checks the schema, preconditions, step references, and that the scenes
 and tracks a plan names exist.
 
-### Apply with `apply`
+### Apply with `sas_apply_plan`
 
 ```bash
-sas apply plan.json                        # one undo step
-sas apply plan.json --dry-run              # validate-only
+sas sas_apply_plan --json "$(cat plan.json)"                        # one undo step
+sas sas_apply_plan --json "$(cat plan.json)" --dry-run              # validate-only
 ```
 
 Idempotent: re-running a partially-failed plan replays from the last
 non-completed step. Step ids are deterministic so the executor can
 resume safely.
 
-### Hear with `preview`
+### Hear with `sas_render_preview`
 
 ```bash
-sas preview                                # active scene, cache-friendly
-sas preview <scene> --refresh              # a scene name or id; force re-render
-sas preview --track-id <trackId>           # bounce one track
+sas sas_render_preview                                # active scene, cache-friendly
+sas sas_render_preview --scene-id Chorus --refresh    # a scene name or id; force re-render
+sas sas_render_preview --track-id <trackId>           # bounce one track
 ```
 
 Returns `audio.url`, `durationSeconds`, `cacheHit`, and `staleness`.
@@ -368,9 +364,9 @@ Per-track preview uses the C++ `trackIds` filter in `SceneRenderer.cpp`.
 ### Undo with `user_undo`
 
 ```bash
-sas history list                           # the undo steps, newest first
-sas run user_undo                          # undo the newest step
-sas run user_redo                          # bring it back
+sas sas_history_list                           # the undo steps, newest first
+sas user_undo                          # undo the newest step
+sas user_redo                          # bring it back
 ```
 
 Render cache entries are content-addressable and immutable, so
@@ -379,7 +375,7 @@ re-applying the same plan hits the cache. See
 
 ## Composite tools: same loop, less typing
 
-The creative shortcuts `make_beat` (`sas make beat`), `revise_track` and
+The creative shortcuts `make_beat` (`sas make_beat`), `revise_track` and
 `revise_scene` follow the same pattern under the hood: they emit a plan,
 validate it, apply it as one undo step, and report. The other composites
 (`compose_scene`, `compose_contract`, `add_instrument`, `play_scene`) call

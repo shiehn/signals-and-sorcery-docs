@@ -17,11 +17,11 @@ This section automates [Studio](/app/). The same headless-first rule shapes the 
 
 Agents control Studio by calling the `sas` CLI from shell scripts: bash,
 Python, or any language the agent can write. Each action is a single
-`sas <command>` invocation, and every call prints JSON on stdout.
+`sas <tool_name>` invocation, and every call prints JSON on stdout.
 
 ```bash
 # Create a scene with bass, kick, keys, and pad parts.
-SCENE=$(sas scene_create --name "Verse" --json | jq -r '.data.changes.sceneId')
+SCENE=$(sas scene_create --name "Verse" | jq -r '.changes.sceneId')
 for ROLE in bass kicks keys pads; do
   sas add_instrument --name "$ROLE" --role "$ROLE" --prompt "chill lo-fi"
 done
@@ -39,7 +39,7 @@ Pick the path that matches your agent's capabilities:
 
 **Examples:** Claude Code, OpenClaw, your terminal, a CI job, a cron.
 
-The agent writes shell scripts. Every action is one `sas <action> [flags]`
+The agent writes shell scripts. Every action is one `sas <tool_name> [flags]`
 call. JSON out on stdout; pipe through `jq` for details. See the
 [CLI reference](./cli-reference.md) and [Examples](./examples.md).
 
@@ -141,7 +141,7 @@ CLI and the MCP server wrap.
   [When a tool fails](./for-agents.md#when-a-tool-fails).
 - **[Async-by-default execution](./status-and-jobs.md)**: every
   state-mutating tool returns a `jobId` immediately and finishes in the
-  background. Agents call `wait_for_job` (MCP) or `sas job wait` (CLI)
+  background. Agents call `wait_for_job` (MCP) or `sas jobs wait` (CLI)
   before depending on the result. No more dropped sockets, no more
   silent in-flight state.
 - **Typed domain events** streamed over SSE so agents (and the app UI)
@@ -169,15 +169,14 @@ CLI and the MCP server wrap.
 
 # 3. Verify health
 sas health                    # is the API server reachable?
-sas status                    # engine, database, sign-in, open project
 
 # 4. See what you can do
 sas list-actions
 sas help compose_scene
 
 # 5. Kick off async work. Every state-mutating tool returns a jobId.
-JOB=$(sas make beat --vibe "lo-fi 90 BPM" --json | jq -r '.data.changes.jobId')
-sas job wait "$JOB" --timeout 180   # block until done
+JOB=$(sas make_beat --vibe "lo-fi 90 BPM" | jq -r '.changes.jobId')
+sas jobs wait "$JOB" --timeout 180000   # block until done
 ```
 
 **Can't run `sas`?** The CLI isn't strictly required; everything it
@@ -206,9 +205,9 @@ Then either:
 
 - **[Plan-as-artifact loop](./plan-loop.md)**: the six-verb pattern
   (`inspect → plan → validate → apply → preview → undo`), Plan schema,
-  and checkpoint contract. **Start here if you're an agent.**
+  and how undo works. **Start here if you're an agent.**
 - **[Status & async jobs](./status-and-jobs.md)**: the universal async
-  job contract: `sas health` / `sas status`, the `/api/v1/jobs*`
+  job contract: `sas health`, the `/api/v1/jobs*`
   endpoints, SSE `jobProgress`/`jobComplete`/`jobFailed` events, the
   `wait_for_job` MCP tool, and the list of async-wrapped tools. **Read
   this if you're writing scripts or agents that mutate state.**

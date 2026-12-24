@@ -64,8 +64,8 @@ intent log.
 List a directory's contents.
 
 ```bash
-sas fs list --path ~/Music
-sas run fs_list_directory -p path=~/Documents -p depth=2
+sas fs_list_directory --path ~/Music
+sas fs_list_directory --path ~/Documents --depth 2
 ```
 
 | Input | Notes |
@@ -81,8 +81,8 @@ Returns `{ resolvedPath, entries: [{ name, type, size?, modifiedMs? }], truncate
 Read a text file.
 
 ```bash
-sas fs read --path ~/Desktop/notes.md
-sas run fs_read_file -p path=~/notes.md -p maxBytes=1000000
+sas fs_read_file --path ~/Desktop/notes.md
+sas fs_read_file --path ~/notes.md --max-bytes 1000000
 ```
 
 | Input | Notes |
@@ -97,8 +97,8 @@ Returns `{ resolvedPath, size, content }`.
 Recursive name/glob search.
 
 ```bash
-sas fs search --root-path ~/Music --name-pattern "*.wav"
-sas run fs_search -p rootPath=~/Documents -p namePattern=todo
+sas fs_search --root-path ~/Music --name-pattern "*.wav"
+sas fs_search --root-path ~/Documents --name-pattern todo
 ```
 
 | Input | Notes |
@@ -117,8 +117,8 @@ Create, overwrite, or append a text file. Atomic write: produces a
 `.tmp` sibling then renames.
 
 ```bash
-sas fs write --path ~/Desktop/todo.md --content "..."
-sas run fs_write_file -p path=~/notes.txt -p content="hello" -p mode=append
+sas fs_write_file --path ~/Desktop/todo.md --content "..."
+sas fs_write_file --path ~/notes.txt --content "hello" --mode append
 ```
 
 | Input | Notes |
@@ -142,14 +142,14 @@ tries to pass `; rm -rf /` as an arg, it lands as a literal arg to the
 named command, which almost certainly errors out.
 
 ```bash
-sas run shell_exec --json-body '{"command":"ffmpeg","args":["-version"]}'
-sas run shell_exec --json-body '{"command":"brew","args":["install","ffmpeg"]}'
+sas shell_exec --json '{"command":"ffmpeg","args":["-version"]}'
+sas shell_exec --json '{"command":"brew","args":["install","ffmpeg"]}'
 ```
 
 `args` is an array, so pass the whole input as JSON with `--json-body`
 (the global `--json` flag only switches the output to JSON), or give the
 array as JSON to the generated command:
-`sas shell exec --command ffmpeg --args '["-version"]'`.
+`sas shell_exec --command ffmpeg --json '{"args": ["-version"]}'`.
 
 | Input | Notes |
 |---|---|

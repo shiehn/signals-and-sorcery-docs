@@ -14,7 +14,7 @@ If your runtime supports a shell, **prefer the
 [plan-as-artifact loop](./plan-loop.md)**:
 
 ```
-sas inspect → sas plan → sas validate → sas apply → sas preview → sas history undo
+inspect → plan → validate → apply → preview → undo
 ```
 
 It's six typed verbs, every applied plan can be undone, and the validator's `suggestedFix` tells the agent exactly
@@ -23,14 +23,13 @@ catalog further down) still work, but the loop is the
 recommended path for any change you might want to undo or iterate on.
 
 > **Undo in Studio 6.0.** An applied plan is **one undo step**: undo it with
-> `user_undo` (`sas run user_undo`). Named checkpoints (`sas history
-> checkpoint` / `sas history undo`) are not in the 6.0 preview yet. See
+> `user_undo` (`sas user_undo`). Named checkpoints are not in the 6.0 preview yet. See
 > [The new engine (6.0 preview)](#the-new-engine-6-0-preview).
 
 > **Async-by-default.** Every state-mutating tool now returns
 > `changes.jobId` immediately and finishes in the background. Before
 > depending on the result, agents MUST call `wait_for_job` (or
-> `sas job wait` from a shell). See
+> `sas jobs wait` from a shell). See
 > [Status & async jobs](./status-and-jobs.md) for the full contract.
 
 ## Shell-capable agents (recommended)
@@ -48,24 +47,25 @@ run Claude Code from):
 You can drive Signals & Sorcery via the `sas` CLI.
 
 Preferred path for any non-trivial change: the plan-as-artifact loop.
-  sas inspect project          # see current state
-  sas plan "<intent>" --plan-out plan.json
-  sas validate plan.json       # check, read errors[].suggestedFix
-  sas apply plan.json          # one undo step, returns jobId
-  sas job wait <jobId>         # block until apply finishes
-  sas preview                  # hear it
-  sas run user_undo            # revert if needed
+  sas sas_inspect_project                      # see current state
+  sas sas_create_plan --intent "<intent>" | jq '{plan: .changes.plan}' > plan.json
+  sas sas_validate_plan --json "$(cat plan.json)"   # read .changes.validation
+  sas sas_apply_plan --json "$(cat plan.json)"      # one undo step, returns jobId
+  sas jobs wait <jobId>                        # block until apply finishes
+  sas sas_render_preview                       # hear it
+  sas user_undo                                # revert if needed
 
-Async-by-default: every state-mutating tool returns `changes.jobId`. Call
-`sas job wait <jobId>` (or `wait_for_job` via `sas run`) before any tool
-that depends on the result.
+Async-by-default: most tools that change something return `changes.jobId`.
+Call `sas jobs wait <jobId>` before any tool that depends on the result.
 
-Direct tools work too; discover with `sas list-actions` / `sas help
-<action>`. Every action returns JSON; pipe through `jq`.
+Direct tools work too: `sas <tool_name> --input-name value`. Discover them with
+`sas tool_search --query "<topic>"` and `sas help <tool_name>`. Nested inputs go
+in with `--json '{…}'`; false is `--no-input-name`. The answer is JSON; pipe it
+through `jq`.
 
-Exit codes: 0 success; 1 plan-validation failure or a CLI usage error;
-2 tool failure; 3 connection refused (app not running); 4 `sas job wait`
-did not finish (timeout); 5 job ended in failed state.
+Exit codes: 0 success; 1 the tool failed, the app is not running, or the job
+did not complete; 2 bad input, nothing was sent. An invalid plan is not an
+error of `sas_validate_plan`: read `.changes.validation.valid`.
 ```
 
 That's it. The agent reads tools on demand and writes shell scripts
@@ -93,11 +93,11 @@ compose-lofi() {
   sas compose_scene \
     --description "chill lo-fi beat, $1 BPM" \
     --scene-name "$2" \
-    --tracks '[
+    --json '{"tracks": [
       {"name":"Bass","role":"bass","prompt":"deep lo-fi"},
       {"name":"Kick","role":"kicks","prompt":"laid-back swung"},
       {"name":"Keys","role":"keys","prompt":"jazzy Rhodes"}
-    ]'
+    ]}'
 }
 
 # Usage: compose-lofi 85 Verse
@@ -127,7 +127,7 @@ surfaces.
 | `sas_validate_plan` | Validate a Plan; errors carry `suggestedFix` | No |
 | `sas_apply_plan` | Execute a Plan reversibly (the whole plan is one undo step) | **Yes, returns `jobId`** |
 | `sas_render_preview` | Content-addressed audio preview | No (cache-aware) |
-| `sas_undo_checkpoint` | Restore to a named checkpoint (not in the 6.0 preview: undo with `sas_run` and `user_undo`) | No |
+| `sas_undo` | Undo the newest step of the project's one undo history, whoever made it (`user_redo` through `sas_run` brings it back) | No |
 | `sas_wait_for_job` | Block until an async job finishes (`jobId`, optional `timeoutMs`) | No (long-poll) |
 | `tool_search` | Find a tool by keyword in the granular catalog | No |
 | `sas_run` | Invoke any registered action by name (post-discovery) | Depends on action |
@@ -140,7 +140,7 @@ The flow for an MCP-only agent:
    `changes.jobId`. Call `sas_wait_for_job` with that `jobId` to block
    until the work is done.
 4. `sas_render_preview` to hear the result.
-5. `sas_run` with `user_undo` if the result missed (the plan is one undo
+5. `sas_undo` if the result missed (the plan is one undo
    step).
 
 Granular tools (`scene_create`, `dsl_track_create`, `make_beat`, etc.)
@@ -218,7 +218,7 @@ sas compose_contract --name "Disco" --description "2-bar disco beat" --bar-lengt
 
 # "A long 16-bar intro": pass barLength=16
 sas compose_scene --description "ambient 16-bar intro" --scene-name "Intro" --bar-length 16 \
-  --tracks '[{"name":"Pad","role":"pads","prompt":"slow swell"}]'
+  --json '{"tracks": [{"name":"Pad","role":"pads","prompt":"slow swell"}]}'
 ```
 
 Don't confuse `barLength` (scene loop length) with the per-track `bars`
@@ -290,12 +290,12 @@ with. Tools marked **deferred** require `tool_search` to discover.
 
 | Category | Tools (default surface unless noted) |
 |---|---|
-| **MCP primitives** (always visible to MCP clients) | `sas_inspect`, `sas_create_plan`, `sas_validate_plan`, `sas_apply_plan`, `sas_render_preview`, `sas_undo_checkpoint`, `sas_wait_for_job`, `tool_search`, `sas_run`. See [MCP-capable agents](#mcp-capable-agents) for routing details |
-| **Plan loop** (CLI surface) | `sas inspect project\|scene\|track\|history`, `sas plan`, `sas validate`, `sas apply` (async), `sas preview`, `sas history list`, `user_undo` / `user_redo` (named checkpoints are not in the 6.0 preview) |
-| **Async job control** | `sas job list\|status\|wait\|cancel` (CLI) · `wait_for_job` (via `sas_run` for MCP). See [Status & async jobs](./status-and-jobs.md) |
+| **MCP primitives** (always visible to MCP clients) | `sas_inspect`, `sas_create_plan`, `sas_validate_plan`, `sas_apply_plan`, `sas_render_preview`, `sas_undo`, `sas_wait_for_job`, `tool_search`, `sas_run`. See [MCP-capable agents](#mcp-capable-agents) for routing details |
+| **Plan loop** (CLI surface) | `sas_inspect_project`, `sas_inspect_scene`, `sas_inspect_track`, `sas_inspect_history`, `sas_create_plan`, `sas_validate_plan`, `sas_apply_plan` (async), `sas_render_preview`, `sas_history_list`, `user_undo` / `user_redo` (named checkpoints are not in the 6.0 preview) |
+| **Async job control** | `sas jobs list\|get\|wait\|cancel` (CLI) · `wait_for_job` (via `sas_run` for MCP). See [Status & async jobs](./status-and-jobs.md) |
 | **Project** | `project_get_status`, `list_projects` (deferred: `project_close`, which commits the open project and closes it; reopen with `project_open`) |
 | **Scene navigation** | `scene_get_all`, `scene_activate`, `scene_duplicate`, `scene_delete`, `create_transition_scene` (deferred: `scene_find_by_name`) |
-| **Scene plumbing** *(deferred)* | `scene_create`, `scene_get_tracks`, `scene_set_mute`, `scene_add_track`, `scene_move_track`, `scene_queue`, `scene_set_collapsed` |
+| **Scene plumbing** *(deferred)* | `scene_create`, `scene_get_tracks`, `scene_set_mute`, `scene_add_track`, `scene_move_track`, `scene_queue` |
 | **Tracks** | `dsl_track_create`, `dsl_list_tracks`, `dsl_track_delete`, `dsl_track_mute`, `dsl_track_solo`, `dsl_track_volume`, `dsl_track_pan`, `dsl_track_rename` (deferred: `panel_duplicate_track`, the track row's **Copy** button: the owning panel copies the track right after it as `<name>-copy`) |
 | **Transport** | `dsl_play`, `dsl_stop`, `dsl_set_tempo` (deferred: `dsl_get_tempo_info`) |
 | **MIDI generation** | `dsl_generate_midi` (deferred: `dsl_generate_drums`) |
@@ -327,14 +327,14 @@ place and copy sections, start the song with pickup bars, mute and solo tracks,
 switch layers on and off, copy and paste bars or beats, split and trim clips,
 fade a section, a layer or one clip, add effects, choose which take a section
 sings, match the scene levels, undo, and export. They are deferred, so find them with
-`tool_search` (query `arrangement`), or call them by name. In the CLI they
-are the [`sas arrangement` group](./cli-reference.md#arrange-a-song-sas-arrangement).
+`tool_search` (query `arrangement`), or call them by name. The [CLI
+reference](./cli-reference.md#arrange-a-song) lists them as commands.
 The in-app chat assistant uses the same tools.
 
 In the 6.0 preview, placing effects (`arrangement_place_treatment`), choosing
 takes (`arrangement_assign_takes`), **Match scene levels**
-(`arrangement_normalize_kick_levels`) and the cloud tools (sync, share, push,
-drafts) are not ported yet: they answer `unsupported_in_core_project`. See
+(`arrangement_normalize_kick_levels`) and the cloud arranger's tools (`arranger_push`
+and the others) are not ported yet: they answer `unsupported_in_core_project`. See
 [The new engine (6.0 preview)](#the-new-engine-6-0-preview).
 
 How they behave:
@@ -418,28 +418,28 @@ How they behave:
 
 | Tool | CLI | What it does | Inputs |
 |---|---|---|---|
-| `arrangement_start` | `sas arrangement start` | Enter arrange mode, create the arrangement if needed, render changed layers, build it. **Async** | `dependsOn` |
-| `arrangement_play` | `sas arrangement play` | Play from the playhead; while the arrangement is still preparing, returns `pending: true` and starts by itself | `fromSeconds` |
-| `arrangement_stop` | `sas arrangement stop` | Stop (tails ring out). `leaveArrangeMode` hands playback back to the composition | `returnToStart`, `leaveArrangeMode` |
-| `arrangement_status` | `sas arrangement status` | Read-only: arrange mode, the arrangement, stem freshness, who owns the output, whether a Play is queued (`playPending`), the playhead (seconds, bar, beat, section) | none |
-| `arrangement_seek` | `sas arrangement seek` | Move the playhead | `seconds` |
-| `arrangement_get_loop` | `sas arrangement loop-get` | Read-only: the ruler loop (its range in beats, on or off, whether it covers the whole arrangement), or the section loop holding playback | none |
-| `arrangement_set_loop` | `sas arrangement loop-set` | Set the ruler loop: a beat range, a section, or the whole arrangement; turn it on or off. Saved per arrangement on this computer (not part of undo) | `startBeat` + `endBeat`, or `instance`, or `whole`; `enabled` |
-| `arrangement_loop_instance` | `sas arrangement loop` | Loop one section (it replaces the ruler loop while it holds), or `clear` to hand back to the ruler loop | `instance`, `clear` |
-| `arrangement_get` | `sas arrangement get` | Read-only: sections, layers, clips, effects, scenes | none |
+| `arrangement_start` | `sas arrangement_start` | Enter arrange mode, create the arrangement if needed, render changed layers, build it. **Async** | `dependsOn` |
+| `arrangement_play` | `sas arrangement_play` | Play from the playhead; while the arrangement is still preparing, returns `pending: true` and starts by itself | `fromSeconds` |
+| `arrangement_stop` | `sas arrangement_stop` | Stop (tails ring out). `leaveArrangeMode` hands playback back to the composition | `returnToStart`, `leaveArrangeMode` |
+| `arrangement_status` | `sas arrangement_status` | Read-only: arrange mode, the arrangement, stem freshness, who owns the output, whether a Play is queued (`playPending`), the playhead (seconds, bar, beat, section) | none |
+| `arrangement_seek` | `sas arrangement_seek` | Move the playhead | `seconds` |
+| `arrangement_get_loop` | `sas arrangement_get_loop` | Read-only: the ruler loop (its range in beats, on or off, whether it covers the whole arrangement), or the section loop holding playback | none |
+| `arrangement_set_loop` | `sas arrangement_set_loop` | Set the ruler loop: a beat range, a section, or the whole arrangement; turn it on or off. Saved per arrangement on this computer (not part of undo) | `startBeat` + `endBeat`, or `instance`, or `whole`; `enabled` |
+| `arrangement_loop_instance` | `sas arrangement_loop_instance` | Loop one section (it replaces the ruler loop while it holds), or `clear` to hand back to the ruler loop | `instance`, `clear` |
+| `arrangement_get` | `sas arrangement_get` | Read-only: sections, layers, clips, effects, scenes | none |
 
 ### Sections
 
 | Tool | CLI | What it does | Inputs |
 |---|---|---|---|
-| `arrangement_insert_instance` | `sas arrangement insert` | Insert a scene (a fresh drop plays every layer), or a linked copy of a variant | `scene` (or `variantId`), `index`, `lengthBars`, `label` |
-| `arrangement_move_instance` | `sas arrangement move` | Move a section | `instance`, `toIndex` |
-| `arrangement_duplicate_instance` | `sas arrangement duplicate-section` | Independent copy, or `linked` | `instance`, `linked`, `toIndex` |
-| `arrangement_delete_instance` | `sas arrangement remove-section` | Remove a section; the song gets shorter (the scene is untouched) | `instance` |
-| `arrangement_resize_instance` | `sas arrangement resize` | Whole bars; longer loops the scene in phase | `instance`, `lengthBars`, `unlink` |
-| `arrangement_fade_section` | `sas arrangement fade-section` | Fade every layer in or out at a section's edge (equal-power); layers that carry on across the edge are skipped | `instance`, `edge` (`in` or `out`), `bars` or `beats` (0 removes) |
-| `arrangement_set_pickup` | `sas arrangement pickup` | The editor's **+ Bar** / **−** left of bar 1: pickup bars before the first section, playing its loop up to its downbeat in phase (a layer silent at that downbeat stays silent there). They belong to the song, so whichever section comes first fills them. Returns `pickupBars`, `pickupQn` and `leadsInto` (the first section's label). One undo step | `bars` (0 to 64; 0 removes them) |
-| `arrangement_assign_takes` | `sas arrangement assign-takes` | Which take a section sings. A scene's takes (an alternatives group: one Synth V take per verse of the lyrics, or drum fills) play by themselves, one per section by its position (the second verse sings take 2, starting over when there are more sections than takes), so this is only for changing that: with a section and `take`, pin it to that take (the pin stays when sections move), or `auto` to unpin it; with no section, put every take in scope back in order (clears every pin). Not needed after singing, adding or moving sections. One undo step | `instance` (optional); `take` (1 to N, or `auto`); `scene` (optional); `track` (a layer of the takes group, when a scene has several); `apply` (default true; `false` previews) |
+| `arrangement_insert_instance` | `sas arrangement_insert_instance` | Insert a scene (a fresh drop plays every layer), or a linked copy of a variant | `scene` (or `variantId`), `index`, `lengthBars`, `label` |
+| `arrangement_move_instance` | `sas arrangement_move_instance` | Move a section | `instance`, `toIndex` |
+| `arrangement_duplicate_instance` | `sas arrangement_duplicate_instance` | Independent copy, or `linked` | `instance`, `linked`, `toIndex` |
+| `arrangement_delete_instance` | `sas arrangement_delete_instance` | Remove a section; the song gets shorter (the scene is untouched) | `instance` |
+| `arrangement_resize_instance` | `sas arrangement_resize_instance` | Whole bars; longer loops the scene in phase | `instance`, `lengthBars`, `unlink` |
+| `arrangement_fade_section` | `sas arrangement_fade_section` | Fade every layer in or out at a section's edge (equal-power); layers that carry on across the edge are skipped | `instance`, `edge` (`in` or `out`), `bars` or `beats` (0 removes) |
+| `arrangement_set_pickup` | `sas arrangement_set_pickup` | The editor's **+ Bar** / **−** left of bar 1: pickup bars before the first section, playing its loop up to its downbeat in phase (a layer silent at that downbeat stays silent there). They belong to the song, so whichever section comes first fills them. Returns `pickupBars`, `pickupQn` and `leadsInto` (the first section's label). One undo step | `bars` (0 to 64; 0 removes them) |
+| `arrangement_assign_takes` | `sas arrangement_assign_takes` | Which take a section sings. A scene's takes (an alternatives group: one Synth V take per verse of the lyrics, or drum fills) play by themselves, one per section by its position (the second verse sings take 2, starting over when there are more sections than takes), so this is only for changing that: with a section and `take`, pin it to that take (the pin stays when sections move), or `auto` to unpin it; with no section, put every take in scope back in order (clears every pin). Not needed after singing, adding or moving sections. One undo step | `instance` (optional); `take` (1 to N, or `auto`); `scene` (optional); `track` (a layer of the takes group, when a scene has several); `apply` (default true; `false` previews) |
 
 `arrangement_get` lists each section's `takes[]`, and the timeline lines say
 `take 2/3` (`picked` when pinned). `arrangement_assign_takes` returns `status`
@@ -461,10 +461,10 @@ section's words move to `spare`, never lost.
 
 | Tool | CLI | What it does | Inputs |
 |---|---|---|---|
-| `lyrics_get` | `sas lyrics get` | Read-only: the song's description, then every section in song order: `instanceId`, `label`, `scene`, `startBar`, `bars`, `role` (verse, chorus, bridge, as the model or the user set it; never guessed), `lines` (one per sung phrase; a repeat's words filled in), `locks`, `hints`, `sameAs`, `take`, `voiceTrackDbId` (`null` = instrumental) and `status` (`empty`, `written`, `take-stale` or `rendered`). Also `spare` (words whose section was removed) and `songWriters` (the tools that write the whole song) | none |
-| `lyrics_set_section` | `sas lyrics set-section` | Write one section. Only the fields you pass change; `null` clears `role`, `sameAs`, `take` and `renderedSig`. Setting a `role` applies the chorus rule: later placements of the same scene with the same role and no words of their own repeat this one (`vary: true` skips that). Writing a section that others repeat rewrites them too | `instanceId`, `index` or `instance` (a label or a position, as in the arrangement tools); any of `lines`, `locks`, `hints`, `role`, `sameAs`, `take`, `renderedSig`, `voiceTrackDbId`; `vary` |
-| `lyrics_set_description` | `sas lyrics set-description` | Set what the whole song is about, in a sentence or two; the song writer reads it for every section. `''` clears it | `description` (at most 2000 characters) |
-| `lyrics_pin_takes` | `sas lyrics pin-takes` | Make the words follow their sections: pin every section whose take is known to that take, in one undo step ("Song lyrics: takes"), so moving sections moves their words. It runs by itself after a vocal render records takes; call it after a reorder if a section sings the wrong verse. Sections it can't pin are listed in `skipped` | none |
+| `lyrics_get` | `sas lyrics_get` | Read-only: the song's description, then every section in song order: `instanceId`, `label`, `scene`, `startBar`, `bars`, `role` (verse, chorus, bridge, as the model or the user set it; never guessed), `lines` (one per sung phrase; a repeat's words filled in), `locks`, `hints`, `sameAs`, `take`, `voiceTrackDbId` (`null` = instrumental) and `status` (`empty`, `written`, `take-stale` or `rendered`). Also `spare` (words whose section was removed) and `songWriters` (the tools that write the whole song) | none |
+| `lyrics_set_section` | `sas lyrics_set_section` | Write one section. Only the fields you pass change; `null` clears `role`, `sameAs`, `take` and `renderedSig`. Setting a `role` applies the chorus rule: later placements of the same scene with the same role and no words of their own repeat this one (`vary: true` skips that). Writing a section that others repeat rewrites them too | `instanceId`, `index` or `instance` (a label or a position, as in the arrangement tools); any of `lines`, `locks`, `hints`, `role`, `sameAs`, `take`, `renderedSig`, `voiceTrackDbId`; `vary` |
+| `lyrics_set_description` | `sas lyrics_set_description` | Set what the whole song is about, in a sentence or two; the song writer reads it for every section. `''` clears it | `description` (at most 2000 characters) |
+| `lyrics_pin_takes` | `sas lyrics_pin_takes` | Make the words follow their sections: pin every section whose take is known to that take, in one undo step ("Song lyrics: takes"), so moving sections moves their words. It runs by itself after a vocal render records takes; call it after a reorder if a section sings the wrong verse. Sections it can't pin are listed in `skipped` | none |
 
 - **Caps.** At most 64 lines of 300 characters per section. A `sameAs` must
   name a placement of the same scene and can't loop. A section that repeats
@@ -480,35 +480,34 @@ section's words move to `spare`, never lost.
 
 ```bash
 # The words of every section
-sas lyrics get --json | jq '.data.changes.sections[] | {label, role, status, lines}'
+sas lyrics_get | jq '.changes.sections[] | {label, role, status, lines}'
 
 # The last chorus gets its own words instead of repeating the first one
-sas run lyrics_set_section -p instance="the last chorus" -p sameAs=null
-sas run lyrics_set_section -p instance="the last chorus" -p lines="first line
-second line"
+sas lyrics_set_section --instance "the last chorus" --json '{"sameAs": null}'
+sas lyrics_set_section --instance "the last chorus" --lines "first line" --lines "second line"
 ```
 
 ### Tracks
 
 | Tool | CLI | What it does | Inputs |
 |---|---|---|---|
-| `arrangement_set_track_mute` | `sas arrangement mute` | Mute or unmute a track for the whole arrangement (the arranger's **M**) | `track` (+ `scene`) or `trackId`; `muted` |
-| `arrangement_set_track_solo` | `sas arrangement solo` | Solo or unsolo a track (the arranger's **S**); `alone` unsolos every other track in the same step. While any track is soloed, only soloed tracks sound, and mute wins | `track` or `trackId`; `soloed`; `alone` |
-| `arrangement_restore_track` | `sas arrangement restore-track` | Put a track back to its default everywhere: clears its arranger edits (bars switched off, clips and splits, gain, fades, gain envelope, effects, phase). Mute, solo and sections stay as they are | `track` (+ `scene`) or `trackId` |
+| `arrangement_set_track_mute` | `sas arrangement_set_track_mute` | Mute or unmute a track for the whole arrangement (the arranger's **M**) | `track` (+ `scene`) or `trackId`; `muted` |
+| `arrangement_set_track_solo` | `sas arrangement_set_track_solo` | Solo or unsolo a track (the arranger's **S**); `alone` unsolos every other track in the same step. While any track is soloed, only soloed tracks sound, and mute wins | `track` or `trackId`; `soloed`; `alone` |
+| `arrangement_restore_track` | `sas arrangement_restore_track` | Put a track back to its default everywhere: clears its arranger edits (bars switched off, clips and splits, gain, fades, gain envelope, effects, phase). Mute, solo and sections stay as they are | `track` (+ `scene`) or `trackId` |
 
 ### Layers, bars and clips
 
 | Tool | CLI | What it does | Inputs |
 |---|---|---|---|
-| `arrangement_set_layer` | `sas arrangement layer` | One layer in one section: on or off, enter or leave at a bar, fades and their shape, gain, a gain envelope | `instance`; `track` (+ `scene`); `play` (`on`, `off`, `default`, or a 0/1 bar mask); `fromBar` / `toBar`; `fadeInBeats` / `fadeOutBeats`; `fadeInCurve` / `fadeOutCurve` (`equalPower`, `linear`, `exponential`, `sCurve`, or `default`); `gainDb` (±24); `gainEnvelope` (a list of `{beat, db}` points, see below) |
-| `arrangement_copy` | `sas arrangement copy` | Copy to the shared clipboard: a `region` of bars (or beats), a layer's whole `run`, one `clip`, or `sections` | one of `region`, `run`, `clip`, `sections` |
-| `arrangement_paste` | `sas arrangement paste` | Paste bars onto their own lanes from a bar (or a beat), or sections after a section; pasted bars **replace** what was there | `at` (`{instance, bar, beat}` or `{bar, beat}`; `beat` optional) or `afterSection`; `linked` |
-| `arrangement_delete_region` | `sas arrangement silence` | Silence bars or beats (the song does **not** get shorter; to remove a section use `arrangement_delete_instance`) | `instance`, `track` or `tracks`, `fromBar`, `toBar`, `fromBeat`, `toBeat`; or `clip` |
-| `arrangement_duplicate` | `sas arrangement duplicate-selection` | Duplicate sections, a region or a clip right after itself (like ⌘D) | one of `sections`, `region`, `clip` |
-| `arrangement_split` | `sas arrangement split` | Split a layer's clip at a bar, or at a beat of it (no change in sound) | `track` or `tracks`, `bar` (+ `beat`) or `bars` (numbers or `{bar, beat}`), `instance` |
-| `arrangement_join` | `sas arrangement join` | Remove the splits inside a region (section starts always stay clip edges) | `instance`, `track` or `tracks`, `fromBar`, `toBar`, `fromBeat`, `toBeat` |
-| `arrangement_trim_clip` | `sas arrangement trim` | The editor's clip-edge drag: move a clip's start or end to a bar line or a beat. Inward trims, outward extends (more of the loop, never a stretch). The edge stays inside the clip's section and stops at the next clip; a clip keeps at least 1 bar (1 beat when `toBeat` is given). Returns the clip's new `span`. One undo step | `track` or `trackId`; the clip: `bar` (+ `beat`) inside it, `instance`; `edge` (`start` or `end`); `toBar` (+ `toBeat`) |
-| `arrangement_set_clip` | `sas arrangement clip` | Give **one clip** its own fades and level, the editor's clip fade handles and clip gain; every other clip of the layer keeps what it plays. The first clip edit on a layer hands the layer's own fades and gain to each of its clips, so nothing else changes sound. One undo step | `track` or `trackId`; the clip: `bar` (+ `beat`) inside it, `instance`; any of `fadeInBeats`, `fadeOutBeats` (quarter notes; 0 removes), `fadeInCurve`, `fadeOutCurve` (`equalPower`, `linear`, `exponential`, `sCurve`, or `default`), `gainDb` (±24, on top of the track fader) |
+| `arrangement_set_layer` | `sas arrangement_set_layer` | One layer in one section: on or off, enter or leave at a bar, fades and their shape, gain, a gain envelope | `instance`; `track` (+ `scene`); `play` (`on`, `off`, `default`, or a 0/1 bar mask); `fromBar` / `toBar`; `fadeInBeats` / `fadeOutBeats`; `fadeInCurve` / `fadeOutCurve` (`equalPower`, `linear`, `exponential`, `sCurve`, or `default`); `gainDb` (±24); `gainEnvelope` (a list of `{beat, db}` points, see below) |
+| `arrangement_copy` | `sas arrangement_copy` | Copy to the shared clipboard: a `region` of bars (or beats), a layer's whole `run`, one `clip`, or `sections` | one of `region`, `run`, `clip`, `sections` |
+| `arrangement_paste` | `sas arrangement_paste` | Paste bars onto their own lanes from a bar (or a beat), or sections after a section; pasted bars **replace** what was there | `at` (`{instance, bar, beat}` or `{bar, beat}`; `beat` optional) or `afterSection`; `linked` |
+| `arrangement_delete_region` | `sas arrangement_delete_region` | Silence bars or beats (the song does **not** get shorter; to remove a section use `arrangement_delete_instance`) | `instance`, `track` or `tracks`, `fromBar`, `toBar`, `fromBeat`, `toBeat`; or `clip` |
+| `arrangement_duplicate` | `sas arrangement_duplicate` | Duplicate sections, a region or a clip right after itself (like ⌘D) | one of `sections`, `region`, `clip` |
+| `arrangement_split` | `sas arrangement_split` | Split a layer's clip at a bar, or at a beat of it (no change in sound) | `track` or `tracks`, `bar` (+ `beat`) or `bars` (numbers or `{bar, beat}`), `instance` |
+| `arrangement_join` | `sas arrangement_join` | Remove the splits inside a region (section starts always stay clip edges) | `instance`, `track` or `tracks`, `fromBar`, `toBar`, `fromBeat`, `toBeat` |
+| `arrangement_trim_clip` | `sas arrangement_trim_clip` | The editor's clip-edge drag: move a clip's start or end to a bar line or a beat. Inward trims, outward extends (more of the loop, never a stretch). The edge stays inside the clip's section and stops at the next clip; a clip keeps at least 1 bar (1 beat when `toBeat` is given). Returns the clip's new `span`. One undo step | `track` or `trackId`; the clip: `bar` (+ `beat`) inside it, `instance`; `edge` (`start` or `end`); `toBar` (+ `toBeat`) |
+| `arrangement_set_clip` | `sas arrangement_set_clip` | Give **one clip** its own fades and level, the editor's clip fade handles and clip gain; every other clip of the layer keeps what it plays. The first clip edit on a layer hands the layer's own fades and gain to each of its clips, so nothing else changes sound. One undo step | `track` or `trackId`; the clip: `bar` (+ `beat`) inside it, `instance`; any of `fadeInBeats`, `fadeOutBeats` (quarter notes; 0 removes), `fadeInCurve`, `fadeOutCurve` (`equalPower`, `linear`, `exponential`, `sCurve`, or `default`), `gainDb` (±24, on top of the track fader) |
 
 For every clip of a layer at once, use `arrangement_set_layer`; for every layer
 at a section's edge, `arrangement_fade_section`.
@@ -527,8 +526,8 @@ dB between points, held flat beyond the first and last (at most 256 points;
 
 | Tool | CLI | What it does | Inputs |
 |---|---|---|---|
-| `arrangement_place_treatment` | `sas arrangement treatment` | Place an effect on a layer at a bar; returns `treatmentId`; linked copies get it too | `instance`; `track` or `asset`; `type`; `bar`; `bars`; `params` |
-| `arrangement_remove_treatment` | `sas arrangement untreat` | Remove one | `instance`; `track` or `asset`; `treatmentId`, or `bar` (+ `type`) |
+| `arrangement_place_treatment` | `sas arrangement_place_treatment` | Place an effect on a layer at a bar; returns `treatmentId`; linked copies get it too | `instance`; `track` or `asset`; `type`; `bar`; `bars`; `params` |
+| `arrangement_remove_treatment` | `sas arrangement_remove_treatment` | Remove one | `instance`; `track` or `asset`; `treatmentId`, or `bar` (+ `type`) |
 
 Treatment types (the tool description lists every parameter with its range
 and default):
@@ -549,9 +548,9 @@ and default):
 
 | Tool | CLI | What it does | Inputs |
 |---|---|---|---|
-| `arrangement_normalize_kick_levels` | `sas arrangement normalize-kicks` | The arranger's **Match scene levels** button: measures every scene from its layer stems and sets each scene's level (the scene card's fader, the same value `scene_set_level` sets) so every scene plays at the same perceived loudness (`matchOn` `overall`, the default) or the same kick loudness (`kick`); the balance inside a scene is untouched. Running it again replaces the previous match, it never stacks (a run in the other mode is a new match). **Async** | `matchOn` (`overall`, the default, or `kick`), `apply` (default true; `false` is a dry run that measures and reports but changes nothing), `maxBoostDb` (default 6), `maxCutDb` (default 12, a positive number), `ceilingDbtp` (default −1), `exclude` (scene names or ids to leave exactly as they are) |
-| `scene_set_level` | `sas run scene_set_level` | Set a whole scene's level by hand, like its card's fader: one gain after the tracks and panel buses, so the balance inside the scene is untouched. Emits `scene:level-changed` | `scene` (name or id), `levelDb` (−60 to +6 dB; 0 is unity) |
-| `arrangement_set_scene_gain` | `sas run arrangement_set_scene_gain` | The same action as `scene_set_level`, under its older name | `scene` (name or id), `gainDb` (−60 to +6 dB, or `null` to reset it to 0 dB) |
+| `arrangement_normalize_kick_levels` | `sas arrangement_normalize_kick_levels` | The arranger's **Match scene levels** button: measures every scene from its layer stems and sets each scene's level (the scene card's fader, the same value `scene_set_level` sets) so every scene plays at the same perceived loudness (`matchOn` `overall`, the default) or the same kick loudness (`kick`); the balance inside a scene is untouched. Running it again replaces the previous match, it never stacks (a run in the other mode is a new match). **Async** | `matchOn` (`overall`, the default, or `kick`), `apply` (default true; `false` is a dry run that measures and reports but changes nothing), `maxBoostDb` (default 6), `maxCutDb` (default 12, a positive number), `ceilingDbtp` (default −1), `exclude` (scene names or ids to leave exactly as they are) |
+| `scene_set_level` | `sas scene_set_level` | Set a whole scene's level by hand, like its card's fader: one gain after the tracks and panel buses, so the balance inside the scene is untouched. Emits `scene:level-changed` | `scene` (name or id), `levelDb` (−60 to +6 dB; 0 is unity) |
+| `arrangement_set_scene_gain` | `sas arrangement_set_scene_gain` | The same action as `scene_set_level`, under its older name | `scene` (name or id), `gainDb` (−60 to +6 dB, or `null` to reset it to 0 dB) |
 
 How they behave:
 
@@ -594,26 +593,26 @@ How they behave:
 
 ```bash
 # Dry run: what would change?
-JOB=$(sas arrangement normalize-kicks --apply false --json | jq -r '.data.changes.jobId')
-sas job wait "$JOB" --timeout 300
+JOB=$(sas arrangement_normalize_kick_levels --no-apply | jq -r '.changes.jobId')
+sas jobs wait "$JOB" --timeout 300000
 
 # Match the kicks instead of the overall loudness
-JOB=$(sas arrangement normalize-kicks --match-on kick --json | jq -r '.data.changes.jobId')
-sas job wait "$JOB" --timeout 300
+JOB=$(sas arrangement_normalize_kick_levels --match-on kick | jq -r '.changes.jobId')
+sas jobs wait "$JOB" --timeout 300000
 
 # Set the chorus 1.5 dB down by hand, then back to unity
-sas run scene_set_level -p scene=Chorus -p levelDb=-1.5
-sas run scene_set_level -p scene=Chorus -p levelDb=0
+sas scene_set_level --scene Chorus --level-db -1.5
+sas scene_set_level --scene Chorus --level-db 0
 ```
 
 ### Undo and export
 
 | Tool | CLI | What it does | Inputs |
 |---|---|---|---|
-| `arrangement_undo` | `sas arrangement undo` | Undo the last edit made on this computer (the arrangement's own history; changes synced in from another device are not undo steps, and a field another device changed later is kept, counted in `keptRemote`). `fromOtherDevice` reverts the latest batch of changes from another device instead (the note's "Undo these N"), as a new, undoable edit | `fromOtherDevice` |
-| `arrangement_redo` | `sas arrangement redo` | Redo | none |
-| `arrangement_export` | `sas arrangement export` | Render the song offline: the Mix, a Master, stems, editable stems, an Ableton hand-off. **Async** | `outputs` (or `stems` / `editableStems` / `ableton`), `preset` (`streaming`, `loud`, `custom`), `targetLufs`, `ceilingDbtp`, `bitDepth` (16, 24, 32), `stemBitDepth` (24, 32), `sampleRate` (master only: 44100, 48000, 96000), `path`, `name`, `tail` (`"auto"` or seconds, 0 to 30), `renderStale`, `pathFree` (default false), `score` (default true), `scoreNotes` (default false) |
-| `arrangement_export_cancel` | `sas arrangement export-cancel` | Cancel the running export (nothing is written) | `jobId` |
+| `arrangement_undo` | `sas arrangement_undo` | Undo the last edit made on this computer (the arrangement's own history; changes synced in from another device are not undo steps, and a field another device changed later is kept, counted in `keptRemote`). `fromOtherDevice` reverts the latest batch of changes from another device instead (the note's "Undo these N"), as a new, undoable edit | `fromOtherDevice` |
+| `arrangement_redo` | `sas arrangement_redo` | Redo | none |
+| `arrangement_export` | `sas arrangement_export` | Render the song offline: the Mix, a Master, stems, editable stems, an Ableton hand-off. **Async** | `outputs` (or `stems` / `editableStems` / `ableton`), `preset` (`streaming`, `loud`, `custom`), `targetLufs`, `ceilingDbtp`, `bitDepth` (16, 24, 32), `stemBitDepth` (24, 32), `sampleRate` (master only: 44100, 48000, 96000), `path`, `name`, `tail` (`"auto"` or seconds, 0 to 30), `renderStale`, `pathFree` (default false), `score` (default true), `scoreNotes` (default false) |
+| `arrangement_export_cancel` | `sas arrangement_export_cancel` | Cancel the running export (nothing is written) | `jobId` |
 
 `arrangement_export` writes a new folder inside `path` (default
 `~/Music/Signals & Sorcery Exports`) and returns a `jobId` and the `name` it
@@ -664,18 +663,8 @@ and [the arrangement export format](/contract/arrangement-export/) for what
 
 ### Cloud sync and the web
 
-| Tool | CLI | What it does | Inputs |
-|---|---|---|---|
-| `arrangement_sync_status` | `sas arrangement sync-status` | Read-only: the sync state (including `busy`: the cloud asked to slow down and it retries shortly), queued edits, the background stem uploads (`upload`: state, files done of total, bytes left, `sessionPaused`), notes, proposals, the web link, the latest changes from another device (`lastRemote`, e.g. "3 changes from your iPhone"), and how far "for the web" preparation has got (`webPrep`, with `sessionPaused` while paused until restart) | none |
-| `arrangement_sync` | `sas arrangement sync` | Control Auto Sync Arrangements (on by default when signed in): `enabled` (false = nothing leaves the computer), `now` (sync and upload everything right away, at full speed), `dismissNotes`; the gentle background stem uploads (idle only; never while playing or rendering, on battery or in Low Power Mode): `pauseUploads` (true = pause until the app restarts, false = resume); and the "for the web" preparation of every scene's audio: `prepareAllScenes` (on by default), `pausePreparation` (until the app restarts). Reports `state`, `queued`, `enabled`, `upload` and `webPrep` | `enabled`, `now`, `dismissNotes`, `pauseUploads`, `prepareAllScenes`, `pausePreparation` (at least one) |
-
-The web arranger edits the same arrangement (see
-[Cloud sync and your phone](/arrange/#cloud-sync-and-your-phone)).
-
-::: tip Not covered yet
-`arrangement_share` (share links) and `arrangement_import_proposal` (adopting a
-version from the cloud) are not documented here yet.
-:::
+Not in Studio 6.0: there are no tools yet for syncing or sharing an
+arrangement.
 
 ::: warning A similar name
 The `arranger_*` tools (`arranger_push`, `arranger_status`, …) drive the
@@ -738,8 +727,8 @@ An **outcome** (`outcome-1`) is the user's sentence written as clauses:
   `preferred` clauses never move the verdict.
 
 ```bash
-sas run sas_measure --json-body '{"sceneId": "Chorus", "ids": ["lufs-1", "tempo-1", "key-1"]}'
-sas run sas_verify_outcome --json-body '{"sceneId": "Chorus", "outcome": {"version": "outcome-1", "clauses": [{"kind": "bars", "mode": "required", "evidence": [{"id": "structural-1", "field": "bars", "op": "eq", "value": 16}]}]}}'
+sas sas_measure --json '{"sceneId": "Chorus", "ids": ["lufs-1", "tempo-1", "key-1"]}'
+sas sas_verify_outcome --json '{"sceneId": "Chorus", "outcome": {"version": "outcome-1", "clauses": [{"kind": "bars", "mode": "required", "evidence": [{"id": "structural-1", "field": "bars", "op": "eq", "value": 16}]}]}}'
 ```
 
 See [example 23](./examples.md#_23-keep-a-goal-and-check-it-before-you-say-done).
@@ -751,28 +740,27 @@ harder"), kept with the project: the user's words verbatim, an outcome (the
 spec above), the decisions made along the way, blockers, the scenes it works on,
 and memories. Any agent, in any session, resumes a goal from its briefing
 instead of from a chat transcript. Goals travel with the project in a `.sas`
-file. The tools are deferred; in the CLI they are `sas goal …` and
-`sas memory …`.
+file. The tools are deferred; the CLI runs them by the same names.
 
 | Tool | CLI | What it does | Inputs |
 |---|---|---|---|
-| `goal_create` | `sas goal create` | Start a goal from the user's words; it becomes the current goal | `brief` (the user's words, verbatim), `title`, `outcome`, `thresholdsVersion`, `parentGoalId` (goals nest two deep), `scenes` (scene ids to claim), `claimMode` (`shared` or `exclusive`), `origin`, `activate` (default true; false makes a proposed goal) |
-| `goal_update` | `sas goal update` | Revise the title, the outcome (every revision is logged), the claimed scenes, or set and clear a blocker | `goal`; `title`, `outcome`, `thresholdsVersion`, `scenes`, `claimMode`, `blocker` (`consent_pending`, `missing_plugin`, `quota`, `engine_unreachable`, `needs_user_choice`) + `blockerDetail`, `clearBlocker` |
-| `goal_list` | `sas goal list` | Read-only: the project's goals, most recently touched first | `status` (`proposed`, `active`, `paused`, `blocked`, `achieved`, `abandoned`), `limit` |
-| `goal_show` | `sas goal show` | Read-only: one goal in full, with its latest events | `goal` (default the current goal), `events` (default 20, at most 200) |
-| `goal_current` | `sas goal current` | Read-only: which goal the user's words belong to: the one you activated, else the one claiming the active scene, else a clarification. Never guessed. `brief: true` prints its briefing | `goal`, `brief` |
-| `goal_briefing` | `sas goal briefing` | Read-only: the resumable summary (about 6 KB, and the same goal state always gives the same bytes): the brief, the outcome, the last verdict's open clauses, the last 8 decisions, blockers, the top 10 memories, what changed since the last run, the park note | `goal` (default the current goal) |
-| `goal_activate` | `sas goal activate` | Make a goal the one you work on: confirm a proposed goal, resume a parked one, reopen a finished one | `goal` |
-| `goal_park` | `sas goal park` | Pause a goal with a note on where you stopped and what is next, optionally pinning a checkpoint to come back to (a pinned checkpoint is never pruned) | `note`, `goal`, `checkpointId` |
-| `goal_abandon` | `sas goal abandon` | Stop a goal for good and release its scenes; its log stays and `goal_activate` can reopen it | `goal`, `reason` |
-| `goal_decide` | `sas goal decide` | Record a choice, what was not chosen and why, so a resumed agent doesn't argue it again | `choice`, `why`, `alternatives`, `evidence`, `by`, `goal` |
-| `goal_rebuild` | `sas goal rebuild` | Replay the goal log and rewrite every goal from it (the log is the truth); `changedGoalIds` empty means all was in order | none |
-| `memory_write` | `sas memory write` | Remember something lasting about the project or one goal | `statement`, `kind` (`fact`, `preference`, `know_how`, `rejected_option`, `constraint`); `scope` (`goal` or `project`), `goal`, `source` (`user_said`, `user_action`, `brain_inferred`, `verifier`), `subject`, `tags`, `confidence` (0 to 1), `evidence`, `supersedes` (the memory it replaces) |
-| `memory_query` | `sas memory query` | Read-only: the project's memories, narrowest scope first, then newest, most confident and best evidenced | `scope`, `goal`, `kind`, `tags`, `includeRetired`, `includeSuperseded`, `limit` (default 20, at most 100) |
-| `memory_retire` | `sas memory retire` | Retire a memory that no longer holds; it stays for history but leaves briefings and queries | `memory` |
+| `goal_create` | `sas goal_create` | Start a goal from the user's words; it becomes the current goal | `brief` (the user's words, verbatim), `title`, `outcome`, `thresholdsVersion`, `parentGoalId` (goals nest two deep), `scenes` (scene ids to claim), `claimMode` (`shared` or `exclusive`), `origin`, `activate` (default true; false makes a proposed goal) |
+| `goal_update` | `sas goal_update` | Revise the title, the outcome (every revision is logged), the claimed scenes, or set and clear a blocker | `goal`; `title`, `outcome`, `thresholdsVersion`, `scenes`, `claimMode`, `blocker` (`consent_pending`, `missing_plugin`, `quota`, `engine_unreachable`, `needs_user_choice`) + `blockerDetail`, `clearBlocker` |
+| `goal_list` | `sas goal_list` | Read-only: the project's goals, most recently touched first | `status` (`proposed`, `active`, `paused`, `blocked`, `achieved`, `abandoned`), `limit` |
+| `goal_show` | `sas goal_show` | Read-only: one goal in full, with its latest events | `goal` (default the current goal), `events` (default 20, at most 200) |
+| `goal_current` | `sas goal_current` | Read-only: which goal the user's words belong to: the one you activated, else the one claiming the active scene, else a clarification. Never guessed. `brief: true` prints its briefing | `goal`, `brief` |
+| `goal_briefing` | `sas goal_briefing` | Read-only: the resumable summary (about 6 KB, and the same goal state always gives the same bytes): the brief, the outcome, the last verdict's open clauses, the last 8 decisions, blockers, the top 10 memories, what changed since the last run, the park note | `goal` (default the current goal) |
+| `goal_activate` | `sas goal_activate` | Make a goal the one you work on: confirm a proposed goal, resume a parked one, reopen a finished one | `goal` |
+| `goal_park` | `sas goal_park` | Pause a goal with a note on where you stopped and what is next, optionally pinning a checkpoint to come back to (a pinned checkpoint is never pruned) | `note`, `goal`, `checkpointId` |
+| `goal_abandon` | `sas goal_abandon` | Stop a goal for good and release its scenes; its log stays and `goal_activate` can reopen it | `goal`, `reason` |
+| `goal_decide` | `sas goal_decide` | Record a choice, what was not chosen and why, so a resumed agent doesn't argue it again | `choice`, `why`, `alternatives`, `evidence`, `by`, `goal` |
+| `goal_rebuild` | `sas goal_rebuild` | Replay the goal log and rewrite every goal from it (the log is the truth); `changedGoalIds` empty means all was in order | none |
+| `memory_write` | `sas memory_write` | Remember something lasting about the project or one goal | `statement`, `kind` (`fact`, `preference`, `know_how`, `rejected_option`, `constraint`); `scope` (`goal` or `project`), `goal`, `source` (`user_said`, `user_action`, `brain_inferred`, `verifier`), `subject`, `tags`, `confidence` (0 to 1), `evidence`, `supersedes` (the memory it replaces) |
+| `memory_query` | `sas memory_query` | Read-only: the project's memories, narrowest scope first, then newest, most confident and best evidenced | `scope`, `goal`, `kind`, `tags`, `includeRetired`, `includeSuperseded`, `limit` (default 20, at most 100) |
+| `memory_retire` | `sas memory_retire` | Retire a memory that no longer holds; it stays for history but leaves briefings and queries | `memory` |
 
 - **Start every turn on a goal from `goal_briefing`** (or
-  `sas goal current --brief`), not from the transcript.
+  `sas goal_current --brief`), not from the transcript.
 - **Pass the user's words as `brief`, never a paraphrase.** The brief never
   changes; a new request is a new goal.
 - **Scene claims.** A goal claims the scenes it works on, `shared` by default. A
@@ -780,14 +768,14 @@ file. The tools are deferred; in the CLI they are `sas goal …` and
 - **What the user said wins.** A `user_said` memory beats an inferred one; a
   contradiction is recorded as a conflict, never merged silently.
 - `goal` takes a goal id or a unique prefix of at least 4 characters (from
-  `sas goal list`). Changes emit `goal:*` and `memory:*` events.
+  `sas goal_list`). Changes emit `goal:*` and `memory:*` events.
 
 ```bash
-sas goal create --brief "make the chorus hit harder, keep the 4-bar loop"
-sas goal decide --choice "Surge XT brass patch" --why "closest to a saxophone on this machine"
-sas memory write --statement "keep the kick dry, no reverb" --kind preference --source user_said
-sas goal park --note "verse done; next: the saxophone answer in bar 3"
-sas goal current --brief      # later, in any session
+sas goal_create --brief "make the chorus hit harder, keep the 4-bar loop"
+sas goal_decide --choice "Surge XT brass patch" --why "closest to a saxophone on this machine"
+sas memory_write --statement "keep the kick dry, no reverb" --kind preference --source user_said
+sas goal_park --note "verse done; next: the saxophone answer in bar 3"
+sas goal_current --brief      # later, in any session
 ```
 
 ## Runs and the intent log
@@ -799,10 +787,10 @@ requires a run.
 
 | Tool | CLI | HTTP | What it does |
 |---|---|---|---|
-| `run_start` | `sas runs start` | `POST /api/v1/runs` | Open a run (`goalId`, `label`, both optional); returns its `runId` |
-| `run_end` | `sas runs end` | `POST /api/v1/runs/:id/end` | Close it (`status`: `completed`, `failed` or `aborted`; `note`). Consent granted for the run ends with it |
-| `run_get` | `sas runs get` | `GET /api/v1/runs/:id` (`/events` for the timeline) | One run, and a page of its timeline (`timeline`, `since`, `limit`) |
-| `run_list` | `sas runs list` | `GET /api/v1/runs` | Runs, newest first (a run left open by a restart reads `interrupted`) |
+| `run_start` | `sas run_start` | `POST /api/v1/runs` | Open a run (`goalId`, `label`, both optional); returns its `runId` |
+| `run_end` | `sas run_end` | `POST /api/v1/runs/:id/end` | Close it (`status`: `completed`, `failed` or `aborted`; `note`). Consent granted for the run ends with it |
+| `run_get` | `sas run_get` | `GET /api/v1/runs/:id` (`/events` for the timeline) | One run, and a page of its timeline (`timeline`, `since`, `limit`) |
+| `run_list` | `sas run_list` | `GET /api/v1/runs` | Runs, newest first (a run left open by a restart reads `interrupted`) |
 
 Bind your calls to a run by sending its id as the `X-SAS-Run-Id` header, or set
 `SAS_RUN_ID` for the `sas` CLI. An unknown run id is answered with a warning
@@ -834,26 +822,25 @@ glides to each step and highlights it); pass `performance: "instant"` to skip
 the animation. The end state is the same. A command whose effect is a registry
 tool reports it as `changes.effectTool` and counts as that tool's change; a view
 change (opening a panel, revealing a track) changes nothing in the project.
-The CLI groups them under `sas ui` (`ui_scene_select` is
-`sas ui scene select`).
+The CLI runs them by the same names.
 
 | Tool | CLI | What it does | Inputs |
 |---|---|---|---|
-| `ui_scene_select` | `sas ui scene select` | Select a scene, as a click on its card (same as `scene_activate`) | `sceneId` |
-| `ui_scene_create` | `sas ui scene create` | The scene list's **+** button (same as `scene_create`) | none |
-| `ui_panel_open` / `ui_panel_close` | `sas ui panel open` / `close` | Open or close a panel's section (view only) | `panelId` (a plugin id, or `scenes`, `chords`) |
-| `ui_track_reveal` | `sas ui track reveal` | Bring a track into view: its scene, its panel, its row scrolled to and focused (view only) | `trackId`; `sceneId`, `panelId`, `pulse` |
-| `ui_track_fader_set` | `sas ui track fader set` | Move a track's fader (0 to 1, same as `dsl_track_volume`) | `trackId`, `value` |
-| `ui_track_mute` / `ui_track_solo` | `sas ui track mute` / `solo` | Click the row's **M** or **S**; `muted` / `soloed` sets the state, omitted toggles | `trackId`; `muted` or `soloed` |
-| `ui_panel_prompt_type` | `sas ui panel prompt type` | Type into a panel's prompt field | `panelId`, `text`; `trackId` |
-| `ui_panel_generate_click` | `sas ui panel generate click` | Click a row's **Create** and wait until it finishes generating | `panelId`; `trackId` |
-| `ui_deck_play` / `ui_deck_stop` | `sas ui deck play` / `stop` | Press the deck's Play or Stop | `deckId` (`loop-a`; Deck B, `loop-b`, is retired and refused with `DECK_B_RETIRED`) |
-| `ui_transport_toggle` | `sas ui transport toggle` | Play or stop, as the **Space** key does: `context` `auto` (the default: the row the user last clicked or focused), `arrangement` or `scene` | `context` |
-| `ui_arrangement_play` / `ui_arrangement_stop` / `ui_arrangement_toggle` | `sas ui arrangement play` / `stop` / `toggle` | The arrangement row's Play, Stop and Play/Stop button, with its rules: Play waits for the audio to be ready and starts by itself, is refused while a freeze runs; Stop also cancels a queued Play | none |
-| `ui_scene_play_toggle` | `sas ui scene play-toggle` | Play or stop the selected scene on loop-a (a double Space). `sceneId` selects that scene first; `playing` sets the state, omitted toggles | `sceneId`, `playing` |
-| `ui_view_state` | `sas ui view-state` | Read-only: what is on screen now: the page, the decks, the scene Compose shows, open sections and drawers, the focused track, every visible track row, the arranger selection, open dialogs, the command being performed, and `transportContext` (the row, `arrangement` or `scene`, that Space and `ui_transport_toggle` play and stop) | none |
-| `ui_find` | `sas ui find` | Read-only: find elements by `data-testid` (a trailing `*` matches a prefix) or visible text; returns their bounds in the window, visible and disabled | `testId` and/or `text`; `trackId`, `limit` (default 25, at most 200) |
-| `ui_screenshot` | `sas ui screenshot` | Capture the app's window to a PNG in the system's temp folder; returns its `path` and size | none |
+| `ui_scene_select` | `sas ui_scene_select` | Select a scene, as a click on its card (same as `scene_activate`) | `sceneId` |
+| `ui_scene_create` | `sas ui_scene_create` | The scene list's **+** button (same as `scene_create`) | none |
+| `ui_panel_open` / `ui_panel_close` | `sas ui_panel_open` / `close` | Open or close a panel's section (view only) | `panelId` (a plugin id, or `scenes`, `chords`) |
+| `ui_track_reveal` | `sas ui_track_reveal` | Bring a track into view: its scene, its panel, its row scrolled to and focused (view only) | `trackId`; `sceneId`, `panelId`, `pulse` |
+| `ui_track_fader_set` | `sas ui_track_fader_set` | Move a track's fader (0 to 1, same as `dsl_track_volume`) | `trackId`, `value` |
+| `ui_track_mute` / `ui_track_solo` | `sas ui_track_mute` / `solo` | Click the row's **M** or **S**; `muted` / `soloed` sets the state, omitted toggles | `trackId`; `muted` or `soloed` |
+| `ui_panel_prompt_type` | `sas ui_panel_prompt_type` | Type into a panel's prompt field | `panelId`, `text`; `trackId` |
+| `ui_panel_generate_click` | `sas ui_panel_generate_click` | Click a row's **Create** and wait until it finishes generating | `panelId`; `trackId` |
+| `ui_deck_play` / `ui_deck_stop` | `sas ui_deck_play` / `sas ui_deck_stop` | Press the deck's Play or Stop | `deckId` (`loop-a`; Deck B, `loop-b`, is retired and refused with `DECK_B_RETIRED`) |
+| `ui_transport_toggle` | `sas ui_transport_toggle` | Play or stop, as the **Space** key does: `context` `auto` (the default: the row the user last clicked or focused), `arrangement` or `scene` | `context` |
+| `ui_arrangement_play` / `ui_arrangement_stop` / `ui_arrangement_toggle` | `sas ui_arrangement_play` / `sas ui_arrangement_stop` / `sas ui_arrangement_toggle` | The arrangement row's Play, Stop and Play/Stop button, with its rules: Play waits for the audio to be ready and starts by itself, is refused while a freeze runs; Stop also cancels a queued Play | none |
+| `ui_scene_play_toggle` | `sas ui_scene_play_toggle` | Play or stop the selected scene on loop-a (a double Space). `sceneId` selects that scene first; `playing` sets the state, omitted toggles | `sceneId`, `playing` |
+| `ui_view_state` | `sas ui_view_state` | Read-only: what is on screen now: the page, the decks, the scene Compose shows, open sections and drawers, the focused track, every visible track row, the arranger selection, open dialogs, the command being performed, and `transportContext` (the row, `arrangement` or `scene`, that Space and `ui_transport_toggle` play and stop) | none |
+| `ui_find` | `sas ui_find` | Read-only: find elements by `data-testid` (a trailing `*` matches a prefix) or visible text; returns their bounds in the window, visible and disabled | `testId` and/or `text`; `trackId`, `limit` (default 25, at most 200) |
+| `ui_screenshot` | `sas ui_screenshot` | Capture the app's window to a PNG in the system's temp folder; returns its `path` and size | none |
 
 Every command also takes `performance` (`narrated` or `instant`). Starting the
 arrangement stops the scene and the other way round, as on screen. The commands
@@ -862,10 +849,10 @@ still loading) they fail with remediation `ui_unavailable`. A command that times
 out may still be running: read `ui_view_state` before trying again.
 
 ```bash
-sas ui view-state --json | jq '.data.changes.transportContext'
-sas ui scene select --scene-id "$SCENE" --performance narrated
-sas ui track fader set --track-id "$TRACK" --value 0.6
-sas ui transport toggle
+sas ui_view_state | jq '.changes.transportContext'
+sas ui_scene_select --scene-id "$SCENE" --performance narrated
+sas ui_track_fader_set --track-id "$TRACK" --value 0.6
+sas ui_transport_toggle
 ```
 
 ## Skills
@@ -876,8 +863,8 @@ query lists them all) and `skill_load` returns one in full. Skills explain;
 tools act, so use `tool_search` to find a tool.
 
 ```bash
-sas skill search --query "key detection"
-sas skill load --name sas-terminology
+sas skill_search --query "key detection"
+sas skill_load --name sas-terminology
 ```
 
 ## The new engine (6.0 preview)
@@ -913,9 +900,7 @@ project's one undo history, which survives reopening the project:
 `sas_apply_plan` makes the whole plan **one undo step** (a failed plan is
 rolled back by undoing that step, and `compensate_per_step` is refused). It
 makes no checkpoint: `checkpointName` and `skipCheckpoint` are reported as
-ignored, and `sas_history_checkpoint`, `sas_history_undo` (and so
-`sas_undo_checkpoint`), `sas_history_prune` and `sas_history_delete` are
-refused.
+ignored.
 
 **Some tools need no project at all.** What is installed on the machine is
 not part of a project, so these answer before any project is open and on
@@ -943,12 +928,12 @@ These tools work on the project the new engine holds:
 | `project_intent_log` | Read-only: the changes the new engine logged for the project, each with who made it (`app`, `agent:<run>`, `cli`, `mcp`, `plugin:<id>`), the command and what it touched. An entry with command `intent.skipped` is an edit set aside when the project opened because a file it needs is missing; it changed nothing and is never undone | `fromSeq` (default: the last 50), `limit` (1 to 1000, default 50) |
 
 ```bash
-sas run project_create_new_engine -p name="Trial Song"
-sas run scene_generate_contract -p prompt="a waltz in 3/4, dreamy"
-sas run panel_create_track -p panel=synths -p name="Lead" -p loadSynth=true
-sas run project_intent_log -p limit=20
-sas run app_preview_limitations
-sas run list_effects -p query=reverb
+sas project_create_new_engine --name "Trial Song"
+sas scene_generate_contract --prompt "a waltz in 3/4, dreamy"
+sas panel_create_track --panel synths --name "Lead" --load-synth
+sas project_intent_log --limit 20
+sas app_preview_limitations
+sas list_effects --query reverb
 ```
 
 `arrangement_start` creates the arrangement when there is none, then renders
@@ -960,18 +945,18 @@ arrangement for playback itself.
 Modern agents work best when they check state before mutating. The
 canonical pattern is the [plan-as-artifact loop](./plan-loop.md):
 
-1. **Observe**: `sas inspect project` returns scenes, tracks, key/BPM,
-   and recent checkpoints in one call.
-2. **Plan**: `sas plan "<intent>" --plan-out plan.json` produces a
+1. **Observe**: `sas sas_inspect_project` returns scenes, tracks, key/BPM
+   and recent history in one call.
+2. **Plan**: `sas sas_create_plan --intent "<intent>" | jq '{plan: .changes.plan}' > plan.json` produces a
    typed Plan grounded in current state.
-3. **Validate**: `sas validate plan.json` checks preconditions; errors
+3. **Validate**: `sas sas_validate_plan --json "$(cat plan.json)"` checks preconditions; errors
    include `suggestedFix` so the agent can self-correct without a
    round-trip to the user.
-4. **Apply**: `sas apply plan.json` auto-creates a checkpoint, runs
-   the steps, and rolls compensate hooks LIFO on failure.
-5. **Preview**: `sas preview` returns a content-addressed audio URL.
-6. **Iterate or undo**: `sas history undo <checkpoint>` restores the
-   project byte-for-byte if the result missed.
+4. **Apply**: `sas sas_apply_plan --json "$(cat plan.json)"` runs the
+   steps as one undo step and takes them back if one fails.
+5. **Preview**: `sas sas_render_preview` returns a content-addressed audio URL.
+6. **Iterate or undo**: `sas user_undo` takes the whole plan back if the
+   result missed.
 
 For work that spans many turns, keep a [goal](#goals-and-memory) and resume
 from its briefing, and before you say the work is done, check it with
@@ -1026,7 +1011,7 @@ project's scenes. That includes `export_audio` (`sceneName`),
 `deck_load_scene` (`scene`). A name that matches several scenes returns a
 clarification to pick from; a name that matches none fails with
 `scene_not_found`, and `changes.availableScenes` lists the project's scenes.
-`scene_get_all` and `sas inspect` list the same scenes.
+`scene_get_all` and `sas_inspect_project` list the same scenes.
 
 **Engine failures say whether to retry.** When the audio engine can't do what a
 tool asked, `remediation.category` and `retryable` tell the cases apart:

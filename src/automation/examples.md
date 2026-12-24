@@ -19,12 +19,12 @@ set -e
 sas compose_scene \
   --description "chill lo-fi hip hop beat at 85 bpm, A minor" \
   --scene-name "Verse" \
-  --tracks '[
+  --json '{"tracks": [
     {"name": "Bass",  "role": "bass",  "prompt": "deep, slow, jazz-inflected"},
     {"name": "Kick",  "role": "kicks", "prompt": "laid-back, swung 16ths"},
     {"name": "Keys",  "role": "keys","prompt": "sparse jazzy Rhodes"},
     {"name": "Pad",   "role": "pads",   "prompt": "soft, wide, background"}
-  ]'
+  ]}'
 
 sas play_scene --scene-name "Verse"
 ```
@@ -41,22 +41,22 @@ set -e
 sas compose_scene \
   --description "mellow verse groove" \
   --scene-name "Verse" \
-  --tracks '[
+  --json '{"tracks": [
     {"name":"Bass","role":"bass","prompt":"sub bass, sparse"},
     {"name":"Kick","role":"kicks","prompt":"minimal, steady"},
     {"name":"Keys","role":"keys","prompt":"ambient pad chords"}
-  ]'
+  ]}'
 
 # Chorus: energetic, same key
 sas compose_scene \
   --description "energetic chorus, same key, bigger sound" \
   --scene-name "Chorus" \
-  --tracks '[
+  --json '{"tracks": [
     {"name":"Bass","role":"bass","prompt":"driving moving line"},
     {"name":"Kick","role":"kicks","prompt":"punchy four-on-the-floor"},
     {"name":"Keys","role":"keys","prompt":"piano stabs"},
     {"name":"Lead","role":"lead","prompt":"catchy hook melody"}
-  ]'
+  ]}'
 
 # Transition: a 2-bar bridge scene in the chorus's key. It starts empty
 # (contract only) and becomes the active scene, so give it a part.
@@ -97,11 +97,11 @@ then add the same reverb plugin to each one.
 
 # The effects installed on this machine, the same list the FX pickers show.
 # list_effects needs no open project; pluginId is what fx_add_plugin takes.
-REVERB=$(sas list_effects --query reverb --json | jq -r '.data.changes.effects[0].pluginId // empty')
+REVERB=$(sas list_effects --query reverb | jq -r '.changes.effects[0].pluginId // empty')
 [ -z "$REVERB" ] && { echo "No reverb installed (or the first plugin scan is still running)"; exit 1; }
 
 FAILED=()
-for TRACK in $(sas dsl_list_tracks --json | jq -r '.data.changes.tracks[].id'); do
+for TRACK in $(sas dsl_list_tracks | jq -r '.changes.tracks[].id'); do
   sas fx_add_plugin --track "$TRACK" --plugin-id "$REVERB" \
     && sas dsl_fx_set_param --track "$TRACK" --fx reverb --param-name wet --value 0.35 \
     || FAILED+=("$TRACK")
@@ -147,9 +147,9 @@ that track, from its own scene (not necessarily the active one), at that
 scene's length and time signature, with the track's fader, pan and effects:
 
 ```bash
-JOB=$(sas run export_track_audio -p track=Bass -p output=~/Desktop/bass.wav --json \
-  | jq -r '.data.changes.jobId')
-sas job wait "$JOB" --timeout 300
+JOB=$(sas export_track_audio --track Bass --output ~/Desktop/bass.wav \
+  | jq -r '.changes.jobId')
+sas jobs wait "$JOB" --timeout 300000
 ```
 
 Like `export_audio`, it writes a file outside the app, so the app asks you to
@@ -164,8 +164,7 @@ MATCH=$(sas search_samples \
   --bpm 136 \
   --key "A minor" \
   --limit 1 \
-  --json \
-  | jq -r '.data.changes.samples[0].id // empty')
+  | jq -r '.changes.samples[0].id // empty')
 
 if [ -n "$MATCH" ]; then
   # Drop it into the active scene
@@ -182,7 +181,7 @@ Watch what the agent is doing in real time from another terminal.
 
 ```bash
 # Terminal A (an agent is running some workflow)
-sas compose_scene --scene-name "Verse" --description "lo-fi" --tracks '[...]'
+sas compose_scene --scene-name "Verse" --description "lo-fi" --json '{"tracks": [{"name": "Bass", "role": "bass", "prompt": "deep and slow"}]}'
 
 # Terminal B (human watching)
 sas events stream | jq -r '
@@ -210,10 +209,10 @@ KEY="compose-$(date +%s)"
 
 for attempt in 1 2 3; do
   if sas compose_scene \
-      --idempotency-key "$KEY" \
       --description "lo-fi" \
       --scene-name "Verse" \
-      --tracks '[...]' 2>/dev/null; then
+      --json "{\"idempotencyKey\": \"$KEY\"}" \
+      --json '{"tracks": [{"name": "Bass", "role": "bass", "prompt": "deep and slow"}]}' 2>/dev/null; then
     break
   fi
   echo "attempt $attempt failed, retrying..."
@@ -221,7 +220,7 @@ for attempt in 1 2 3; do
 done
 ```
 
-Same `--idempotency-key` means the first successful
+The same `idempotencyKey` means the first successful
 response is cached (60 s, per project); subsequent attempts with the same
 parameters during that window return the cached success without
 re-executing.
@@ -250,12 +249,12 @@ set -e
 sas compose_scene \
   --description "dark trap banger" \
   --scene-name "Drop" \
-  --tracks '[
+  --json '{"tracks": [
     {"name":"808","role":"bass","prompt":"deep dark 808 with slides"},
     {"name":"Hats","role":"hats","prompt":"fast triplet hats"},
     {"name":"Kick","role":"kicks","prompt":"trap kick pattern"},
     {"name":"Lead","role":"lead","prompt":"ominous brass stabs"}
-  ]'
+  ]}'
 
 # 2. Tweak the mix. FX are 3rd-party inserts; plugin ids come from
 #    `sas list_effects` (the effects installed on this machine)
@@ -288,35 +287,36 @@ set -e
 PLAN=/tmp/lofi.plan.json
 
 # 1. Ground in current state.
-sas inspect project --json | jq '.data.changes | {scenes, tracks: (.tracks // []) | length}'
+sas sas_inspect_project | jq '.changes | {scenes, tracks: (.tracks // []) | length}'
 
 # 2. Emit a typed Plan from the intent.
-sas plan "make a chill 4-bar lo-fi beat in A minor at 85 BPM" \
-  --plan-out "$PLAN"
+sas sas_create_plan --intent "make a chill 4-bar lo-fi beat in A minor at 85 BPM" \
+  | jq '{plan: .changes.plan}' > "$PLAN"
 
 # 3. Sanity-check the plan against current state.
 #    Errors come back with `suggestedFix`, the exact tool to call to
-#    unblock. Exit 1 = invalid; exit 0 = valid.
-sas validate "$PLAN" || {
-  echo "Validation failed; attempting suggested fix"
-  FIX=$(sas validate "$PLAN" --json \
-    | jq -c '.data.changes.validation.errors[0].suggestedFix // empty')
+#    unblock. (An invalid plan is an answer, not a failure: look at `valid`.)
+check() { sas sas_validate_plan --json "$(cat "$PLAN")" | jq '.changes.validation'; }
+if ! check | jq -e '.valid' > /dev/null; then
+  echo "The plan is not valid; trying the suggested fix"
+  FIX=$(check | jq -c '.errors[0].suggestedFix // empty')
   if [ -n "$FIX" ]; then
     TOOL=$(echo "$FIX" | jq -r .tool)
-    sas run "$TOOL" --json-body "$(echo "$FIX" | jq -c .args)"
-    sas validate "$PLAN"
+    sas "$TOOL" --json "$(echo "$FIX" | jq -c .args)"
   fi
-}
+  check | jq -e '.valid' > /dev/null || exit 1
+fi
 
 # 4. Apply it. The whole plan is one undo step.
-sas apply "$PLAN"
+JOB=$(sas sas_apply_plan --json "$(cat "$PLAN")" | jq -r '.changes.jobId')
+sas jobs wait "$JOB"
 
 # 5. Hear it.
-URL=$(sas preview --json | jq -r '.data.changes.audio.url')
+URL=$(sas sas_render_preview | jq -r '.changes.audio.url')
 echo "Preview at: $URL"
 
 # 6. Don't like it? Undo the plan.
-# sas run user_undo
+# sas user_undo
 ```
 
 ## 12. Validate before apply (CI-friendly)
@@ -327,20 +327,23 @@ result, only apply when valid.
 ```bash
 #!/bin/bash
 PLAN=/tmp/plan.json
-sas plan "add a sub bass track" --type track_revise --plan-out "$PLAN"
+sas sas_create_plan --intent "add a sub bass track" --type track_revise | jq '{plan: .changes.plan}' > "$PLAN"
 
-if sas validate "$PLAN"; then
+CHECK=$(sas sas_validate_plan --json "$(cat "$PLAN")" | jq '.changes.validation')
+
+if echo "$CHECK" | jq -e '.valid' > /dev/null; then
   echo "Plan is valid, applying"
-  sas apply "$PLAN"
+  JOB=$(sas sas_apply_plan --json "$(cat "$PLAN")" | jq -r '.changes.jobId')
+  sas jobs wait "$JOB"
 else
   echo "Plan invalid, agent should re-prompt"
-  sas validate "$PLAN" --json | jq '.data.changes.validation.errors'
+  echo "$CHECK" | jq '.errors'
   exit 1
 fi
 ```
 
-`sas validate` returns exit `1` on invalid plans (vs exit `2` for bad
-input), so `set -e` scripts branch correctly.
+`sas sas_validate_plan` ends with `0` whenever the check itself ran, so branch on
+`.changes.validation.valid` and not on the exit code.
 
 ## 13. Per-track preview + revise iteration
 
@@ -351,41 +354,36 @@ undo it if the revision misses.
 #!/bin/bash
 set -e
 
-TRACK_ID=$(sas inspect scene --json | jq -r '.data.changes.tracks[] | select(.name=="Bass").id')
+TRACK_ID=$(sas sas_inspect_scene | jq -r '.changes.tracks[] | select(.name=="Bass").id')
 
 # 1. Bounce just the bass track (uses the C++ trackIds filter).
-sas preview --track-id "$TRACK_ID" --json | jq '.data.changes.audio'
+sas sas_render_preview --track-id "$TRACK_ID" | jq '.changes.audio'
 
 # 2. Plan + apply a revision (one undo step).
-sas plan "make the bass darker and more sparse" --type track_revise \
-  --plan-out /tmp/bass.plan.json
-sas apply /tmp/bass.plan.json
+sas sas_create_plan --intent "make the bass darker and more sparse" --type track_revise \
+  | jq '{plan: .changes.plan}' > /tmp/bass.plan.json
+JOB=$(sas sas_apply_plan --json "$(cat /tmp/bass.plan.json)" | jq -r '.changes.jobId')
+sas jobs wait "$JOB"
 
 # 3. Re-bounce the bass to compare.
-sas preview --track-id "$TRACK_ID" --refresh --json | jq '.data.changes.audio'
+sas sas_render_preview --track-id "$TRACK_ID" --refresh | jq '.changes.audio'
 
 # 4. If it's worse, undo.
-# sas run user_undo
+# sas user_undo
 ```
 
-Named checkpoints (`sas history checkpoint`, `sas history undo`) are not
-in the 6.0 preview yet; the project's one undo history covers these flows.
+Named checkpoints are not in the 6.0 preview yet; the project's one undo history covers these flows.
 See [Undo: the safety net](./plan-loop.md#undo-the-safety-net).
 
-## 14. Pipe `plan` straight into `apply` without a temp file
+## 14. Plan and apply without a temp file
 
 ```bash
-sas plan "make a chill lofi beat" --json \
-  | jq '.data.changes.plan' \
-  | sas apply -
+PLAN=$(sas sas_create_plan --intent "make a chill lofi beat" | jq -c '{plan: .changes.plan}')
 
-# Or with validate in between:
-sas plan "make a chill lofi beat" --json | jq '.data.changes.plan' > /tmp/p.json
-sas validate /tmp/p.json && sas apply /tmp/p.json
+# See what it would do, then do it
+sas sas_apply_plan --json "$PLAN" --dry-run | jq '.changes.validation.preview'
+sas sas_apply_plan --json "$PLAN"
 ```
-
-`apply` and `validate` both treat `-` as stdin, so plans never need to
-hit disk if the agent doesn't want them to.
 
 ## 15. Arrange a song from your scenes
 
@@ -403,27 +401,27 @@ set -e
 
 # 0. Build the project's arrangement. The first time, it is created with
 #    every scene once, in scene order, all layers on. Async: wait for it.
-JOB=$(sas arrangement start --json | jq -r '.data.changes.jobId')
-sas job wait "$JOB" --timeout 600
+JOB=$(sas arrangement_start | jq -r '.changes.jobId')
+sas jobs wait "$JOB" --timeout 600000
 
 # 1. Where is the verse, and what follows it?
-sas arrangement get --json > /tmp/arr.json
-VERSE=$(jq '[.data.changes.instances[] | select(.sceneName == "Verse")][0].index' /tmp/arr.json)
+sas arrangement_get > /tmp/arr.json
+VERSE=$(jq '[.changes.instances[] | select(.sceneName == "Verse")][0].index' /tmp/arr.json)
 NEXT=$(jq -r --argjson i $((VERSE + 1)) \
-  '.data.changes.instances[] | select(.index == $i) | .sceneName' /tmp/arr.json)
+  '.changes.instances[] | select(.index == $i) | .sceneName' /tmp/arr.json)
 
 # 2. A chorus right after the verse (unless one is already there; a fresh
 #    drop plays every layer), then an independent copy right after it.
 if [ "$NEXT" != "Chorus" ]; then
-  sas arrangement insert --scene "Chorus" --index $((VERSE + 1))
+  sas arrangement_insert_instance --scene "Chorus" --index $((VERSE + 1))
 fi
-sas arrangement duplicate-section --index $((VERSE + 1))
+sas arrangement_duplicate_instance --index $((VERSE + 1))
 
 # 3. Mute the kick in the second chorus. Sections and layers take names.
-sas arrangement layer --instance "the second chorus" --track "Kick" --play off
+sas arrangement_set_layer --instance "the second chorus" --track "Kick" --play off
 
 # 4. Listen.
-sas arrangement play
+sas arrangement_play
 ```
 
 Every edit returns the new timeline, for example:
@@ -435,12 +433,12 @@ Every edit returns the new timeline, for example:
 #3 Bridge (4 bars)
 ```
 
-Every step is undoable, one at a time, with `sas arrangement undo` or ⌘Z in
+Every step is undoable, one at a time, with `sas arrangement_undo` or ⌘Z in
 the app. By default the whole song loops; to hear only the new part, set the
-loop to it: `sas arrangement loop-set --instance "Chorus (2)"`
-(`sas arrangement loop-set --whole` goes back). To silence the kick for the
+loop to it: `sas arrangement_set_loop --instance "Chorus (2)"`
+(`sas arrangement_set_loop --whole` goes back). To silence the kick for the
 whole song instead of one section, mute its track:
-`sas arrangement mute --track Kick --muted`.
+`sas arrangement_set_track_mute --track Kick --muted`.
 
 **Without a shell** (an MCP client), the same steps are `sas_run` calls:
 `arrangement_start` → `sas_wait_for_job {jobId}` → `arrangement_get` →
@@ -449,19 +447,15 @@ whole song instead of one section, mute its track:
 `arrangement_set_layer {instance: "the second chorus", track: "Kick", play: "off"}` →
 `arrangement_play`.
 
-If the `sas arrangement` group is missing, run `sas refresh` once (the
-group is generated from the app's tool list). `sas run arrangement_get`
-works either way.
-
 ## 16. Add an effect to one bar
 
 > **Not in the 6.0 preview yet.** Placing an effect (`arrangement_place_treatment`) answers `unsupported_in_core_project`
-> in Studio 6.0; `sas run app_preview_limitations` lists what is not ported yet.
+> in Studio 6.0; `sas app_preview_limitations` lists what is not ported yet.
 
 The user says: *"Add a reverse on the bass in bar 4 of the second chorus."*
 
 ```bash
-sas arrangement treatment --instance "the second chorus" --track "Bass" \
+sas arrangement_place_treatment --instance "the second chorus" --track "Bass" \
   --type reverse_bar --bar 4
 ```
 
@@ -470,15 +464,15 @@ is ready (the app renders placed effects and caches them). To take it out
 again:
 
 ```bash
-sas arrangement untreat --instance "the second chorus" --track "Bass" --bar 4
+sas arrangement_remove_treatment --instance "the second chorus" --track "Bass" --bar 4
 ```
 
 Effects with settings take a `params` object as JSON. A four-bar high-pass
 sweep on the drums leading out of the last chorus:
 
 ```bash
-sas arrangement treatment --instance "the last chorus" --track Drums \
-  --type hp_sweep --bar 5 --bars 4 --params '{"end_hz": 2000}'
+sas arrangement_place_treatment --instance "the last chorus" --track Drums \
+  --type hp_sweep --bar 5 --bars 4 --json '{"params": {"end_hz": 2000}}'
 ```
 
 `sas help arrangement_place_treatment` lists every effect type with its
@@ -492,10 +486,10 @@ The clipboard tools take objects as JSON:
 
 ```bash
 # Copy the kick's bars in the first chorus...
-sas arrangement copy --region '{"instance": "the first chorus", "track": "Kick"}'
+sas arrangement_copy --json '{"region": {"instance": "the first chorus", "track": "Kick"}}'
 
 # ...and paste them at bar 1 of the second chorus.
-sas arrangement paste --at '{"instance": "the second chorus", "bar": 1}'
+sas arrangement_paste --json '{"at": {"instance": "the second chorus", "bar": 1}}'
 ```
 
 The pasted bars land on the **Kick** lane (tracks never leave their lane)
@@ -505,7 +499,7 @@ scene, the kick plays there as a guest through its own scene's bus.
 
 To copy one clip instead of the whole section's worth of bars, pass
 `--clip '{"track": "Kick", "instance": "the first chorus"}'`. To silence
-bars without shortening the song, use `sas arrangement silence`
+bars without shortening the song, use `sas arrangement_delete_region`
 (`arrangement_delete_region`).
 
 ## 18. Export the song
@@ -514,9 +508,9 @@ Render the arrangement offline: the Mix, a streaming Master at 44.1 kHz,
 one stem per panel, and an Ableton hand-off, named "Night Drive Bounce".
 
 ```bash
-JOB=$(sas arrangement export --stems --ableton --preset streaming \
-  --sample-rate 44100 --name "Night Drive Bounce" --json | jq -r '.data.changes.jobId')
-sas job wait "$JOB" --timeout 900
+JOB=$(sas arrangement_export --stems --ableton --preset streaming \
+  --sample-rate 44100 --name "Night Drive Bounce" | jq -r '.changes.jobId')
+sas jobs wait "$JOB" --timeout 900000
 ```
 
 Exporting writes files that no undo can take back, so the app asks you to
@@ -536,7 +530,7 @@ hear: a track you muted (or left out by soloing others) in the arranger gets
 no stem, and the Ableton hand-off brings it in as a muted track. The finished job lists every
 file, the loudness report (integrated loudness, loudness range, true peak,
 gain reduction) for the Mix and the Master, the stems null test, and any
-warnings. `sas arrangement export-cancel` stops a running export and
+warnings. `sas arrangement_export_cancel` stops a running export and
 removes its folder. See [Exporting your song](/arrange/#exporting-your-song)
 for what each file is.
 
@@ -558,7 +552,7 @@ for the arrangement's stems to finish loading.
 ## 19. Match the scene levels
 
 > **Not in the 6.0 preview yet.** **Match scene levels** (`arrangement_normalize_kick_levels`) answers `unsupported_in_core_project`
-> in Studio 6.0; `sas run app_preview_limitations` lists what is not ported yet.
+> in Studio 6.0; `sas app_preview_limitations` lists what is not ported yet.
 
 Setting one scene's level by hand (`scene_set_level`, at the end of this
 example) works.
@@ -576,13 +570,13 @@ what it would do, then for real:
 set -e
 
 # 1. Dry run: measure every scene, change nothing.
-JOB=$(sas arrangement normalize-kicks --apply false --json | jq -r '.data.changes.jobId')
-sas job wait "$JOB" --timeout 300 --json \
-  | jq '.data.result.changes | {status, summary, scenes: [.scenes[] | {scene, overall_lufs, gain_db, flag}]}'
+JOB=$(sas arrangement_normalize_kick_levels --no-apply | jq -r '.changes.jobId')
+sas jobs wait "$JOB" --timeout 300000 \
+  | jq '.result.changes | {status, summary, scenes: [.scenes[] | {scene, overall_lufs, gain_db, flag}]}'
 
 # 2. Apply it, leaving the intro exactly as it is.
-JOB=$(sas arrangement normalize-kicks --exclude Intro --json | jq -r '.data.changes.jobId')
-sas job wait "$JOB" --timeout 300
+JOB=$(sas arrangement_normalize_kick_levels --exclude Intro | jq -r '.changes.jobId')
+sas jobs wait "$JOB" --timeout 300000
 ```
 
 Each scene gets one level (`gain_db`), as loud as they can all go without any
@@ -599,11 +593,11 @@ hard, and scenes without one are matched on overall loudness
 (`"basis": "overall"`, `"flag": "no-kick"`).
 
 If it fails because a stem needs rendering while the song plays, stop playback
-(`sas arrangement stop`) and run it again. To set one scene's level by hand
+(`sas arrangement_stop`) and run it again. To set one scene's level by hand
 instead, use `scene_set_level` (−60 to +6 dB, 0 is unity):
 
 ```bash
-sas run scene_set_level -p scene=Chorus -p levelDb=-2
+sas scene_set_level --scene Chorus --level-db -2
 ```
 
 A later match replaces a hand-set level, unless that scene is in `--exclude`.
@@ -611,7 +605,7 @@ A later match replaces a hand-set level, unless that scene is in `--exclude`.
 ## 20. Sing the first verse again
 
 > **Not in the 6.0 preview yet.** Choosing takes (`arrangement_assign_takes`) answers `unsupported_in_core_project`
-> in Studio 6.0; `sas run app_preview_limitations` lists what is not ported yet.
+> in Studio 6.0; `sas app_preview_limitations` lists what is not ported yet.
 
 The user says: *"The last verse should sing the first verse's words again."*
 
@@ -626,13 +620,13 @@ are more sections than takes. There is nothing to call after singing.
 set -e
 
 # Which take does each section sing? ("take 2/3" on the timeline lines, "picked" when pinned)
-sas arrangement get --json | jq '.data.changes.instances[] | {label, takes}'
+sas arrangement_get | jq '.changes.instances[] | {label, takes}'
 
 # Pin the last verse to take 1. The pin stays with the section when it moves.
-sas arrangement assign-takes --instance "the last verse" --take 1
+sas arrangement_assign_takes --instance "the last verse" --take 1
 
 # Back to the normal order: clears every pin, one undo step.
-sas arrangement assign-takes
+sas arrangement_assign_takes
 ```
 
 `--take auto` unpins one section. Pinning a section whose scene has no set of
@@ -652,13 +646,13 @@ starts inside that loop:
 set -e
 
 # Two pickup bars before bar 1. Bar 1 stays the verse's downbeat.
-sas arrangement pickup --bars 2
+sas arrangement_set_pickup --bars 2
 
 # The song now starts two bars earlier.
-sas arrangement get --json | jq '.data.changes | {pickupBars, pickupQn, totalBars}'
+sas arrangement_get | jq '.changes | {pickupBars, pickupQn, totalBars}'
 
-# Changed your mind? Remove them (or sas arrangement undo).
-sas arrangement pickup --bars 0
+# Changed your mind? Remove them (or sas arrangement_undo).
+sas arrangement_set_pickup --bars 0
 ```
 
 Every layer that sounds at the first section's downbeat carries back into the
@@ -677,16 +671,16 @@ of the layer keeps what it plays:
 set -e
 
 # A four-beat fade-out (quarter notes) on the pad's clip in the second chorus.
-sas arrangement clip --instance "the second chorus" --track Pad --fade-out-beats 4
+sas arrangement_set_clip --instance "the second chorus" --track Pad --fade-out-beats 4
 
 # The bass clip starting on beat 3 of bar 5, 6 dB down.
-sas run arrangement_set_clip -p track=Bass -p bar=5 -p beat=3 -p gainDb=-6
+sas arrangement_set_clip --track Bass --bar 5 --beat 3 --gain-db -6
 
 # Trim the kick's clip in bar 9 so it ends after beat 2 of bar 10.
-sas arrangement trim --track Kick --bar 9 --edge end --to-bar 10 --to-beat 2
+sas arrangement_trim_clip --track Kick --bar 9 --edge end --to-bar 10 --to-beat 2
 ```
 
-Each call is one undo step (`sas arrangement undo`).
+Each call is one undo step (`sas arrangement_undo`).
 
 ## 23. Keep a goal and check it before you say done
 
@@ -700,13 +694,13 @@ render:
 set -e
 
 # 1. The goal, in the user's own words, with what "done" means.
-sas goal create --brief "Make the chorus 16 bars and make sure nothing clips"
+sas goal_create --brief "Make the chorus 16 bars and make sure nothing clips"
 
 # 2. Do the work with the usual tools, and record any real choice you make.
-sas goal decide --choice "doubled the loop, no new parts" --why "the user asked for length, not new material"
+sas goal_decide --choice "doubled the loop, no new parts" --why "the user asked for length, not new material"
 
 # 3. Verify against measured evidence before reporting back.
-sas run sas_verify_outcome --json-body '{
+sas sas_verify_outcome --json '{
   "sceneId": "Chorus",
   "outcome": {
     "version": "outcome-1",
@@ -719,10 +713,10 @@ sas run sas_verify_outcome --json-body '{
                      "ref": "thresholds-v1:clipping.max_pre_trim_peak_db"}]}
     ]
   }
-}' --json | jq '.data.changes | {verdict, summary, clauses: [.clauses[] | {label, status}]}'
+}' | jq '.changes | {verdict, summary, clauses: [.clauses[] | {label, status}]}'
 ```
 
 Report the verdict (`achieved`, `partial` or `failed`) with its evidence, not a
 guess. If the user moves on before it is finished, park the goal with a note
-(`sas goal park --note "…"`); the next session resumes it with
-`sas goal current --brief`.
+(`sas goal_park --note "…"`); the next session resumes it with
+`sas goal_current --brief`.

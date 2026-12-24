@@ -839,7 +839,7 @@ Share links and cloud sync are not available in Studio 6.x (see the release note
 
 Everything on this page, apart from reordering the rows and dragging a clip's edge, is
 also available to agents and scripts, through the
-`arrangement_*` tools and the `sas arrangement` commands. They take plain names ("the
+`arrangement_*` tools, which are also commands of `sas`. They take plain names ("the
 second chorus", "Kick"), and an agent's edit and a gesture in the timeline land in the
 same history, so you can undo either from either side. What an agent copies shows on
 the clipboard in the header, and an agent's export asks for your approval first. An agent
@@ -847,5 +847,5 @@ can also match the scene levels (`arrangement_normalize_kick_levels`, the same m
 the button, with `matchOn` for the overall loudness or the kick), set one scene's level
 (`arrangement_set_scene_gain`), or pin which take a section sings
 (`arrangement_assign_takes`). See [Arrangement tools](/automation/for-agents.html#arrangement-tools)
-for the tool list, [`sas arrangement`](/automation/cli-reference.html#arrange-a-song-sas-arrangement)
+for the tool list, [the CLI reference](/automation/cli-reference.html#arrange-a-song)
 for the commands, and [the worked examples](/automation/examples.html#_15-arrange-a-song-from-your-scenes).

@@ -29,7 +29,7 @@ follows the latest 1.x.
 ## Get an export
 
 - **In the app:** **Export…** in the arranger header. Tick **Include played notes (MIDI)** to add the notes each layer plays to the score. See [Exporting your song](/arrange/#exporting-your-song).
-- **From an agent or a script:** `arrangement_export`, or `sas arrangement export`. See [Undo and export](/automation/for-agents.html#undo-and-export). The [score](#score) is written by default (`score: false` leaves it out); `scoreNotes` (`--score-notes`) adds the notes; `pathFree` (`--path-free`) leaves every absolute path out of the file (see [Privacy](#privacy)).
+- **From an agent or a script:** `arrangement_export`, or `sas arrangement_export`. See [Undo and export](/automation/for-agents.html#undo-and-export). The [score](#score) is written by default (`score: false` leaves it out); `scoreNotes` (`--score-notes`) adds the notes; `pathFree` (`--path-free`) leaves every absolute path out of the file (see [Privacy](#privacy)).
 
 ## The specification, format 1.x
 

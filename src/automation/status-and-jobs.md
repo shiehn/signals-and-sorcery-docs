@@ -13,7 +13,7 @@ the SSE event stream) plus how to read the structured status envelopes.
 
 ## Why async
 
-Long-running tools (`compose_scene`, `make_beat`, `render_to_performance`,
+Long-running tools (`compose_scene`, `make_beat`,
 `sas_split_stems`, `export_audio`, `dsl_generate_midi`, …) routinely take
 30 – 120 s. Pre-async, agents waited on a single HTTP socket and got killed
 by 30 s subprocess timeouts while the workflow finished invisibly on the
@@ -23,7 +23,7 @@ The async wrapper is a single fix:
 
 1. The tool returns `{ jobId, status, operation }` in **under a second**.
 2. The workflow keeps running.
-3. The caller polls (`sas job wait <id>` / `GET /jobs/:id/wait`) or
+3. The caller polls (`sas jobs wait <id>` / `GET /jobs/:id/wait`) or
    subscribes (SSE) for terminal state.
 4. Downstream tools that depend on the work block on the `jobId` first.
 
@@ -32,7 +32,7 @@ The contract is identical across CLI, HTTP, MCP, and the in-app chat-plugin.
 ## The agent recovery rule
 
 > **If any tool response carries `changes.jobId`, you MUST call
-> `wait_for_job` (or `sas job wait`) before invoking any tool that depends
+> `wait_for_job` (or `sas jobs wait`) before invoking any tool that depends
 > on that result.**
 
 The async tool's response also includes a `nextSteps` array whose first
@@ -47,25 +47,25 @@ sas health
 # → { "status": "ok", "timestamp": "2026-05-13T…" }
 
 # 2. Kick off async work. The tool returns a jobId immediately.
-JOB=$(sas make beat --vibe "punchy 4-bar techno" --json \
-  | jq -r '.data.changes.jobId')
+JOB=$(sas make_beat --vibe "punchy 4-bar techno" \
+  | jq -r '.changes.jobId')
 echo "Job: $JOB"
 
 # 3. Block until the job reaches a terminal state.
-sas job wait "$JOB" --timeout 120
-# Exits 0 on completed, 5 on failed, 4 on timeout.
+sas jobs wait "$JOB" --timeout 120000
+# Exits 0 when the job completed, 1 when it failed or is still running.
 
 # 4. Or peek without blocking.
-sas job status "$JOB"
+sas jobs get "$JOB"
 
 # 5. Or list everything running.
-sas job list --status running
+sas jobs list --status running
 ```
 
 ## CLI surface
 
-The `sas` CLI has two relevant command families: one-shot health
-(`sas health`, `sas status`) and the `sas job` family for async jobs.
+Two commands matter here: `sas health`, and the `sas jobs` family for async
+jobs.
 
 ### `sas health`: is the API up?
 
@@ -74,52 +74,30 @@ sas health
 # { "status": "ok", "timestamp": "2026-05-13T13:24:55.000Z" }
 ```
 
-Hits `GET /api/v1/health`. Exits `0` on success, `3` on connection
-refused (the app isn't running), `2` on any other error.
+Hits `GET /api/v1/health`. Exits `0` on success and `1` when the
+app can't be reached.
 
-If `sas health` fails with *"Connection refused — is the Signals & Sorcery
-app running?"*, launch the app and retry. The CLI is a thin HTTP client; it
+If `sas health` fails, launch the app and retry. The CLI is a thin HTTP client; it
 needs the in-app API server (`localhost:7655`) to be listening.
 
 
-### `sas status`: service by service
+### `sas jobs`: manage running jobs
 
 ```bash
-sas status
-#   ✓ api
-#   ✓ engine       connected=true
-#   ✓ database
-#   ✓ auth         signedIn=true
-#   ✓ project      name=My Song, id=…
-```
-
-Hits `GET /api/v1/status`: the API, the audio engine, the database, sign-in
-and the open project, each with a ✓ or ✗ and a short detail. Being signed
-out is normal (everything works locally). Exits `0` whenever the app
-answers, `3` on connection refused; read each service's mark (or
-`--json`) for its health:
-
-```bash
-sas status --json | jq '.data.engine.connected'
-```
-
-### `sas job …`: manage running jobs
-
-```bash
-sas job list                          # every job, newest first
-sas job list --status running         # filter by status
-sas job list --status failed          # …
-sas job status <jobId>                # one job's full state
-sas job wait <jobId> [--timeout 300]  # long-poll until terminal
-sas job cancel <jobId>                # cancel a running job
+sas jobs list                          # every job, newest first
+sas jobs list --status running         # filter by status
+sas jobs list --status failed          # …
+sas jobs get <jobId>                # one job's full state
+sas jobs wait <jobId> [--timeout 300000]  # long-poll until terminal
+sas jobs cancel <jobId>                # cancel a running job
 ```
 
 | Subcommand | HTTP equivalent | Notes |
 |---|---|---|
-| `sas job list` | `GET /api/v1/jobs[?status=…]` | Newest-first JobState array |
-| `sas job status <id>` | `GET /api/v1/jobs/:id` | One job; `404` if unknown |
-| `sas job wait <id>` | `GET /api/v1/jobs/:id/wait?timeout=<ms>` | Long-poll; returns when terminal |
-| `sas job cancel <id>` | `POST /api/v1/jobs/:id/cancel` | `404` if unknown or already terminal |
+| `sas jobs list` | `GET /api/v1/jobs[?status=…]` | Newest-first JobState array |
+| `sas jobs get <id>` | `GET /api/v1/jobs/:id` | One job; `404` if unknown |
+| `sas jobs wait <id>` | `GET /api/v1/jobs/:id/wait?timeout=<ms>` | Long-poll; returns when terminal |
+| `sas jobs cancel <id>` | `POST /api/v1/jobs/:id/cancel` | `404` if unknown or already terminal |
 
 Status values: `queued`, `running`, `completed`, `failed`, `cancelled`.
 
@@ -127,27 +105,22 @@ Filtering accepts any of those literal strings: `--status queued`,
 `--status running`, `--status completed`, `--status failed`,
 `--status cancelled`.
 
-### Exit codes (job-aware)
-
-The CLI's exit-code contract is async-aware so `set -e` scripts react
-correctly to in-flight work:
+### Exit codes
 
 | Code | Meaning |
 |---|---|
-| `0` | Success |
-| `1` | Plan validation failed (`sas validate` only) |
-| `2` | Argument parsing, tool failure, or generic non-zero |
-| `3` | Connection refused (the app isn't running) |
-| `4` | Timeout (typically `sas job wait` hit its `--timeout` before terminal) |
-| `5` | Job terminated with `status: 'failed'` |
+| `0` | Success; for `sas jobs wait`, the job completed |
+| `1` | The tool failed or the app isn't running; for `sas jobs wait`, the job failed, was cancelled, or was still running at the timeout |
+| `2` | Bad input; nothing was sent |
+
+To tell a failed job from one that is still running, ask for its state:
 
 ```bash
-sas job wait "$JOB" --timeout 120
-case $? in
-  0) echo "Job completed" ;;
-  4) echo "Still running after 120s. Keep waiting?" ;;
-  5) echo "Job failed. Inspect with: sas job status $JOB" ;;
-esac
+if sas jobs wait "$JOB" --timeout 120000 > /tmp/job.json; then
+  echo "Job completed"
+else
+  sas jobs get "$JOB" | jq -r '.status'   # failed, cancelled or running
+fi
 ```
 
 ## HTTP endpoints
@@ -237,16 +210,11 @@ Subscribe to a live event feed via `GET /api/v1/events/stream`:
 
 ```bash
 sas events stream
-# event: mutation
-# data: { "action": "make_beat", "result": {…}, "timestamp": … }
-# event: jobProgress
-# data: { "jobId": "…", "percent": 42, "message": "Generating drums…" }
-# event: jobComplete
-# data: { "jobId": "…", "result": {…} }
-# event: jobFailed
-# data: { "jobId": "…", "error": "…" }
-# event: domainEvent
-# data: { "type": "scene:created", "sceneId": "…" }
+# {"event":"mutation","data":{"action":"make_beat","result":{…},"timestamp":…}}
+# {"event":"jobProgress","data":{"jobId":"…","percent":42,"message":"Generating drums…"}}
+# {"event":"jobComplete","data":{"jobId":"…","result":{…}}}
+# {"event":"jobFailed","data":{"jobId":"…","error":"…"}}
+# {"event":"domainEvent","data":{"type":"scene:created","sceneId":"…"}}
 ```
 
 | SSE event | Payload | When |
@@ -259,13 +227,13 @@ sas events stream
 
 Use SSE when you want real-time progress without polling: a GUI progress
 bar, a Slack notification on failure, a live dashboard. Use polling (`sas
-job wait`) when you just want the final answer.
+jobs wait`) when you just want the final answer.
 
 Subscribe with curl or `sas events stream`; filter with `grep`:
 
 ```bash
 sas events stream | grep -E 'jobProgress|jobComplete|jobFailed'
-sas events stream --filter jobProgress
+sas events stream | jq 'select(.event == "jobProgress") | .data'
 ```
 
 ## The job envelope
@@ -294,7 +262,7 @@ Every `JobState` returned by the endpoints has this shape:
 
 `result` carries the original tool's `changes`/`data` payload, the same
 shape it would have returned synchronously pre-async. Read it from
-`sas job wait`, `sas job status`, or the `jobComplete` SSE event.
+`sas jobs wait`, `sas jobs get`, or the `jobComplete` SSE event.
 
 ### Job dependencies (`dependsOn`)
 
@@ -332,7 +300,7 @@ reaches terminal state, or after `timeoutSeconds` (default 25, capped at
 Among the six default MCP primitives, **`sas_apply_plan`** is the one that
 returns an async `jobId`. Other primitives (`sas_inspect`,
 `sas_create_plan`, `sas_validate_plan`, `sas_render_preview`,
-`sas_undo_checkpoint`) are fast enough to stay synchronous. Tools reached
+`sas_undo`) are fast enough to stay synchronous. Tools reached
 via `sas_run` follow the wrapped-tool contract below.
 
 ## Which tools are async-wrapped
@@ -345,7 +313,7 @@ Wrap status (May 2026):
 | **MIDI generation** | `dsl_generate_midi`, `dsl_generate_drums`, `generate_scene_midi_bulk` |
 | **Revision** | `revise_track`, `revise_scene` |
 | **FX** | `dsl_load_fx_chain`, `dsl_shuffle_preset` |
-| **Rendering & export** | `render_to_performance`, `export_audio`, `arrangement_export` |
+| **Rendering & export** | `export_audio`, `arrangement_export` |
 | **Arrangement** | `arrangement_start` |
 | **Audio analysis** | `sas_analyze_audio`, `sas_split_stems` |
 | **Sample library** | `scan_audio_directory`, `import_samples_by_criteria` |
@@ -406,40 +374,41 @@ SCENE=$(sas compose_scene \
   --description "moody dub techno" \
   --scene-name "Intro" \
   --bar-length 8 \
-  --tracks '[
+  --json '{"tracks": [
     {"name":"Bass","role":"bass","prompt":"deep sub"},
     {"name":"Kick","role":"kicks","prompt":"laid back 90 BPM"}
-  ]' \
-  --json)
+  ]}' \
+ )
 
 # compose_scene returns a jobId; block before downstream calls.
-JOB=$(echo "$SCENE" | jq -r '.data.changes.jobId')
-sas job wait "$JOB" --timeout 180
+JOB=$(echo "$SCENE" | jq -r '.changes.jobId')
+sas jobs wait "$JOB" --timeout 180000
 
-# Now safe to render. render_to_performance is also async.
-RENDER=$(sas render_to_performance --json)
-RJOB=$(echo "$RENDER" | jq -r '.data.changes.jobId')
-sas job wait "$RJOB" --timeout 60
+# Now safe to export. export_audio is also async; the app asks you first.
+RENDER=$(sas export_audio --scene-name "Intro" --output ~/Desktop/intro.wav)
+RJOB=$(echo "$RENDER" | jq -r '.changes.jobId')
+sas jobs wait "$RJOB" --timeout 300000
 
 echo "Composed and rendered."
 ```
 
 ## Troubleshooting
 
-**`sas job wait` returns immediately with exit 4 ("timeout")**
-The CLI's `--timeout` is in **seconds**, not milliseconds. `--timeout 60`
-means wait 60 s, not 60 ms.
+**`sas jobs wait` ends at once with exit 1**
+The CLI's `--timeout` is in **milliseconds**: `--timeout 60` waits 0.06 s,
+`--timeout 60000` a minute. If the time is right, the job has failed or its id
+is unknown: `sas jobs get <id>` tells which.
 
 **`/api/v1/jobs/:id` returns 404 for a job I just kicked off**
 Jobs live in-memory inside the app process. Completed jobs are
 garbage-collected after ~1 h, and **all jobs are lost on app restart**. If
-you need persistent results, capture them from `sas job wait` while the
+you need persistent results, capture them from `sas jobs wait` while the
 app is alive.
 
 **A job is stuck in `queued` forever**
 It's waiting on a `dependsOn` that hasn't completed. Inspect with
-`sas job status <id>` and look at `dependsOn`; chase those job ids with
-`sas job list` to see which dependency is blocking.
+`sas jobs get <id>` and look at `dependsOn`; chase those job ids with
+`sas jobs list` to see which dependency is blocking.
 
 **My downstream tool fails saying "track not found" but the upstream job's
 `changes` showed a `trackId`**
