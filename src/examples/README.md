@@ -7,7 +7,7 @@ description: "Small, complete audio apps built from the published Signals & Sorc
 
 Small music apps that play in your browser, with nothing to install and no account. New here? Begin with the [drum machine](/examples/drum-machine/): choose a style and press Play.
 
-**Click and play:** [drum machine](/examples/drum-machine/) · [music theory explorer](/examples/music-theory-explorer/) · [media player](/examples/media-player/) · [wave editor](/examples/wave-editor/) · [adaptive soundtrack](/examples/adaptive-soundtrack/) · [build your own synth](/examples/build-your-own-synth/) · [looper](/examples/looper/) · [slow-downer](/examples/slow-downer/) · [patch bay](/examples/patch-bay/) · [sampler](/examples/sampler/) · [piano roll](/examples/piano-roll/) · [play it in](/examples/play-it-in/) · [demo tape](/examples/demo-tape/) · [arranger](/examples/arranger/) · [pedalboard](/examples/pedalboard/) · [mixer](/examples/mixer/) · [automation](/examples/automation/) · [clip launcher](/examples/clip-launcher/) · [song inspector](/examples/song-inspector/) · [sound check](/examples/sound-check/)
+**Click and play:** [drum machine](/examples/drum-machine/) · [music theory explorer](/examples/music-theory-explorer/) · [media player](/examples/media-player/) · [wave editor](/examples/wave-editor/) · [adaptive soundtrack](/examples/adaptive-soundtrack/) · [build your own synth](/examples/build-your-own-synth/) · [looper](/examples/looper/) · [slow-downer](/examples/slow-downer/) · [patch bay](/examples/patch-bay/) · [sampler](/examples/sampler/) · [piano roll](/examples/piano-roll/) · [play it in](/examples/play-it-in/) · [song from text](/examples/song-from-text/) · [demo tape](/examples/demo-tape/) · [arranger](/examples/arranger/) · [pedalboard](/examples/pedalboard/) · [mixer](/examples/mixer/) · [automation](/examples/automation/) · [clip launcher](/examples/clip-launcher/) · [song inspector](/examples/song-inspector/) · [sound check](/examples/sound-check/)
 
 ## In your browser
 
@@ -315,6 +315,33 @@ Four bars go round with a beat. What you play over them, with your computer's ke
 | The sliders and the keys on the page | [Glyphwork](/components/glyphwork-audio-ui/) |
 
 The beat, the instrument's sound, the four bars and the rules for tightening are the app's own part.
+
+### Song from text
+
+<a href="/examples/song-from-text/"><img src="/examples/song-from-text/song-from-text.jpg" width="1200" height="630" style="height:auto" alt="Song from text: a tune written as a few lines of text, with buttons for its scenes above it and a list of what you can write at the side"></a>
+
+Write a tune as a few lines of text, press Play, and hear it as a song. Press a scene to go there when the one that plays is over. A mistake is named with its line, its column and what was expected there. Save the song as a `.sasplay` file, which Signals & Sorcery players play.
+
+<div class="music-actions"><a class="music-button primary" href="/examples/song-from-text/">Play it</a></div>
+
+- **Checked in:** Chrome, and WebKit (Safari's engine) on macOS. It has not been tried on a real phone yet.
+- **Not in it yet:** other metres than four beats in a bar, a change of tempo, louder and quieter steps, recorded sounds, and MIDI files.
+- **Source:** [the song from text on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/34-song-from-text). It also runs in a terminal. It is in the folder `next`, for examples that use parts not yet on crates.io.
+- **Tutorial:** [build it in eleven steps](/examples/song-from-text/tutorial/), one component at a time.
+
+#### How it is made
+
+| Part of the app | Component |
+| --- | --- |
+| Which frame a beat falls on | [Orrery](/components/orrery-musical-time/) (`orrery-time`) |
+| Each line again and again until its scene is full | [Procession](/components/procession-timeline-engine/) (`procession`) |
+| The parts of the five sounds, and an instrument for each track | [Cantrips](/components/cantrips-audio-dsp/) (`cantrips-synth`) |
+| All tracks together, each key on its own frame | [Leyline](/components/leyline-audio-graph/) (`leyline-audio-graph`) |
+| The scenes, the transitions and the order as one file | [Runepact](https://github.com/signalsandsorcery/runepact-contract) (`runepact-writer`) |
+| Playing the song | [Minstrel](https://github.com/signalsandsorcery/minstrel-audio-player) (`minstrel-engine`) |
+| Sound in the browser | [Aethergate](/components/aethergate-audio-platform/) (`aethergate-web`) |
+
+The text and what it means, the five sounds, and the transitions from every scene to every other are the app's own part.
 
 ### Demo tape
 

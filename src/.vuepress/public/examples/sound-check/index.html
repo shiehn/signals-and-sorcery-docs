@@ -100,6 +100,10 @@ footer p { margin: 0; color: var(--quiet); font-size: .9rem; }
   .made tr:first-child { display: none; }
   .made td { display: block; padding: 1px 0; border: 0; }
 }
+/* The way out of every page: the last line, under everything else. */
+.more { margin: 0; padding: 0 12px max(12px, env(safe-area-inset-bottom)); text-align: center; color: var(--quiet); font-size: .8rem; }
+.more a { display: inline-block; padding: 8px 10px; color: inherit; text-underline-offset: 3px; text-decoration-color: #ffffff55; }
+.more a:hover { color: var(--text); }
 
 </style>
 </head>
@@ -158,6 +162,10 @@ a Rust crate that you can use in your own app.</p>
 <p>More on these under <a href="https://github.com/signalsandsorcery/blueprints/blob/main/blueprints/17-sound-check/README.md#gaps">Gaps</a>. To build it step by step, read the <a href="https://github.com/signalsandsorcery/blueprints/blob/main/blueprints/17-sound-check/TUTORIAL.md">tutorial</a>.</p>
 
 </details>
+<nav class="more" aria-label="Other pages">
+<a href="https://signalsandsorcery.com/examples/" target="_blank" rel="noopener" title="Opens in another tab">More examples</a>
+<a href="https://github.com/signalsandsorcery/blueprints/blob/main/blueprints/17-sound-check/TUTORIAL.md" target="_blank" rel="noopener" title="Opens in another tab">Tutorial</a>
+</nav>
 <script type="text/plain" id="worklet">
 // Runs an engine on the browser's audio thread. Every blueprint's worklet begins with this.
 //
@@ -303,6 +311,9 @@ function bindSlider(input, output, options) {
 // The page's own script says how it looks. It has: first(), the messages the engine takes before its first block;
 // level(), the volume from 0 to 1; light(step), to move the light from `lit` to a step, -1 for none; showPlaying(), to
 // draw `playing`; and say(text), for a line of text. light() also gets the whole message, for a worklet with about().
+//
+// An engine may say more than steps: that a note was played, for one. A page that has engineSays(message) gets every
+// message of its worklet that has no `step`, as it arrives. A page without it needs none: then every message is a step.
 
 const $ = (id) => document.getElementById(id);
 
@@ -314,7 +325,7 @@ async function engineIn(context, messages) {
   // A data: address and not a blob: one, which browsers refuse to a page opened from a file.
   await context.audioWorklet.addModule(`data:text/javascript,${encodeURIComponent(text('worklet'))}`);
   return new AudioWorkletNode(context, 'engine', {
-    numberOfInputs: 0, outputChannelCount: [2], processorOptions: { wasm, first: messages },
+    numberOfInputs: engineInputs, outputChannelCount: [2], processorOptions: { wasm, first: messages },
   });
 }
 
@@ -322,6 +333,7 @@ let playing = false;
 let sound; // a promise of { context, node, volume }, made at the first press: browsers want a person to start sound
 let context;
 let contextRate; // the sample rate to run at. A page that sets none gets the device's own
+let engineInputs = 0; // inputs of the engine's node. A page that records sets 1 and joins its sources to `live.node`
 let live; // the same once it is ready
 let coming = []; // steps the engine has announced that are not heard yet
 let lit = -1;
@@ -341,6 +353,7 @@ function open() {
     node.port.onmessage = ({ data }) => {
       if (data.refused) say('The engine refused that change.');
       else if (data.from !== undefined) coming = coming.filter(({ frame }) => frame < data.from);
+      else if (data.step === undefined && typeof engineSays === 'function') engineSays(data);
       else {
         coming.push(data);
         followUnseen();

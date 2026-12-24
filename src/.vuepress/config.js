@@ -38,6 +38,7 @@ const EXAMPLE_APPS = {
     'sampler': { picture: 'sampler.jpg', alt: 'The sampler: the wave of a reed with a green stretch that repeats, the join drawn large, sliders for fades and tuning, and piano keys' },
     'piano-roll': { picture: 'piano-roll.jpg', alt: 'The piano roll: notes on a grid with piano keys at the side, a line where it plays, and a bar for the strength of each note' },
     'play-it-in': { picture: 'play-it-in.jpg', alt: 'Play it in: four bars with the notes that were played as bars over a beat, a slider that tightens them at 60 percent, and a keyboard drawn below with one key down' },
+    'song-from-text': { picture: 'song-from-text.jpg', alt: 'Song from text: a tune written as a few lines of text, with buttons for its scenes above it and a list of what you can write at the side' },
     'demo-tape': { picture: 'demo-tape.jpg', alt: 'The demo tape: three takes as waves over a beat of four bars, the first one chosen, with sliders for its level, pan and timing' },
     'arranger': { picture: 'arranger.jpg', alt: 'The arranger: coloured clips with their waves on five tracks, a line where it plays, and fades where two clips meet' },
     'pedalboard': { picture: 'pedalboard.jpg', alt: 'The pedalboard: four guitar pedals in a row, Squeeze, Echo, Drive and Tone, each with its sliders and a switch' },

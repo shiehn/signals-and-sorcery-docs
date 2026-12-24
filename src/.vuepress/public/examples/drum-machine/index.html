@@ -206,6 +206,10 @@ kbd { font: inherit; color: var(--text); padding: 1px 6px; border-radius: 4px; b
   .step::after { background: Highlight; forced-color-adjust: none; }
   .lit .step { outline: 2px solid; }
 }
+/* The way out of every page: the last line, under everything else. */
+.more { margin: 0; padding: 0 12px max(12px, env(safe-area-inset-bottom)); text-align: center; color: var(--quiet); font-size: .8rem; }
+.more a { display: inline-block; padding: 8px 10px; color: inherit; text-underline-offset: 3px; text-decoration-color: #ffffff55; }
+.more a:hover { color: var(--text); }
 
 </style>
 </head>
@@ -275,7 +279,7 @@ kbd { font: inherit; color: var(--text); padding: 1px 6px; border-radius: 4px; b
 <table>
 <tr><th>Component</th><th>It gives</th><th>What it does here</th><th>Where</th></tr>
 <tr><td><a href="https://crates.io/crates/cantrips"><code>cantrips</code></a> 0.5.0 (<a href="https://github.com/signalsandsorcery/cantrips-audio-dsp">source</a>)</td><td>Sampler, limiter</td><td>Plays every hit from its exact sample on, lets the closed hat fade the open one, and keeps the mix under −3 dBFS.</td><td><a href="https://github.com/signalsandsorcery/blueprints/blob/main/blueprints/05-all-platform-drum-machine/src/engine.rs"><code>src/engine.rs</code></a></td></tr>
-<tr><td><a href="https://crates.io/crates/orrery-time"><code>orrery-time</code></a> 0.4.0 (<a href="https://github.com/signalsandsorcery/orrery-musical-time">source</a>)</td><td>Musical time</td><td>Says on which sample a sixteenth note falls, at any tempo and in each of the three meters.</td><td><a href="https://github.com/signalsandsorcery/blueprints/blob/main/blueprints/05-all-platform-drum-machine/src/pattern.rs"><code>src/pattern.rs</code></a></td></tr>
+<tr><td><a href="https://crates.io/crates/orrery-time"><code>orrery-time</code></a> 0.4.0 (<a href="https://github.com/signalsandsorcery/orrery-musical-time">source</a>)</td><td>Musical time</td><td>Says on which sample a sixteenth note falls, at any tempo, in 4/4, 3/4 and 6/8.</td><td><a href="https://github.com/signalsandsorcery/blueprints/blob/main/blueprints/05-all-platform-drum-machine/src/pattern.rs"><code>src/pattern.rs</code></a></td></tr>
 <tr><td><a href="https://crates.io/crates/procession"><code>procession</code></a> 0.1.0 (<a href="https://github.com/signalsandsorcery/procession-timeline-engine">source</a>)</td><td>Sequencer</td><td>Plays the steps as a loop one bar long, and takes back what it had already sent when you change them.</td><td><a href="https://github.com/signalsandsorcery/blueprints/blob/main/blueprints/05-all-platform-drum-machine/src/engine.rs"><code>src/engine.rs</code></a></td></tr>
 <tr><td><a href="https://crates.io/crates/aethergate"><code>aethergate</code></a> 0.1.0 (<a href="https://github.com/signalsandsorcery/aethergate-audio-platform">source</a>)</td><td>The audio callback</td><td>Is the one interface the engine is written for. It also runs the engine with no device, for WAV files and tests.</td><td><a href="https://github.com/signalsandsorcery/blueprints/blob/main/blueprints/05-all-platform-drum-machine/src/engine.rs"><code>src/engine.rs</code></a></td></tr>
 <tr><td><a href="https://crates.io/crates/aethergate-cpal"><code>aethergate-cpal</code></a> 0.1.0 (<a href="https://github.com/signalsandsorcery/aethergate-audio-platform">source</a>)</td><td>Loudspeakers on a computer</td><td>Plays the engine on Windows, macOS and Linux.</td><td><a href="https://github.com/signalsandsorcery/blueprints/blob/main/blueprints/05-all-platform-drum-machine/src/main.rs"><code>src/main.rs</code></a></td></tr>
@@ -302,6 +306,10 @@ Stable Audio 3. <a href="https://github.com/signalsandsorcery/blueprints/blob/ma
 <p>More on these under <a href="https://github.com/signalsandsorcery/blueprints/blob/main/blueprints/05-all-platform-drum-machine/README.md#gaps">Gaps</a>. To build it step by step, read the <a href="https://github.com/signalsandsorcery/blueprints/blob/main/blueprints/05-all-platform-drum-machine/TUTORIAL.md">tutorial</a>.</p>
 
 </details>
+<nav class="more" aria-label="Other pages">
+<a href="https://signalsandsorcery.com/examples/" target="_blank" rel="noopener" title="Opens in another tab">More examples</a>
+<a href="https://github.com/signalsandsorcery/blueprints/blob/main/blueprints/05-all-platform-drum-machine/TUTORIAL.md" target="_blank" rel="noopener" title="Opens in another tab">Tutorial</a>
+</nav>
 <template id="crossed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l10 10h4M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3M18 14l3 3-3 3"/></svg></template>
 <script type="text/plain" id="worklet">
 // Runs an engine on the browser's audio thread. Every blueprint's worklet begins with this.

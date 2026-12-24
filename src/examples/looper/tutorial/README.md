@@ -10,7 +10,7 @@ editLink: false
 
 This is what you will have at the end.
 
-<div class="music-actions"><a class="music-button primary" href="/examples/looper/">Play it</a><a class="music-button secondary" href="https://github.com/signalsandsorcery/blueprints/tree/e940ebf7d47a77cbb1502001b470ca866e7bdc2c/next/07-looper">Read its code</a></div>
+<div class="music-actions"><a class="music-button primary" href="/examples/looper/">Play it</a><a class="music-button secondary" href="https://github.com/signalsandsorcery/blueprints/tree/d73f172612cd252c21a1ef504bb4fbdb740c5bb2/next/07-looper">Read its code</a></div>
 
 To run the commands below, install [Rust](https://rustup.rs) and get the code:
 
@@ -21,7 +21,7 @@ cd blueprints
 
 Each step is about one component and ends with something you can hear or see. The code is the app's own, cut to the lines that
 matter; `// …` stands for lines left out. The commands run the finished app, so you need not type the code to hear a step.
-Run them from the folder `next/`. The [root README](https://github.com/signalsandsorcery/blueprints/blob/e940ebf7d47a77cbb1502001b470ca866e7bdc2c/README.md) says what to install.
+Run them from the folder `next/`. The [root README](https://github.com/signalsandsorcery/blueprints/blob/d73f172612cd252c21a1ef504bb4fbdb740c5bb2/README.md) says what to install.
 
 The words used here: a **frame** is one sample of every channel, 48 000 of them a second. A **bar** is four beats. A **round**
 is one time that a loop is played. The **callback** is the function the audio device calls whenever it needs the next frames.
@@ -33,7 +33,7 @@ Component: [`orrery-time`](https://github.com/signalsandsorcery/orrery-musical-t
 A bar seldom lasts a whole number of frames. Orrery works out every sixteenth from the beginning and rounds it by itself, so the
 rounding never adds up. The price: one bar is a frame longer than another. Step 5 is about that frame.
 
-From [`src/clock.rs`](https://github.com/signalsandsorcery/blueprints/blob/e940ebf7d47a77cbb1502001b470ca866e7bdc2c/next/07-looper/src/clock.rs):
+From [`src/clock.rs`](https://github.com/signalsandsorcery/blueprints/blob/d73f172612cd252c21a1ef504bb4fbdb740c5bb2/next/07-looper/src/clock.rs):
 
 ```rust
 pub fn sixteenth(&self, step: u64) -> Frame {
@@ -50,13 +50,13 @@ cargo run --release -p looper -- --self-test
 
 ## Step 2: something to play
 
-Component: [`cantrips-synth`](https://github.com/signalsandsorcery/cantrips-audio-dsp/tree/b5a6abf9b870975451c5b6f2e52d2167bf1e9650/crates/cantrips-synth),
+Component: [`cantrips-synth`](https://github.com/signalsandsorcery/cantrips-audio-dsp/tree/7b56e3a5dd43ae0b6cbf5ff5623dccac33933b03/crates/cantrips-synth),
 a synth kit.
 
 You write what one note does in one frame. The kit makes an instrument of it: many notes at once, each on its frame. The bass is
 two oscillators and a filter that closes as the note dies away.
 
-From [`src/voice.rs`](https://github.com/signalsandsorcery/blueprints/blob/e940ebf7d47a77cbb1502001b470ca866e7bdc2c/next/07-looper/src/voice.rs):
+From [`src/voice.rs`](https://github.com/signalsandsorcery/blueprints/blob/d73f172612cd252c21a1ef504bb4fbdb740c5bb2/next/07-looper/src/voice.rs):
 
 ```rust
 Sound::Bass => {
@@ -82,7 +82,7 @@ Component: [`runecraft-core`](https://crates.io/crates/runecraft-core), a queue 
 A recording needs memory, and the audio thread may not ask for it. So the control side makes the tape before it is needed, and a
 ring carries it over along with the order to record.
 
-From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/e940ebf7d47a77cbb1502001b470ca866e7bdc2c/next/07-looper/src/engine.rs):
+From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/d73f172612cd252c21a1ef504bb4fbdb740c5bb2/next/07-looper/src/engine.rs):
 
 ```rust
 let tape = Tape::new(self.clock(), bars);
@@ -91,7 +91,7 @@ self.order(Order::Record(tape))?;
 
 When nobody reads it any more it comes back through another ring, and is freed here:
 
-From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/e940ebf7d47a77cbb1502001b470ca866e7bdc2c/next/07-looper/src/engine.rs):
+From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/d73f172612cd252c21a1ef504bb4fbdb740c5bb2/next/07-looper/src/engine.rs):
 
 ```rust
 while let Some(tape) = self.gone.pop() {
@@ -113,7 +113,7 @@ Component: [`aethergate`](https://crates.io/crates/aethergate), the audio callba
 The device asks for a block of frames. The instrument plays them, and the loop gets them before anything else is added. So neither
 the beat nor an older layer gets onto the tape.
 
-From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/e940ebf7d47a77cbb1502001b470ca866e7bdc2c/next/07-looper/src/engine.rs):
+From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/d73f172612cd252c21a1ef504bb4fbdb740c5bb2/next/07-looper/src/engine.rs):
 
 ```rust
 self.looper.process(self.frame as i64, live, mix);
@@ -122,7 +122,7 @@ self.looper.process(self.frame as i64, live, mix);
 A bar can begin in the middle of a block. Then the block is cut there. In every piece the tape is written first, and then what
 comes round is read:
 
-From [`src/looper.rs`](https://github.com/signalsandsorcery/blueprints/blob/e940ebf7d47a77cbb1502001b470ca866e7bdc2c/next/07-looper/src/looper.rs):
+From [`src/looper.rs`](https://github.com/signalsandsorcery/blueprints/blob/d73f172612cd252c21a1ef504bb4fbdb740c5bb2/next/07-looper/src/looper.rs):
 
 ```rust
 self.write(now, live.map(|side| &side[part.clone()]));
@@ -137,13 +137,13 @@ cargo run --release -p looper -- --self-test
 
 ## Step 5: the end meets the beginning
 
-Component: [`cantrips-synth`](https://github.com/signalsandsorcery/cantrips-audio-dsp/tree/b5a6abf9b870975451c5b6f2e52d2167bf1e9650/crates/cantrips-synth)
+Component: [`cantrips-synth`](https://github.com/signalsandsorcery/cantrips-audio-dsp/tree/7b56e3a5dd43ae0b6cbf5ff5623dccac33933b03/crates/cantrips-synth)
 again. A held note is what a bad seam is heard on.
 
 The tape also has the 10 ms from before its first frame. In the last 10 ms of a round the old round goes, and they come in. The
 two gains add up to 1. When the bar begins, the old round is silent, so nobody hears that it was a frame too long or too short.
 
-From [`src/looper.rs`](https://github.com/signalsandsorcery/blueprints/blob/e940ebf7d47a77cbb1502001b470ca866e7bdc2c/next/07-looper/src/looper.rs):
+From [`src/looper.rs`](https://github.com/signalsandsorcery/blueprints/blob/d73f172612cd252c21a1ef504bb4fbdb740c5bb2/next/07-looper/src/looper.rs):
 
 ```rust
 let (new, old) = (way(end), layer.tape.read(now - end));
@@ -163,13 +163,13 @@ cargo run --release -p looper -- --self-test
 
 ## Step 6: four layers and a limiter
 
-Component: [`cantrips`](https://github.com/signalsandsorcery/cantrips-audio-dsp/tree/b5a6abf9b870975451c5b6f2e52d2167bf1e9650/crates/cantrips),
+Component: [`cantrips`](https://github.com/signalsandsorcery/cantrips-audio-dsp/tree/7b56e3a5dd43ae0b6cbf5ff5623dccac33933b03/crates/cantrips),
 a limiter.
 
 Four layers, your hands and the beat are added up, and that can be more than a loudspeaker's full level. The limiter at the end
 turns the loudest moments down.
 
-From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/e940ebf7d47a77cbb1502001b470ca866e7bdc2c/next/07-looper/src/engine.rs):
+From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/d73f172612cd252c21a1ef504bb4fbdb740c5bb2/next/07-looper/src/engine.rs):
 
 ```rust
 let _ = self.limiter.process(&mut [&mut *l, &mut *r]);
@@ -187,7 +187,7 @@ Component: [`aethergate-cpal`](https://crates.io/crates/aethergate-cpal), loudsp
 
 It opens the default output device and runs the engine in its callback.
 
-From [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/e940ebf7d47a77cbb1502001b470ca866e7bdc2c/next/07-looper/src/main.rs):
+From [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/d73f172612cd252c21a1ef504bb4fbdb740c5bb2/next/07-looper/src/main.rs):
 
 ```rust
 let stream = CpalHost::new()
@@ -208,7 +208,7 @@ Component: [`runecraft-rt`](https://crates.io/crates/runecraft-rt), a guard for 
 Asking for memory can take long, and so can freeing it. Then the sound breaks. With this allocator installed, the program
 stops at once if the callback ever does either.
 
-From [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/e940ebf7d47a77cbb1502001b470ca866e7bdc2c/next/07-looper/src/main.rs):
+From [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/d73f172612cd252c21a1ef504bb4fbdb740c5bb2/next/07-looper/src/main.rs):
 
 ```rust
 #[global_allocator]
@@ -228,7 +228,7 @@ Component: [`scriptorium-codec`](https://crates.io/crates/scriptorium-codec), au
 The demo is a list of phrases and presses. The same engine plays it with no device, much faster than you can listen, and the codec
 turns the samples into the bytes of a WAV file.
 
-From [`src/demo.rs`](https://github.com/signalsandsorcery/blueprints/blob/e940ebf7d47a77cbb1502001b470ca866e7bdc2c/next/07-looper/src/demo.rs):
+From [`src/demo.rs`](https://github.com/signalsandsorcery/blueprints/blob/d73f172612cd252c21a1ef504bb4fbdb740c5bb2/next/07-looper/src/demo.rs):
 
 ```rust
 stream
@@ -247,7 +247,7 @@ Component: [`aethergate-web`](https://crates.io/crates/aethergate-web), loudspea
 
 The browser's audio thread asks for 128 frames at a time. `WebRunner` takes the same `Process` and renders them.
 
-From [`web/src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/e940ebf7d47a77cbb1502001b470ca866e7bdc2c/next/07-looper/web/src/lib.rs):
+From [`web/src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/d73f172612cd252c21a1ef504bb4fbdb740c5bb2/next/07-looper/web/src/lib.rs):
 
 ```rust
 let runner = WebRunner::new(process, sample_rate, 2, MAX_FRAMES);
@@ -263,9 +263,9 @@ cargo run --release -p looper-web
 
 ## Where to go next
 
-- The reasons behind the design, and the checks, are in the [README](https://github.com/signalsandsorcery/blueprints/blob/e940ebf7d47a77cbb1502001b470ca866e7bdc2c/next/07-looper/README.md).
-- What the components do not do yet, and what this app does about it, is under [Gaps](https://github.com/signalsandsorcery/blueprints/blob/e940ebf7d47a77cbb1502001b470ca866e7bdc2c/next/07-looper/README.md#gaps).
-- Give the pads a sound of your own in [`src/voice.rs`](https://github.com/signalsandsorcery/blueprints/blob/e940ebf7d47a77cbb1502001b470ca866e7bdc2c/next/07-looper/src/voice.rs). It is one `match` arm.
+- The reasons behind the design, and the checks, are in the [README](https://github.com/signalsandsorcery/blueprints/blob/d73f172612cd252c21a1ef504bb4fbdb740c5bb2/next/07-looper/README.md).
+- What the components do not do yet, and what this app does about it, is under [Gaps](https://github.com/signalsandsorcery/blueprints/blob/d73f172612cd252c21a1ef504bb4fbdb740c5bb2/next/07-looper/README.md#gaps).
+- Give the pads a sound of your own in [`src/voice.rs`](https://github.com/signalsandsorcery/blueprints/blob/d73f172612cd252c21a1ef504bb4fbdb740c5bb2/next/07-looper/src/voice.rs). It is one `match` arm.
 
 ## The formula
 
@@ -276,30 +276,30 @@ part** = looper. Every component is a Rust crate that you can use in your own ap
 
 | Component | It gives | What it does here | Where |
 | --- | --- | --- | --- |
-| [`orrery-time`](https://github.com/signalsandsorcery/orrery-musical-time/tree/8f1e3c6bc7352d15419ccaefa1fafea9d39708bd/crates/orrery-time) at `8f1e3c6` | Musical time | Says on which frame every bar begins, with no error that grows. | [`src/clock.rs`](https://github.com/signalsandsorcery/blueprints/blob/e940ebf7d47a77cbb1502001b470ca866e7bdc2c/next/07-looper/src/clock.rs) |
-| [`cantrips-synth`](https://github.com/signalsandsorcery/cantrips-audio-dsp/tree/b5a6abf9b870975451c5b6f2e52d2167bf1e9650/crates/cantrips-synth) at `b5a6abf` | A synth kit | Plays the pads: oscillators, noise, filter and envelope, eight notes at once, each on its frame. Its glide moves the level of a layer without a click. | [`src/voice.rs`](https://github.com/signalsandsorcery/blueprints/blob/e940ebf7d47a77cbb1502001b470ca866e7bdc2c/next/07-looper/src/voice.rs) |
-| [`cantrips`](https://github.com/signalsandsorcery/cantrips-audio-dsp/tree/b5a6abf9b870975451c5b6f2e52d2167bf1e9650/crates/cantrips) at `b5a6abf` | A limiter | Keeps four layers, your hands and the beat together below full level. | [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/e940ebf7d47a77cbb1502001b470ca866e7bdc2c/next/07-looper/src/engine.rs) |
-| [`aethergate`](https://crates.io/crates/aethergate) 0.1.0 ([source](https://github.com/signalsandsorcery/aethergate-audio-platform)) | The audio callback | Is the one interface the engine is written for. It also runs the engine with no device, for tests and for the file. | [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/e940ebf7d47a77cbb1502001b470ca866e7bdc2c/next/07-looper/src/engine.rs) |
-| [`aethergate-cpal`](https://crates.io/crates/aethergate-cpal) 0.1.0 ([source](https://github.com/signalsandsorcery/aethergate-audio-platform)) | Loudspeakers on a computer | Plays the engine on Windows, macOS and Linux. | [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/e940ebf7d47a77cbb1502001b470ca866e7bdc2c/next/07-looper/src/main.rs) |
-| [`aethergate-web`](https://crates.io/crates/aethergate-web) 0.1.0 ([source](https://github.com/signalsandsorcery/aethergate-audio-platform)) | Loudspeakers in a browser | Plays the same engine in a web page. | [`web/src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/e940ebf7d47a77cbb1502001b470ca866e7bdc2c/next/07-looper/web/src/lib.rs) |
-| [`runecraft-core`](https://crates.io/crates/runecraft-core) 0.4.1 ([source](https://github.com/signalsandsorcery/runecraft-audio-core)) | A queue with no lock | Carries pads, buttons and empty tapes to the audio thread, and brings used tapes and reports back. | [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/e940ebf7d47a77cbb1502001b470ca866e7bdc2c/next/07-looper/src/engine.rs) |
-| [`runecraft-rt`](https://crates.io/crates/runecraft-rt) 0.4.1 ([source](https://github.com/signalsandsorcery/runecraft-audio-core)) | A guard for the audio thread | Stops the program if the audio callback ever asks for memory. | [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/e940ebf7d47a77cbb1502001b470ca866e7bdc2c/next/07-looper/src/main.rs) |
-| [`scriptorium-codec`](https://crates.io/crates/scriptorium-codec) 0.1.0 ([source](https://github.com/signalsandsorcery/scriptorium-audio-media)) | Audio files | Writes the demo as a WAV file. | [`src/demo.rs`](https://github.com/signalsandsorcery/blueprints/blob/e940ebf7d47a77cbb1502001b470ca866e7bdc2c/next/07-looper/src/demo.rs) |
+| [`orrery-time`](https://github.com/signalsandsorcery/orrery-musical-time/tree/8f1e3c6bc7352d15419ccaefa1fafea9d39708bd/crates/orrery-time) at `8f1e3c6` | Musical time | Says on which frame every bar begins, with no error that grows. | [`src/clock.rs`](https://github.com/signalsandsorcery/blueprints/blob/d73f172612cd252c21a1ef504bb4fbdb740c5bb2/next/07-looper/src/clock.rs) |
+| [`cantrips-synth`](https://github.com/signalsandsorcery/cantrips-audio-dsp/tree/7b56e3a5dd43ae0b6cbf5ff5623dccac33933b03/crates/cantrips-synth) at `7b56e3a` | A synth kit | Plays the pads: oscillators, noise, filter and envelope, eight notes at once, each on its frame. Its glide moves the level of a layer without a click. | [`src/voice.rs`](https://github.com/signalsandsorcery/blueprints/blob/d73f172612cd252c21a1ef504bb4fbdb740c5bb2/next/07-looper/src/voice.rs) |
+| [`cantrips`](https://github.com/signalsandsorcery/cantrips-audio-dsp/tree/7b56e3a5dd43ae0b6cbf5ff5623dccac33933b03/crates/cantrips) at `7b56e3a` | A limiter | Keeps four layers, your hands and the beat together below full level. | [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/d73f172612cd252c21a1ef504bb4fbdb740c5bb2/next/07-looper/src/engine.rs) |
+| [`aethergate`](https://crates.io/crates/aethergate) 0.1.0 ([source](https://github.com/signalsandsorcery/aethergate-audio-platform)) | The audio callback | Is the one interface the engine is written for. It also runs the engine with no device, for tests and for the file. | [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/d73f172612cd252c21a1ef504bb4fbdb740c5bb2/next/07-looper/src/engine.rs) |
+| [`aethergate-cpal`](https://crates.io/crates/aethergate-cpal) 0.1.0 ([source](https://github.com/signalsandsorcery/aethergate-audio-platform)) | Loudspeakers on a computer | Plays the engine on Windows, macOS and Linux. | [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/d73f172612cd252c21a1ef504bb4fbdb740c5bb2/next/07-looper/src/main.rs) |
+| [`aethergate-web`](https://crates.io/crates/aethergate-web) 0.1.0 ([source](https://github.com/signalsandsorcery/aethergate-audio-platform)) | Loudspeakers in a browser | Plays the same engine in a web page. | [`web/src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/d73f172612cd252c21a1ef504bb4fbdb740c5bb2/next/07-looper/web/src/lib.rs) |
+| [`runecraft-core`](https://crates.io/crates/runecraft-core) 0.4.1 ([source](https://github.com/signalsandsorcery/runecraft-audio-core)) | A queue with no lock | Carries pads, buttons and empty tapes to the audio thread, and brings used tapes and reports back. | [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/d73f172612cd252c21a1ef504bb4fbdb740c5bb2/next/07-looper/src/engine.rs) |
+| [`runecraft-rt`](https://crates.io/crates/runecraft-rt) 0.4.1 ([source](https://github.com/signalsandsorcery/runecraft-audio-core)) | A guard for the audio thread | Stops the program if the audio callback ever asks for memory. | [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/d73f172612cd252c21a1ef504bb4fbdb740c5bb2/next/07-looper/src/main.rs) |
+| [`scriptorium-codec`](https://crates.io/crates/scriptorium-codec) 0.1.0 ([source](https://github.com/signalsandsorcery/scriptorium-audio-media)) | Audio files | Writes the demo as a WAV file. | [`src/demo.rs`](https://github.com/signalsandsorcery/blueprints/blob/d73f172612cd252c21a1ef504bb4fbdb740c5bb2/next/07-looper/src/demo.rs) |
 
 </div>
 
 ### The app's own part
 
 - **The loop:** what is recorded when, which sample comes round when, and how the end is joined to the beginning:
-  [`src/looper.rs`](https://github.com/signalsandsorcery/blueprints/blob/e940ebf7d47a77cbb1502001b470ca866e7bdc2c/next/07-looper/src/looper.rs).
-- **The four sounds and the beat:** the numbers in [`src/voice.rs`](https://github.com/signalsandsorcery/blueprints/blob/e940ebf7d47a77cbb1502001b470ca866e7bdc2c/next/07-looper/src/voice.rs) and [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/e940ebf7d47a77cbb1502001b470ca866e7bdc2c/next/07-looper/src/engine.rs). They are new
+  [`src/looper.rs`](https://github.com/signalsandsorcery/blueprints/blob/d73f172612cd252c21a1ef504bb4fbdb740c5bb2/next/07-looper/src/looper.rs).
+- **The four sounds and the beat:** the numbers in [`src/voice.rs`](https://github.com/signalsandsorcery/blueprints/blob/d73f172612cd252c21a1ef504bb4fbdb740c5bb2/next/07-looper/src/voice.rs) and [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/d73f172612cd252c21a1ef504bb4fbdb740c5bb2/next/07-looper/src/engine.rs). They are new
   and have not been judged by ear.
-- **Phrases as text,** for the terminal, the demo and the self-test: [`src/demo.rs`](https://github.com/signalsandsorcery/blueprints/blob/e940ebf7d47a77cbb1502001b470ca866e7bdc2c/next/07-looper/src/demo.rs).
+- **Phrases as text,** for the terminal, the demo and the self-test: [`src/demo.rs`](https://github.com/signalsandsorcery/blueprints/blob/d73f172612cd252c21a1ef504bb4fbdb740c5bb2/next/07-looper/src/demo.rs).
 
-To build it step by step, read the [tutorial](https://github.com/signalsandsorcery/blueprints/blob/e940ebf7d47a77cbb1502001b470ca866e7bdc2c/next/07-looper/TUTORIAL.md).
+To build it step by step, read the [tutorial](https://github.com/signalsandsorcery/blueprints/blob/d73f172612cd252c21a1ef504bb4fbdb740c5bb2/next/07-looper/TUTORIAL.md).
 
 ## The next one
 
 <div class="music-actions"><a class="music-button primary" href="/examples/slow-downer/tutorial/">Build the slow-downer</a><a class="music-button secondary" href="/examples/">All example apps</a></div>
 
-<!-- Made by scripts/example-tutorials.mjs from next/07-looper at e940ebf7d47a77cbb1502001b470ca866e7bdc2c. Do not edit: 9e23b42686b5d81d -->
+<!-- Made by scripts/example-tutorials.mjs from next/07-looper at d73f172612cd252c21a1ef504bb4fbdb740c5bb2. Do not edit: 09b4f0b92c631ddf -->

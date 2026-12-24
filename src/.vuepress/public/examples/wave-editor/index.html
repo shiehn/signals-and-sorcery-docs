@@ -166,6 +166,10 @@ kbd { font: inherit; color: var(--text); padding: 1px 6px; border-radius: 4px; b
 @media (forced-colors: active) {
   .switches [aria-pressed=true] { outline: 3px solid; }
 }
+/* The way out of every page: the last line, under everything else. */
+.more { margin: 0; padding: 0 12px max(12px, env(safe-area-inset-bottom)); text-align: center; color: var(--quiet); font-size: .8rem; }
+.more a { display: inline-block; padding: 8px 10px; color: inherit; text-underline-offset: 3px; text-decoration-color: #ffffff55; }
+.more a:hover { color: var(--text); }
 
 </style>
 </head>
@@ -267,6 +271,10 @@ wave editor. Every component is a Rust crate that you can use in your own app.</
 <p>More on these under <a href="https://github.com/signalsandsorcery/blueprints/blob/main/blueprints/01-wave-editor/README.md#gaps">Gaps</a>. To build it step by step, read the <a href="https://github.com/signalsandsorcery/blueprints/blob/main/blueprints/01-wave-editor/TUTORIAL.md">tutorial</a>.</p>
 
 </details>
+<nav class="more" aria-label="Other pages">
+<a href="https://signalsandsorcery.com/examples/" target="_blank" rel="noopener" title="Opens in another tab">More examples</a>
+<a href="https://github.com/signalsandsorcery/blueprints/blob/main/blueprints/01-wave-editor/TUTORIAL.md" target="_blank" rel="noopener" title="Opens in another tab">Tutorial</a>
+</nav>
 <div class="drop" id="drop" hidden>Drop a WAV or AIFF file</div>
 <script type="text/plain" id="worklet">
 // Runs an engine on the browser's audio thread. Every blueprint's worklet begins with this.
