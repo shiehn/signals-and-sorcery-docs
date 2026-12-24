@@ -7,7 +7,7 @@ description: "Small, complete audio apps built from the published Signals & Sorc
 
 A blueprint is a complete small app built only from the published Signals & Sorcery Rust crates, so you can read it, copy it and start your own from it.
 
-**Click and play:** [drum machine](/examples/drum-machine/) · [music theory explorer](/examples/music-theory-explorer/) · [media player](/examples/media-player/) · [wave editor](/examples/wave-editor/) · [adaptive soundtrack](/examples/adaptive-soundtrack/) · [build your own synth](/examples/build-your-own-synth/) · [patch bay](/examples/patch-bay/) · [sampler](/examples/sampler/) · [piano roll](/examples/piano-roll/) · [arranger](/examples/arranger/) · [pedalboard](/examples/pedalboard/) · [mixer](/examples/mixer/) · [automation](/examples/automation/) · [clip launcher](/examples/clip-launcher/) · [song inspector](/examples/song-inspector/) · [sound check](/examples/sound-check/)
+**Click and play:** [drum machine](/examples/drum-machine/) · [music theory explorer](/examples/music-theory-explorer/) · [media player](/examples/media-player/) · [wave editor](/examples/wave-editor/) · [adaptive soundtrack](/examples/adaptive-soundtrack/) · [build your own synth](/examples/build-your-own-synth/) · [patch bay](/examples/patch-bay/) · [sampler](/examples/sampler/) · [piano roll](/examples/piano-roll/) · [demo tape](/examples/demo-tape/) · [arranger](/examples/arranger/) · [pedalboard](/examples/pedalboard/) · [mixer](/examples/mixer/) · [automation](/examples/automation/) · [clip launcher](/examples/clip-launcher/) · [song inspector](/examples/song-inspector/) · [sound check](/examples/sound-check/)
 
 ## In your browser
 
@@ -236,6 +236,33 @@ Draw notes, hear them, and change them while they sound. Drag a note that is sou
 | Sound in the browser | [Aethergate](/components/aethergate-audio-platform/) (`aethergate`, `aethergate-web`) |
 
 The notes, every change to them, Undo and the piano's tone are the app's own part.
+
+### Demo tape
+
+<a href="/examples/demo-tape/"><img src="/examples/demo-tape/demo-tape.jpg" width="1200" height="630" style="height:auto" alt="The demo tape: three takes as waves over a beat of four bars, the first one chosen, with sliders for its level, pan and timing"></a>
+
+A beat of four bars goes round, and you record over it: one bar counts in, the next four are your take. There is room for three. Choose the best one, set its level, its place and its timing, and save the four bars as a WAV file. No microphone is needed to try it, a melody of ours or a file of yours can be the take, and nothing you record leaves the page.
+
+<div class="music-actions"><a class="music-button primary" href="/examples/demo-tape/">Play it</a></div>
+
+- **Checked in:** Chrome, and WebKit (Safari's engine) on macOS. It has not been tried on a real phone yet.
+- **Not in it yet:** takes that sound together, a tempo that changes under a take, and a tape that is kept when you close the page.
+- **Source:** [the demo tape on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/20-demo-tape). It also runs in a terminal. It is in the folder `next`, for examples that use parts not yet on crates.io.
+- **Tutorial:** [build it in eleven steps](/examples/demo-tape/tutorial/), one component at a time.
+
+#### How it is made
+
+| Part of the app | Component |
+| --- | --- |
+| A recording lined up with what was heard, and sound in and out in the browser | [Aethergate](/components/aethergate-audio-platform/) (`aethergate`, `aethergate-web`) |
+| The beat and the takes as clips, their fades, level and pan | [Cantrips](/components/cantrips-audio-dsp/) (`cantrips`) |
+| The drums, the bass, the count-in and the melody | [Cantrips](/components/cantrips-audio-dsp/) (`cantrips-synth`) |
+| Tempo: on which sample a step lies | [Orrery](/components/orrery-musical-time/) (`orrery-time`) |
+| What was recorded, out of the audio thread without waiting | [Runecraft](/components/runecraft-audio-core/) (`runecraft-core`) |
+| WAV files | [Scriptorium](/components/scriptorium-audio-media/) (`scriptorium-codec`) |
+| The sliders and the input meter on the page | [Glyphwork](/components/glyphwork-audio-ui/) |
+
+The beat, the melody, the three takes and the rules for them are the app's own part.
 
 ### Arranger
 

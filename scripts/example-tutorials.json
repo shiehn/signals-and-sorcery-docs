@@ -1,10 +1,11 @@
 {
   "repository": "https://github.com/signalsandsorcery/blueprints",
-  "commit": "83a71f5a614b13a075ee5834ec0da1b9af5cea9a",
+  "commit": "0f5d32f43f5b46acac1ae0ebb405e4f6af73703c",
   "apps": [
     { "page": "drum-machine", "name": "drum machine", "folder": "blueprints/05-all-platform-drum-machine" },
     { "page": "build-your-own-synth", "name": "synth", "folder": "next/32-build-your-own-synth" },
     { "page": "piano-roll", "name": "piano roll", "folder": "next/26-piano-roll" },
+    { "page": "demo-tape", "name": "demo tape", "folder": "next/20-demo-tape" },
     { "page": "sampler", "name": "sampler", "folder": "blueprints/27-sampler" },
     { "page": "pedalboard", "name": "pedalboard", "folder": "next/08-pedalboard" },
     { "page": "mixer", "name": "mixer", "folder": "next/28-mixer" },

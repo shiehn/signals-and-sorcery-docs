@@ -10,7 +10,7 @@ editLink: false
 
 This is what you will have at the end.
 
-<div class="music-actions"><a class="music-button primary" href="/examples/song-inspector/">Play it</a><a class="music-button secondary" href="https://github.com/signalsandsorcery/blueprints/tree/83a71f5a614b13a075ee5834ec0da1b9af5cea9a/next/21-song-inspector">Read its code</a></div>
+<div class="music-actions"><a class="music-button primary" href="/examples/song-inspector/">Play it</a><a class="music-button secondary" href="https://github.com/signalsandsorcery/blueprints/tree/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/21-song-inspector">Read its code</a></div>
 
 To run the commands below, install [Rust](https://rustup.rs) and get the code:
 
@@ -20,7 +20,7 @@ cd blueprints
 ```
 
 Each step adds one thing and ends with something you can see. The code is the app's own, cut to the lines that matter;
-`// …` stands for lines left out. Run the commands from the folder [`next/`](https://github.com/signalsandsorcery/blueprints/tree/83a71f5a614b13a075ee5834ec0da1b9af5cea9a/next). The [root README](https://github.com/signalsandsorcery/blueprints/blob/83a71f5a614b13a075ee5834ec0da1b9af5cea9a/README.md) says
+`// …` stands for lines left out. Run the commands from the folder [`next/`](https://github.com/signalsandsorcery/blueprints/tree/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next). The [root README](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/README.md) says
 what to install.
 
 The words used here: a **song** is a `.sasplay` file that Signals & Sorcery Studio has published. A **scene** is a part
@@ -36,7 +36,7 @@ Component: [`runepact-reader`](https://github.com/signalsandsorcery/runepact-con
 `open` takes the bytes of the whole file. It checks the archive, every hash and every transition, and decodes every sound.
 Then it gives back a song, or a refusal. There is nothing in between: a song that it gives back can be played.
 
-From [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/83a71f5a614b13a075ee5834ec0da1b9af5cea9a/next/21-song-inspector/src/main.rs):
+From [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/21-song-inspector/src/main.rs):
 
 ```rust
 let bytes = std::fs::read(&path).map_err(|e| format!("could not read {name}: {e}"))?;
@@ -56,7 +56,7 @@ Component: [`runepact-reader`](https://github.com/signalsandsorcery/runepact-con
 A refusal names one code, such as `CHUNK_HASH_MISMATCH`. The codes are the same in every reader of the format, so a
 program can act on them. The message beside it is for a log.
 
-From [`src/report.rs`](https://github.com/signalsandsorcery/blueprints/blob/83a71f5a614b13a075ee5834ec0da1b9af5cea9a/next/21-song-inspector/src/report.rs):
+From [`src/report.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/21-song-inspector/src/report.rs):
 
 ```rust
 match refusal.code {
@@ -67,7 +67,7 @@ match refusal.code {
     ),
 ```
 
-A script asks no more than the exit status. From [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/83a71f5a614b13a075ee5834ec0da1b9af5cea9a/next/21-song-inspector/src/main.rs):
+A script asks no more than the exit status. From [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/21-song-inspector/src/main.rs):
 
 ```rust
 Ok(i32::from(opened.is_err()))
@@ -86,7 +86,7 @@ Component: [`runepact-reader`](https://github.com/signalsandsorcery/runepact-con
 A song answers one question about transitions: what lies between these two ends? An end is a scene, or silence. So the
 inspector asks for every pair. It also marks the ones that are heard when the song plays by itself, in its order.
 
-From [`src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/83a71f5a614b13a075ee5834ec0da1b9af5cea9a/next/21-song-inspector/src/lib.rs):
+From [`src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/21-song-inspector/src/lib.rs):
 
 ```rust
 let join = song.join(from, to)?;
@@ -106,7 +106,7 @@ Component: [`runepact-reader`](https://github.com/signalsandsorcery/runepact-con
 The reader gives every sound as plain numbers: 16 bits, left and right in turn. The loudest of them is the peak. The
 root of the mean of their squares is the average level.
 
-From [`src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/83a71f5a614b13a075ee5834ec0da1b9af5cea9a/next/21-song-inspector/src/lib.rs):
+From [`src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/21-song-inspector/src/lib.rs):
 
 ```rust
 let size = |sample: &i16| u64::from(sample.unsigned_abs());
@@ -115,7 +115,7 @@ let peak = samples.iter().map(size).max().unwrap_or(0);
 
 A picture of the wave needs fewer numbers than the sound has: for each part, the lowest sample and the highest.
 
-From [`src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/83a71f5a614b13a075ee5834ec0da1b9af5cea9a/next/21-song-inspector/src/lib.rs):
+From [`src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/21-song-inspector/src/lib.rs):
 
 ```rust
 let part = &samples[2 * start(point)..2 * start(point + 1)];
@@ -136,7 +136,7 @@ Component: [`runepact-reader`](https://github.com/signalsandsorcery/runepact-con
 `--json` prints everything as one line of JSON, or the refusal with its code. The text is written by hand. A song's names
 are its maker's, so they are put between quotes with care.
 
-From [`src/json.rs`](https://github.com/signalsandsorcery/blueprints/blob/83a71f5a614b13a075ee5834ec0da1b9af5cea9a/next/21-song-inspector/src/json.rs):
+From [`src/json.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/21-song-inspector/src/json.rs):
 
 ```rust
 '"' => out.push_str("\\\""),
@@ -157,7 +157,7 @@ The page gets the same crate as WebAssembly, behind four calls: room for the fil
 wave of one sound. A browser gives less memory than a computer. Running out of it in the middle of a song would stop the
 module. So the module asks for the memory first, and reads only if it got it.
 
-From [`web/src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/83a71f5a614b13a075ee5834ec0da1b9af5cea9a/next/21-song-inspector/web/src/lib.rs):
+From [`web/src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/21-song-inspector/web/src/lib.rs):
 
 ```rust
 if !have(4 * frames + BESIDE) {
@@ -181,7 +181,7 @@ your own app.
 
 | Component | It gives | What it does here | Where |
 | --- | --- | --- | --- |
-| [`runepact-reader`](https://github.com/signalsandsorcery/runepact-contract/tree/61b87ff153e4f9a8647f91ee668c33839cdb4c25/crates/runepact-reader) at `61b87ff` | A whole song, or one reason | Reads a `.sasplay` file: checks all of it, decodes every sound, and says which scene joins which. | [`src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/83a71f5a614b13a075ee5834ec0da1b9af5cea9a/next/21-song-inspector/src/lib.rs) |
+| [`runepact-reader`](https://github.com/signalsandsorcery/runepact-contract/tree/61b87ff153e4f9a8647f91ee668c33839cdb4c25/crates/runepact-reader) at `61b87ff` | A whole song, or one reason | Reads a `.sasplay` file: checks all of it, decodes every sound, and says which scene joins which. | [`src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/21-song-inspector/src/lib.rs) |
 
 </div>
 
@@ -191,15 +191,15 @@ the page.
 
 ### The app's own part
 
-- **Every transition, how loud a sound is, and a wave for drawing:** [`src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/83a71f5a614b13a075ee5834ec0da1b9af5cea9a/next/21-song-inspector/src/lib.rs).
-- **The answer as JSON:** [`src/json.rs`](https://github.com/signalsandsorcery/blueprints/blob/83a71f5a614b13a075ee5834ec0da1b9af5cea9a/next/21-song-inspector/src/json.rs), written by hand, so that the app needs no other crate.
-- **The answer in lines:** [`src/report.rs`](https://github.com/signalsandsorcery/blueprints/blob/83a71f5a614b13a075ee5834ec0da1b9af5cea9a/next/21-song-inspector/src/report.rs).
-- **The page's four calls,** and how a browser's memory is asked for before it is used: [`web/src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/83a71f5a614b13a075ee5834ec0da1b9af5cea9a/next/21-song-inspector/web/src/lib.rs).
+- **Every transition, how loud a sound is, and a wave for drawing:** [`src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/21-song-inspector/src/lib.rs).
+- **The answer as JSON:** [`src/json.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/21-song-inspector/src/json.rs), written by hand, so that the app needs no other crate.
+- **The answer in lines:** [`src/report.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/21-song-inspector/src/report.rs).
+- **The page's four calls,** and how a browser's memory is asked for before it is used: [`web/src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/21-song-inspector/web/src/lib.rs).
 
-To build it step by step, read the [tutorial](https://github.com/signalsandsorcery/blueprints/blob/83a71f5a614b13a075ee5834ec0da1b9af5cea9a/next/21-song-inspector/TUTORIAL.md).
+To build it step by step, read the [tutorial](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/21-song-inspector/TUTORIAL.md).
 
 ## The next one
 
 <div class="music-actions"><a class="music-button primary" href="/examples/drum-machine/tutorial/">Build the drum machine</a><a class="music-button secondary" href="/examples/">All example apps</a></div>
 
-<!-- Made by scripts/example-tutorials.mjs from next/21-song-inspector at 83a71f5a614b13a075ee5834ec0da1b9af5cea9a. Do not edit: 35e03641529af524 -->
+<!-- Made by scripts/example-tutorials.mjs from next/21-song-inspector at 0f5d32f43f5b46acac1ae0ebb405e4f6af73703c. Do not edit: 04eec1a60dfd5961 -->

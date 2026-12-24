@@ -10,7 +10,7 @@ editLink: false
 
 This is what you will have at the end.
 
-<div class="music-actions"><a class="music-button primary" href="/examples/drum-machine/">Play it</a><a class="music-button secondary" href="https://github.com/signalsandsorcery/blueprints/tree/83a71f5a614b13a075ee5834ec0da1b9af5cea9a/blueprints/05-all-platform-drum-machine">Read its code</a></div>
+<div class="music-actions"><a class="music-button primary" href="/examples/drum-machine/">Play it</a><a class="music-button secondary" href="https://github.com/signalsandsorcery/blueprints/tree/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/blueprints/05-all-platform-drum-machine">Read its code</a></div>
 
 To run the commands below, install [Rust](https://rustup.rs) and get the code:
 
@@ -21,7 +21,7 @@ cd blueprints
 
 Each step adds one component and ends with something you can hear or see. The code is the app's own, cut to the lines that
 matter; `// …` stands for lines left out. The commands run the finished app, so you need not type the code to hear a step.
-Run them from the repository root. The [root README](https://github.com/signalsandsorcery/blueprints/blob/83a71f5a614b13a075ee5834ec0da1b9af5cea9a/README.md) says what to install.
+Run them from the repository root. The [root README](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/README.md) says what to install.
 
 The words used here: a **frame** is one sample of every channel, 48 000 of them a second on most devices. A **tick** is a
 small fraction of a beat, the unit in which music is written down. The **callback** is the function the audio device calls
@@ -34,7 +34,7 @@ Component: [`cantrips`](https://crates.io/crates/cantrips), the sampler.
 A drum sound is a list of numbers, and to play it is to copy them to the output from the right frame on. The sampler does
 that for many sounds at once. Give it a sound, how to play it and the frame in this block at which it starts.
 
-From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/83a71f5a614b13a075ee5834ec0da1b9af5cea9a/blueprints/05-all-platform-drum-machine/src/engine.rs):
+From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/blueprints/05-all-platform-drum-machine/src/engine.rs):
 
 ```rust
 let started = match pool.note_on(
@@ -48,7 +48,7 @@ let started = match pool.note_on(
 How to play it is a [`Note`](https://docs.rs/cantrips): the whole sound at its own pitch, whatever happens to the key. The
 two hi-hats share a choke group, so the closed one fades the open one out.
 
-From [`src/kit.rs`](https://github.com/signalsandsorcery/blueprints/blob/83a71f5a614b13a075ee5834ec0da1b9af5cea9a/blueprints/05-all-platform-drum-machine/src/kit.rs):
+From [`src/kit.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/blueprints/05-all-platform-drum-machine/src/kit.rs):
 
 ```rust
 Note {
@@ -61,7 +61,7 @@ Note {
 
 Then one call mixes all the sounds that ring, and a limiter from the same crate keeps the sum under the ceiling.
 
-From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/83a71f5a614b13a075ee5834ec0da1b9af5cea9a/blueprints/05-all-platform-drum-machine/src/engine.rs):
+From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/blueprints/05-all-platform-drum-machine/src/engine.rs):
 
 ```rust
 if pool.process(&mut [&mut *l, &mut *r]).is_err() {
@@ -82,7 +82,7 @@ Component: [`orrery-time`](https://crates.io/crates/orrery-time), musical time.
 At 120 beats a minute and 48 000 frames a second a beat is 24 000 frames. At 133.7 it is not a whole number, and adding up
 rounded steps drifts. The tempo map answers for every tick from the start, so nothing adds up.
 
-From [`src/pattern.rs`](https://github.com/signalsandsorcery/blueprints/blob/83a71f5a614b13a075ee5834ec0da1b9af5cea9a/blueprints/05-all-platform-drum-machine/src/pattern.rs):
+From [`src/pattern.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/blueprints/05-all-platform-drum-machine/src/pattern.rs):
 
 ```rust
 TempoMap::new(
@@ -107,7 +107,7 @@ Component: [`procession`](https://crates.io/crates/procession), the sequencer.
 A pattern becomes a timeline: one note for each step that is on, at its tick. Swing moves every second sixteenth a little
 later. The sequencer has no swing of its own, so this is the app's arithmetic.
 
-From [`src/pattern.rs`](https://github.com/signalsandsorcery/blueprints/blob/83a71f5a614b13a075ee5834ec0da1b9af5cea9a/blueprints/05-all-platform-drum-machine/src/pattern.rs):
+From [`src/pattern.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/blueprints/05-all-platform-drum-machine/src/pattern.rs):
 
 ```rust
 let swing = Ticks::from(self.swing.clamp(SWING_RANGE.0, SWING_RANGE.1));
@@ -117,7 +117,7 @@ pair_start + eighth * swing / 100
 The sequencer plays the bar in a loop. It works a little ahead of the audio, and each event it gives out is stamped with
 the frame it must sound on.
 
-From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/83a71f5a614b13a075ee5834ec0da1b9af5cea9a/blueprints/05-all-platform-drum-machine/src/engine.rs):
+From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/blueprints/05-all-platform-drum-machine/src/engine.rs):
 
 ```rust
 let bar = LoopRange {
@@ -132,7 +132,7 @@ let compiled = self.seq.compile(until, &mut self.plan).map_err(why)?;
 In the callback its player says which events fall in this block, and at which offset. That offset goes to the sampler of
 step 1.
 
-From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/83a71f5a614b13a075ee5834ec0da1b9af5cea9a/blueprints/05-all-platform-drum-machine/src/engine.rs):
+From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/blueprints/05-all-platform-drum-machine/src/engine.rs):
 
 ```rust
 player.render(start, frames as u32, &mut |offset: u32, event: &Event| {
@@ -152,7 +152,7 @@ Component: [`aethergate`](https://crates.io/crates/aethergate), the audio callba
 The app implements one trait. `prepare` is called once, when the sample rate is known, and builds everything. `process` is
 the callback: it fills a block and does nothing that could make it late.
 
-From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/83a71f5a614b13a075ee5834ec0da1b9af5cea9a/blueprints/05-all-platform-drum-machine/src/engine.rs):
+From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/blueprints/05-all-platform-drum-machine/src/engine.rs):
 
 ```rust
 impl Process for Deferred {
@@ -163,7 +163,7 @@ impl Process for Deferred {
 
 `Offline` calls the same object with no device at all. The app writes WAV files and tests itself that way.
 
-From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/83a71f5a614b13a075ee5834ec0da1b9af5cea9a/blueprints/05-all-platform-drum-machine/src/engine.rs):
+From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/blueprints/05-all-platform-drum-machine/src/engine.rs):
 
 ```rust
 let renderer = Offline::new(rate, 2, max_frames, process);
@@ -182,7 +182,7 @@ Component: [`aethergate-cpal`](https://crates.io/crates/aethergate-cpal), Window
 Open the default output device and give it the engine. The device decides the sample rate, so the half of the engine that
 stays with the app comes back through a channel once the rate is known.
 
-From [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/83a71f5a614b13a075ee5834ec0da1b9af5cea9a/blueprints/05-all-platform-drum-machine/src/main.rs):
+From [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/blueprints/05-all-platform-drum-machine/src/main.rs):
 
 ```rust
 let host = CpalHost::new();
@@ -204,7 +204,7 @@ Component: [`runecraft-core`](https://crates.io/crates/runecraft-core), a queue 
 The audio thread must never wait for the thread you type in, so the two share nothing but queues. Each has one writer and
 one reader, a fixed size, and no lock.
 
-From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/83a71f5a614b13a075ee5834ec0da1b9af5cea9a/blueprints/05-all-platform-drum-machine/src/engine.rs):
+From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/blueprints/05-all-platform-drum-machine/src/engine.rs):
 
 ```rust
 let (to_audio, from_control) = ring::<Event>(EVENT_RING);
@@ -214,7 +214,7 @@ let (hand, by_hand) = ring::<ByHand>(HAND_RING);
 An edit is asked for a few blocks ahead of the audio. The sequencer takes back what it had already sent for later frames
 and sends the new notes through the same queue.
 
-From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/83a71f5a614b13a075ee5834ec0da1b9af5cea9a/blueprints/05-all-platform-drum-machine/src/engine.rs):
+From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/blueprints/05-all-platform-drum-machine/src/engine.rs):
 
 ```rust
 let timeline = next.timeline(self.version);
@@ -234,7 +234,7 @@ Component: [`runecraft-rt`](https://crates.io/crates/runecraft-rt), a guard for 
 Asking the system for memory can take a millisecond, or much longer, and then you hear a gap. With this line the program
 stops at once if the callback ever does it, instead of clicking now and then on somebody else's computer.
 
-From [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/83a71f5a614b13a075ee5834ec0da1b9af5cea9a/blueprints/05-all-platform-drum-machine/src/main.rs):
+From [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/blueprints/05-all-platform-drum-machine/src/main.rs):
 
 ```rust
 static GUARD: runecraft_rt::alloc_guard::GuardedAlloc = runecraft_rt::alloc_guard::GuardedAlloc;
@@ -253,7 +253,7 @@ Component: [`scriptorium-codec`](https://crates.io/crates/scriptorium-codec), au
 The WAV files are built into the program. Each is read once, before the audio starts, and stays in memory. `WithRate`
 tells the sampler the file's sample rate, so that it is right on a device with another one.
 
-From [`src/kit.rs`](https://github.com/signalsandsorcery/blueprints/blob/83a71f5a614b13a075ee5834ec0da1b9af5cea9a/blueprints/05-all-platform-drum-machine/src/kit.rs):
+From [`src/kit.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/blueprints/05-all-platform-drum-machine/src/kit.rs):
 
 ```rust
 let audio = scriptorium_codec::decode(file, 1).map_err(|e| format!("a sample: {e:?}"))?;
@@ -267,7 +267,7 @@ Shuffle picks a sound that was not on lately, which is the app's own few lines. 
 through the queue of step 6, and the callback uses them from its next block on. A hit that is ringing holds on to its old
 sound, so nothing is cut off.
 
-From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/83a71f5a614b13a075ee5834ec0da1b9af5cea9a/blueprints/05-all-platform-drum-machine/src/engine.rs):
+From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/blueprints/05-all-platform-drum-machine/src/engine.rs):
 
 ```rust
 while let Some(done) = by_hand.pop() {
@@ -293,7 +293,7 @@ Component: [`aethergate-web`](https://crates.io/crates/aethergate-web), the brow
 The engine compiles to WebAssembly as it is. `WebRunner` takes the same object as the device in step 5 and is asked for 128
 frames at a time by the browser's audio thread.
 
-From [`web/src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/83a71f5a614b13a075ee5834ec0da1b9af5cea9a/blueprints/05-all-platform-drum-machine/web/src/lib.rs):
+From [`web/src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/blueprints/05-all-platform-drum-machine/web/src/lib.rs):
 
 ```rust
 let (process, ready) = engine::deferred(Settings::default());
@@ -303,7 +303,7 @@ let runner = WebRunner::new(process, sample_rate, 2, MAX_FRAMES);
 
 A handful of exported functions is all that JavaScript needs.
 
-From [`web/src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/83a71f5a614b13a075ee5834ec0da1b9af5cea9a/blueprints/05-all-platform-drum-machine/web/src/lib.rs):
+From [`web/src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/blueprints/05-all-platform-drum-machine/web/src/lib.rs):
 
 ```rust
 pub extern "C" fn render(frames: usize) {
@@ -323,9 +323,9 @@ cargo run --release -p drum-machine-web
 
 ## Where to go next
 
-- The reasons behind the design, and the checks, are in the [README](https://github.com/signalsandsorcery/blueprints/blob/83a71f5a614b13a075ee5834ec0da1b9af5cea9a/blueprints/05-all-platform-drum-machine/README.md).
-- What the components do not do yet, and what this app does about it, is under [Gaps](https://github.com/signalsandsorcery/blueprints/blob/83a71f5a614b13a075ee5834ec0da1b9af5cea9a/blueprints/05-all-platform-drum-machine/README.md#gaps).
-- [Blueprint 06](https://github.com/signalsandsorcery/blueprints/tree/83a71f5a614b13a075ee5834ec0da1b9af5cea9a/blueprints/06-count-in-recorder) records, with most of the same components.
+- The reasons behind the design, and the checks, are in the [README](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/blueprints/05-all-platform-drum-machine/README.md).
+- What the components do not do yet, and what this app does about it, is under [Gaps](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/blueprints/05-all-platform-drum-machine/README.md#gaps).
+- [Blueprint 06](https://github.com/signalsandsorcery/blueprints/tree/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/blueprints/06-count-in-recorder) records, with most of the same components.
 
 ## The formula
 
@@ -336,38 +336,38 @@ Sampler + musical time + sequencer + audio callback + loudspeakers + lock-free q
 
 | Component | It gives | What it does here | Where |
 | --- | --- | --- | --- |
-| [`cantrips`](https://crates.io/crates/cantrips) 0.5.0 ([source](https://github.com/signalsandsorcery/cantrips-audio-dsp)) | Sampler, limiter | Plays every hit from its exact sample on, lets the closed hat fade the open one, and keeps the mix under −3 dBFS. | [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/83a71f5a614b13a075ee5834ec0da1b9af5cea9a/blueprints/05-all-platform-drum-machine/src/engine.rs) |
-| [`orrery-time`](https://crates.io/crates/orrery-time) 0.4.0 ([source](https://github.com/signalsandsorcery/orrery-musical-time)) | Musical time | Says on which sample a sixteenth note falls, at any tempo and in 7/8 as well. | [`src/pattern.rs`](https://github.com/signalsandsorcery/blueprints/blob/83a71f5a614b13a075ee5834ec0da1b9af5cea9a/blueprints/05-all-platform-drum-machine/src/pattern.rs) |
-| [`procession`](https://crates.io/crates/procession) 0.1.0 ([source](https://github.com/signalsandsorcery/procession-timeline-engine)) | Sequencer | Plays the steps as a loop one bar long, and takes back what it had already sent when you change them. | [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/83a71f5a614b13a075ee5834ec0da1b9af5cea9a/blueprints/05-all-platform-drum-machine/src/engine.rs) |
-| [`aethergate`](https://crates.io/crates/aethergate) 0.1.0 ([source](https://github.com/signalsandsorcery/aethergate-audio-platform)) | The audio callback | Is the one interface the engine is written for. It also runs the engine with no device, for WAV files and tests. | [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/83a71f5a614b13a075ee5834ec0da1b9af5cea9a/blueprints/05-all-platform-drum-machine/src/engine.rs) |
-| [`aethergate-cpal`](https://crates.io/crates/aethergate-cpal) 0.1.0 ([source](https://github.com/signalsandsorcery/aethergate-audio-platform)) | Loudspeakers on a computer | Plays the engine on Windows, macOS and Linux. | [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/83a71f5a614b13a075ee5834ec0da1b9af5cea9a/blueprints/05-all-platform-drum-machine/src/main.rs) |
-| [`aethergate-web`](https://crates.io/crates/aethergate-web) 0.1.0 ([source](https://github.com/signalsandsorcery/aethergate-audio-platform)) | Loudspeakers in a browser | Plays the same engine in a web page. | [`web/src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/83a71f5a614b13a075ee5834ec0da1b9af5cea9a/blueprints/05-all-platform-drum-machine/web/src/lib.rs) |
-| [`runecraft-core`](https://crates.io/crates/runecraft-core) 0.4.1 ([source](https://github.com/signalsandsorcery/runecraft-audio-core)) | A queue with no lock | Carries notes, taps and Shuffle to the audio thread, which never waits. | [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/83a71f5a614b13a075ee5834ec0da1b9af5cea9a/blueprints/05-all-platform-drum-machine/src/engine.rs) |
-| [`runecraft-rt`](https://crates.io/crates/runecraft-rt) 0.4.1 ([source](https://github.com/signalsandsorcery/runecraft-audio-core)) | A guard for the audio thread | Stops the program if the audio callback ever asks for memory. | [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/83a71f5a614b13a075ee5834ec0da1b9af5cea9a/blueprints/05-all-platform-drum-machine/src/main.rs) |
-| [`scriptorium-codec`](https://crates.io/crates/scriptorium-codec) 0.1.0 ([source](https://github.com/signalsandsorcery/scriptorium-audio-media)) | Audio files | Reads the samples, and writes the beat to a WAV file. | [`src/kit.rs`](https://github.com/signalsandsorcery/blueprints/blob/83a71f5a614b13a075ee5834ec0da1b9af5cea9a/blueprints/05-all-platform-drum-machine/src/kit.rs) |
+| [`cantrips`](https://crates.io/crates/cantrips) 0.5.0 ([source](https://github.com/signalsandsorcery/cantrips-audio-dsp)) | Sampler, limiter | Plays every hit from its exact sample on, lets the closed hat fade the open one, and keeps the mix under −3 dBFS. | [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/blueprints/05-all-platform-drum-machine/src/engine.rs) |
+| [`orrery-time`](https://crates.io/crates/orrery-time) 0.4.0 ([source](https://github.com/signalsandsorcery/orrery-musical-time)) | Musical time | Says on which sample a sixteenth note falls, at any tempo and in 7/8 as well. | [`src/pattern.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/blueprints/05-all-platform-drum-machine/src/pattern.rs) |
+| [`procession`](https://crates.io/crates/procession) 0.1.0 ([source](https://github.com/signalsandsorcery/procession-timeline-engine)) | Sequencer | Plays the steps as a loop one bar long, and takes back what it had already sent when you change them. | [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/blueprints/05-all-platform-drum-machine/src/engine.rs) |
+| [`aethergate`](https://crates.io/crates/aethergate) 0.1.0 ([source](https://github.com/signalsandsorcery/aethergate-audio-platform)) | The audio callback | Is the one interface the engine is written for. It also runs the engine with no device, for WAV files and tests. | [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/blueprints/05-all-platform-drum-machine/src/engine.rs) |
+| [`aethergate-cpal`](https://crates.io/crates/aethergate-cpal) 0.1.0 ([source](https://github.com/signalsandsorcery/aethergate-audio-platform)) | Loudspeakers on a computer | Plays the engine on Windows, macOS and Linux. | [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/blueprints/05-all-platform-drum-machine/src/main.rs) |
+| [`aethergate-web`](https://crates.io/crates/aethergate-web) 0.1.0 ([source](https://github.com/signalsandsorcery/aethergate-audio-platform)) | Loudspeakers in a browser | Plays the same engine in a web page. | [`web/src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/blueprints/05-all-platform-drum-machine/web/src/lib.rs) |
+| [`runecraft-core`](https://crates.io/crates/runecraft-core) 0.4.1 ([source](https://github.com/signalsandsorcery/runecraft-audio-core)) | A queue with no lock | Carries notes, taps and Shuffle to the audio thread, which never waits. | [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/blueprints/05-all-platform-drum-machine/src/engine.rs) |
+| [`runecraft-rt`](https://crates.io/crates/runecraft-rt) 0.4.1 ([source](https://github.com/signalsandsorcery/runecraft-audio-core)) | A guard for the audio thread | Stops the program if the audio callback ever asks for memory. | [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/blueprints/05-all-platform-drum-machine/src/main.rs) |
+| [`scriptorium-codec`](https://crates.io/crates/scriptorium-codec) 0.1.0 ([source](https://github.com/signalsandsorcery/scriptorium-audio-media)) | Audio files | Reads the samples, and writes the beat to a WAV file. | [`src/kit.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/blueprints/05-all-platform-drum-machine/src/kit.rs) |
 
 </div>
 
 The 64 drum samples come from the Signals & Sorcery drum pack, which we made with our own open-source generator and
-Stable Audio 3. [Which ones, and their prompts](https://github.com/signalsandsorcery/blueprints/blob/83a71f5a614b13a075ee5834ec0da1b9af5cea9a/blueprints/05-all-platform-drum-machine/samples/README.md).
+Stable Audio 3. [Which ones, and their prompts](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/blueprints/05-all-platform-drum-machine/samples/README.md).
 
 ### The app's own part
 
 - **What makes it a drum machine:** eight pads and sixteen steps, the styles and the kits, Shuffle and Undo, the synthesized
   kit, the terminal and the page.
-- **Swing**, because the sequencer has none: arithmetic on ticks in [`src/pattern.rs`](https://github.com/signalsandsorcery/blueprints/blob/83a71f5a614b13a075ee5834ec0da1b9af5cea9a/blueprints/05-all-platform-drum-machine/src/pattern.rs). A candidate for
+- **Swing**, because the sequencer has none: arithmetic on ticks in [`src/pattern.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/blueprints/05-all-platform-drum-machine/src/pattern.rs). A candidate for
   `procession`.
-- **Which step sounds on this frame**, for the light: `step_at` in [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/83a71f5a614b13a075ee5834ec0da1b9af5cea9a/blueprints/05-all-platform-drum-machine/src/engine.rs). A candidate for
+- **Which step sounds on this frame**, for the light: `step_at` in [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/blueprints/05-all-platform-drum-machine/src/engine.rs). A candidate for
   `procession`.
-- **The loop that feeds the audio thread** from the sequencer: `pump` in [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/83a71f5a614b13a075ee5834ec0da1b9af5cea9a/blueprints/05-all-platform-drum-machine/src/engine.rs). A candidate for
+- **The loop that feeds the audio thread** from the sequencer: `pump` in [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/blueprints/05-all-platform-drum-machine/src/engine.rs). A candidate for
   `procession`.
 - **Running an engine inside a browser's audio thread, and the clock of what is heard**:
-  [`web/src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/83a71f5a614b13a075ee5834ec0da1b9af5cea9a/blueprints/05-all-platform-drum-machine/web/src/lib.rs) and the shared page scripts. A candidate for `aethergate-web`.
+  [`web/src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/blueprints/05-all-platform-drum-machine/web/src/lib.rs) and the shared page scripts. A candidate for `aethergate-web`.
 
-More on these under [Gaps](https://github.com/signalsandsorcery/blueprints/blob/83a71f5a614b13a075ee5834ec0da1b9af5cea9a/blueprints/05-all-platform-drum-machine/README.md#gaps). To build it step by step, read the [tutorial](https://github.com/signalsandsorcery/blueprints/blob/83a71f5a614b13a075ee5834ec0da1b9af5cea9a/blueprints/05-all-platform-drum-machine/TUTORIAL.md).
+More on these under [Gaps](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/blueprints/05-all-platform-drum-machine/README.md#gaps). To build it step by step, read the [tutorial](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/blueprints/05-all-platform-drum-machine/TUTORIAL.md).
 
 ## The next one
 
 <div class="music-actions"><a class="music-button primary" href="/examples/build-your-own-synth/tutorial/">Build the synth</a><a class="music-button secondary" href="/examples/">All example apps</a></div>
 
-<!-- Made by scripts/example-tutorials.mjs from blueprints/05-all-platform-drum-machine at 83a71f5a614b13a075ee5834ec0da1b9af5cea9a. Do not edit: d2fe5e574dacd498 -->
+<!-- Made by scripts/example-tutorials.mjs from blueprints/05-all-platform-drum-machine at 0f5d32f43f5b46acac1ae0ebb405e4f6af73703c. Do not edit: 855190417a11cb1a -->
