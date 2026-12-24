@@ -5,8 +5,8 @@ title: Audio Output
 
 # Audio Output
 
-::: warning Studio 6.0.1 for Mac
-Studio plays through outputs 1 and 2 of one device. Changing output pairs or buffer size and following the system default are unavailable in this preview. [See all preview limitations.](/release-notes/6.0.1.html#not-in-this-preview-yet)
+::: warning Not everything is in the current version
+Studio plays through outputs 1 and 2 of one device. Changing output pairs or buffer size and following the system default are not in Studio 6.0 yet, on any system. [See all preview limitations.](/release-notes/6.0.1.html#not-in-this-preview-yet)
 :::
 
 Signals & Sorcery Studio plays everything on **one stereo output**: the scene you are

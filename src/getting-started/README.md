@@ -78,11 +78,7 @@ Studio is a **Generative Audio Workstation (GAW)** built around contract-based c
 
 ### Audio Output
 
-Everything plays on one stereo output. Set it up in **Settings → Audio In / Out**:
-
-- **Output device**: Studio follows your system output by default (turn off **Follow system output device** to stay on one device)
-- **Output Channels**: pick the channel pair if your interface has more than one
-- **Buffer Size**: raise it if you hear dropouts
+Everything plays on one stereo output: outputs 1 and 2 of one device. In the current version you cannot choose another pair or change the buffer size, and Studio does not follow when your computer changes to another output device.
 
 See [Audio Output](/api-server/audio-routing.html) for details, including a tip for streaming.
 

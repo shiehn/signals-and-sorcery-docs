@@ -109,6 +109,9 @@ function moveTo(key) {
         <h2>What you can use today</h2>
         <p><RouterLink to="/app/">Studio</RouterLink>, the current desktop app, exports linear audio.
           Lab is its planned name. Interactive export is in development and Minstrel is a prototype.</p>
+        <p>Hear something now, with nothing to install: play an <RouterLink to="/examples/">example app</RouterLink>
+          in your browser. In the <a href="/examples/adaptive-soundtrack/">adaptive soundtrack</a> you choose
+          where the music goes next.</p>
         <p>The first interactive music made with Lab will be released at
           <a href="https://terminalcity.music/">Terminal City</a>.</p>
       </div>

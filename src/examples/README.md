@@ -5,13 +5,13 @@ description: "Small, complete audio apps built from the published Signals & Sorc
 
 # Example audio apps
 
-A blueprint is a complete small app built only from the published Signals & Sorcery Rust crates, so you can read it, copy it and start your own from it.
+Small music apps that play in your browser, with nothing to install and no account. New here? Begin with the [drum machine](/examples/drum-machine/): choose a style and press Play.
 
 **Click and play:** [drum machine](/examples/drum-machine/) · [music theory explorer](/examples/music-theory-explorer/) · [media player](/examples/media-player/) · [wave editor](/examples/wave-editor/) · [adaptive soundtrack](/examples/adaptive-soundtrack/) · [build your own synth](/examples/build-your-own-synth/) · [patch bay](/examples/patch-bay/) · [sampler](/examples/sampler/) · [piano roll](/examples/piano-roll/) · [demo tape](/examples/demo-tape/) · [arranger](/examples/arranger/) · [pedalboard](/examples/pedalboard/) · [mixer](/examples/mixer/) · [automation](/examples/automation/) · [clip launcher](/examples/clip-launcher/) · [song inspector](/examples/song-inspector/) · [sound check](/examples/sound-check/)
 
 ## In your browser
 
-Nothing to install and no account. Each app is one page, and each has its source and a tutorial.
+Each app is one page, built only from Signals & Sorcery Rust crates, and each has its source and a tutorial. We call them blueprints: read one, copy it and start your own from it.
 
 ### Drum machine
 

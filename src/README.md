@@ -28,7 +28,7 @@ footer: Made by Steve Hiehn with ❤️
 
 [Studio](/app/) is the desktop app available today. Set a key, chords and tempo, generate MIDI and audio parts that fit, then arrange and export the song. Artists who want listeners to shape a song can follow the [Lab and Minstrel workflow](/app/#from-studio-to-lab) as it arrives.
 
-[Download Studio](/downloads/)
+[Download Studio](/downloads/) · [Make a sound in your browser](/examples/)
 
 </div>
 

@@ -8,8 +8,8 @@ description: "Every feature of Signals & Sorcery Studio in one place: contract-b
 
 # Core features of Signals & Sorcery Studio
 
-::: warning Studio 6.0.1 for Mac
-Recording, microphone input, parameter sweeps and direct Ableton export are unavailable in this preview. Some features below describe other builds. [See all preview limitations.](/release-notes/6.0.1.html#not-in-this-preview-yet)
+::: warning Not everything is in the current version
+Recording, microphone input, parameter sweeps and direct Ableton export are not in Studio 6.0 yet, on any system. Some features below describe other builds. [See all preview limitations.](/release-notes/6.0.1.html#not-in-this-preview-yet)
 :::
 
 ### 🎵 Contract-Based Composing
@@ -46,7 +46,7 @@ Turn these on in the plugins panel when you want them:
 
 - **Stems** - Audio from text prompts, with optional stem splitting
 - **Chat** - An assistant that builds and edits your scene from plain-language requests
-- **Recorder** - Loop-aware microphone recording
+- **Recorder** - Loop-aware microphone recording (not in the current version)
 - **Animate** - Movement over time: pumper, autopan, tremolo, trance gate, filter sweeps, risers, ducking and more
 - **Mix Assets** - A palette of hits, risers and shots
 - **Text2Voice** - Paste some text and hear it sung over your scene
@@ -182,7 +182,8 @@ The takes form a set of alternatives, so in [Arrange mode](/arrange/#takes) **ea
 section sings its own verse** by its position: the first placement of the scene sings
 verse 1, the second sings verse 2, with nothing to set. The verse tabs say which
 placement each verse plays on, and warn when a verse has no placement yet. Right-click
-a section and open **Take ▸** to pin a different verse.
+a section and open **Take ▸** to pin a different verse (choosing takes is not in the
+current version).
 
 - The verses times the voices, plus the scene's other Synth V lanes, must fit in 16 lanes. If they don't, Sing refuses before anything is created and gives the numbers: "3 verses × 6 voices = 18 lanes, but this scene has room for 16: use fewer verses or voices."
 - One verse is a single take, and its lanes carry no V1, V2 prefix.
@@ -200,8 +201,7 @@ its words in the panel.
 ### 🎧 Audio Output
 
 - **One stereo output** for everything: built-in audio, headphones or any interface
-- Follows your system output device, or stays on the one you choose
-- Pick the channel pair on multi-output interfaces, and set the buffer size
+- Outputs 1 and 2 of one device. Another channel pair, another buffer size and following your system output are not in the current version
 - **Master FX** for your monitoring (room correction, headphone virtualization), never printed to exports
 
 [Audio Output guide →](./audio-routing.md)

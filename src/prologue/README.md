@@ -59,6 +59,7 @@ See Studio in action. Check out the [Video Tutorials](/tutorials/) for demos of 
 
 ## Current Limitations
 
+- **Recording.** The current version cannot record audio or use a microphone. The notes for [macOS 6.0.1](/release-notes/6.0.1.html#not-in-this-preview-yet), [Windows 6.0.5](/release-notes/6.0.5.html#not-in-this-beta-yet) and [Linux 6.0.4](/release-notes/6.0.4.html#not-in-this-beta-yet) list everything that is not there yet.
 - **Platform support.** Studio runs on Apple silicon Macs, Windows x64 (beta) and Linux x86_64 (beta). See [system requirements](/system-requirements/) for the supported OS versions.
 - **Instruments.** Surge XT is the default synth. VST3 plug-ins need a version for your operating system. Audio Units are available on macOS.
 

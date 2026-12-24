@@ -6,8 +6,8 @@ description: Compose scenes on top, arrange them into a full song at the bottom.
 
 # Arrange Mode
 
-::: warning Studio 6.0.1 for Mac
-You can arrange, play and export on your Mac. Cloud sync, sharing, treatments, takes, Match and direct Ableton export are unavailable in this preview. [See all preview limitations.](/release-notes/6.0.1.html#not-in-this-preview-yet)
+::: warning Not everything is in the current version
+You can arrange, play and export on your computer. Cloud sync, sharing, treatments, takes, Match and direct Ableton export are not in Studio 6.0 yet, on any system. [See all preview limitations.](/release-notes/6.0.1.html#not-in-this-preview-yet)
 :::
 
 Signals & Sorcery Studio has two rows. **You compose scenes on top and arrange them into a

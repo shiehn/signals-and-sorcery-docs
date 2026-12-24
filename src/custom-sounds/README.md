@@ -7,7 +7,7 @@ title: "Custom Sounds: Bring Your Own"
 
 # Custom Sounds: Bring Your Own
 
-::: warning Studio 6.0.1 for Mac
+::: warning Not everything is in the current version
 You can import individual audio files into a project. Sample pack downloads and importing a whole pack into the library are unavailable in this preview. [See all preview limitations.](/release-notes/6.0.1.html#not-in-this-preview-yet)
 :::
 
@@ -186,8 +186,7 @@ as you would in any DAW. Use **"← Back"** to return.
 ### Your choice sticks
 
 The instrument you pick **and the preset/patch you dial in** are saved with the track.
-They are restored when you reopen the scene, save and reload the project, or import a
-`.sasproj` file, per track. You don't have to set it up again each session.
+They are restored when you reopen the scene, or save and reload the project, per track. You don't have to set it up again each session.
 
 ### Notes & troubleshooting
 
