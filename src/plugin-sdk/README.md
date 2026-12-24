@@ -355,7 +355,7 @@ Secrets are encrypted via the OS keychain and scoped per plugin. Plugin A cannot
 | `createSampleTrack` | `(sampleId: string, options?) => Promise<PluginTrackHandle>` | Create a sample track in the active scene. |
 | `deleteSampleTrack` | `(trackId: string) => Promise<void>` | Delete a sample track. |
 | `getPluginSampleTracks` | `() => Promise<PluginSampleTrackInfo[]>` | Get all sample tracks in the scene. Re-establishes ownership. Returns `{ track, sample, volume, pan }[]`. |
-| `timeStretchSample` | `(sampleId: string, targetBpm: number) => Promise<PluginSampleInfo>` | Time-stretch a sample to a target BPM. Returns the new sample info. |
+| `timeStretchSample` | `(sampleId: string, targetBpm: number) => Promise<PluginSampleInfo>` | **Retired.** Always refuses. Use `fitSampleToScene`. |
 | `fitSampleToScene` | `(sampleId: string) => Promise<PluginSampleInfo>` | Stretch to the scene's BPM, then chop or loop to exactly the scene's length. 4/4 scenes only. |
 | `previewSample` / `stopPreview` | `(filePath: string) => Promise<void>` / `() => Promise<void>` | Audition a file without creating a track, and stop the audition. |
 

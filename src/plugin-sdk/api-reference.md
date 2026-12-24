@@ -2011,7 +2011,7 @@ for (const st of sampleTracks) {
 
 ### timeStretchSample(sampleId, targetBpm)
 
-Time-stretch a sample to a target BPM. Returns the new sample's info.
+**Retired.** The host refuses every call with a `PluginError` (`NOT_IMPLEMENTED`) and changes nothing. Use [`fitSampleToScene`](#fitsampletoscene-sampleid), which stretches a sample to the scene's BPM and length. The method is still in the types, marked `@deprecated`.
 
 ```typescript
 timeStretchSample(sampleId: string, targetBpm: number): Promise<PluginSampleInfo>
