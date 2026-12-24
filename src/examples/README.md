@@ -122,6 +122,16 @@ A metronome counts in, the input is recorded from the downbeat and lined up with
 - **Source:** [the count-in recorder on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/blueprints/06-count-in-recorder).
 - **Tutorial:** [build it step by step](https://github.com/signalsandsorcery/blueprints/blob/main/blueprints/06-count-in-recorder/TUTORIAL.md).
 
+### Plug-in host
+
+Open one VST3 instrument or effect that you own, play it from the computer keyboard, see its window, and keep its sound in a file. The plug-in runs in a program of its own: when it crashes, the app says so, goes on, and brings the plug-in back with its sound. It runs in a terminal and has no web page.
+
+- **Checked with:** Summoner's own test plug-ins on Windows, and the self-test on macOS, Windows and Linux. Plug-ins by other makers have not been tried yet, and Audio Units are not in it yet.
+- **Before you start:** the program that holds the plug-in has to be built once. The README says how.
+- **Built with:** [Summoner](/components/summoner-plugin-host/), [Aethergate](/components/aethergate-audio-platform/), [Runecraft](/components/runecraft-audio-core/), [Cantrips](/components/cantrips-audio-dsp/) and [Scriptorium](/components/scriptorium-audio-media/).
+- **Source:** [the plug-in host on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/09-plugin-host). It is in the folder `next`, for examples that use parts not yet on crates.io.
+- **Tutorial:** [build it step by step](https://github.com/signalsandsorcery/blueprints/blob/main/next/09-plugin-host/TUTORIAL.md).
+
 ## Make your own
 
 Every example is in the [blueprints repository](https://github.com/signalsandsorcery/blueprints), and each has a self-test that needs no sound card. To choose libraries for your own app, see [Build custom audio apps with Rust](/build-audio-apps/).
