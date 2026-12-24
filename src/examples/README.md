@@ -7,7 +7,7 @@ description: "Small, complete audio apps built from the published Signals & Sorc
 
 Small music apps that play in your browser, with nothing to install and no account. New here? Begin with the [drum machine](/examples/drum-machine/): choose a style and press Play.
 
-**Click and play:** [drum machine](/examples/drum-machine/) · [music theory explorer](/examples/music-theory-explorer/) · [media player](/examples/media-player/) · [wave editor](/examples/wave-editor/) · [adaptive soundtrack](/examples/adaptive-soundtrack/) · [build your own synth](/examples/build-your-own-synth/) · [looper](/examples/looper/) · [slow-downer](/examples/slow-downer/) · [patch bay](/examples/patch-bay/) · [sampler](/examples/sampler/) · [piano roll](/examples/piano-roll/) · [play it in](/examples/play-it-in/) · [demo tape](/examples/demo-tape/) · [arranger](/examples/arranger/) · [pedalboard](/examples/pedalboard/) · [mixer](/examples/mixer/) · [automation](/examples/automation/) · [clip launcher](/examples/clip-launcher/) · [song inspector](/examples/song-inspector/) · [sound check](/examples/sound-check/)
+**Click and play:** [drum machine](/examples/drum-machine/) · [music theory explorer](/examples/music-theory-explorer/) · [media player](/examples/media-player/) · [wave editor](/examples/wave-editor/) · [adaptive soundtrack](/examples/adaptive-soundtrack/) · [build your own synth](/examples/build-your-own-synth/) · [looper](/examples/looper/) · [slow-downer](/examples/slow-downer/) · [looper](/examples/looper/) · [slow-downer](/examples/slow-downer/) · [patch bay](/examples/patch-bay/) · [sampler](/examples/sampler/) · [piano roll](/examples/piano-roll/) · [play it in](/examples/play-it-in/) · [play it in](/examples/play-it-in/) · [demo tape](/examples/demo-tape/) · [arranger](/examples/arranger/) · [pedalboard](/examples/pedalboard/) · [mixer](/examples/mixer/) · [automation](/examples/automation/) · [clip launcher](/examples/clip-launcher/) · [song inspector](/examples/song-inspector/) · [sound check](/examples/sound-check/)
 
 ## In your browser
 
@@ -213,6 +213,58 @@ Open a song and slow it down: the notes stay where they are. Drag across the har
 
 When a new round begins, and how fast it is, are the app's own part.
 
+### Looper
+
+<a href="/examples/looper/"><img src="/examples/looper/looper.jpg" width="1200" height="630" style="height:auto" alt="The looper: four discs, each with a recorded layer as a wave around it and a hand that goes round, above eight pads"></a>
+
+Press Record and play a few notes on the pads: they come round again. Play over them, layer on layer, up to four, and take the last one off while the sound goes on. The pads have only notes that fit, so nothing you play is wrong. After a thousand rounds a layer is still on the very same sample, and where its end meets its beginning you hear nothing.
+
+<div class="music-actions"><a class="music-button primary" href="/examples/looper/">Play it</a></div>
+
+- **Checked in:** Chrome, and WebKit (Safari's engine) on macOS. It has not been tried on a real phone yet.
+- **Not in it yet:** a microphone or a guitar as the instrument, another tempo under layers that are there, and layers that are kept when you close the page.
+- **Source:** [the looper on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/07-looper). It also runs in a terminal. It is in the folder `next`, for examples that use parts not yet on crates.io.
+- **Tutorial:** [build it in ten steps](/examples/looper/tutorial/), one component at a time.
+
+#### How it is made
+
+| Part of the app | Component |
+| --- | --- |
+| Tempo: on which sample every bar begins | [Orrery](/components/orrery-musical-time/) (`orrery-time`) |
+| The pads: drums, bass, keys and strings, and levels that glide | [Cantrips](/components/cantrips-audio-dsp/) (`cantrips-synth`) |
+| The limiter at the way out | [Cantrips](/components/cantrips-audio-dsp/) (`cantrips`) |
+| Pads, buttons and empty tapes to the audio thread, used tapes back | [Runecraft](/components/runecraft-audio-core/) (`runecraft-core`) |
+| WAV files, in the terminal | [Scriptorium](/components/scriptorium-audio-media/) (`scriptorium-codec`) |
+| The knobs and sliders on the page | [Glyphwork](/components/glyphwork-audio-ui/) |
+| Sound in the browser | [Aethergate](/components/aethergate-audio-platform/) (`aethergate`, `aethergate-web`) |
+
+What is recorded when, which sample comes round when, and how the end meets the beginning are the app's own part.
+
+### Slow-downer
+
+<a href="/examples/slow-downer/"><img src="/examples/slow-downer/slow-downer.jpg" width="1200" height="630" style="height:auto" alt="The slow-downer: the wave of a guitar solo with one bar marked, a large knob for the speed and a smaller one for the pitch"></a>
+
+Open a song and slow it down: the notes stay where they are. Drag across the hard part and it repeats, a little faster each time, until you play it at full speed. Or keep the speed and move the song up or down by semitones. Your files stay on your device. A solo to practise comes with it.
+
+<div class="music-actions"><a class="music-button primary" href="/examples/slow-downer/">Play it</a></div>
+
+- **Checked in:** Chrome, and WebKit (Safari's engine) on macOS. It has not been tried on a real phone yet.
+- **Not in it yet:** files other than WAV and AIFF, songs longer than 20 minutes, less than half the speed, and a marked part that is kept when you close the page.
+- **Source:** [the slow-downer on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/04-slow-downer). It also runs in a terminal. It is in the folder `next`, for examples that use parts not yet on crates.io.
+- **Tutorial:** [build it in ten steps](/examples/slow-downer/tutorial/), one component at a time.
+
+#### How it is made
+
+| Part of the app | Component |
+| --- | --- |
+| Another speed, another pitch, and a part that repeats without a seam | [Cantrips](/components/cantrips-audio-dsp/) (`cantrips`) |
+| Reading WAV and AIFF files | [Scriptorium](/components/scriptorium-audio-media/) (`scriptorium-codec`) |
+| Knobs and buttons to the audio thread, and the place in the song back | [Runecraft](/components/runecraft-audio-core/) (`runecraft-core`) |
+| The knobs on the page | [Glyphwork](/components/glyphwork-audio-ui/) |
+| Sound in the browser | [Aethergate](/components/aethergate-audio-platform/) (`aethergate`, `aethergate-web`) |
+
+When a new round begins, and how fast it is, are the app's own part.
+
 ### Patch bay
 
 <a href="/examples/patch-bay/"><img src="/examples/patch-bay/patch-bay.jpg" width="1200" height="630" style="height:auto" alt="The patch bay: oscillators, a filter and an echo on a dark table, joined by coloured cables from socket to socket"></a>
@@ -288,6 +340,33 @@ Draw notes, hear them, and change them while they sound. Drag a note that is sou
 | Sound in the browser | [Aethergate](/components/aethergate-audio-platform/) (`aethergate`, `aethergate-web`) |
 
 The notes, every change to them, Undo and the piano's tone are the app's own part.
+
+### Play it in
+
+<a href="/examples/play-it-in/"><img src="/examples/play-it-in/play-it-in.jpg" width="1200" height="630" style="height:auto" alt="Play it in: four bars with the notes that were played as bars over a beat, a slider that tightens them at 60 percent, and a keyboard drawn below with one key down"></a>
+
+Four bars go round with a beat. What you play over them, with your computer's keys or a finger on the drawn ones, is written where you heard it, and comes round again. Then tighten the timing as far as you like: what you played is kept, so you can always go back. Save the notes as a MIDI file.
+
+<div class="music-actions"><a class="music-button primary" href="/examples/play-it-in/">Play it</a></div>
+
+- **Checked in:** Chrome, and WebKit (Safari's engine) on macOS. It has not been tried on a real phone yet.
+- **Not in it yet:** more than one instrument, more than four bars, and notes that are kept when you close the page.
+- **Source:** [the play it in on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/33-play-it-in). It also runs in a terminal. It is in the folder `next`, for examples that use parts not yet on crates.io.
+- **Tutorial:** [build it in ten steps](/examples/play-it-in/tutorial/), one component at a time.
+
+#### How it is made
+
+| Part of the app | Component |
+| --- | --- |
+| Which frame was heard as a key went down, and sound in the browser | [Aethergate](/components/aethergate-audio-platform/) (`aethergate`, `aethergate-web`) |
+| Tempo, and the lines that notes are tightened to | [Orrery](/components/orrery-musical-time/) (`orrery-time`) |
+| The four bars: every note and every click on its frame, also while the notes change | [Procession](/components/procession-timeline-engine/) (`procession`) |
+| The instrument, made from one voice | [Cantrips](/components/cantrips-audio-dsp/) (`cantrips-synth`) |
+| Notes and key presses to the audio thread without waiting | [Runecraft](/components/runecraft-audio-core/) (`runecraft-core`) |
+| MIDI files | [Scriptorium](/components/scriptorium-audio-media/) (`scriptorium-midi`) |
+| The sliders and the keys on the page | [Glyphwork](/components/glyphwork-audio-ui/) |
+
+The beat, the instrument's sound, the four bars and the rules for tightening are the app's own part.
 
 ### Play it in
 
