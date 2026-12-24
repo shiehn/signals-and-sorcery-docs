@@ -48,7 +48,7 @@ Press a chord, hear it, and see which chords it leads to and why. Twelve keys, f
 
 - **Checked in:** Chrome, and WebKit (Safari's engine) on macOS. It has not been tried on a real phone yet.
 - **Source:** [the music theory explorer on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/blueprints/12-music-theory-explorer). It also runs in a terminal.
-- **Tutorial:** [build it step by step](https://github.com/signalsandsorcery/blueprints/blob/main/blueprints/12-music-theory-explorer/TUTORIAL.md), one component at a time.
+- **Tutorial:** [build it in nine steps](/examples/music-theory-explorer/tutorial/), one component at a time.
 
 #### How it is made
 
@@ -73,7 +73,7 @@ Open some WAV or AIFF files and play them: no gap between them, no click when yo
 - **Checked in:** Chrome, and WebKit (Safari's engine) on macOS. It has not been tried on a real phone yet.
 - **Not in it yet:** MP3, FLAC and `.sasplay` songs, and files longer than 20 minutes.
 - **Source:** [the media player on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/blueprints/03-media-player). It also runs in a terminal.
-- **Tutorial:** [build it in seven steps](https://github.com/signalsandsorcery/blueprints/blob/main/blueprints/03-media-player/TUTORIAL.md), one component at a time.
+- **Tutorial:** [build it in seven steps](/examples/media-player/tutorial/), one component at a time.
 
 #### How it is made
 
@@ -97,7 +97,7 @@ Cut, copy, paste, fade and repair a recording, down to the single sample. Every 
 - **Checked in:** Chrome, and WebKit (Safari's engine) on macOS. It has not been tried on a real phone yet.
 - **Not in it yet:** MP3 and FLAC, and files longer than about ten minutes.
 - **Source:** [the wave editor on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/blueprints/01-wave-editor). It also runs in a terminal.
-- **Tutorial:** [build it in seven steps](https://github.com/signalsandsorcery/blueprints/blob/main/blueprints/01-wave-editor/TUTORIAL.md), one component at a time.
+- **Tutorial:** [build it in seven steps](/examples/wave-editor/tutorial/), one component at a time.
 
 #### How it is made
 
@@ -121,7 +121,7 @@ Walk across a small map. Each place has its own music, and the music follows you
 - **Checked in:** Chrome, and WebKit (Safari's engine) on macOS. It has not been tried on a real phone yet.
 - **Not in it yet:** `.sasplay` songs from Studio. The page plays the app's own song; in a terminal it can also play a folder with sounds of your own.
 - **Source:** [the adaptive soundtrack on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/blueprints/13-adaptive-soundtrack). It also runs in a terminal.
-- **Tutorial:** [build it in eleven steps](https://github.com/signalsandsorcery/blueprints/blob/main/blueprints/13-adaptive-soundtrack/TUTORIAL.md), one component at a time.
+- **Tutorial:** [build it in eleven steps](/examples/adaptive-soundtrack/tutorial/), one component at a time.
 
 #### How it is made
 
@@ -172,7 +172,7 @@ Oscillators, filters and echoes, joined with cables. Pull a cable and put it som
 - **Checked in:** Chrome, and WebKit (Safari's engine) on macOS. It has not been tried on a real phone yet.
 - **Not in it yet:** a keyboard or MIDI to play it with, and modules beyond these three kinds.
 - **Source:** [the patch bay on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/19-patch-bay). It also runs in a terminal. It is in the folder `next`, for examples that use parts not yet on crates.io.
-- **Tutorial:** [build it in nine steps](https://github.com/signalsandsorcery/blueprints/blob/main/next/19-patch-bay/TUTORIAL.md), one component at a time.
+- **Tutorial:** [build it in nine steps](/examples/patch-bay/tutorial/), one component at a time.
 
 #### How it is made
 
@@ -196,7 +196,7 @@ Drop a sound onto the page and play it over the keys. Set where it starts and en
 - **Checked in:** Chrome, and WebKit (Safari's engine) on macOS. It has not been tried on a real phone yet.
 - **Not in it yet:** more than one sound at a time, FLAC and MP3 files, a MIDI keyboard, and saving what you made.
 - **Source:** [the sampler on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/blueprints/27-sampler). It also runs in a terminal.
-- **Tutorial:** [build it in seven steps](https://github.com/signalsandsorcery/blueprints/blob/main/blueprints/27-sampler/TUTORIAL.md), one component at a time.
+- **Tutorial:** [build it in seven steps](/examples/sampler/tutorial/), one component at a time.
 
 #### How it is made
 
@@ -221,7 +221,7 @@ Draw notes, hear them, and change them while they sound. Drag a note that is sou
 - **Checked in:** Chrome, and WebKit (Safari's engine) on macOS. It has not been tried on a real phone yet.
 - **Not in it yet:** other sounds than the piano, and keeping your notes when the page is closed; it asks before you leave.
 - **Source:** [the piano roll on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/26-piano-roll). It also runs in a terminal. It is in the folder `next`, for examples that use parts not yet on crates.io.
-- **Tutorial:** [build it in nine steps](/examples/piano-roll/tutorial/), one component at a time.
+- **Tutorial:** [build it in ten steps](/examples/piano-roll/tutorial/), one component at a time.
 
 #### How it is made
 
@@ -248,7 +248,7 @@ Place sounds on a timeline, move them, cut them, repeat them, and pull one over 
 - **Checked in:** Chrome, and WebKit (Safari's engine) on macOS. It has not been tried on a real phone yet.
 - **Not in it yet:** saving the arrangement itself (only its sound), changing the speed of a sound with the tempo, FLAC and MP3 files.
 - **Source:** [the arranger on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/29-arranger). It also runs in a terminal. It is in the folder `next`, for examples that use parts not yet on crates.io.
-- **Tutorial:** [build it in ten steps](https://github.com/signalsandsorcery/blueprints/blob/main/next/29-arranger/TUTORIAL.md), one component at a time.
+- **Tutorial:** [build it in ten steps](/examples/arranger/tutorial/), one component at a time.
 
 #### How it is made
 
@@ -273,7 +273,7 @@ Four guitar pedals in a row. Drag one to another place while the music plays, an
 - **Checked in:** Chrome, and WebKit (Safari's engine) on macOS. It has not been tried on a real phone yet.
 - **Not in it yet:** playing your own guitar through it, an amplifier and a loudspeaker cabinet, FLAC and MP3 files.
 - **Source:** [the pedalboard on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/08-pedalboard). It also runs in a terminal. It is in the folder `next`, for examples that use parts not yet on crates.io.
-- **Tutorial:** [build it in nine steps](https://github.com/signalsandsorcery/blueprints/blob/main/next/08-pedalboard/TUTORIAL.md), one component at a time.
+- **Tutorial:** [build it in nine steps](/examples/pedalboard/tutorial/), one component at a time.
 
 #### How it is made
 
@@ -299,7 +299,7 @@ Eight tracks play a small song in a loop. Pull it apart: solo the bass, throw th
 - **Checked in:** Chrome, and WebKit (Safari's engine) on macOS. It has not been tried on a real phone yet.
 - **Not in it yet:** your own tracks, saving the mix as a file in the browser (the terminal form writes a WAV), and more than one effect in a strip.
 - **Source:** [the mixer on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/28-mixer). It also runs in a terminal. It is in the folder `next`, for examples that use parts not yet on crates.io.
-- **Tutorial:** [build it in seven steps](https://github.com/signalsandsorcery/blueprints/blob/main/next/28-mixer/TUTORIAL.md), one component at a time.
+- **Tutorial:** [build it in seven steps](/examples/mixer/tutorial/), one component at a time.
 
 #### How it is made
 
@@ -323,7 +323,7 @@ A loop plays, and four curves move it: how loud it is, a filter, left and right,
 - **Checked in:** Chrome, and WebKit (Safari's engine) on macOS. It has not been tried on a real phone yet.
 - **Not in it yet:** your own sound under the curves, and curves that are kept when you close the page.
 - **Source:** [automation on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/31-automation). It also runs in a terminal. It is in the folder `next`, for examples that use parts not yet on crates.io.
-- **Tutorial:** [build it in twelve steps](https://github.com/signalsandsorcery/blueprints/blob/main/next/31-automation/TUTORIAL.md), one component at a time.
+- **Tutorial:** [build it in twelve steps](/examples/automation/tutorial/), one component at a time.
 
 #### How it is made
 
@@ -350,7 +350,7 @@ Twenty loops in a grid. Press one while the others play: it waits, counts down, 
 - **Checked in:** Chrome, and WebKit (Safari's engine) on macOS. It has not been tried on a real phone yet.
 - **Not in it yet:** loops of your own, and a grid that is kept when you close the page.
 - **Source:** [the clip launcher on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/30-clip-launcher). It also runs in a terminal. It is in the folder `next`, for examples that use parts not yet on crates.io.
-- **Tutorial:** [build it in nine steps](https://github.com/signalsandsorcery/blueprints/blob/main/next/30-clip-launcher/TUTORIAL.md), one component at a time.
+- **Tutorial:** [build it in nine steps](/examples/clip-launcher/tutorial/), one component at a time.
 
 #### How it is made
 
@@ -375,7 +375,7 @@ Drop in a song that was published with Signals & Sorcery Studio, a file that end
 - **Checked in:** Chrome, and WebKit (Safari's engine) on macOS. It has not been tried on a real phone yet.
 - **Not in it yet:** listening to the song, and separate tracks: a published song holds scenes that are already mixed.
 - **Source:** [the song inspector on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/21-song-inspector). It also runs in a terminal. It is in the folder `next`, for examples that use parts not yet on crates.io.
-- **Tutorial:** [build it in six steps](https://github.com/signalsandsorcery/blueprints/blob/main/next/21-song-inspector/TUTORIAL.md), one component at a time.
+- **Tutorial:** [build it in six steps](/examples/song-inspector/tutorial/), one component at a time.
 
 #### How it is made
 
@@ -396,7 +396,7 @@ How steady is the audio of this phone or computer? Press one button. A quiet ton
 - **Checked in:** Chrome, and WebKit (Safari's engine) on macOS. It has not been tried on a real phone yet.
 - **What it cannot do:** it does not listen, so it does not notice a loudspeaker that is turned off.
 - **Source:** [the sound check on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/blueprints/17-sound-check). It also runs in a terminal.
-- **Tutorial:** [build it in five steps](https://github.com/signalsandsorcery/blueprints/blob/main/blueprints/17-sound-check/TUTORIAL.md).
+- **Tutorial:** [build it in five steps](/examples/sound-check/tutorial/).
 
 #### How it is made
 
