@@ -7,7 +7,7 @@ description: "Small, complete audio apps built from the published Signals & Sorc
 
 A blueprint is a complete small app built only from the published Signals & Sorcery Rust crates, so you can read it, copy it and start your own from it.
 
-**Click and play:** [drum machine](/examples/drum-machine/) · [music theory explorer](/examples/music-theory-explorer/) · [media player](/examples/media-player/) · [wave editor](/examples/wave-editor/)
+**Click and play:** [drum machine](/examples/drum-machine/) · [music theory explorer](/examples/music-theory-explorer/) · [media player](/examples/media-player/) · [wave editor](/examples/wave-editor/) · [adaptive soundtrack](/examples/adaptive-soundtrack/) · [sound check](/examples/sound-check/)
 
 ## In your browser
 
@@ -110,9 +110,58 @@ Cut, copy, paste, fade and repair a recording, down to the single sample. Every 
 
 The list of pieces that makes up an edit, and Undo, are the app's own part.
 
+### Adaptive soundtrack
+
+<a href="/examples/adaptive-soundtrack/"><img src="/examples/adaptive-soundtrack/adaptive-soundtrack.jpg" width="1200" height="630" style="height:auto" alt="The adaptive soundtrack: a map with a camp, a forest, a ravine and a keep, and a wolf coming near"></a>
+
+Walk across a small map. Each place has its own music, and the music follows you: it changes on the bar, over a bridge written for the place you enter. Wake the wolf, and a layer of danger fades in as it comes near. This is how music can follow a game.
+
+<div class="music-actions"><a class="music-button primary" href="/examples/adaptive-soundtrack/">Play it</a></div>
+
+- **Checked in:** Chrome, and WebKit (Safari's engine) on macOS. It has not been tried on a real phone yet.
+- **Not in it yet:** `.sasplay` songs from Studio. The page plays the app's own song; in a terminal it can also play a folder with sounds of your own.
+- **Source:** [the adaptive soundtrack on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/blueprints/13-adaptive-soundtrack). It also runs in a terminal.
+- **Tutorial:** [build it in eleven steps](https://github.com/signalsandsorcery/blueprints/blob/main/blueprints/13-adaptive-soundtrack/TUTORIAL.md), one component at a time.
+
+#### How it is made
+
+| Part of the app | Component |
+| --- | --- |
+| The song as a file: places, layers and bridges | [Runepact](https://github.com/signalsandsorcery/runepact-contract) (`runepact`) |
+| When a place is left, and over which bridge | [Wayfinder](https://github.com/signalsandsorcery/wayfinder-interactive-music) (`wayfinder-music`) |
+| On which frame a bar begins | [Orrery](/components/orrery-musical-time/) (`orrery-time`) |
+| Twenty layers, filters and echoes in the right order | [Leyline](/components/leyline-audio-graph/) (`leyline-audio-graph`) |
+| Playing the layers, the filter, the echo and the limiter | [Cantrips](/components/cantrips-audio-dsp/) (`cantrips`) |
+| Reading and writing the sounds | [Scriptorium](/components/scriptorium-audio-media/) (`scriptorium-codec`) |
+| Sound in the browser | [Aethergate](/components/aethergate-audio-platform/) (`aethergate`, `aethergate-web`) |
+
+The map, the walking, the wolf and the music itself are the app's own part.
+
+### Sound check
+
+<a href="/examples/sound-check/"><img src="/examples/sound-check/sound-check.jpg" width="1200" height="630" style="height:auto" alt="The sound check counting down, with a quiet tone and no late call so far"></a>
+
+How steady is the audio of this phone or computer? Press one button. A quiet tone plays for half a minute, and then you read whether there was a gap, whether the audio was ever late, and how long the sound takes to the loudspeaker. The result is a text that you can copy, and nothing is sent anywhere.
+
+<div class="music-actions"><a class="music-button primary" href="/examples/sound-check/">Check it</a></div>
+
+- **Checked in:** Chrome, and WebKit (Safari's engine) on macOS. It has not been tried on a real phone yet.
+- **What it cannot do:** it does not listen, so it does not notice a loudspeaker that is turned off.
+- **Source:** [the sound check on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/blueprints/17-sound-check). It also runs in a terminal.
+- **Tutorial:** [build it in five steps](https://github.com/signalsandsorcery/blueprints/blob/main/blueprints/17-sound-check/TUTORIAL.md).
+
+#### How it is made
+
+| Part of the app | Component |
+| --- | --- |
+| The audio callback, and its count of late calls | [Aethergate](/components/aethergate-audio-platform/) (`aethergate`, `aethergate-web`) |
+| A tone that comes and goes with no click | [Cantrips](/components/cantrips-audio-dsp/) (`cantrips`) |
+
+What the figures mean, as a sentence and as a text, is the app's own part.
+
 ## On your computer
 
-You build these with Rust and run them in a terminal, on macOS, Windows or Linux. The four apps above run there too.
+You build these with Rust and run them in a terminal, on macOS, Windows or Linux. The apps above run there too.
 
 ### Count-in recorder
 
@@ -121,6 +170,15 @@ A metronome counts in, the input is recorded from the downbeat and lined up with
 - **Built with:** [Orrery](/components/orrery-musical-time/), [Aethergate](/components/aethergate-audio-platform/), [Runecraft](/components/runecraft-audio-core/), [Cantrips](/components/cantrips-audio-dsp/) and [Scriptorium](/components/scriptorium-audio-media/).
 - **Source:** [the count-in recorder on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/blueprints/06-count-in-recorder).
 - **Tutorial:** [build it step by step](https://github.com/signalsandsorcery/blueprints/blob/main/blueprints/06-count-in-recorder/TUTORIAL.md).
+
+### Mastering command line
+
+Give it a folder of songs, and you get the same songs at one loudness, with no peak above the level you choose. It also writes a page on which you switch between before and after while a song plays, both equally loud, so that you hear what the limiter did. Your own files are only read.
+
+- **Reads:** WAV and AIFF, mono and stereo. MP3 and FLAC files in the folder are passed over.
+- **Built with:** [Scriptorium](/components/scriptorium-audio-media/) and [Cantrips](/components/cantrips-audio-dsp/).
+- **Source:** [the mastering command line on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/blueprints/15-mastering-command-line).
+- **Tutorial:** [build it step by step](https://github.com/signalsandsorcery/blueprints/blob/main/blueprints/15-mastering-command-line/TUTORIAL.md).
 
 ### Plug-in host
 

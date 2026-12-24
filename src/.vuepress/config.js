@@ -30,6 +30,8 @@ const EXAMPLE_APPS = {
     'music-theory-explorer': { picture: 'music-theory-explorer.jpg', alt: 'The music theory explorer: the seven chords of C major, and G leading home to C' },
     'media-player': { picture: 'media-player.jpg', alt: 'The media player: the wave of a file with a stretch marked to repeat, and a list of three files' },
     'wave-editor': { picture: 'wave-editor.jpg', alt: 'The wave editor: a guitar take with a noise marked to be deleted' },
+    'adaptive-soundtrack': { picture: 'adaptive-soundtrack.jpg', alt: 'The adaptive soundtrack: a map with a camp, a forest, a ravine and a keep, and a wolf coming near' },
+    'sound-check': { picture: 'sound-check.jpg', alt: 'The sound check counting down, with a quiet tone and no late call so far' },
 };
 const exampleHeads = () => ({
     name: 'example-heads',
