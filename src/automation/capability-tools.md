@@ -183,6 +183,24 @@ A short pre-consent denylist refuses obviously-malicious commands
 If you ever need to run one of these legitimately, you'll have to do it
 outside the chat-plugin.
 
+## What these tools refuse
+
+Each answers `success: false` with one of these in `error`. Nothing was read,
+written or run, except after a `timeout`.
+
+| `error` | Tools | Why, and what to do |
+|---|---|---|
+| `consent_denied` | all | The user pressed Cancel, or the policy denies the class. Ask what they want instead |
+| `denied_by_safety_rule` | `shell_exec` | The command is on the [deny list](#built-in-safety-the-deny-list). No dialog was shown |
+| `timeout` | `shell_exec` | It ran longer than `timeoutMs` and was ended. What it did until then stays; `changes` has its output so far |
+| `too_large` | `fs_read_file` | More than `maxBytes`; `changes.size` says how much. Pass a larger `maxBytes` |
+| `not_a_file` | `fs_read_file`, `fs_write_file` | The path is a folder or something else |
+| `missing_path`, `missing_command`, `invalid_args`, `invalid_content`, `invalid_mode` | the one called | A field is missing or of the wrong kind |
+
+A path that doesn't exist, or that the app may not open, gives the operating
+system's own words in `error`. How refusals look in all tools:
+[When a tool fails](./for-agents.md#when-a-tool-fails).
+
 ## Tools the v1 surface deliberately omits
 
 | Not included | Why |

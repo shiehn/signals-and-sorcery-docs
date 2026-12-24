@@ -1054,6 +1054,64 @@ if it can't take the track out of its current scene, and if the add to the
 target scene fails, `changes.restoredToSourceScene` says whether the track
 went back.
 
+### Read a refusal by its code
+
+The words in `message` and `reason` are for people, and they may change from
+one release to the next. Decide by these three:
+
+| Field | What it is |
+|---|---|
+| `error` | The exact case, one fixed word. Some older tools and errors of the operating system put a sentence here: treat a value you don't know as "failed, see `message`" |
+| `remediation.category` | The kind of case, from the list below |
+| `remediation.retryable` | `true`: the same call can work in a moment. `false`: it can't until something changes. Missing: don't repeat it blindly |
+
+**Over HTTP a refusal is a 200.** The outer `success` only says that the tool
+ran; the tool's own answer is in `data`. So look at `data.success`:
+
+```bash
+curl -s -X POST http://localhost:7655/api/v1/execute \
+  -H 'Content-Type: application/json' \
+  -d '{"action":"user_undo","params":{}}' \
+  | jq '.data | {success, error, category: .remediation.category, retryable: .remediation.retryable}'
+```
+
+An unknown action answers 404, a call without `action` 400, and a call from a
+client that isn't let in 401. The `sas` CLI ends with an exit code
+other than `0` when a tool refuses.
+
+**The kinds, and what to do:**
+
+| `category` | Why | What to do |
+|---|---|---|
+| `no_project_bound` | No project is open, or it is just closing or changing | Open or create one. If it changed meanwhile, ask before you repeat an edit |
+| `no_active_scene`, `scene_not_found`, `track_not_found` | The project has no such scene or track | Read the project (`sas_inspect_project`) and use a name or id from it |
+| `clarification_needed` | More than one thing matches, or the arrangement uses what you want to delete | Ask the user. `clarification.options`, if there, holds the ready-made calls |
+| `unsupported_value` | The value isn't one that this tool takes, or a limit is reached | Change the value; `fix` says how |
+| `validation_failed` | The request as a whole doesn't fit, for example a missing field | Correct it by the tool's description |
+| `concurrent_mutation_rejected` | Something else changed the project first, or the engine is busy | Read the project again, then follow `retryable` |
+| `engine_unreachable` | The engine didn't answer, or didn't confirm | Read the project before anything else: the change may be there |
+| `engine_feature_unavailable` | This release can't do it | Tell the user. Never repeat it |
+| `approval_required` | It can't be undone, and no app window is open to ask in | Ask the user to open the app and call again |
+| `approval_denied`, `consent_denied` | The user said no, or a rule did | Accept it. Don't look for another way to do the same |
+| `ui_unavailable` | The call needs the app's window | Ask the user to open it, or use the tool without `ui_` |
+| `audio_device_unavailable` | No sound input, or it won't open | The user has to connect or choose one |
+| `render_in_progress`, `freeze_in_progress`, `transition_render_in_progress`, `deck_busy` | Work is running that this call would disturb | Wait for that job, or stop the playback, then call again |
+
+**Refusals of the project itself.** Every edit goes through the project's own
+rules. When they refuse one, `changes.coreErrorCode` has the engine's code too.
+Nothing was written, except where the table says otherwise:
+
+| `error` | Why | Repeat it? |
+|---|---|---|
+| `concurrent_mutation_rejected` | The project changed since you read it | Yes, after reading it again |
+| `engine_busy`, `audio_still_loading`, `playback_handoff` | It is busy for a moment | Yes, after about two seconds |
+| `earlier_change_landed`, `earlier_change_pending` | An earlier change was still being settled, so this one was not sent | Read first, then only if it is still wanted |
+| `write_fate_unknown`, `rpc_timeout`, `change_being_confirmed` | The engine didn't confirm: **the change may be there** | No. Read the project and look |
+| `scene_in_use`, `track_in_use` | The arrangement uses it | No. Ask whether to take it out of the arrangement |
+| `streams_per_scene_exceeded`, `alt_groups_per_scene_exceeded`, `model_limit_exceeded`, `copy_too_large` | A project has limits, so that it still plays and opens | Only with less |
+| `nothing_to_undo`, `nothing_to_redo` | The history ends here | No |
+| `undo_in_run` | Undo inside an agent's run could take back the user's own work | No. Make the opposite edit |
+
 **Some calls wait for the composition to stop.** Opening the editor of an
 instrument on a frozen track while the composition plays
 (`instrument_open_editor`) returns `deferred_until_stop` with remediation
