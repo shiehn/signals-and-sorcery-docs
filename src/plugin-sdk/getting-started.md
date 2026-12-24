@@ -12,8 +12,8 @@ Clone the **[Plugin Template](https://github.com/shiehn/sas-plugin-template)** t
 ```bash
 # macOS: see Install a Plugin for Windows/Linux paths
 cd ~/Library/Application\ Support/signals-and-sorcery/plugins/
-git clone https://github.com/shiehn/sas-plugin-template.git @my-org/my-plugin
-cd @my-org/my-plugin
+git clone https://github.com/shiehn/sas-plugin-template.git hello-world  # the folder is named like the plugin's id
+cd hello-world
 npm install && npm run build
 # Restart Studio; the plugin appears in the workstation
 ```
@@ -223,12 +223,14 @@ Capabilities declare what platform features your plugin needs. The host enforces
 
 Your entry point module implements the `GeneratorPlugin` interface in a class and exports an instance of it as the default export (a named `plugin` export also works). The host checks that export for `activate()`, `deactivate()` and `getUIComponent()`:
 
-::: warning Two things today's Studio releases need
+::: warning Three things today's Studio releases need
 - **Export an instance, not the class.** A plugin whose default export is the class itself does not load.
 - **Set `renderer` in `plugin.json`.** Without it the plugin loads, but no panel is shown.
+- **Use an ID without a scope,** such as `my-plugin`. The panel of `@my-org/my-plugin` is not found.
 
 The next Studio release takes a class too, and shows the component that `getUIComponent()` returns when there is no
-`renderer`. Doing both works in every release.
+`renderer`, and finds the panel of a scoped ID. The [Plugin Template](https://github.com/shiehn/sas-plugin-template) does all
+three, and works in every release.
 :::
 
 ```typescript
@@ -453,7 +455,7 @@ depends on your OS:
 |---------|----------------|
 | macOS   | `~/Library/Application Support/signals-and-sorcery/plugins/` |
 | Windows | `%APPDATA%\signals-and-sorcery\plugins\` |
-| Linux   | `~/.config/signals-and-sorcery/plugins/` |
+| Linux   | `~/.local/share/signals-and-sorcery/plugins/` |
 
 The in-app **Settings → Manage Plugins → Open Folder** button reveals this
 directory without you having to remember the path.

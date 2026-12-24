@@ -16,7 +16,8 @@ Signals & Sorcery Studio has a built-in installer. You don't need the terminal.
 1. Open the app.
 2. Go to **Settings → Manage Plugins**.
 3. Click **Add Plugin**.
-4. Paste a GitHub URL, e.g. `https://github.com/shiehn/sas-texture-plugin`.
+4. Paste the address of the plugin's GitHub repository. It needs a
+   `plugin.json` at its top level.
 5. Click **Install**; the app runs `git clone --depth 1` for you and drops
    the plugin in the right folder. The repository has to contain the built
    files (`dist/`): Studio does not build it.
@@ -47,7 +48,7 @@ The path depends on your OS:
 |---------|----------------|
 | macOS   | `~/Library/Application Support/signals-and-sorcery/plugins/` |
 | Windows | `%APPDATA%\signals-and-sorcery\plugins\` |
-| Linux   | `~/.config/signals-and-sorcery/plugins/` |
+| Linux   | `~/.local/share/signals-and-sorcery/plugins/` |
 
 ::: tip Shortcut
 In-app, go to **Settings → Manage Plugins → Open Folder**. The app reveals the
@@ -60,31 +61,30 @@ having to remember the path.
 ```bash
 # macOS example: adjust for your OS
 cd ~/Library/Application\ Support/signals-and-sorcery/plugins/
-git clone https://github.com/shiehn/sas-texture-plugin.git @signalsandsorcery/texture-plugin
+git clone https://github.com/shiehn/sas-plugin-template.git hello-world
 ```
 
 Use the plugin's own `id` from its `plugin.json` as the destination folder
-name (e.g. `@signalsandsorcery/texture-plugin`; scoped IDs create a
-nested directory). If you clone under a different name the host can still
-find it, but matching IDs keeps things tidy.
+name: `hello-world` for the [Plugin Template](https://github.com/shiehn/sas-plugin-template)
+used here. Under another name the plugin loads, but its panel is not
+found. A scoped ID (`@org/name`) is a folder in a folder.
 
 If the repo doesn't ship a pre-built `dist/` folder, you'll also need:
 
 ```bash
-cd @signalsandsorcery/texture-plugin
+cd hello-world
 npm install
 npm run build
 ```
 
-Most published plugins (including the built-ins) already ship `dist/`;
-check the repo's README.
+Check the repo's README for what it needs.
 
 ### 3. Restart Studio
 
 Plugins are discovered on startup only. After restart, the plugin appears
 in **Settings → Manage Plugins**.
 
-## Worked example: install `sas-texture-plugin`
+## Worked example: turn on a built-in plugin
 
 This is the texture-generation plugin that ships disabled by default.
 Here's how a user turns it on end-to-end.

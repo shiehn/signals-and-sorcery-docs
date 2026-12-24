@@ -20,7 +20,7 @@ The app has a built-in installer. Paste a GitHub URL and click Install;
 no terminal needed.
 
 1. In Studio: **Settings → Manage Plugins → Add Plugin**
-2. Paste `https://github.com/shiehn/sas-texture-plugin` (or any plugin repo)
+2. Paste the address of the plugin's GitHub repository
 3. Click Install, then **Restart Now** when prompted
 
 Full walkthrough: **[Install a Plugin](./install-a-plugin.md)**.
@@ -33,8 +33,8 @@ plugins folder and run the build:
 ```bash
 # macOS: see Install a Plugin for Windows/Linux paths
 cd ~/Library/Application\ Support/signals-and-sorcery/plugins/
-git clone https://github.com/shiehn/sas-plugin-template.git @my-org/my-plugin
-cd @my-org/my-plugin
+git clone https://github.com/shiehn/sas-plugin-template.git hello-world  # the folder is named like the plugin's id
+cd hello-world
 npm install && npm run build
 ```
 
