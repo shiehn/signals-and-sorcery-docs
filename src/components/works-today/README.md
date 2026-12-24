@@ -54,7 +54,7 @@ These tests use the repository's own small plug-ins. Try the commercial plug-ins
 | --- | --- |
 | **Crash-safe project saving** ([Tapestry](/components/tapestry-session-model/)) | [Tested](https://github.com/signalsandsorcery/tapestry-session-model/blob/main/crates/tapestry-store/tests/crash_commit.rs) on macOS, Windows and Linux with simulated crashes: an interrupted save leaves the old project or the new one |
 | **Tracks, clips and undo as a model** (Tapestry) | Planned |
-| **Interface helpers** ([Glyphwork](/components/glyphwork-audio-ui/)) | Small TypeScript functions for meters, transport text and waveform peaks |
+| **Interface helpers** ([Glyphwork](/components/glyphwork-audio-ui/)) | Small TypeScript functions for meters, transport text and waveform peaks, and a slider |
 | **Knobs, faders, waveform views, a piano roll** (Glyphwork) | Planned |
 
 Something here is wrong or out of date? Open an issue in the component's repository.

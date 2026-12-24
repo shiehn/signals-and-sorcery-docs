@@ -1,13 +1,13 @@
 ---
 title: "Glyphwork: audio UI helpers in TypeScript"
-description: "Glyphwork is a set of TypeScript helpers for audio user interfaces: meter scaling, transport text and waveform peaks. Widgets are planned. MIT-licensed."
+description: "Glyphwork is a set of TypeScript helpers for audio user interfaces: meter scaling, transport text and waveform peaks, and a slider as the first widget. More widgets are planned. MIT-licensed."
 ---
 
 <ComponentHero repo="glyphwork-audio-ui"/>
 
 # Glyphwork
 
-**Audio UI helpers in TypeScript. Widgets are planned.**
+**Audio UI helpers in TypeScript, and a first widget: a slider. More widgets are planned.**
 
 Glyphwork is the component for the familiar controls and displays of an audio application. It is part of [Signals & Sorcery](/), a coherent set of [Rust audio building blocks](/components/) for audio apps, plugins, players and DAWs.
 
@@ -23,13 +23,14 @@ Every audio application redraws the same controls: a level meter that doesn't fl
 - **Transport:** format bar, beat and tempo as text.
 - **Waveforms:** reduce samples to the lowest and highest value per column.
 - **Stems and trigger pads:** work out which stems are heard under mute and solo, and whether a pad is active, waiting or idle.
+- **A slider:** the browser's own range input with its value and unit beside it. It works with keys and touch, screen readers speak its value, and a double-click or double-tap goes back to a first value.
 
-**Planned:** the widgets themselves: level meters, knobs, faders, waveform views and a piano roll.
+**Planned:** the other widgets: level meters, knobs, faders, waveform views and a piano roll.
 
 ## Usage example
 
 ::: tip Runs as shown
-Checked against [src/index.ts](https://github.com/signalsandsorcery/glyphwork-audio-ui/blob/main/src/index.ts) at commit `c8384b6`. The API may still change.
+Checked against [src/index.ts](https://github.com/signalsandsorcery/glyphwork-audio-ui/blob/main/src/index.ts) at commit `bcb0cdd`. The API may still change.
 :::
 
 ```ts
@@ -55,6 +56,19 @@ console.log(downsamplePeaks(tone, 200).length); // 200
 const drums = { muted: false, soloed: true };
 const bass = { muted: false, soloed: false };
 console.log(isStemAudiblyActive(bass, [drums, bass])); // false
+```
+
+The slider binds to elements of your page, here `<output id="tempoText" for="tempo"></output> <input id="tempo" type="range" min="30" max="300">`:
+
+```ts
+import { bindSlider } from "@signalsandsorcery/glyphwork";
+
+const tempo = bindSlider(document.querySelector("#tempo"), document.querySelector("#tempoText"), {
+  unit: "bpm",
+  home: 120, // where a double-click goes back to
+  onInput: (value) => console.log("the person chose", value),
+});
+tempo.show(98); // from your application: onInput does not hear of it
 ```
 
 Helpers take display data in. Editing goes the other way: a control reports what the user did as a `GlyphworkIntent`, and your application decides what that edit means.
