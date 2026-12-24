@@ -7,7 +7,7 @@ description: "Small, complete audio apps built from the published Signals & Sorc
 
 A blueprint is a complete small app built only from the published Signals & Sorcery Rust crates, so you can read it, copy it and start your own from it.
 
-**Click and play:** [drum machine](/examples/drum-machine/) · [music theory explorer](/examples/music-theory-explorer/) · [media player](/examples/media-player/) · [wave editor](/examples/wave-editor/) · [adaptive soundtrack](/examples/adaptive-soundtrack/) · [build your own synth](/examples/build-your-own-synth/) · [sampler](/examples/sampler/) · [piano roll](/examples/piano-roll/) · [arranger](/examples/arranger/) · [pedalboard](/examples/pedalboard/) · [sound check](/examples/sound-check/)
+**Click and play:** [drum machine](/examples/drum-machine/) · [music theory explorer](/examples/music-theory-explorer/) · [media player](/examples/media-player/) · [wave editor](/examples/wave-editor/) · [adaptive soundtrack](/examples/adaptive-soundtrack/) · [build your own synth](/examples/build-your-own-synth/) · [sampler](/examples/sampler/) · [piano roll](/examples/piano-roll/) · [arranger](/examples/arranger/) · [pedalboard](/examples/pedalboard/) · [mixer](/examples/mixer/) · [sound check](/examples/sound-check/)
 
 ## In your browser
 
@@ -263,6 +263,30 @@ Four guitar pedals in a row. Drag one to another place while the music plays, an
 
 Lifting a pedal before it is put down, so that the cables never go round in a circle, the switches and the three riffs are the app's own part.
 
+### Mixer
+
+<a href="/examples/mixer/"><img src="/examples/mixer/mixer.jpg" width="1200" height="630" style="height:auto" alt="The mixer: eight strips and a master, each with a fader, a meter, pan, mute, solo, an effect and two sends"></a>
+
+Eight tracks play a small song in a loop. Pull it apart: solo the bass, throw the strings to the left, put another effect in the drums while they play. Each strip has a fader with a meter, pan, mute, solo, one effect, and two sends, an echo and a room. Changing an effect fades the old one into the new one, and the other tracks do not lose a sample. Undo takes back the last move.
+
+<div class="music-actions"><a class="music-button primary" href="/examples/mixer/">Play it</a></div>
+
+- **Checked in:** Chrome, and WebKit (Safari's engine) on macOS. It has not been tried on a real phone yet.
+- **Not in it yet:** your own tracks, saving the mix as a file in the browser (the terminal form writes a WAV), and more than one effect in a strip.
+- **Source:** [the mixer on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/28-mixer). It also runs in a terminal. It is in the folder `next`, for examples that use parts not yet on crates.io.
+- **Tutorial:** [build it in seven steps](https://github.com/signalsandsorcery/blueprints/blob/main/next/28-mixer/TUTORIAL.md), one component at a time.
+
+#### How it is made
+
+| Part of the app | Component |
+| --- | --- |
+| Tracks, effects, strips and sends in the right order, and the fade from one effect into another | [Leyline](/components/leyline-audio-graph/) (`leyline-audio-graph`) |
+| Gain and pan that glide, the filters, the compressor, the echo, the room, the meters and the limiter | [Cantrips](/components/cantrips-audio-dsp/) (`cantrips`) |
+| Faders, meters and knobs | [Glyphwork](/components/glyphwork-audio-ui/) |
+| Sound in the browser | [Aethergate](/components/aethergate-audio-platform/) (`aethergate`, `aethergate-web`) |
+
+What the hands can set, what mute and solo mean, Undo and the song are the app's own part.
+
 ### Sound check
 
 <a href="/examples/sound-check/"><img src="/examples/sound-check/sound-check.jpg" width="1200" height="630" style="height:auto" alt="The sound check counting down, with a quiet tone and no late call so far"></a>
@@ -315,6 +339,16 @@ Open one instrument or effect that you own, a VST3 plug-in or on a Mac an Audio 
 - **Built with:** [Summoner](/components/summoner-plugin-host/), [Aethergate](/components/aethergate-audio-platform/), [Runecraft](/components/runecraft-audio-core/), [Cantrips](/components/cantrips-audio-dsp/) and [Scriptorium](/components/scriptorium-audio-media/).
 - **Source:** [the plug-in host on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/09-plugin-host). It is in the folder `next`, for examples that use parts not yet on crates.io.
 - **Tutorial:** [build it step by step](https://github.com/signalsandsorcery/blueprints/blob/main/next/09-plugin-host/TUTORIAL.md).
+
+### Plug-in clinic
+
+Name a folder, and every plug-in in it is opened, played, saved and loaded again, each in a program of its own. One line says how each one does: good, silent, slow, far too loud, it crashed, it did not answer, or it forgot its sound. A plug-in that crashes is a line like any other, and the rest are still examined. It runs in a terminal, looks only into the folder you name, and sends nothing.
+
+- **Checked with:** Summoner's own test plug-ins on macOS, VST3 and Audio Units, some of them sick on purpose, and the self-test on macOS, Windows and Linux. Plug-ins by other makers have not been tried yet.
+- **Before you start:** the program that holds the plug-in has to be built once, as for the plug-in host above.
+- **Built with:** the plug-in host above and its components, with a meter from [Cantrips](/components/cantrips-audio-dsp/).
+- **Source:** [the plug-in clinic on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/22-plugin-clinic). It is in the folder `next`, for examples that use parts not yet on crates.io.
+- **Tutorial:** [build it step by step](https://github.com/signalsandsorcery/blueprints/blob/main/next/22-plugin-clinic/TUTORIAL.md).
 
 ## Make your own
 

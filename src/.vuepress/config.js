@@ -36,6 +36,7 @@ const EXAMPLE_APPS = {
     'piano-roll': { picture: 'piano-roll.jpg', alt: 'The piano roll: notes on a grid with piano keys at the side, a line where it plays, and a bar for the strength of each note' },
     'arranger': { picture: 'arranger.jpg', alt: 'The arranger: coloured clips with their waves on five tracks, a line where it plays, and fades where two clips meet' },
     'pedalboard': { picture: 'pedalboard.jpg', alt: 'The pedalboard: four guitar pedals in a row, Squeeze, Echo, Drive and Tone, each with its sliders and a switch' },
+    'mixer': { picture: 'mixer.jpg', alt: 'The mixer: eight strips and a master, each with a fader, a meter, pan, mute, solo, an effect and two sends' },
     'sound-check': { picture: 'sound-check.jpg', alt: 'The sound check counting down, with a quiet tone and no late call so far' },
 };
 const exampleHeads = () => ({
