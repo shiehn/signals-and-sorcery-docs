@@ -27,6 +27,7 @@ const SITE_NAME = 'Signals & Sorcery';
 // To renew one, replace the file. What a shared link shows (address, title, picture) is added to the built site here.
 const EXAMPLE_APPS = {
     'drum-machine': { picture: 'drum-machine.jpg', alt: 'The drum machine playing a beat: eight drums by sixteen steps' },
+    'music-theory-explorer': { picture: 'music-theory-explorer.jpg', alt: 'The music theory explorer: the seven chords of C major, and G leading home to C' },
 };
 const exampleHeads = () => ({
     name: 'example-heads',

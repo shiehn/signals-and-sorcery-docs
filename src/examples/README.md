@@ -32,12 +32,37 @@ Eight drums, sixteen steps, swing, 4/4 or 7/8. Four kits, three of them made of 
 
 The terminal version adds `aethergate-cpal` for the sound device and `runecraft-rt` to guard its audio thread. It can also write the beat to a WAV file, with Scriptorium.
 
+## Music theory explorer
+
+<a href="/examples/music-theory-explorer/"><img src="/examples/music-theory-explorer/music-theory-explorer.jpg" width="1200" height="630" style="height:auto" alt="The music theory explorer: the seven chords of C major, a piano, and G leading home to C"></a>
+
+Press a chord, hear it, and see which chords it leads to and why. Twelve keys, five scales, chords of three or four notes. Put up to eight bars in a loop, each with its own chord and meter, and share it by link. The tone is made from plain arithmetic, so there are no sound files.
+
+<div class="music-actions"><a class="music-button primary" href="/examples/music-theory-explorer/">Play it</a></div>
+
+- **Checked in:** Chrome, and WebKit (Safari's engine) on macOS. It has not been tried on a real phone yet.
+- **Source:** [the music theory explorer on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/blueprints/12-music-theory-explorer). It also runs in a terminal.
+- **Tutorial:** [build it step by step](https://github.com/signalsandsorcery/blueprints/blob/main/blueprints/12-music-theory-explorer/TUTORIAL.md), one component at a time.
+
+### How it is made
+
+| Part of the app | Component |
+| --- | --- |
+| The bars in a loop, and changes while they play | [Procession](/components/procession-timeline-engine/) (`procession`) |
+| Tempo, and a meter for every bar | [Orrery](/components/orrery-musical-time/) (`orrery-time`) |
+| Playing the tones, and the limiter | [Cantrips](/components/cantrips-audio-dsp/) (`cantrips`) |
+| Messages between the controls and the sound | [Runecraft](/components/runecraft-audio-core/) (`runecraft-core`) |
+| Sound in the browser | [Aethergate](/components/aethergate-audio-platform/) (`aethergate`, `aethergate-web`) |
+
+The chords, their names and what leads where are the app's own part: plain Rust that you can read and change.
+
 ## Count-in recorder
 
 A metronome counts in, the input is recorded from the downbeat and lined up with what was heard. Every missing frame is counted and named. It runs in a terminal and has no web page.
 
 - **Built with:** [Orrery](/components/orrery-musical-time/), [Aethergate](/components/aethergate-audio-platform/), [Runecraft](/components/runecraft-audio-core/), [Cantrips](/components/cantrips-audio-dsp/) and [Scriptorium](/components/scriptorium-audio-media/).
 - **Source:** [the count-in recorder on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/blueprints/06-count-in-recorder).
+- **Tutorial:** [build it step by step](https://github.com/signalsandsorcery/blueprints/blob/main/blueprints/06-count-in-recorder/TUTORIAL.md).
 
 ## Make your own
 
