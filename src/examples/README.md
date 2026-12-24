@@ -367,6 +367,16 @@ A metronome counts in, the input is recorded from the downbeat and lined up with
 - **Source:** [the count-in recorder on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/blueprints/06-count-in-recorder).
 - **Tutorial:** [build it step by step](https://github.com/signalsandsorcery/blueprints/blob/main/blueprints/06-count-in-recorder/TUTORIAL.md).
 
+### Unbreakable sketchpad
+
+Tap in a tune, type `!`, and the program dies in the middle of a save, as if you had pulled the plug. Start it again: the tune is there, and so is every step of Undo. The screen says `safe` when a change can no longer be lost. It runs in a terminal and has no web page.
+
+- **Tested:** cut off at each of the 196 steps of a session, with 2,502 different disks left behind, and killed 40 times while it saves on a real disk. No change that was called safe was missing. That is not the same as a real power cut, which nobody has tried yet.
+- **Not in it yet:** a tap counts when you press Enter, because a terminal does not say which key is held.
+- **Built with:** [Tapestry](/components/tapestry-session-model/), [Aethergate](/components/aethergate-audio-platform/), [Runecraft](/components/runecraft-audio-core/), [Cantrips](/components/cantrips-audio-dsp/) and [Scriptorium](/components/scriptorium-audio-media/).
+- **Source:** [the unbreakable sketchpad on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/blueprints/18-unbreakable-sketchpad).
+- **Tutorial:** [build it step by step](https://github.com/signalsandsorcery/blueprints/blob/main/blueprints/18-unbreakable-sketchpad/TUTORIAL.md).
+
 ### Mastering command line
 
 Give it a folder of songs, and you get the same songs at one loudness, with no peak above the level you choose. It also writes a page on which you switch between before and after while a song plays, both equally loud, so that you hear what the limiter did. Your own files are only read.

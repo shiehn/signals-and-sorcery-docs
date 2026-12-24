@@ -1930,15 +1930,23 @@ function heardFrame(running) {
   return (Math.min(...readings) + performance.now() / 1000) * running.context.sampleRate;
 }
 
+// Play and Stop so far. A press that waits until the sound has started then sees whether another one came after it: only the
+// last may speak to the engine. Play and Stop as two messages would be heard, if a block of sound came between them, and Play
+// twice would start twice.
+let presses = 0;
+
 function setPlaying(on) {
+  presses += 1;
   playing = on;
   showPlaying();
 }
 
-function toggle() {
+async function toggle() {
   setPlaying(!playing);
-  send({ play: playing });
+  const mine = presses;
   if (playing) requestAnimationFrame(follow);
+  try { await open(); } catch { return; } // open() has said why
+  if (mine === presses) send({ play: playing });
 }
 
 function move(step, message) {
@@ -2085,9 +2093,10 @@ async function ready() {
 
 async function press() {
   setPlaying(!playing);
+  const mine = presses;
   let running;
   try { running = await ready(); } catch { return; } // the shared part has said why
-  if (running !== live) return;
+  if (running !== live || mine !== presses) return;
   send({ play: playing });
   if (playing) requestAnimationFrame(follow);
 }
