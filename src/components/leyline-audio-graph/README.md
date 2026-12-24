@@ -122,7 +122,7 @@ Leyline is the **signal flow** row. Dependencies point down, never up.
 
 - [Procession](/components/procession-timeline-engine/) ([repo](https://github.com/signalsandsorcery/procession-timeline-engine)) can feed it what plays.
 - [Tapestry](/components/tapestry-session-model/) ([repo](https://github.com/signalsandsorcery/tapestry-session-model)) is meant to produce the mixer description that the planned compiler will read.
-- [Grimoire](/components/grimoire-daw-engine/) ([repo](https://github.com/signalsandsorcery/grimoire-daw-engine)) runs it in its browser prototype.
+- [Grimoire](/components/grimoire-daw-engine/) ([repo](https://github.com/signalsandsorcery/grimoire-daw-engine)) runs it in its browser version.
 - [Familiar](/components/familiar-plugin-sdk/) processors can be wrapped in its `Node` trait.
 
 **What it deliberately doesn't do:** no tracks or clips (those belong to a session model), no scheduling of musical events (Procession's job), no devices, and no large DSP library (fundsp, dasp and others are welcome as custom nodes).

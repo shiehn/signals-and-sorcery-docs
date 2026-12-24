@@ -5,7 +5,7 @@ description: "Choose Rust libraries for a custom DAW, audio player, sequencer or
 
 # Build custom audio apps with Rust
 
-Lab and Minstrel share Rust libraries that you can use in your own DAW, player, sequencer or plug-in host. [Compare the target platforms](/components/#component-map) to see how the pieces fit together. Use an individual Rust library for timing, DSP or audio I/O, or explore the Grimoire engine prototype if you need several components working together.
+Lab and Minstrel share Rust libraries that you can use in your own DAW, player, sequencer or plug-in host. [Compare the target platforms](/components/#component-map) to see how the pieces fit together. Use an individual Rust library for timing, DSP or audio I/O, or explore the Grimoire engine if you need several components working together.
 
 ## Choose a starting point
 
@@ -14,11 +14,11 @@ Lab and Minstrel share Rust libraries that you can use in your own DAW, player, 
 | A custom DAW or headless audio engine | [Grimoire](/components/grimoire-daw-engine/) for the engine core and JSON-RPC layer | Check the current workspace and example clients for the methods you need. Project storage is available in [Tapestry](/components/tapestry-session-model/), and the full editable session model is still in development. |
 | A VST3 or Audio Unit host | [Summoner](/components/summoner-plugin-host/) for out-of-process plug-in hosting | Apple silicon has VST3 and Audio Unit host coverage. Linux and Windows x86_64 have VST3 lab plug-in coverage. See the repository for third-party plug-in compatibility. |
 | A sequencer, looper or clip launcher | [Orrery](/components/orrery-musical-time/) for tempo and musical time, then [Procession](/components/procession-timeline-engine/) for timeline events and quantized launches | Add an audio graph and device layer once the timing works in an offline test. |
-| An interactive music player | [Minstrel](https://github.com/signalsandsorcery/minstrel-audio-player) for playback and [Wayfinder](https://github.com/signalsandsorcery/wayfinder-interactive-music) for musical transitions | Review the [draft file format](https://github.com/signalsandsorcery/runepact-contract) and the browser prototype. Check device support for each target. |
+| An interactive music player | [Minstrel](https://github.com/signalsandsorcery/minstrel-audio-player) for playback and [Wayfinder](https://github.com/signalsandsorcery/wayfinder-interactive-music) for musical transitions | Review the [draft file format](https://github.com/signalsandsorcery/runepact-contract) and try the browser preview. Check device support for each target. |
 | An audio player, recorder or effects app | [Scriptorium](/components/scriptorium-audio-media/) for file I/O, [Aethergate](/components/aethergate-audio-platform/) for devices, and [Cantrips](/components/cantrips-audio-dsp/) for DSP | Aethergate has desktop output across macOS, Windows and Linux. Check codec and input-device support for your target. |
-| A browser audio app | [Grimoire Web](https://github.com/signalsandsorcery/grimoire-daw-engine/tree/main/crates/grimoire-web) for a WebAssembly and AudioWorklet prototype | Start with its developer build and check the available browser features. For UI primitives, see [Glyphwork](/components/glyphwork-audio-ui/). |
+| A browser audio app | [Grimoire Web](https://github.com/signalsandsorcery/grimoire-daw-engine/tree/main/crates/grimoire-web) for the engine in WebAssembly and an AudioWorklet | Start with its developer build and check the available browser features. For knobs, faders, meters and a piano roll, take [Glyphwork](/components/glyphwork-audio-ui/), and see both ideas at work in the [example apps](/examples/). |
 
-For realtime signal routing, use [Leyline](/components/leyline-audio-graph/). Its graph supports delay compensation and frame-timed events. The [component catalog](/components/) lists all twelve projects and their current maturity.
+For realtime signal routing, use [Leyline](/components/leyline-audio-graph/). Its graph supports delay compensation and frame-timed events. The [component catalog](/components/) lists all twelve projects and what is ready in each.
 
 The [example apps](/examples/) are complete and small: play the drum machine in your browser, then read its source.
 
@@ -43,4 +43,4 @@ The [plain-text component index](/llms.txt) summarizes what is available and lin
 
 ## License and release status
 
-The audio components are MIT-licensed. Their maturity ranges from early libraries to partial implementations and prototypes. Check each repository for installation instructions, target support and API changes. [Signals & Sorcery Studio](/app/) is the separate desktop DAW, with its own release and source-publication status.
+The audio components are MIT-licensed. Most of them are ready to use, and our own [example apps](/examples/) are made from them. Versions still start with 0, so a new one can rename things; pin the version you build with, and each changelog says what changed. [Signals & Sorcery Studio](/app/) is the separate desktop DAW, with its own release and source-publication status.

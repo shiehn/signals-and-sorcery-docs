@@ -1,13 +1,13 @@
 ---
 title: "Scriptorium: audio file streaming and recording, Rust"
-description: "Scriptorium gets audio in and out of a Rust engine: WAV, RF64 and AIFF codecs, a sample store, streaming voices and crash-safe recording. MIT."
+description: "Scriptorium gets audio in and out of a Rust app: WAV, AIFF, FLAC and MIDI files, a sample store, streaming from disk and crash-safe recording. MIT."
 ---
 
 <ComponentHero repo="scriptorium-audio-media"/>
 
 # Scriptorium
 
-**Decode and encode, a sample store, streaming voices, crash-safe recording.**
+**WAV, AIFF, FLAC and MIDI files, crash-safe recording, streaming from disk and a sample store.**
 
 Scriptorium is the component that gets audio from files into an engine and from an engine back onto disk. It is part of [Signals & Sorcery](/), a coherent set of [Rust audio building blocks](/components/) for audio apps, plugins, players and DAWs.
 
@@ -82,7 +82,7 @@ Scriptorium is in the **sound and devices** row. Dependencies point down, never 
 - [Leyline](/components/leyline-audio-graph/) ([repo](https://github.com/signalsandsorcery/leyline-audio-graph)) nodes can read its voices.
 - [Procession](/components/procession-timeline-engine/) ([repo](https://github.com/signalsandsorcery/procession-timeline-engine)) decides when a region plays; your application reads that range.
 - [Tapestry](/components/tapestry-session-model/) ([repo](https://github.com/signalsandsorcery/tapestry-session-model)) stores media by content.
-- [Grimoire](/components/grimoire-daw-engine/) ([repo](https://github.com/signalsandsorcery/grimoire-daw-engine)) uses its codecs in its browser prototype.
+- [Grimoire](/components/grimoire-daw-engine/) ([repo](https://github.com/signalsandsorcery/grimoire-daw-engine)) uses its codecs in its browser version.
 
 **What it deliberately doesn't do:** no scheduling, no device input (capturing from hardware is [Aethergate](/components/aethergate-audio-platform/)'s job; Scriptorium writes what it is given), no competing codecs beyond the small built-in formats, and no time-stretch of its own.
 

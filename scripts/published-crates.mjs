@@ -16,7 +16,7 @@ export function section(data) {
   });
   return [
     HEADING,
-    `Checked ${data.checked}. These are early releases, and a repository's main branch can be ahead of its crate. Components not listed here have no published crate. The same list as data: https://signalsandsorcery.com/crates.json`,
+    `Checked ${data.checked}. All versions start with 0, and a repository's main branch can be ahead of its crate. Components not listed here have no published crate. The same list as data: https://signalsandsorcery.com/crates.json`,
     '',
     ...lines,
     '',

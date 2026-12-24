@@ -1,15 +1,15 @@
 ---
 title: "Familiar: SDK for engine processors and panels"
-description: "Familiar is an early SDK for extending a Signals & Sorcery engine: a processor ABI and panel permission checks today, TypeScript panels planned."
+description: "Familiar lets you extend a Signals & Sorcery engine with your own audio processors and instruments, in Rust, as WebAssembly or native code. Panels come next. MIT."
 ---
 
 <ComponentHero repo="familiar-plugin-sdk"/>
 
 # Familiar
 
-**The start of an SDK for extending a Signals & Sorcery engine with processors and panels.**
+**Extend a Signals & Sorcery engine with your own processors and instruments. Panels come next.**
 
-Familiar is the component that will let developers extend an engine with their own processors and user interface panels. It is part of [Signals & Sorcery](/), a coherent set of [Rust audio building blocks](/components/) for audio apps, plugins, players and DAWs.
+Familiar is the component that lets developers extend an engine with their own processors and instruments, and later with user interface panels. It is part of [Signals & Sorcery](/), a coherent set of [Rust audio building blocks](/components/) for audio apps, plugins, players and DAWs.
 
 <ComponentFacts repo="familiar-plugin-sdk"/>
 
@@ -36,12 +36,12 @@ Familiar is in the **extend and display** row, beside [Glyphwork](/components/gl
 
 **Below it:** [Leyline](/components/leyline-audio-graph/), for `familiar-leyline-instrument` only. The other three crates depend on no other component. The planned panel API will use [Grimoire](/components/grimoire-daw-engine/)'s protocol, and planned storage will use [Tapestry](/components/tapestry-session-model/).
 
-**Above it:** [Grimoire](/components/grimoire-daw-engine/) ([repo](https://github.com/signalsandsorcery/grimoire-daw-engine)) uses the processor interface in its browser prototype.
+**Above it:** [Grimoire](/components/grimoire-daw-engine/) ([repo](https://github.com/signalsandsorcery/grimoire-daw-engine)) uses the processor interface in its browser version.
 
 **What it deliberately doesn't do:** no VST3, AU or CLAP authoring (for plugins that run in any DAW, use crates such as nih-plug or clack; to host those, use [Summoner](/components/summoner-plugin-host/)), no engine internals (extensions use published contracts only), and no widget library of its own (that is Glyphwork).
 
 ::: tip Not the same as Studio's plugin SDK
-[Signals & Sorcery Studio](/app/), the downloadable DAW, has its own TypeScript [Plugin SDK](/plugin-sdk/) for panels inside Studio, available today. Familiar is the engine-level SDK for anything built on the components, and most of it is planned.
+[Signals & Sorcery Studio](/app/), the downloadable DAW, has its own TypeScript [Plugin SDK](/plugin-sdk/) for panels inside Studio, available today. Familiar is the engine-level SDK for anything built on the components: processors and instruments today, panels next.
 :::
 
 <LayerStack current="familiar-plugin-sdk"/>

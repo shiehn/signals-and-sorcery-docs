@@ -113,7 +113,7 @@ Procession is in the **musical structure** row, beside [Tapestry](/components/ta
 
 **Beside it:** [Tapestry](/components/tapestry-session-model/) ([repo](https://github.com/signalsandsorcery/tapestry-session-model)). The two don't depend on each other.
 
-**Above it:** [Grimoire](/components/grimoire-daw-engine/) ([repo](https://github.com/signalsandsorcery/grimoire-daw-engine)) uses it in its browser prototype.
+**Above it:** [Grimoire](/components/grimoire-daw-engine/) ([repo](https://github.com/signalsandsorcery/grimoire-daw-engine)) uses it in its browser version.
 
 **What it deliberately doesn't do:** no editing (that is Tapestry's job), no audio processing (Leyline and [Cantrips](/components/cantrips-audio-dsp/) make the sound), no file reading (your application reads the audio), and no time-stretch algorithm.
 

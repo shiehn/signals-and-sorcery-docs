@@ -9,18 +9,18 @@ description: "Grimoire assembles the Rust audio building blocks into a headless 
 
 **The assembled DAW engine, with a headless JSON-RPC protocol any UI can drive.**
 
-Grimoire is the headless engine prototype that brings the components together. It is part of [Signals & Sorcery](/), a coherent set of [Rust audio building blocks](/components/) for audio apps, plugins, players and DAWs.
+Grimoire is the headless engine that brings the components together. It is part of [Signals & Sorcery](/), a coherent set of [Rust audio building blocks](/components/) for audio apps, plugins, players and DAWs.
 
 <ComponentFacts repo="grimoire-daw-engine"/>
 
 ## Start here
 
-Grimoire is the primary GitHub entry point for exploring the Signals & Sorcery engine. The [public Rust workspace](https://github.com/signalsandsorcery/grimoire-daw-engine) contains the engine core, RPC layer, Tapestry bridge and developer prototypes for the browser and a local HTTP server.
+Grimoire is the primary GitHub entry point for exploring the Signals & Sorcery engine. The [public Rust workspace](https://github.com/signalsandsorcery/grimoire-daw-engine) contains the engine core, RPC layer, Tapestry bridge, a version for the browser and a local HTTP server for development.
 
 - [Engine core](https://github.com/signalsandsorcery/grimoire-daw-engine/tree/main/crates/grimoire-core) for the Rust implementation and internal tests.
 - [JSON-RPC implementation](https://github.com/signalsandsorcery/grimoire-daw-engine/blob/main/crates/grimoire-rpc/src/lib.rs) for request handling and supported methods.
-- [Browser prototype](https://github.com/signalsandsorcery/grimoire-daw-engine/tree/main/crates/grimoire-web) for the WebAssembly and AudioWorklet paths.
-- [Local server entry point](https://github.com/signalsandsorcery/grimoire-daw-engine/blob/main/crates/grimoire-saas-server/src/main.rs) for the experimental HTTP developer server.
+- [Browser version](https://github.com/signalsandsorcery/grimoire-daw-engine/tree/main/crates/grimoire-web) for the WebAssembly and AudioWorklet paths.
+- [Local server entry point](https://github.com/signalsandsorcery/grimoire-daw-engine/blob/main/crates/grimoire-saas-server/src/main.rs) for the HTTP developer server.
 
 The repository has public source and no tagged release. For the downloadable desktop DAW, see [Studio](/app/) and its [installers](/downloads/).
 
@@ -39,7 +39,7 @@ Grimoire is **the engine** row. Dependencies point down, never up.
 
 **Headless first.** The protocol is the entry point for scripts, tests and external clients. Use the checked-in RPC implementation to see what is currently exposed.
 
-The workspace includes a browser prototype for development. An application that only needs a graph and a device can start with Leyline and Aethergate directly.
+The workspace includes a browser version for development. An application that only needs a graph and a device can start with Leyline and Aethergate directly.
 
 <LayerStack current="grimoire-daw-engine"/>
 

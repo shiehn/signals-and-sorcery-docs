@@ -36,7 +36,7 @@ footer: Made by Steve Hiehn with ❤️
 
 ## For game and audio developers
 
-Need adaptive music in a game or app? Start with [Wayfinder](https://github.com/signalsandsorcery/wayfinder-interactive-music) for timed transitions, the [`.sasplay` format](https://github.com/signalsandsorcery/runepact-contract) and the [Minstrel](https://github.com/signalsandsorcery/minstrel-audio-player) player prototype. Building an audio app in Rust? Take one library or the whole engine.
+Need adaptive music in a game or app? Start with [Wayfinder](https://github.com/signalsandsorcery/wayfinder-interactive-music) for timed transitions, the [`.sasplay` format](https://github.com/signalsandsorcery/runepact-contract) and the [Minstrel](https://github.com/signalsandsorcery/minstrel-audio-player) player preview. Building an audio app in Rust? Take one library or the whole engine.
 
 [Build an audio app](/build-audio-apps/) · [Play the example apps](/examples/)
 
@@ -49,7 +49,7 @@ Need adaptive music in a game or app? Start with [Wayfinder](https://github.com/
 
 ## True open source
 
-Use the [MIT-licensed audio components](/components/#all-components-at-a-glance) in your own DAW, player or plug-in host. Start with a single library or explore [Grimoire](/components/grimoire-daw-engine/), the headless engine prototype. Each project documents its current platform support.
+Use the [MIT-licensed audio components](/components/#all-components-at-a-glance) in your own DAW, player or plug-in host. Start with a single library or explore [Grimoire](/components/grimoire-daw-engine/), the headless engine. Most are [ready to use](/components/works-today/) on macOS, Windows and Linux today.
 
 The [desktop app](/app/) has its own [GPL-3.0-only license](https://github.com/signalsandsorcery/studio/blob/main/LICENSE).
 

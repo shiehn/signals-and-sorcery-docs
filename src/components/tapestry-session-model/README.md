@@ -1,13 +1,13 @@
 ---
 title: "Tapestry: crash-safe project storage in Rust"
-description: "Tapestry is a crash-safe project store in Rust: atomic saves, content-addressed media and logs. A DAW session model with undo is planned. MIT."
+description: "Tapestry is a crash-safe project store in Rust: atomic saves, content-addressed media and logs. A DAW session model with undo comes next. MIT."
 ---
 
 <ComponentHero repo="tapestry-session-model"/>
 
 # Tapestry
 
-**A crash-safe project store today. A multi-track session model with undo is planned.**
+**A project store that survives a crash. Next: a multi-track session model with undo.**
 
 Tapestry is the component that holds what a project is and how it changes. It is part of [Signals & Sorcery](/), a coherent set of [Rust audio building blocks](/components/) for audio apps, plugins, players and DAWs.
 
@@ -15,7 +15,7 @@ Tapestry is the component that holds what a project is and how it changes. It is
 
 ## What it is
 
-Every DAW has a document: tracks in folders, clips on a timeline, automation, a tempo map, plugin chains, maybe a grid of launchable clips. Every DAW also needs undo that never lies, and a project folder that survives a crash in the middle of a save. Tapestry is meant to be those three things as one generic model. The project store exists today.
+Every DAW has a document: tracks in folders, clips on a timeline, automation, a tempo map, plugin chains, maybe a grid of launchable clips. Every DAW also needs undo that never lies, and a project folder that survives a crash in the middle of a save. Tapestry is meant to be those three things as one generic model. The project store is ready today, and the [unbreakable sketchpad](https://github.com/signalsandsorcery/blueprints/tree/main/blueprints/18-unbreakable-sketchpad) is built on it.
 
 **The project store (`tapestry-store`).** A project is a folder: named files replaced whole, content-addressed blobs (audio, plugin state, renders), append-only logs and a manifest. Saving uses a two-step commit with file-system barriers, so a crash at any moment leaves the old project or the new one, never a mix. Opening verifies what it reads, unused blobs are collected, and a lock stops two processes writing one project.
 
@@ -90,7 +90,7 @@ Tapestry is in the **musical structure** row, beside [Procession](/components/pr
 
 **Beside it:** [Procession](/components/procession-timeline-engine/) ([repo](https://github.com/signalsandsorcery/procession-timeline-engine)). The two don't depend on each other.
 
-**Above it:** [Grimoire](/components/grimoire-daw-engine/) ([repo](https://github.com/signalsandsorcery/grimoire-daw-engine)) uses the store in its browser prototype. The planned model will give it the tracks, clips and edits its protocol exposes.
+**Above it:** [Grimoire](/components/grimoire-daw-engine/) ([repo](https://github.com/signalsandsorcery/grimoire-daw-engine)) uses the store in its browser version. The planned model will give it the tracks, clips and edits its protocol exposes.
 
 **What it deliberately doesn't do:** no playback (it describes; Procession and Leyline play), no user interface, no collaborative merging (its log is linear, not a CRDT), and no interchange format yet.
 

@@ -1,13 +1,13 @@
 ---
-title: "Glyphwork: audio UI helpers in TypeScript"
-description: "Glyphwork is a set of TypeScript helpers for audio user interfaces: meter scaling, transport text and waveform peaks, and the first widgets: a slider, a knob, piano keys and a line view. More are planned. MIT-licensed."
+title: "Glyphwork: audio widgets in TypeScript"
+description: "Glyphwork is a set of audio widgets for web pages: a knob, a fader, a slider, a level meter, piano keys, a piano roll, a curve lane and waveforms. No dependencies. MIT-licensed."
 ---
 
 <ComponentHero repo="glyphwork-audio-ui"/>
 
 # Glyphwork
 
-**Audio UI helpers in TypeScript, and the first widgets: a slider, a knob, piano keys and a line view. More are planned.**
+**Knobs, faders, meters, piano keys, a piano roll and waveforms for web pages.**
 
 Glyphwork is the component for the familiar controls and displays of an audio application. It is part of [Signals & Sorcery](/), a coherent set of [Rust audio building blocks](/components/) for audio apps, plugins, players and DAWs.
 
@@ -15,9 +15,9 @@ Glyphwork is the component for the familiar controls and displays of an audio ap
 
 ## What it is
 
-Every audio application redraws the same controls: a level meter that doesn't flicker, a fader with a sensible taper, a waveform that zooms smoothly. Glyphwork is meant to be a set of these, done once and done carefully.
+Every audio application redraws the same controls: a level meter that doesn't flicker, a fader with a sensible taper, a waveform that zooms smoothly. Glyphwork is a set of these, done once and done carefully.
 
-**What exists today** is TypeScript types and small functions with no dependencies, for a browser, Electron or Tauri:
+**What you get today,** in TypeScript with no dependencies, for a browser, Electron or Tauri:
 
 - **Meters:** turn a linear level into decibels and into how full a meter bar is.
 - **Transport:** format bar, beat and tempo as text.
@@ -28,11 +28,14 @@ Every audio application redraws the same controls: a level meter that doesn't fl
 - **Piano keys:** for a mouse, several fingers and the computer's keyboard, with how hard a key was struck. Keys light up when something else plays.
 - **A line view:** a wave or a filter's curve, sharp on dense screens.
 
-The knob, the keys and the line view are in the [build your own synth](/examples/build-your-own-synth/) example, and the slider is in most of the [others](/examples/). They were tried there in Chrome and in WebKit (Safari's engine), not yet in Firefox or on a real phone.
+- **A piano roll:** notes on a grid that a person draws, moves, lengthens and shapes, with a mouse, with fingers and with the keyboard.
+- **A fader and a level meter** as on a mixing desk: the fader is fine around 0 dB, the meter shows average, peak and overload.
+- **A curve lane:** the points of a curve over time, for automation.
+- **A waveform view:** a recording at any zoom, with a stretch that a hand marks and a play head.
 
-**A piano roll** is in the repository too: notes on a grid that a person draws, moves, lengthens and shapes, with a mouse, with fingers and with the keyboard. **A fader and a level meter** as on a mixing desk are there as well: the fader is fine around 0 dB, the meter shows average, peak and overload. Examples with both are on their way.
+See them at work: the knob, the keys and the line view in [build your own synth](/examples/build-your-own-synth/), the fader and the meter in the [mixer](/examples/mixer/), the piano roll in the [piano roll](/examples/piano-roll/), the curve lane in [automation](/examples/automation/). The examples run in Chrome and in WebKit, Safari's engine; Firefox and real phones are next on our list.
 
-**Planned:** waveform views.
+**Next:** pan controls and transport displays.
 
 ## Usage example
 

@@ -1,15 +1,15 @@
 ---
-title: "Cantrips: mixer DSP in Rust (sampler, gain, pan)"
-description: "Cantrips is mixer DSP in Rust: sampler voices, gain, constant-power pan, meters, a compressor and a limiter. Realtime-safe and MIT."
+title: "Cantrips: audio effects, sampler and synth kit in Rust"
+description: "Cantrips is audio DSP in Rust: EQ, compressor, limiter, reverb, delay, chorus, a sampler, time-stretch, meters and a synth kit. Realtime-safe and MIT."
 ---
 
 <ComponentHero repo="cantrips-audio-dsp"/>
 
 # Cantrips
 
-**Mixer DSP: sampler, gain, pan, meters, compressor, limiter.**
+**Effects, a sampler, time-stretch, meters and a synth kit, on plain audio buffers.**
 
-Cantrips is the component that provides the small set of processors every mixer needs. It is part of [Signals & Sorcery](/), a coherent set of [Rust audio building blocks](/components/) for audio apps, plugins, players and DAWs.
+Cantrips is the component that provides the sound processors a mixer, an instrument or an effect box needs. It is part of [Signals & Sorcery](/), a coherent set of [Rust audio building blocks](/components/) for audio apps, plugins, players and DAWs.
 
 <ComponentFacts repo="cantrips-audio-dsp"/>
 
@@ -27,6 +27,8 @@ A DAW doesn't need a huge DSP library to work. It needs a handful of units that 
 - **Analysis of a recording:** where it sounds, and how strong the music is over time. Also newer than 0.5.0.
 - **Reverb:** a stereo room from its size, decay, damping and pre-delay, whose settings can change while it sounds. Newer than 0.5.0.
 - **Drive:** a soft clipper from 0 to 60 dB that keeps its false tones low. Newer than 0.5.0.
+- **Delay, chorus and tremolo:** repeats that can go from side to side, two moving copies that widen a sound, and a level that pulses as a sine, a triangle or a square. Newer than 0.5.0.
+- **Time-stretch:** a recording slower or faster at the same pitch. Hear it in the [slow-downer](/examples/slow-downer/). Newer than 0.5.0.
 - **Clips:** a piece of a recording on a timeline, cut without losing a sample, faded, turned round. Newer than 0.5.0.
 - **Loops that change while a note sounds,** and a search for a good place to loop. Newer than 0.5.0.
 - **Smaller parts:** a biquad filter, a stereo send delay with feedback, and one small dual-oscillator MIDI synth, `cantrips::synth`.
@@ -93,7 +95,7 @@ Cantrips is in the **sound and devices** row. Dependencies point down, never up.
 **Above it:**
 
 - [Leyline](/components/leyline-audio-graph/) ([repo](https://github.com/signalsandsorcery/leyline-audio-graph)) ships no DSP of its own, so an application can use these units inside its nodes.
-- [Grimoire](/components/grimoire-daw-engine/) ([repo](https://github.com/signalsandsorcery/grimoire-daw-engine)) uses them in its browser prototype.
+- [Grimoire](/components/grimoire-daw-engine/) ([repo](https://github.com/signalsandsorcery/grimoire-daw-engine)) uses them in its browser version.
 
 **What it deliberately doesn't do:** no effects suites or large instruments (that is what plugins through [Summoner](/components/summoner-plugin-host/), and crates such as fundsp, are for), no time-stretch or pitch-shift engine, and no routing (where a signal goes is the graph's decision).
 

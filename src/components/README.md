@@ -11,9 +11,17 @@ pageClass: music-catalog
 
 ## All components at a glance
 
-These twelve [MIT-licensed components](/#true-open-source) are available independently. Open a component to check what works today, what is still in development and where to find the source, or see [what works today](/components/works-today/) for all of them, platform by platform.
+These twelve [MIT-licensed components](/#true-open-source) are available independently. Open a component to see what works today, what comes next and where to find the source, or see [what works today](/components/works-today/) for all of them, platform by platform.
 
 <ComponentGrid/>
+
+### What the status means
+
+- **Ready to use:** tested automatically on macOS, Windows and Linux (Glyphwork in browsers), and already at work in [apps you can open](/examples/) and take apart.
+- **Ready to try:** works and is tested. Your own case, such as the plug-ins you need, is the test that is left.
+- **Developer preview:** runs, and its shape still changes. The place to be if you want a say in it.
+
+All versions start with 0, so a new one can rename things. Pin the version you build with; each changelog says what changed.
 
 ## How they stack
 
