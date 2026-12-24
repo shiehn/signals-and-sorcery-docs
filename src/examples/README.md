@@ -56,6 +56,30 @@ Press a chord, hear it, and see which chords it leads to and why. Twelve keys, f
 
 The chords, their names and what leads where are the app's own part: plain Rust that you can read and change.
 
+## Media player
+
+<a href="/examples/media-player/"><img src="/examples/media-player/media-player.jpg" width="1200" height="630" style="height:auto" alt="The media player: the wave of a file with a stretch marked to repeat, and a list of three files"></a>
+
+Open some WAV or AIFF files and play them: no gap between them, no click when you jump, and any stretch repeats. Your files stay on your device. Three small pieces are in the list to begin with.
+
+<div class="music-actions"><a class="music-button primary" href="/examples/media-player/">Play it</a></div>
+
+- **Checked in:** Chrome, and WebKit (Safari's engine) on macOS. It has not been tried on a real phone yet.
+- **Not in it yet:** MP3, FLAC and `.sasplay` songs, and files longer than 20 minutes.
+- **Source:** [the media player on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/blueprints/03-media-player). It also runs in a terminal.
+- **Tutorial:** [build it in seven steps](https://github.com/signalsandsorcery/blueprints/blob/main/blueprints/03-media-player/TUTORIAL.md), one component at a time.
+
+### How it is made
+
+| Part of the app | Component |
+| --- | --- |
+| Playing a file from any frame, sample rates, and the loudness meter | [Cantrips](/components/cantrips-audio-dsp/) (`cantrips`) |
+| Reading WAV and AIFF | [Scriptorium](/components/scriptorium-audio-media/) (`scriptorium-codec`) |
+| Files and orders to the audio thread | [Runecraft](/components/runecraft-audio-core/) (`runecraft-core`) |
+| Sound in the browser | [Aethergate](/components/aethergate-audio-platform/) (`aethergate`, `aethergate-web`) |
+
+What plays next, and on which frame, is the app's own part.
+
 ## Count-in recorder
 
 A metronome counts in, the input is recorded from the downbeat and lined up with what was heard. Every missing frame is counted and named. It runs in a terminal and has no web page.

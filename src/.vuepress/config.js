@@ -28,6 +28,7 @@ const SITE_NAME = 'Signals & Sorcery';
 const EXAMPLE_APPS = {
     'drum-machine': { picture: 'drum-machine.jpg', alt: 'The drum machine playing a beat: eight drums by sixteen steps' },
     'music-theory-explorer': { picture: 'music-theory-explorer.jpg', alt: 'The music theory explorer: the seven chords of C major, and G leading home to C' },
+    'media-player': { picture: 'media-player.jpg', alt: 'The media player: the wave of a file with a stretch marked to repeat, and a list of three files' },
 };
 const exampleHeads = () => ({
     name: 'example-heads',
