@@ -124,9 +124,9 @@ A metronome counts in, the input is recorded from the downbeat and lined up with
 
 ### Plug-in host
 
-Open one VST3 instrument or effect that you own, play it from the computer keyboard, see its window, and keep its sound in a file. The plug-in runs in a program of its own: when it crashes, the app says so, goes on, and brings the plug-in back with its sound. It runs in a terminal and has no web page.
+Open one instrument or effect that you own, a VST3 plug-in or on a Mac an Audio Unit, play it from the computer keyboard, see its window, and keep its sound in a file. The plug-in runs in a program of its own: when it crashes, the app says so, goes on, and brings the plug-in back with its sound. It runs in a terminal and has no web page.
 
-- **Checked with:** Summoner's own test plug-ins on Windows, and the self-test on macOS, Windows and Linux. Plug-ins by other makers have not been tried yet, and Audio Units are not in it yet.
+- **Checked with:** Summoner's own test plug-ins, VST3 on Windows and macOS and Audio Units on macOS, and the self-test on macOS, Windows and Linux. Plug-ins by other makers have not been tried yet.
 - **Before you start:** the program that holds the plug-in has to be built once. The README says how.
 - **Built with:** [Summoner](/components/summoner-plugin-host/), [Aethergate](/components/aethergate-audio-platform/), [Runecraft](/components/runecraft-audio-core/), [Cantrips](/components/cantrips-audio-dsp/) and [Scriptorium](/components/scriptorium-audio-media/).
 - **Source:** [the plug-in host on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/09-plugin-host). It is in the folder `next`, for examples that use parts not yet on crates.io.
