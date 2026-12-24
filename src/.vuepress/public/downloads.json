@@ -24,7 +24,8 @@
         "sha256": "ee78e30b86afc59ba89039818834c040be38a6e126f98df2d5aeb2db033c9044",
         "bytes": 831165567,
         "size": "792.7 MB",
-        "date": "2026-12-04T05:23:36Z"
+        "date": "2026-12-04T05:23:36Z",
+        "releaseNotesUrl": "https://signalsandsorcery.com/release-notes/6.0.5.html"
       }
     },
     "linux": {
@@ -34,7 +35,8 @@
         "sha256": "cfaa87785159ee6aaec06263e497a83c7434653eee054f862d1d1d2f6b10dcac",
         "bytes": 766250428,
         "size": "730.8 MB",
-        "date": "2026-12-03T14:28:00.497Z"
+        "date": "2026-12-03T14:28:00.497Z",
+        "releaseNotesUrl": "https://signalsandsorcery.com/release-notes/6.0.4.html"
       },
       "x64AppImage": {
         "url": "https://storage.googleapis.com/docs-assets/signals-and-sorcery-6.0.4-x86_64.AppImage",
@@ -42,7 +44,8 @@
         "sha256": "69c2e73087657b3221b27605550a7990926a37fd4dc169bb13755dfe37bfebd9",
         "bytes": 839129458,
         "size": "800.3 MB",
-        "date": "2026-12-03T14:28:00.497Z"
+        "date": "2026-12-03T14:28:00.497Z",
+        "releaseNotesUrl": "https://signalsandsorcery.com/release-notes/6.0.4.html"
       }
     }
   },
@@ -55,7 +58,8 @@
           "x64": "https://storage.googleapis.com/docs-assets/signals-and-sorcery-6_0_5-win-x64.exe"
         }
       },
-      "changelog": "Version 6.0.5 release"
+      "changelog": "Version 6.0.5 release. Release notes: https://signalsandsorcery.com/release-notes/6.0.5.html",
+      "releaseNotesUrl": "https://signalsandsorcery.com/release-notes/6.0.5.html"
     },
     {
       "version": "6.0.4",
@@ -66,7 +70,8 @@
           "x64": "https://storage.googleapis.com/docs-assets/signals-and-sorcery_6.0.4_amd64.deb"
         }
       },
-      "changelog": "Version 6.0.4 release"
+      "changelog": "Version 6.0.4 release. Release notes: https://signalsandsorcery.com/release-notes/6.0.4.html",
+      "releaseNotesUrl": "https://signalsandsorcery.com/release-notes/6.0.4.html"
     },
     {
       "version": "6.0.1",

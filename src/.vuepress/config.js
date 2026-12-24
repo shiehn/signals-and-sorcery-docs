@@ -190,7 +190,9 @@ export default {
                             { text: 'System requirements', link: '/system-requirements/' },
                             { text: 'Tutorials', link: '/tutorials/' },
                             { text: 'Studio developer guide', link: '/runes-cli/' },
-                            { text: '6.0.1 release notes', link: '/release-notes/6.0.1.html' },
+                            { text: '6.0.1 release notes (macOS)', link: '/release-notes/6.0.1.html' },
+                            { text: '6.0.4 release notes (Linux)', link: '/release-notes/6.0.4.html' },
+                            { text: '6.0.5 release notes (Windows)', link: '/release-notes/6.0.5.html' },
                         ],
                     },
                     {

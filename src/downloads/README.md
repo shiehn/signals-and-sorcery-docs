@@ -13,20 +13,22 @@ Check the [system requirements](/system-requirements/) first: macOS 13 on Apple 
 
 <StudioDownload platform="mac" />
 
+[What 6.0.1 does, and what it does not do yet](/release-notes/6.0.1.html)
+
 ## Linux beta
 
 <StudioDownload platform="linux" />
 
-The Linux build is a beta for 64-bit x86 (x86_64) systems.
+The Linux build is a beta for 64-bit x86 (x86_64) systems. [What 6.0.4 does, and what it does not do yet](/release-notes/6.0.4.html)
 
 ## Windows
 
 <StudioDownload platform="windows" />
 
-Windows support is in beta.
+Windows support is in beta. [What 6.0.5 does, and what it does not do yet](/release-notes/6.0.5.html)
 
 ## Source code
 
-The [public Studio repository](https://github.com/signalsandsorcery/studio) has the contributor setup and source license. The [download manifest](/downloads.json) records the version and SHA-256 for each installer offered on this page. Use the entry for your platform. The older Intel Mac entry is historical and is unsupported.
+The [public Studio repository](https://github.com/signalsandsorcery/studio) has the contributor setup and source license. The [download manifest](/downloads.json) records the version and SHA-256 for each installer offered on this page. Use the entry for your platform. The older Intel Mac entry is historical, has no SHA-256 and is unsupported.
 
 [Getting Started](/getting-started/) · [Studio guide](/app/)

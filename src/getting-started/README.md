@@ -27,7 +27,7 @@ description: "Download and install Signals & Sorcery Studio for macOS, Windows o
 
 Use the [downloads page](/downloads/) for all supported platforms, including the Linux beta .deb and AppImage.
 
-For Mac users, [check the 6.0.1 preview limitations](/release-notes/6.0.1.html#not-in-this-preview-yet) before starting a project.
+Before starting a project, check what your version does not do yet: [macOS 6.0.1](/release-notes/6.0.1.html#not-in-this-preview-yet), [Linux 6.0.4](/release-notes/6.0.4.html#not-in-this-beta-yet) or [Windows 6.0.5](/release-notes/6.0.5.html#not-in-this-beta-yet).
 
 #### 2. Install and Launch
 

@@ -62,7 +62,7 @@ Stem splitting separates a song into vocals, drums, bass and other, using the ht
 | Typical time, 3-minute song | 30 seconds to 5 minutes | About an hour on a 4-core desktop processor | Too slow to finish: see below |
 
 - **Windows:** Studio checks the processor first. Without AVX2 and FMA, it says the processor can't split stems; the rest of Studio works normally. A split keeps going as long as it is making progress, and Studio tells you how long it expects to take once it knows.
-- **Linux:** in the current Linux beta, stem splitting is much slower than on the other platforms, and a split stops after 15 minutes. In practice it completes only on very short clips. A faster splitter is ready for the next Linux build.
+- **Linux:** in the current Linux beta, stem splitting is much slower than on the other platforms, and a split stops after 15 minutes. In practice it completes only on very short clips.
 
 The four stems take about 85 MB of disk space per minute of audio.
 
