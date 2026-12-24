@@ -1,9 +1,22 @@
 {
   "repository": "https://github.com/signalsandsorcery/blueprints",
-  "commit": "dcc4b0e18c7836cfd177fe0ddfc349ec412c9396",
+  "commit": "83a71f5a614b13a075ee5834ec0da1b9af5cea9a",
   "apps": [
     { "page": "drum-machine", "name": "drum machine", "folder": "blueprints/05-all-platform-drum-machine" },
     { "page": "build-your-own-synth", "name": "synth", "folder": "next/32-build-your-own-synth" },
-    { "page": "piano-roll", "name": "piano roll", "folder": "next/26-piano-roll" }
+    { "page": "piano-roll", "name": "piano roll", "folder": "next/26-piano-roll" },
+    { "page": "sampler", "name": "sampler", "folder": "blueprints/27-sampler" },
+    { "page": "pedalboard", "name": "pedalboard", "folder": "next/08-pedalboard" },
+    { "page": "mixer", "name": "mixer", "folder": "next/28-mixer" },
+    { "page": "arranger", "name": "arranger", "folder": "next/29-arranger" },
+    { "page": "clip-launcher", "name": "clip launcher", "folder": "next/30-clip-launcher" },
+    { "page": "automation", "name": "automation editor", "folder": "next/31-automation" },
+    { "page": "patch-bay", "name": "patch bay", "folder": "next/19-patch-bay" },
+    { "page": "music-theory-explorer", "name": "music theory explorer", "folder": "blueprints/12-music-theory-explorer" },
+    { "page": "media-player", "name": "media player", "folder": "blueprints/03-media-player" },
+    { "page": "wave-editor", "name": "wave editor", "folder": "blueprints/01-wave-editor" },
+    { "page": "sound-check", "name": "sound check", "folder": "blueprints/17-sound-check" },
+    { "page": "adaptive-soundtrack", "name": "adaptive soundtrack", "folder": "blueprints/13-adaptive-soundtrack" },
+    { "page": "song-inspector", "name": "song inspector", "folder": "next/21-song-inspector" }
   ]
 }
