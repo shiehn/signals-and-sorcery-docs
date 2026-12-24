@@ -23,7 +23,7 @@ Eight drums, sixteen steps, swing, 4/4 or 7/8. Four kits, three of them made of 
 
 - **Checked in:** Chrome, and WebKit (Safari's engine) on macOS. It has not been tried on a real phone yet.
 - **Source:** [the drum machine on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/blueprints/05-all-platform-drum-machine). It also runs in a terminal.
-- **Tutorial:** [build it in nine steps](https://github.com/signalsandsorcery/blueprints/blob/main/blueprints/05-all-platform-drum-machine/TUTORIAL.md), one component at a time, each with something to hear or see.
+- **Tutorial:** [build it in nine steps](/examples/drum-machine/tutorial/), one component at a time, each with something to hear or see.
 
 #### How it is made
 
@@ -148,7 +148,7 @@ A classic synthesizer to play and to change: an oscillator with four waves, nois
 - **Checked in:** Chrome, and WebKit (Safari's engine) on macOS. It has not been tried on a real phone yet.
 - **Not in it yet:** effects, a second oscillator, a MIDI keyboard, and saving a sound.
 - **Source:** [the synth on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/32-build-your-own-synth). It also runs in a terminal. It is in the folder `next`, for examples that use parts not yet on crates.io.
-- **Tutorial:** [build it in eleven steps](https://github.com/signalsandsorcery/blueprints/blob/main/next/32-build-your-own-synth/TUTORIAL.md): first the voice, then the app around it.
+- **Tutorial:** [build it in eleven steps](/examples/build-your-own-synth/tutorial/): first the voice, then the app around it.
 
 #### How it is made
 
@@ -197,7 +197,7 @@ Draw notes, hear them, and change them while they sound. Drag a note that is sou
 - **Checked in:** Chrome, and WebKit (Safari's engine) on macOS. It has not been tried on a real phone yet.
 - **Not in it yet:** MIDI files (they come next), other sounds than the piano, and keeping your notes when the page is closed; it asks before you leave.
 - **Source:** [the piano roll on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/26-piano-roll). It also runs in a terminal. It is in the folder `next`, for examples that use parts not yet on crates.io.
-- **Tutorial:** [build it in nine steps](https://github.com/signalsandsorcery/blueprints/blob/main/next/26-piano-roll/TUTORIAL.md), one component at a time.
+- **Tutorial:** [build it in nine steps](/examples/piano-roll/tutorial/), one component at a time.
 
 #### How it is made
 
