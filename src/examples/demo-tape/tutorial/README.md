@@ -10,7 +10,7 @@ editLink: false
 
 This is what you will have at the end.
 
-<div class="music-actions"><a class="music-button primary" href="/examples/demo-tape/">Play it</a><a class="music-button secondary" href="https://github.com/signalsandsorcery/blueprints/tree/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/20-demo-tape">Read its code</a></div>
+<div class="music-actions"><a class="music-button primary" href="/examples/demo-tape/">Play it</a><a class="music-button secondary" href="https://github.com/signalsandsorcery/blueprints/tree/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/20-demo-tape">Read its code</a></div>
 
 To run the commands below, install [Rust](https://rustup.rs) and get the code:
 
@@ -20,8 +20,8 @@ cd blueprints
 ```
 
 Each step adds one component and ends with something you can hear or see. The code is the app's own, cut to the lines
-that matter; `// …` stands for lines left out. Run the commands from the folder [`next/`](https://github.com/signalsandsorcery/blueprints/tree/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next). The
-[root README](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/README.md) says what to install.
+that matter; `// …` stands for lines left out. Run the commands from the folder [`next/`](https://github.com/signalsandsorcery/blueprints/tree/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next). The
+[root README](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/README.md) says what to install.
 
 The words used here: a **frame** is one sample of every channel. The **callback** is the function the audio device
 calls whenever it has frames for you or needs the next ones. A **take** is one recording, as long as the four bars. The
@@ -29,12 +29,12 @@ calls whenever it has frames for you or needs the next ones. A **take** is one r
 
 ## Step 1: four bars in frames
 
-Component: [`orrery-time`](https://crates.io/crates/orrery-time), tempo and meter.
+Component: [`orrery-time`](https://github.com/signalsandsorcery/orrery-musical-time/tree/8f1e3c6bc7352d15419ccaefa1fafea9d39708bd/crates/orrery-time) at `8f1e3c6`, tempo and meter.
 
 The beat has 64 steps, sixteen to a bar. At 96 beats a minute and 48 000 frames a second a step is 7 500 frames long. At
 most tempos it is no whole number, so the steps are not counted up: each one is asked for.
 
-From [`src/beat.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/20-demo-tape/src/beat.rs):
+From [`src/beat.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/20-demo-tape/src/beat.rs):
 
 ```rust
 let map = TempoMap::new(
@@ -58,12 +58,12 @@ cargo run --release -p demo-tape -- --tempo 97.3
 
 ## Step 2: a beat
 
-Component: [`cantrips-synth`](https://github.com/signalsandsorcery/cantrips-audio-dsp/tree/01dbb434a370497dfe85cf21da0e8c8bc9e92e11/crates/cantrips-synth), a synth kit.
+Component: [`cantrips-synth`](https://github.com/signalsandsorcery/cantrips-audio-dsp/tree/b5a6abf9b870975451c5b6f2e52d2167bf1e9650/crates/cantrips-synth), a synth kit.
 
 A kick, a snare, a hat and a bass, each made from the kit's oscillators, noise, filters and envelopes. This is the
 beginning of the kick: a sine and an envelope that dies away in a fifth of a second.
 
-From [`src/beat.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/20-demo-tape/src/beat.rs):
+From [`src/beat.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/20-demo-tape/src/beat.rs):
 
 ```rust
 let mut tone = Oscillator::new(rate, Shape::Sine);
@@ -75,7 +75,7 @@ level.gate(true);
 The four bars are made once, as sound, and kept. From then on playing the beat is reading it. The same kit makes the bar
 that counts in, and a melody that fits the beat: something to record when there is no microphone.
 
-From [`src/beat.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/20-demo-tape/src/beat.rs):
+From [`src/beat.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/20-demo-tape/src/beat.rs):
 
 ```rust
 for (step, key, held) in MELODY {
@@ -92,13 +92,13 @@ cargo run --release -p demo-tape -- --save beat.wav
 
 ## Step 3: a take over the beat
 
-Component: [`cantrips`](https://github.com/signalsandsorcery/cantrips-audio-dsp/tree/01dbb434a370497dfe85cf21da0e8c8bc9e92e11/crates/cantrips), clips and effects.
+Component: [`cantrips`](https://github.com/signalsandsorcery/cantrips-audio-dsp/tree/b5a6abf9b870975451c5b6f2e52d2167bf1e9650/crates/cantrips), clips and effects.
 
 A take is a row of samples, and a clip plays such a row at a place in time. It rises over its first 3 ms and falls over
 its last 10 ms, so a note that rings at either end is no click where the four bars come round, and a take that was
 stopped early does not end with one. The take itself stays as it was recorded.
 
-From [`src/player.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/20-demo-tape/src/player.rs):
+From [`src/player.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/20-demo-tape/src/player.rs):
 
 ```rust
 let mut clip = Clip::whole(take.samples());
@@ -110,7 +110,7 @@ clip.mix(at as isize, &mut [&mut *one]);
 
 Then the take gets its level and its place between left and right. Both glide to a new setting in 10 ms.
 
-From [`src/player.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/20-demo-tape/src/player.rs):
+From [`src/player.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/20-demo-tape/src/player.rs):
 
 ```rust
 let _ = self.take_gain.process(&mut [&mut *take_left]);
@@ -133,7 +133,7 @@ The player and the capture are each written for one interface, `Process`. A devi
 browser the microphone and the loudspeaker are one stream, so both are one process there: first take in what came, then
 make what goes out.
 
-From [`src/player.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/20-demo-tape/src/player.rs):
+From [`src/player.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/20-demo-tape/src/player.rs):
 
 ```rust
 fn process(&mut self, io: &mut Io<'_>) {
@@ -163,7 +163,7 @@ A callback must not wait for anything: no lock, no memory, no file. So it keeps 
 a queue in blocks, each with the frame it begins on, and the control side takes it out when it is awake. Orders go the
 other way through a queue of their own.
 
-From [`src/player.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/20-demo-tape/src/player.rs):
+From [`src/player.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/20-demo-tape/src/player.rs):
 
 ```rust
 let (orders, taken) = ring(64);
@@ -174,7 +174,7 @@ let (blocks, in_blocks) = ring(INPUT_BLOCKS);
 
 If the control side sleeps too long, the queue is full. Then the block is not written, and its frames are counted.
 
-From [`src/player.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/20-demo-tape/src/player.rs):
+From [`src/player.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/20-demo-tape/src/player.rs):
 
 ```rust
 if self.blocks.push(*block).is_err() {
@@ -196,7 +196,7 @@ You play to the beat that you hear. So the take must begin with the input frame 
 the loudspeaker. With one stream that is the downbeat's own frame. With two streams, each counts its own frames, and
 `align` finds the frame from the times at which their calls began and the latencies the devices report.
 
-From [`src/tape.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/20-demo-tape/src/tape.rs):
+From [`src/tape.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/20-demo-tape/src/tape.rs):
 
 ```rust
 let heard = match self.lineup {
@@ -215,7 +215,7 @@ at its end. Until then all the input is kept, from the call of `record` on. When
 the tape says that it is due. The app reads what the devices say then and tells the tape, and the take is cut out of
 what was kept.
 
-From [`src/tape.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/20-demo-tape/src/tape.rs):
+From [`src/tape.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/20-demo-tape/src/tape.rs):
 
 ```rust
 self.lineup = Lineup::TwoClocks { output, input };
@@ -229,7 +229,7 @@ With one stream the frame is known when the count-in begins. From that frame on,
 it begins on. A block that begins later than the last one ended leaves a gap: silence of the same length, and
 everything after it in its place.
 
-From [`src/tape.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/20-demo-tape/src/tape.rs):
+From [`src/tape.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/20-demo-tape/src/tape.rs):
 
 ```rust
 if end > first {
@@ -254,7 +254,7 @@ Component: [`aethergate`](https://github.com/signalsandsorcery/aethergate-audio-
 To save, the app does not add the beat and the take up a second time in another way. It runs a second player, with the
 same takes and the same mix, and writes down one round of what it makes.
 
-From [`src/tape.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/20-demo-tape/src/tape.rs):
+From [`src/tape.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/20-demo-tape/src/tape.rs):
 
 ```rust
 let mut offline = Offline::new(self.beat.rate, 2, BLOCK as u32, Box::new(player));
@@ -276,14 +276,14 @@ Component: [`scriptorium-codec`](https://crates.io/crates/scriptorium-codec), WA
 
 A file is a take, and the four bars become a file. Of a file the app takes the first channel.
 
-From [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/20-demo-tape/src/main.rs):
+From [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/20-demo-tape/src/main.rs):
 
 ```rust
 let file = decode(&bytes, 1)
     .map_err(|e| format!("{path} is not a WAV file that can be read: {e:?}"))?;
 ```
 
-From [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/20-demo-tape/src/main.rs):
+From [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/20-demo-tape/src/main.rs):
 
 ```rust
 let bytes =
@@ -304,7 +304,7 @@ Component: [`aethergate-cpal`](https://github.com/signalsandsorcery/aethergate-a
 Two streams are opened, the input first, so that it runs when the count-in begins. Each device is asked for the tape's
 sample rate. If one runs at another rate, the app stops and says which.
 
-From [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/20-demo-tape/src/main.rs):
+From [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/20-demo-tape/src/main.rs):
 
 ```rust
 let input = host
@@ -319,7 +319,7 @@ What each device says about its timing goes to the tape, for step 6: once at the
 over, because then the devices know more. What they say then is printed: whether the output's wait was measured, and
 whether a device was granted anew during the take.
 
-From [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/20-demo-tape/src/main.rs):
+From [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/20-demo-tape/src/main.rs):
 
 ```rust
 // The take's last frame has been played: now the devices are asked, and the take is lined up.
@@ -345,7 +345,7 @@ Component: [`runecraft-rt`](https://crates.io/crates/runecraft-rt), a guard for 
 A callback must never ask for memory, because that can take long. The guard sees every request in the program, and
 stops it at one from a callback.
 
-From [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/20-demo-tape/src/main.rs):
+From [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/20-demo-tape/src/main.rs):
 
 ```rust
 static GUARD: runecraft_rt::alloc_guard::GuardedAlloc = runecraft_rt::alloc_guard::GuardedAlloc;
@@ -367,13 +367,13 @@ Component: [`aethergate-web`](https://github.com/signalsandsorcery/aethergate-au
 The same player and the same tape run in a web page, as WebAssembly on the browser's audio thread. The runner has an
 input: the page's worklet writes what came in, and one call takes it in and makes what goes out.
 
-From [`web/src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/20-demo-tape/web/src/lib.rs):
+From [`web/src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/20-demo-tape/web/src/lib.rs):
 
 ```rust
 runner: WebRunner::with_input(Box::new(duplex), rate, 2, MAX_FRAMES),
 ```
 
-From [`web/src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/20-demo-tape/web/src/lib.rs):
+From [`web/src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/20-demo-tape/web/src/lib.rs):
 
 ```rust
 if std::mem::take(&mut m.there) {
@@ -405,30 +405,30 @@ own app.
 
 | Component | It gives | What it does here | Where |
 | --- | --- | --- | --- |
-| [`aethergate`](https://github.com/signalsandsorcery/aethergate-audio-platform/tree/bb4c5d5aa66c65e90a5470eccee3b5b691cfb02e/crates/aethergate) at `bb4c5d5` | The audio callback, and a recording lined up with what was heard | Is the one interface the player and the capture are written for. Finds the input frame that belongs to an output frame, and lays the input down by its frames. | [`src/tape.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/20-demo-tape/src/tape.rs) |
-| [`cantrips`](https://github.com/signalsandsorcery/cantrips-audio-dsp/tree/01dbb434a370497dfe85cf21da0e8c8bc9e92e11/crates/cantrips) at `01dbb43` | Clips and effects | Plays the beat and a take as clips, fades a take's ends, and sets the levels and the pan without a click. | [`src/player.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/20-demo-tape/src/player.rs) |
-| [`cantrips-synth`](https://github.com/signalsandsorcery/cantrips-audio-dsp/tree/01dbb434a370497dfe85cf21da0e8c8bc9e92e11/crates/cantrips-synth) at `01dbb43` | A synth kit | Makes the drums, the bass, the count-in and the test melody. | [`src/beat.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/20-demo-tape/src/beat.rs) |
-| [`orrery-time`](https://crates.io/crates/orrery-time) 0.4.0 ([source](https://github.com/signalsandsorcery/orrery-musical-time)) | Tempo and meter | Says on which frame each step of the four bars begins. | [`src/beat.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/20-demo-tape/src/beat.rs) |
-| [`runecraft-core`](https://crates.io/crates/runecraft-core) 0.4.1 ([source](https://github.com/signalsandsorcery/runecraft-audio-core)) | Queues that never lock | Carry the input from the audio side to the control side, and the orders the other way. | [`src/player.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/20-demo-tape/src/player.rs) |
-| [`aethergate-cpal`](https://github.com/signalsandsorcery/aethergate-audio-platform/tree/bb4c5d5aa66c65e90a5470eccee3b5b691cfb02e/crates/aethergate-cpal) at `bb4c5d5` | Loudspeakers and an input on a computer | Opens the default devices on Windows, macOS and Linux. | [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/20-demo-tape/src/main.rs) |
-| [`aethergate-web`](https://github.com/signalsandsorcery/aethergate-audio-platform/tree/bb4c5d5aa66c65e90a5470eccee3b5b691cfb02e/crates/aethergate-web) at `bb4c5d5` | Loudspeakers and an input in a browser | Runs the same engine in a web page, with what comes in and what goes out in one call. | [`web/src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/20-demo-tape/web/src/lib.rs) |
-| [`runecraft-rt`](https://crates.io/crates/runecraft-rt) 0.4.1 ([source](https://github.com/signalsandsorcery/runecraft-audio-core)) | A guard for the audio thread | Stops the program if an audio callback ever asks for memory. | [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/20-demo-tape/src/main.rs) |
-| [`scriptorium-codec`](https://crates.io/crates/scriptorium-codec) 0.1.0 ([source](https://github.com/signalsandsorcery/scriptorium-audio-media)) | WAV files | Reads a take from a file and writes the four bars to one. | [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/20-demo-tape/src/main.rs) |
+| [`aethergate`](https://github.com/signalsandsorcery/aethergate-audio-platform/tree/bb4c5d5aa66c65e90a5470eccee3b5b691cfb02e/crates/aethergate) at `bb4c5d5` | The audio callback, and a recording lined up with what was heard | Is the one interface the player and the capture are written for. Finds the input frame that belongs to an output frame, and lays the input down by its frames. | [`src/tape.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/20-demo-tape/src/tape.rs) |
+| [`cantrips`](https://github.com/signalsandsorcery/cantrips-audio-dsp/tree/b5a6abf9b870975451c5b6f2e52d2167bf1e9650/crates/cantrips) at `b5a6abf` | Clips and effects | Plays the beat and a take as clips, fades a take's ends, and sets the levels and the pan without a click. | [`src/player.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/20-demo-tape/src/player.rs) |
+| [`cantrips-synth`](https://github.com/signalsandsorcery/cantrips-audio-dsp/tree/b5a6abf9b870975451c5b6f2e52d2167bf1e9650/crates/cantrips-synth) at `b5a6abf` | A synth kit | Makes the drums, the bass, the count-in and the test melody. | [`src/beat.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/20-demo-tape/src/beat.rs) |
+| [`orrery-time`](https://github.com/signalsandsorcery/orrery-musical-time/tree/8f1e3c6bc7352d15419ccaefa1fafea9d39708bd/crates/orrery-time) at `8f1e3c6` | Tempo and meter | Says on which frame each step of the four bars begins. | [`src/beat.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/20-demo-tape/src/beat.rs) |
+| [`runecraft-core`](https://crates.io/crates/runecraft-core) 0.4.1 ([source](https://github.com/signalsandsorcery/runecraft-audio-core)) | Queues that never lock | Carry the input from the audio side to the control side, and the orders the other way. | [`src/player.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/20-demo-tape/src/player.rs) |
+| [`aethergate-cpal`](https://github.com/signalsandsorcery/aethergate-audio-platform/tree/bb4c5d5aa66c65e90a5470eccee3b5b691cfb02e/crates/aethergate-cpal) at `bb4c5d5` | Loudspeakers and an input on a computer | Opens the default devices on Windows, macOS and Linux. | [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/20-demo-tape/src/main.rs) |
+| [`aethergate-web`](https://github.com/signalsandsorcery/aethergate-audio-platform/tree/bb4c5d5aa66c65e90a5470eccee3b5b691cfb02e/crates/aethergate-web) at `bb4c5d5` | Loudspeakers and an input in a browser | Runs the same engine in a web page, with what comes in and what goes out in one call. | [`web/src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/20-demo-tape/web/src/lib.rs) |
+| [`runecraft-rt`](https://crates.io/crates/runecraft-rt) 0.4.1 ([source](https://github.com/signalsandsorcery/runecraft-audio-core)) | A guard for the audio thread | Stops the program if an audio callback ever asks for memory. | [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/20-demo-tape/src/main.rs) |
+| [`scriptorium-codec`](https://crates.io/crates/scriptorium-codec) 0.1.0 ([source](https://github.com/signalsandsorcery/scriptorium-audio-media)) | WAV files | Reads a take from a file and writes the four bars to one. | [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/20-demo-tape/src/main.rs) |
 
 </div>
 
 ### The app's own part
 
 - **The beat, the count-in and the test melody:** the notes and the numbers of their sounds, in
-  [`src/beat.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/20-demo-tape/src/beat.rs). They are new and have not been judged by ear.
-- **The player:** which take is heard, and the fade when that changes: [`src/player.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/20-demo-tape/src/player.rs).
+  [`src/beat.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/20-demo-tape/src/beat.rs). They are new and have not been judged by ear.
+- **The player:** which take is heard, and the fade when that changes: [`src/player.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/20-demo-tape/src/player.rs).
 - **The tape:** three takes, what may be done with them and when, and where a recording begins:
-  [`src/tape.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/20-demo-tape/src/tape.rs).
+  [`src/tape.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/20-demo-tape/src/tape.rs).
 
-To build it step by step, read the [tutorial](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/20-demo-tape/TUTORIAL.md).
+To build it step by step, read the [tutorial](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/20-demo-tape/TUTORIAL.md).
 
 ## The next one
 
 <div class="music-actions"><a class="music-button primary" href="/examples/sampler/tutorial/">Build the sampler</a><a class="music-button secondary" href="/examples/">All example apps</a></div>
 
-<!-- Made by scripts/example-tutorials.mjs from next/20-demo-tape at 0f5d32f43f5b46acac1ae0ebb405e4f6af73703c. Do not edit: 1bbba3040cf5bbe4 -->
+<!-- Made by scripts/example-tutorials.mjs from next/20-demo-tape at 705e095cb2225cc94f1b4a4442d6f6225533aeb4. Do not edit: 8306fe6145c5fa6e -->

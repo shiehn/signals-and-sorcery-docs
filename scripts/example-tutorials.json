@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/signalsandsorcery/blueprints",
-  "commit": "0f5d32f43f5b46acac1ae0ebb405e4f6af73703c",
+  "commit": "705e095cb2225cc94f1b4a4442d6f6225533aeb4",
   "apps": [
     { "page": "drum-machine", "name": "drum machine", "folder": "blueprints/05-all-platform-drum-machine" },
     { "page": "build-your-own-synth", "name": "synth", "folder": "next/32-build-your-own-synth" },
@@ -12,6 +12,8 @@
     { "page": "arranger", "name": "arranger", "folder": "next/29-arranger" },
     { "page": "clip-launcher", "name": "clip launcher", "folder": "next/30-clip-launcher" },
     { "page": "automation", "name": "automation editor", "folder": "next/31-automation" },
+    { "page": "looper", "name": "looper", "folder": "next/07-looper" },
+    { "page": "slow-downer", "name": "slow-downer", "folder": "next/04-slow-downer" },
     { "page": "patch-bay", "name": "patch bay", "folder": "next/19-patch-bay" },
     { "page": "music-theory-explorer", "name": "music theory explorer", "folder": "blueprints/12-music-theory-explorer" },
     { "page": "media-player", "name": "media player", "folder": "blueprints/03-media-player" },

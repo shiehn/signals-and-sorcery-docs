@@ -32,6 +32,8 @@ const EXAMPLE_APPS = {
     'wave-editor': { picture: 'wave-editor.jpg', alt: 'The wave editor: a guitar take with a noise marked to be deleted' },
     'adaptive-soundtrack': { picture: 'adaptive-soundtrack.jpg', alt: 'The adaptive soundtrack: a map with a camp, a forest, a ravine and a keep, and a wolf coming near' },
     'build-your-own-synth': { picture: 'build-your-own-synth.jpg', alt: 'The synth: knobs for oscillator, filter, envelope, LFO and voices, the wave and the filter curve, and piano keys' },
+    'looper': { picture: 'looper.jpg', alt: 'The looper: four discs, each with a recorded layer as a wave around it and a hand that goes round, above eight pads' },
+    'slow-downer': { picture: 'slow-downer.jpg', alt: 'The slow-downer: the wave of a guitar solo with one bar marked, a large knob for the speed and a smaller one for the pitch' },
     'patch-bay': { picture: 'patch-bay.jpg', alt: 'The patch bay: oscillators, a filter and an echo on a dark table, joined by coloured cables from socket to socket' },
     'sampler': { picture: 'sampler.jpg', alt: 'The sampler: the wave of a reed with a green stretch that repeats, the join drawn large, sliders for fades and tuning, and piano keys' },
     'piano-roll': { picture: 'piano-roll.jpg', alt: 'The piano roll: notes on a grid with piano keys at the side, a line where it plays, and a bar for the strength of each note' },

@@ -10,7 +10,7 @@ editLink: false
 
 This is what you will have at the end.
 
-<div class="music-actions"><a class="music-button primary" href="/examples/patch-bay/">Play it</a><a class="music-button secondary" href="https://github.com/signalsandsorcery/blueprints/tree/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/19-patch-bay">Read its code</a></div>
+<div class="music-actions"><a class="music-button primary" href="/examples/patch-bay/">Play it</a><a class="music-button secondary" href="https://github.com/signalsandsorcery/blueprints/tree/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/19-patch-bay">Read its code</a></div>
 
 To run the commands below, install [Rust](https://rustup.rs) and get the code:
 
@@ -24,7 +24,7 @@ something to hear or see.
 
 The code is the app's own, cut to the lines that matter; `// …` stands for lines left out. The commands run the
 finished app, so you need not type the code to hear a step. Run them from the folder `next/`. The
-[root README](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/README.md) says what to install.
+[root README](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/README.md) says what to install.
 
 The words used here: a **frame** is one sample of every channel, 48 000 of them a second on most devices. A **block** is
 the few hundred frames that are computed at once. The **callback** is the function the audio device calls whenever it
@@ -33,7 +33,7 @@ needs the next block. A **graph** is a set of things that make or change sound, 
 ## Before the first component: the patch
 
 What the user sees is a list of modules and a list of cables. Keep it as exactly that, with no sound in it. Then every
-rule has one place, and a refusal can be written for a person. All of it is in [`src/patch.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/19-patch-bay/src/patch.rs).
+rule has one place, and a refusal can be written for a person. All of it is in [`src/patch.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/19-patch-bay/src/patch.rs).
 
 The one rule that takes thought is the circle. A cable from `a` to `b` closes one if there is a way from `b` to `a`
 already, and that way is what the user has to be told:
@@ -49,7 +49,7 @@ Component: [`cantrips-synth`](https://github.com/signalsandsorcery/cantrips-audi
 The oscillator repeats one shape many times a second, and the envelope gives each hit a beginning and an end. Every knob
 is a `Glide`: `turn(0)` gives the pitch for this one sample, on its way to where the knob stands.
 
-From [`src/module.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/19-patch-bay/src/module.rs):
+From [`src/module.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/19-patch-bay/src/module.rs):
 
 ```rust
 let (pitch, shape, level) = (turn(0), turn(1), turn(2));
@@ -70,7 +70,7 @@ Component: [`cantrips`](https://crates.io/crates/cantrips), effects.
 The echo keeps the last two seconds and mixes an old moment into the present one. Another echo time is a jump to another
 moment, and a jump is a click. So the repeats close, the time changes while nobody hears them, and they open again.
 
-From [`src/module.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/19-patch-bay/src/module.rs):
+From [`src/module.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/19-patch-bay/src/module.rs):
 
 ```rust
 let share = open.tick(if *time == wished { 1.0 } else { 0.0 });
@@ -93,7 +93,7 @@ The graph wants to know three things of a module: its sockets, what it remembers
 one more question is why rewiring does not disturb anything: may a module that is in the old description and in the new
 one keep its memory?
 
-From [`src/module.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/19-patch-bay/src/module.rs):
+From [`src/module.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/19-patch-bay/src/module.rs):
 
 ```rust
 fn compatible_with(&self, older: &Self) -> bool {
@@ -103,7 +103,7 @@ fn compatible_with(&self, older: &Self) -> bool {
 
 A patch then becomes a description, line by line:
 
-From [`src/bay.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/19-patch-bay/src/bay.rs):
+From [`src/bay.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/19-patch-bay/src/bay.rs):
 
 ```rust
 for (from, to) in patch.cables() {
@@ -125,7 +125,7 @@ No code here adds a cable to a running graph. One function, called after each ch
 the patch with what the graph was told last. If they differ, the graph gets all of it again. It works out what is new,
 fades that, and the audio side takes it over between two blocks.
 
-From [`src/bay.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/19-patch-bay/src/bay.rs):
+From [`src/bay.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/19-patch-bay/src/bay.rs):
 
 ```rust
 let graph = describe(&next);
@@ -158,7 +158,7 @@ Component: [`aethergate`](https://crates.io/crates/aethergate), the audio callba
 
 The device asks for a block in its own layout, and the graph fills two channels.
 
-From [`src/bay.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/19-patch-bay/src/bay.rs):
+From [`src/bay.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/19-patch-bay/src/bay.rs):
 
 ```rust
 self.graph
@@ -177,7 +177,7 @@ cargo run --release -p patch-bay -- --render step.wav
 
 Component: [`aethergate-cpal`](https://crates.io/crates/aethergate-cpal), loudspeakers on a computer.
 
-From [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/19-patch-bay/src/main.rs):
+From [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/19-patch-bay/src/main.rs):
 
 ```rust
 let stream = CpalHost::new()
@@ -197,7 +197,7 @@ Component: [`runecraft-rt`](https://crates.io/crates/runecraft-rt), a guard for 
 A callback that asks the system for memory can be made to wait, and then the sound crackles. A graph that changes while it
 runs is where that happens easily. With the guard installed, the program stops at once if the callback ever does it.
 
-From [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/19-patch-bay/src/main.rs):
+From [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/19-patch-bay/src/main.rs):
 
 ```rust
 #[global_allocator]
@@ -214,7 +214,7 @@ cargo run --release -p patch-bay -- --self-test
 
 Component: [`scriptorium-codec`](https://crates.io/crates/scriptorium-codec), audio files.
 
-From [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/19-patch-bay/src/main.rs):
+From [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/19-patch-bay/src/main.rs):
 
 ```rust
 scriptorium_codec::encode_wav(&[&left, &right], RATE, scriptorium_codec::SampleFormat::I24)
@@ -245,7 +245,7 @@ A page and a terminal can use the same words. The page tells each change as a li
 and once to the one that sounds. Several lines that arrive between two blocks are one turn, so a cable that moves goes out
 and in at once.
 
-From [`web/src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/19-patch-bay/web/src/lib.rs):
+From [`web/src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/19-patch-bay/web/src/lib.rs):
 
 ```rust
         if m.news {
@@ -255,7 +255,7 @@ From [`web/src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5
 
 Undo is a list of older texts. Going back is going over to another patch, and every module that is in both plays on.
 
-From [`web/src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/19-patch-bay/web/src/lib.rs):
+From [`web/src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/19-patch-bay/web/src/lib.rs):
 
 ```rust
             *patch = Patch::from_text(text)?.in_place_of(patch);
@@ -286,29 +286,29 @@ part** = a patch bay. Every component is a Rust crate that you can use in your o
 
 | Component | It gives | What it does here | Where |
 | --- | --- | --- | --- |
-| [`leyline`](https://github.com/signalsandsorcery/leyline-audio-graph/tree/d5df71f884b91dbc224404bc371f817584dfc416/crates/leyline) at `d5df71f` | An audio graph that can change while it runs | Runs the modules in the right order, adds up what meets in one socket, fades every cable that comes or goes, and keeps each module's memory through all of it. | [`src/bay.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/19-patch-bay/src/bay.rs) |
-| [`cantrips-synth`](https://github.com/signalsandsorcery/cantrips-audio-dsp/tree/01dbb434a370497dfe85cf21da0e8c8bc9e92e11/crates/cantrips-synth) at `01dbb43` | A synth kit | The sound of the oscillator, its envelope and the filter, and the glide of every knob. | [`src/module.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/19-patch-bay/src/module.rs) |
-| [`cantrips`](https://github.com/signalsandsorcery/cantrips-audio-dsp/tree/01dbb434a370497dfe85cf21da0e8c8bc9e92e11/crates/cantrips) at `01dbb43` | Effects | The echo, and the limiter at the way out. | [`src/module.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/19-patch-bay/src/module.rs) |
-| [`aethergate`](https://crates.io/crates/aethergate) 0.1.0 ([source](https://github.com/signalsandsorcery/aethergate-audio-platform)) | The audio callback | Is the one interface the bay is written for. It also runs it with no device, for WAV files and tests. | [`src/bay.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/19-patch-bay/src/bay.rs) |
-| [`aethergate-cpal`](https://crates.io/crates/aethergate-cpal) 0.1.0 ([source](https://github.com/signalsandsorcery/aethergate-audio-platform)) | Loudspeakers on a computer | Plays the bay on Windows, macOS and Linux. | [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/19-patch-bay/src/main.rs) |
-| [`aethergate-web`](https://crates.io/crates/aethergate-web) 0.1.0 ([source](https://github.com/signalsandsorcery/aethergate-audio-platform)) | Loudspeakers in a browser | Plays the same bay in a web page. | [`web/src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/19-patch-bay/web/src/lib.rs) |
-| [`runecraft-rt`](https://crates.io/crates/runecraft-rt) 0.4.1 ([source](https://github.com/signalsandsorcery/runecraft-audio-core)) | A guard for the audio thread | Stops the program if the audio callback ever asks for memory. | [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/19-patch-bay/src/main.rs) |
-| [`scriptorium-codec`](https://crates.io/crates/scriptorium-codec) 0.1.0 ([source](https://github.com/signalsandsorcery/scriptorium-audio-media)) | Audio files | Writes what the bay plays to a WAV file. | [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/19-patch-bay/src/main.rs) |
+| [`leyline`](https://github.com/signalsandsorcery/leyline-audio-graph/tree/d5df71f884b91dbc224404bc371f817584dfc416/crates/leyline) at `d5df71f` | An audio graph that can change while it runs | Runs the modules in the right order, adds up what meets in one socket, fades every cable that comes or goes, and keeps each module's memory through all of it. | [`src/bay.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/19-patch-bay/src/bay.rs) |
+| [`cantrips-synth`](https://github.com/signalsandsorcery/cantrips-audio-dsp/tree/b5a6abf9b870975451c5b6f2e52d2167bf1e9650/crates/cantrips-synth) at `b5a6abf` | A synth kit | The sound of the oscillator, its envelope and the filter, and the glide of every knob. | [`src/module.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/19-patch-bay/src/module.rs) |
+| [`cantrips`](https://github.com/signalsandsorcery/cantrips-audio-dsp/tree/b5a6abf9b870975451c5b6f2e52d2167bf1e9650/crates/cantrips) at `b5a6abf` | Effects | The echo, and the limiter at the way out. | [`src/module.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/19-patch-bay/src/module.rs) |
+| [`aethergate`](https://crates.io/crates/aethergate) 0.1.0 ([source](https://github.com/signalsandsorcery/aethergate-audio-platform)) | The audio callback | Is the one interface the bay is written for. It also runs it with no device, for WAV files and tests. | [`src/bay.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/19-patch-bay/src/bay.rs) |
+| [`aethergate-cpal`](https://crates.io/crates/aethergate-cpal) 0.1.0 ([source](https://github.com/signalsandsorcery/aethergate-audio-platform)) | Loudspeakers on a computer | Plays the bay on Windows, macOS and Linux. | [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/19-patch-bay/src/main.rs) |
+| [`aethergate-web`](https://crates.io/crates/aethergate-web) 0.1.0 ([source](https://github.com/signalsandsorcery/aethergate-audio-platform)) | Loudspeakers in a browser | Plays the same bay in a web page. | [`web/src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/19-patch-bay/web/src/lib.rs) |
+| [`runecraft-rt`](https://crates.io/crates/runecraft-rt) 0.4.1 ([source](https://github.com/signalsandsorcery/runecraft-audio-core)) | A guard for the audio thread | Stops the program if the audio callback ever asks for memory. | [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/19-patch-bay/src/main.rs) |
+| [`scriptorium-codec`](https://crates.io/crates/scriptorium-codec) 0.1.0 ([source](https://github.com/signalsandsorcery/scriptorium-audio-media)) | Audio files | Writes what the bay plays to a WAV file. | [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/19-patch-bay/src/main.rs) |
 
 </div>
 
 ### The app's own part
 
 - **The patch:** modules, knobs and cables as plain data, every rule about them, and the words for a refusal:
-  [`src/patch.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/19-patch-bay/src/patch.rs). The same words are the commands you type and the lines of a saved patch.
+  [`src/patch.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/19-patch-bay/src/patch.rs). The same words are the commands you type and the lines of a saved patch.
 - **The modules:** which parts of the kit each one is made of, and how it turns a knob without a click:
-  [`src/module.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/19-patch-bay/src/module.rs).
-- **The turn:** what is new since the last look, and in which form it goes to the graph: [`src/bay.rs`](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/19-patch-bay/src/bay.rs).
+  [`src/module.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/19-patch-bay/src/module.rs).
+- **The turn:** what is new since the last look, and in which form it goes to the graph: [`src/bay.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/19-patch-bay/src/bay.rs).
 
-To build it step by step, read the [tutorial](https://github.com/signalsandsorcery/blueprints/blob/0f5d32f43f5b46acac1ae0ebb405e4f6af73703c/next/19-patch-bay/TUTORIAL.md).
+To build it step by step, read the [tutorial](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/19-patch-bay/TUTORIAL.md).
 
 ## The next one
 
 <div class="music-actions"><a class="music-button primary" href="/examples/music-theory-explorer/tutorial/">Build the music theory explorer</a><a class="music-button secondary" href="/examples/">All example apps</a></div>
 
-<!-- Made by scripts/example-tutorials.mjs from next/19-patch-bay at 0f5d32f43f5b46acac1ae0ebb405e4f6af73703c. Do not edit: 5e9b9e2a4681e51a -->
+<!-- Made by scripts/example-tutorials.mjs from next/19-patch-bay at 705e095cb2225cc94f1b4a4442d6f6225533aeb4. Do not edit: b957f7e55a324b60 -->
