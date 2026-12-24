@@ -5,6 +5,7 @@
     { "page": "drum-machine", "name": "drum machine", "folder": "blueprints/05-all-platform-drum-machine" },
     { "page": "build-your-own-synth", "name": "synth", "folder": "next/32-build-your-own-synth" },
     { "page": "piano-roll", "name": "piano roll", "folder": "next/26-piano-roll" },
+    { "page": "play-it-in", "name": "play it in", "folder": "next/33-play-it-in" },
     { "page": "demo-tape", "name": "demo tape", "folder": "next/20-demo-tape" },
     { "page": "sampler", "name": "sampler", "folder": "blueprints/27-sampler" },
     { "page": "pedalboard", "name": "pedalboard", "folder": "next/08-pedalboard" },

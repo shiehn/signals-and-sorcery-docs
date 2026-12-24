@@ -7,7 +7,7 @@ description: "Small, complete audio apps built from the published Signals & Sorc
 
 Small music apps that play in your browser, with nothing to install and no account. New here? Begin with the [drum machine](/examples/drum-machine/): choose a style and press Play.
 
-**Click and play:** [drum machine](/examples/drum-machine/) · [music theory explorer](/examples/music-theory-explorer/) · [media player](/examples/media-player/) · [wave editor](/examples/wave-editor/) · [adaptive soundtrack](/examples/adaptive-soundtrack/) · [build your own synth](/examples/build-your-own-synth/) · [looper](/examples/looper/) · [slow-downer](/examples/slow-downer/) · [patch bay](/examples/patch-bay/) · [sampler](/examples/sampler/) · [piano roll](/examples/piano-roll/) · [demo tape](/examples/demo-tape/) · [arranger](/examples/arranger/) · [pedalboard](/examples/pedalboard/) · [mixer](/examples/mixer/) · [automation](/examples/automation/) · [clip launcher](/examples/clip-launcher/) · [song inspector](/examples/song-inspector/) · [sound check](/examples/sound-check/)
+**Click and play:** [drum machine](/examples/drum-machine/) · [music theory explorer](/examples/music-theory-explorer/) · [media player](/examples/media-player/) · [wave editor](/examples/wave-editor/) · [adaptive soundtrack](/examples/adaptive-soundtrack/) · [build your own synth](/examples/build-your-own-synth/) · [looper](/examples/looper/) · [slow-downer](/examples/slow-downer/) · [patch bay](/examples/patch-bay/) · [sampler](/examples/sampler/) · [piano roll](/examples/piano-roll/) · [play it in](/examples/play-it-in/) · [demo tape](/examples/demo-tape/) · [arranger](/examples/arranger/) · [pedalboard](/examples/pedalboard/) · [mixer](/examples/mixer/) · [automation](/examples/automation/) · [clip launcher](/examples/clip-launcher/) · [song inspector](/examples/song-inspector/) · [sound check](/examples/sound-check/)
 
 ## In your browser
 
@@ -288,6 +288,33 @@ Draw notes, hear them, and change them while they sound. Drag a note that is sou
 | Sound in the browser | [Aethergate](/components/aethergate-audio-platform/) (`aethergate`, `aethergate-web`) |
 
 The notes, every change to them, Undo and the piano's tone are the app's own part.
+
+### Play it in
+
+<a href="/examples/play-it-in/"><img src="/examples/play-it-in/play-it-in.jpg" width="1200" height="630" style="height:auto" alt="Play it in: four bars with the notes that were played as bars over a beat, a slider that tightens them at 60 percent, and a keyboard drawn below with one key down"></a>
+
+Four bars go round with a beat. What you play over them, with your computer's keys or a finger on the drawn ones, is written where you heard it, and comes round again. Then tighten the timing as far as you like: what you played is kept, so you can always go back. Save the notes as a MIDI file.
+
+<div class="music-actions"><a class="music-button primary" href="/examples/play-it-in/">Play it</a></div>
+
+- **Checked in:** Chrome, and WebKit (Safari's engine) on macOS. It has not been tried on a real phone yet.
+- **Not in it yet:** more than one instrument, more than four bars, and notes that are kept when you close the page.
+- **Source:** [the play it in on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/33-play-it-in). It also runs in a terminal. It is in the folder `next`, for examples that use parts not yet on crates.io.
+- **Tutorial:** [build it in ten steps](/examples/play-it-in/tutorial/), one component at a time.
+
+#### How it is made
+
+| Part of the app | Component |
+| --- | --- |
+| Which frame was heard as a key went down, and sound in the browser | [Aethergate](/components/aethergate-audio-platform/) (`aethergate`, `aethergate-web`) |
+| Tempo, and the lines that notes are tightened to | [Orrery](/components/orrery-musical-time/) (`orrery-time`) |
+| The four bars: every note and every click on its frame, also while the notes change | [Procession](/components/procession-timeline-engine/) (`procession`) |
+| The instrument, made from one voice | [Cantrips](/components/cantrips-audio-dsp/) (`cantrips-synth`) |
+| Notes and key presses to the audio thread without waiting | [Runecraft](/components/runecraft-audio-core/) (`runecraft-core`) |
+| MIDI files | [Scriptorium](/components/scriptorium-audio-media/) (`scriptorium-midi`) |
+| The sliders and the keys on the page | [Glyphwork](/components/glyphwork-audio-ui/) |
+
+The beat, the instrument's sound, the four bars and the rules for tightening are the app's own part.
 
 ### Demo tape
 

@@ -306,6 +306,6 @@ To build it step by step, read the [tutorial](https://github.com/signalsandsorce
 
 ## The next one
 
-<div class="music-actions"><a class="music-button primary" href="/examples/demo-tape/tutorial/">Build the demo tape</a><a class="music-button secondary" href="/examples/">All example apps</a></div>
+<div class="music-actions"><a class="music-button primary" href="/examples/play-it-in/tutorial/">Build the play it in</a><a class="music-button secondary" href="/examples/">All example apps</a></div>
 
-<!-- Made by scripts/example-tutorials.mjs from next/26-piano-roll at 705e095cb2225cc94f1b4a4442d6f6225533aeb4. Do not edit: aceba21ca25a28cc -->
+<!-- Made by scripts/example-tutorials.mjs from next/26-piano-roll at 705e095cb2225cc94f1b4a4442d6f6225533aeb4. Do not edit: e90c94a7cc2b5de4 -->
