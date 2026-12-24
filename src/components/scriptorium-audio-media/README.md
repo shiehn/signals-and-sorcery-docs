@@ -50,7 +50,7 @@ fn main() -> Result<(), Box<dyn Error>> {
 }
 ```
 
-Decode it once and share it in memory:
+Decode it once and share it in memory. `scriptorium-store` is not on crates.io yet, so take it from the repository with `cargo add scriptorium-store --git https://github.com/signalsandsorcery/scriptorium-audio-media`:
 
 ```rust
 use scriptorium_store::Store;

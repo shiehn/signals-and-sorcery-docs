@@ -12,6 +12,9 @@
 //   Ready to try       works and is tested, but the reader's own case (a commercial plug-in) decides
 //   Developer preview  runs, and its shape still changes
 
+// `add` is what a reader puts into a new project first: published crates only, for `cargo add`. Their versions come from
+// public/crates.json, and scripts/published-crates.mjs checks both.
+
 export const GITHUB = 'https://github.com/signalsandsorcery';
 
 export const ROWS = [
@@ -35,6 +38,7 @@ export const COMPONENTS = [
     role: 'Shared contracts, realtime safety, process isolation and realtime-safe logging: the floor every other component stands on',
     short: 'Contracts, realtime safety, process isolation, logging',
     crates: 'runecraft-contracts, runecraft-core, runecraft-rt, runecraft-ipc, runecraft-log',
+    add: ['runecraft-rt'],
   },
   {
     name: 'Orrery',
@@ -47,6 +51,7 @@ export const COMPONENTS = [
     role: 'Tempo and meter, transports, bar, beat and sample maths, timed MIDI',
     short: 'Tempo, meter, transports, bar and beat maths',
     crates: 'orrery-time',
+    add: ['orrery-time'],
   },
   {
     name: 'Summoner',
@@ -59,6 +64,7 @@ export const COMPONENTS = [
     role: 'Out-of-process VST3 and Audio Unit plugin hosting with crash isolation',
     short: 'Out-of-process VST3 and AU hosting',
     crates: 'summoner, summoner-proto, summoner-rt, summoner-scan, summoner-plugin, summoner-testkit',
+    add: ['summoner', 'summoner-proto', 'runecraft-contracts'],
   },
   {
     name: 'Aethergate',
@@ -71,6 +77,7 @@ export const COMPONENTS = [
     role: 'Audio devices: CoreAudio, cpal, WASAPI and simulated devices',
     short: 'Audio devices, real and simulated',
     crates: 'aethergate, aethergate-coreaudio, aethergate-cpal, aethergate-wasapi, aethergate-ios, aethergate-android, aethergate-web',
+    add: ['aethergate', 'aethergate-cpal'],
   },
   {
     name: 'Leyline',
@@ -83,6 +90,7 @@ export const COMPONENTS = [
     role: 'Realtime audio graph with delay compensation and frame-timed events',
     short: 'Realtime audio graph with delay compensation',
     crates: 'leyline (leyline-audio-graph on crates.io)',
+    add: ['leyline-audio-graph'],
   },
   {
     name: 'Cantrips',
@@ -95,6 +103,7 @@ export const COMPONENTS = [
     role: 'Effects, sampler, time-stretch, meters and a synth kit',
     short: 'Effects, sampler, time-stretch, synth kit',
     crates: 'cantrips, cantrips-synth',
+    add: ['cantrips'],
   },
   {
     name: 'Scriptorium',
@@ -107,6 +116,7 @@ export const COMPONENTS = [
     role: 'WAV, AIFF, FLAC and MIDI files, crash-safe recording, streaming from disk, a sample store',
     short: 'Audio and MIDI files, recording, streaming',
     crates: 'scriptorium-codec, scriptorium-store, scriptorium-stream, scriptorium-record, scriptorium-cache, scriptorium-flac, scriptorium-midi',
+    add: ['scriptorium-codec'],
   },
   {
     name: 'Tapestry',
@@ -119,6 +129,7 @@ export const COMPONENTS = [
     role: 'A crash-safe project store (next: tracks, clips, scenes and undo)',
     short: 'Crash-safe project store',
     crates: 'tapestry-store, tapestry-opfs',
+    add: ['tapestry-store'],
   },
   {
     name: 'Procession',
@@ -131,6 +142,7 @@ export const COMPONENTS = [
     role: 'What plays in each block: regions, notes, automation, launches',
     short: 'What plays in each block, clip launching',
     crates: 'procession',
+    add: ['procession', 'orrery-time'],
   },
   {
     name: 'Grimoire',
@@ -144,6 +156,7 @@ export const COMPONENTS = [
     role: 'The assembled engine and its headless JSON-RPC protocol',
     short: 'The assembled engine, headless JSON-RPC',
     crates: 'grimoire-core, grimoire-rpc, grimoire-web',
+    add: ['grimoire-core'],
   },
   {
     name: 'Familiar',

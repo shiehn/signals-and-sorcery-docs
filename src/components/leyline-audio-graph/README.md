@@ -31,6 +31,8 @@ A graph describes nodes (a sampler, a plugin chain, a fader, a bus) and the conn
 Copied from the [README](https://github.com/signalsandsorcery/leyline-audio-graph#readme) at commit `834ebbb`, where the repository's tests compile it. The API may still change.
 :::
 
+The crate is called `leyline-audio-graph` on crates.io, because `leyline` there is another project. In your code it is `leyline`.
+
 A tone into a gain node, with a gain change timed to a frame, rendered offline:
 
 ```rust

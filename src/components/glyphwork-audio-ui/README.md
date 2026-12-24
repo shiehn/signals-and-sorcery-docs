@@ -27,7 +27,6 @@ Every audio application redraws the same controls: a level meter that doesn't fl
 - **A knob:** the same input drawn round and turned by dragging up and down, finely with Shift. Both take a scale on which every octave is as wide as the others.
 - **Piano keys:** for a mouse, several fingers and the computer's keyboard, with how hard a key was struck. Keys light up when something else plays.
 - **A line view:** a wave or a filter's curve, sharp on dense screens.
-
 - **A piano roll:** notes on a grid that a person draws, moves, lengthens and shapes, with a mouse, with fingers and with the keyboard.
 - **A fader and a level meter** as on a mixing desk: the fader is fine around 0 dB, the meter shows average, peak and overload.
 - **A curve lane:** the points of a curve over time, for automation.
@@ -38,6 +37,25 @@ See them at work: the knob, the keys and the line view in [build your own synth]
 **Next:** pan controls and transport displays.
 
 ## Usage example
+
+It is not on npm yet, and you don't need npm to try it. Copy the widget you want from [dist/parts](https://github.com/signalsandsorcery/glyphwork-audio-ui/tree/main/dist/parts) next to your page, or take [dist/glyphwork.js](https://github.com/signalsandsorcery/glyphwork-audio-ui/blob/main/dist/glyphwork.js), which has them all. Save this as a page and turn the knob:
+
+```html
+<!DOCTYPE html>
+<input id="cutoff" type="range" min="20" max="20000" value="1000" aria-label="Filter">
+<output id="cutoffText" for="cutoff"></output>
+<script src="knob.js"></script>
+<script>
+  Glyphwork.bindKnob(document.querySelector("#cutoff"), document.querySelector("#cutoffText"), {
+    unit: "Hz",
+    home: 1000, // where a double-click goes back to
+    scale: Glyphwork.ratioScale(20, 20000), // every octave as wide as the others
+    onInput: (value) => console.log("the filter opens to", value),
+  });
+</script>
+```
+
+In a TypeScript project:
 
 ::: tip Runs as shown
 Checked against [src/index.ts](https://github.com/signalsandsorcery/glyphwork-audio-ui/blob/main/src/index.ts) at commit `bcb0cdd`. The API may still change.

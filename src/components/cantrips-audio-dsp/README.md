@@ -31,7 +31,7 @@ A DAW doesn't need a huge DSP library to work. It needs a handful of units that 
 - **Time-stretch:** a recording slower or faster at the same pitch. Hear it in the [slow-downer](/examples/slow-downer/). Newer than 0.5.0.
 - **Clips:** a piece of a recording on a timeline, cut without losing a sample, faded, turned round. Newer than 0.5.0.
 - **Loops that change while a note sounds,** and a search for a good place to loop. Newer than 0.5.0.
-- **Smaller parts:** a biquad filter, a stereo send delay with feedback, and one small dual-oscillator MIDI synth, `cantrips::synth`.
+- **Smaller parts:** a biquad filter, a stereo send delay with feedback, and one small dual-oscillator MIDI synth, `cantrips::synth`. The synth is newer than 0.5.0.
 
 **To build a synth of your own** there is a second crate in the repository, `cantrips-synth`: oscillators, noise, a filter, an envelope, an LFO, and a frame that makes one voice you write an instrument with many notes. It is not on crates.io yet. [Play the example](/examples/build-your-own-synth/), and read how it is made.
 
@@ -97,7 +97,7 @@ Cantrips is in the **sound and devices** row. Dependencies point down, never up.
 - [Leyline](/components/leyline-audio-graph/) ([repo](https://github.com/signalsandsorcery/leyline-audio-graph)) ships no DSP of its own, so an application can use these units inside its nodes.
 - [Grimoire](/components/grimoire-daw-engine/) ([repo](https://github.com/signalsandsorcery/grimoire-daw-engine)) uses them in its browser version.
 
-**What it deliberately doesn't do:** no effects suites or large instruments (that is what plugins through [Summoner](/components/summoner-plugin-host/), and crates such as fundsp, are for), no time-stretch or pitch-shift engine, and no routing (where a signal goes is the graph's decision).
+**What it deliberately doesn't do:** no effects suites or large instruments (that is what plugins through [Summoner](/components/summoner-plugin-host/), and crates such as fundsp, are for), no change of pitch that keeps the speed, and no routing (where a signal goes is the graph's decision).
 
 <LayerStack current="cantrips-audio-dsp"/>
 

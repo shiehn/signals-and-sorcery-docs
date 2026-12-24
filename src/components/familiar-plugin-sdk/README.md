@@ -28,7 +28,13 @@ An engine becomes a platform when other people can add to it without forking it.
 
 ## Usage example
 
-There is no sample here yet, because the panel and processor APIs that developers will use are still planned. The crates above have tests that show how each is called.
+The crates are not on crates.io yet. Take the one you need from the repository:
+
+```sh
+cargo add familiar-wasm-abi --git https://github.com/signalsandsorcery/familiar-plugin-sdk
+```
+
+There is no sample here yet, because the panel API is still planned. The crates' tests show how each is called; to run them, clone the repository and type `cargo test --locked --workspace`.
 
 ## How it fits in the ecosystem
 

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { indexPath, latest, registryProblems, replaceSection } from './published-crates.mjs';
+import { addProblems, indexPath, latest, registryProblems, replaceSection } from './published-crates.mjs';
 
 const crate = (name, version) => ({ name, version, repository: 'https://example.com/r' });
 const data = { checked: '2026-01-01', crates: [crate('demo', '0.2.0')] };
@@ -18,6 +18,10 @@ test('a missing heading is an error', () => assert.throws(() => replaceSection('
 
 test('index paths follow the sparse index layout', () => {
   assert.deepEqual(['ab', 'abc', 'Orrery-time'].map(indexPath), ['2/ab', '3/a/abc', 'or/re/orrery-time']);
+});
+
+test('a component may only name published crates to add', () => {
+  assert.deepEqual(addProblems([{ name: 'A', add: ['demo'] }, { name: 'B', add: ['demo', 'later'] }, { name: 'C' }], data), ['B: later is not in crates.json']);
 });
 
 test('a yanked version is not the latest', () => {

@@ -1,7 +1,7 @@
 // The "Published on crates.io" section of llms.txt is generated from src/.vuepress/public/crates.json.
 //
 //   node scripts/published-crates.mjs --write      regenerate the section
-//   node scripts/published-crates.mjs --check      fail if the section is not what crates.json gives (offline)
+//   node scripts/published-crates.mjs --check      fail if the section, or a component's `add` list, is not what crates.json gives (offline)
 //   node scripts/published-crates.mjs --registry   fail if crates.json is not what crates.io serves
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -55,6 +55,12 @@ export async function registryProblems(data, lookup) {
   return problems;
 }
 
+// A component's `add` list is shown as a `cargo add` line, so each name in it has to be a published crate.
+export function addProblems(components, data) {
+  const names = new Set(data.crates.map((c) => c.name));
+  return components.flatMap((c) => (c.add ?? []).filter((n) => !names.has(n)).map((n) => `${c.name}: ${n} is not in crates.json`));
+}
+
 async function fetchIndex(path) {
   const response = await fetch(`https://index.crates.io/${path}`);
   if (response.status === 404) return null;
@@ -68,7 +74,13 @@ async function main(mode) {
   const text = readFileSync(file, 'utf8');
   if (mode === '--write') return void writeFileSync(file, replaceSection(text, data));
   let problems;
-  if (mode === '--check') problems = replaceSection(text, data) === text ? [] : ['llms.txt is stale: run node scripts/published-crates.mjs --write'];
+  if (mode === '--check') {
+    // The site's own .js files are ES modules for the bundler only, so Node gets this one as a data URL.
+    const source = readFileSync(new URL('../components-data.js', PUBLIC));
+    const { COMPONENTS } = await import(`data:text/javascript;base64,${source.toString('base64')}`);
+    problems = addProblems(COMPONENTS, data);
+    if (replaceSection(text, data) !== text) problems.push('llms.txt is stale: run node scripts/published-crates.mjs --write');
+  }
   else if (mode === '--registry') problems = await registryProblems(data, fetchIndex);
   else throw new Error('usage: published-crates.mjs --write|--check|--registry');
   problems.forEach((p) => console.error(p));

@@ -133,6 +133,18 @@ table.sas-facts th {
     white-space: nowrap;
 }
 
+// On a phone the names wrap, so that the values are on the screen without scrolling sideways.
+@media (max-width: 719px) {
+    table.sas-facts th {
+        white-space: normal;
+    }
+
+    table.sas-facts td,
+    table.sas-facts td * {
+        overflow-wrap: anywhere;
+    }
+}
+
 table.sas-table tr.sas-current td {
     background: var(--c-bg-light);
     font-weight: 600;

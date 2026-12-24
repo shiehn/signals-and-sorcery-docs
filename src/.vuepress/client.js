@@ -34,6 +34,7 @@ import { defineComponent, h, onMounted, ref } from 'vue';
 import { RouterLink } from 'vue-router';
 import PlatformMap from './components/PlatformMap.vue';
 import SharedLibraries from './components/SharedLibraries.vue';
+import crateList from './public/crates.json';
 import {
   COMPONENTS, ROWS, byRepo, imageUrl, licenseUrl, pagePath, repoUrl,
 } from './components-data.js';
@@ -196,6 +197,8 @@ const ComponentHero = defineComponent({
 });
 
 // Key facts of one component: repo, licence, status, layer, crate names.
+const PUBLISHED = new Map(crateList.crates.map((c) => [c.name, c.version]));
+
 const ComponentFacts = defineComponent({
   name: 'ComponentFacts',
   props: { repo: { type: String, required: true } },
@@ -209,6 +212,10 @@ const ComponentFacts = defineComponent({
         row('Status', statusBadge(c)),
         row('Layer', [c.row, ' (', link('/components/#how-they-stack', 'how the layers stack'), ')']),
         row('Crates or package family', h('code', c.crates)),
+        ...(c.add ? [row('Add it to your project', [
+          h('code', `cargo add ${c.add.join(' ')}`),
+          ` (${c.add.map((name) => `${name} ${PUBLISHED.get(name)}`).join(', ')} on `, ext('https://crates.io', 'crates.io'), '). The repository can be ahead of it.',
+        ])] : []),
       ])]);
     };
   },
