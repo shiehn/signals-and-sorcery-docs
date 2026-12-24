@@ -10,7 +10,7 @@ editLink: false
 
 This is what you will have at the end.
 
-<div class="music-actions"><a class="music-button primary" href="/examples/slow-downer/">Play it</a><a class="music-button secondary" href="https://github.com/signalsandsorcery/blueprints/tree/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/04-slow-downer">Read its code</a></div>
+<div class="music-actions"><a class="music-button primary" href="/examples/slow-downer/">Play it</a><a class="music-button secondary" href="https://github.com/signalsandsorcery/blueprints/tree/e940ebf7d47a77cbb1502001b470ca866e7bdc2c/next/04-slow-downer">Read its code</a></div>
 
 To run the commands below, install [Rust](https://rustup.rs) and get the code:
 
@@ -21,7 +21,7 @@ cd blueprints
 
 Each step adds one component and ends with something you can hear or see. The code is the app's own, cut to the lines that
 matter; `// …` stands for lines left out. The commands run the finished app, so you need not type the code to hear a step.
-Run them from the folder `next/`. The [root README](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/README.md) says what to install.
+Run them from the folder `next/`. The [root README](https://github.com/signalsandsorcery/blueprints/blob/e940ebf7d47a77cbb1502001b470ca866e7bdc2c/README.md) says what to install.
 
 The words used here: a **frame** is one sample of every channel, 48 000 of them a second in the demo. The **callback** is
 the function the audio device calls whenever it needs the next frames.
@@ -32,7 +32,7 @@ Component: [`scriptorium-codec`](https://crates.io/crates/scriptorium-codec), au
 
 The header says where the sound is and how it is stored. After that any stretch of it can be decoded.
 
-From [`src/song.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/04-slow-downer/src/song.rs):
+From [`src/song.rs`](https://github.com/signalsandsorcery/blueprints/blob/e940ebf7d47a77cbb1502001b470ca866e7bdc2c/next/04-slow-downer/src/song.rs):
 
 ```rust
 let header = parse_header(&mut SliceSource(&bytes)).map_err(|e| e.to_string())?;
@@ -40,7 +40,7 @@ let header = parse_header(&mut SliceSource(&bytes)).map_err(|e| e.to_string())?;
 
 The song tells `cantrips` how to read it, with three short functions. This is the one that matters:
 
-From [`src/song.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/04-slow-downer/src/song.rs):
+From [`src/song.rs`](https://github.com/signalsandsorcery/blueprints/blob/e940ebf7d47a77cbb1502001b470ca866e7bdc2c/next/04-slow-downer/src/song.rs):
 
 ```rust
 fn channel(&self, index: usize) -> Option<&[f32]> {
@@ -61,7 +61,7 @@ Component: [`cantrips`](https://github.com/signalsandsorcery/cantrips-audio-dsp/
 Turn a record slower and it gets lower. `Stretch` copies short pieces of the song instead and lets them overlap, so the
 waves keep their length. It reads the whole song and fills a few frames at a time.
 
-From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/04-slow-downer/src/engine.rs):
+From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/e940ebf7d47a77cbb1502001b470ca866e7bdc2c/next/04-slow-downer/src/engine.rs):
 
 ```rust
 stretch: Stretch::new(rate),
@@ -69,7 +69,7 @@ stretch: Stretch::new(rate),
 
 The speed can be set at any moment. It changes how far apart the pieces begin, and nothing else.
 
-From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/04-slow-downer/src/engine.rs):
+From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/e940ebf7d47a77cbb1502001b470ca866e7bdc2c/next/04-slow-downer/src/engine.rs):
 
 ```rust
 Order::Speed(speed) => self.stretch.set_speed(speed),
@@ -88,7 +88,7 @@ Component: [`cantrips`](https://github.com/signalsandsorcery/cantrips-audio-dsp/
 To go higher, `Stretch` makes the song longer first and then reads it faster, so it ends as long as it was. It wants a ratio:
 2 is an octave. A knob says semitones, so the app multiplies.
 
-From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/04-slow-downer/src/engine.rs):
+From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/e940ebf7d47a77cbb1502001b470ca866e7bdc2c/next/04-slow-downer/src/engine.rs):
 
 ```rust
 let up = (0..semitones.unsigned_abs() % 12).fold(1.0, |ratio, _| ratio * HALF_STEP);
@@ -108,7 +108,7 @@ You drag by hand, so a part never ends where it fits. `Stretch` repeats the part
 last 10 ms of each round it fades in what comes before the part. When the part begins again the change is over, and its first
 note is whole.
 
-From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/04-slow-downer/src/engine.rs):
+From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/e940ebf7d47a77cbb1502001b470ca866e7bdc2c/next/04-slow-downer/src/engine.rs):
 
 ```rust
 self.stretch.set_loop(match self.join {
@@ -128,7 +128,7 @@ Component: [`cantrips`](https://github.com/signalsandsorcery/cantrips-audio-dsp/
 How does the app know that a new round has begun? Every 64 frames it looks where in the song it is. If that is further back than
 before, it went round:
 
-From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/04-slow-downer/src/engine.rs):
+From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/e940ebf7d47a77cbb1502001b470ca866e7bdc2c/next/04-slow-downer/src/engine.rs):
 
 ```rust
 if at < self.last {
@@ -137,7 +137,7 @@ if at < self.last {
 
 And then it can be a little faster:
 
-From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/04-slow-downer/src/engine.rs):
+From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/e940ebf7d47a77cbb1502001b470ca866e7bdc2c/next/04-slow-downer/src/engine.rs):
 
 ```rust
 let next = ((speed + step) * 1000.0).round() / 1000.0;
@@ -156,7 +156,7 @@ Component: [`aethergate`](https://crates.io/crates/aethergate), the audio callba
 
 The engine implements one trait, `Process`. It does not know what calls it: a loudspeaker, a browser or the self-test.
 
-From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/04-slow-downer/src/engine.rs):
+From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/e940ebf7d47a77cbb1502001b470ca866e7bdc2c/next/04-slow-downer/src/engine.rs):
 
 ```rust
 fn process(&mut self, io: &mut Io<'_>) {
@@ -179,7 +179,7 @@ Component: [`runecraft-core`](https://crates.io/crates/runecraft-core), a queue 
 You turn the knob on one thread, and the sound is made on another that may never wait. A ring carries the orders there, and
 a second one carries back where in the song it is.
 
-From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/04-slow-downer/src/engine.rs):
+From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/e940ebf7d47a77cbb1502001b470ca866e7bdc2c/next/04-slow-downer/src/engine.rs):
 
 ```rust
 let (order, orders) = ring::<Order>(ORDERS);
@@ -198,7 +198,7 @@ Component: [`aethergate-cpal`](https://crates.io/crates/aethergate-cpal), loudsp
 
 The device is asked for the song's own sample rate, because the app does not convert it.
 
-From [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/04-slow-downer/src/main.rs):
+From [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/e940ebf7d47a77cbb1502001b470ca866e7bdc2c/next/04-slow-downer/src/main.rs):
 
 ```rust
 request.rate = Want::Prefer(rate);
@@ -217,7 +217,7 @@ Component: [`runecraft-rt`](https://crates.io/crates/runecraft-rt), a guard for 
 Asking for memory can take long, and then the sound breaks. With this allocator installed, the program stops at once if the
 callback ever does it.
 
-From [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/04-slow-downer/src/main.rs):
+From [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/e940ebf7d47a77cbb1502001b470ca866e7bdc2c/next/04-slow-downer/src/main.rs):
 
 ```rust
 #[global_allocator]
@@ -236,7 +236,7 @@ Component: [`aethergate-web`](https://crates.io/crates/aethergate-web), loudspea
 
 The browser's audio thread asks for 128 frames at a time. `WebRunner` takes the same `Process` and renders them.
 
-From [`web/src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/04-slow-downer/web/src/lib.rs):
+From [`web/src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/e940ebf7d47a77cbb1502001b470ca866e7bdc2c/next/04-slow-downer/web/src/lib.rs):
 
 ```rust
 let runner = WebRunner::new(process, sample_rate, 2, MAX_FRAMES);
@@ -244,7 +244,7 @@ let runner = WebRunner::new(process, sample_rate, 2, MAX_FRAMES);
 
 The page starts the module a second time to read files, so reading does not hold up the sound.
 
-From [`web/src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/04-slow-downer/web/src/lib.rs):
+From [`web/src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/e940ebf7d47a77cbb1502001b470ca866e7bdc2c/next/04-slow-downer/web/src/lib.rs):
 
 ```rust
 song.push([&m.piece[0][..frames], &m.piece[1][..frames]]);
@@ -258,9 +258,9 @@ cargo run --release -p slow-downer-web
 
 ## Where to go next
 
-- The reasons behind the design, and the checks, are in the [README](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/04-slow-downer/README.md).
-- What the components do not do yet, and what this app does about it, is under [Gaps](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/04-slow-downer/README.md#gaps).
-- To let it get slower again after a mistake, change `next_round` in [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/04-slow-downer/src/engine.rs). Nothing else has to
+- The reasons behind the design, and the checks, are in the [README](https://github.com/signalsandsorcery/blueprints/blob/e940ebf7d47a77cbb1502001b470ca866e7bdc2c/next/04-slow-downer/README.md).
+- What the components do not do yet, and what this app does about it, is under [Gaps](https://github.com/signalsandsorcery/blueprints/blob/e940ebf7d47a77cbb1502001b470ca866e7bdc2c/next/04-slow-downer/README.md#gaps).
+- To let it get slower again after a mistake, change `next_round` in [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/e940ebf7d47a77cbb1502001b470ca866e7bdc2c/next/04-slow-downer/src/engine.rs). Nothing else has to
   change.
 
 ## The formula
@@ -272,29 +272,29 @@ slow-downer. Every component is a Rust crate that you can use in your own app.
 
 | Component | It gives | What it does here | Where |
 | --- | --- | --- | --- |
-| [`cantrips`](https://github.com/signalsandsorcery/cantrips-audio-dsp/tree/b5a6abf9b870975451c5b6f2e52d2167bf1e9650/crates/cantrips) at `b5a6abf` | Time-stretch, gain | Plays the song at another speed or another pitch, repeats a part and joins its end to its beginning. Fades Play and Pause. | [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/04-slow-downer/src/engine.rs) |
-| [`scriptorium-codec`](https://crates.io/crates/scriptorium-codec) 0.1.0 ([source](https://github.com/signalsandsorcery/scriptorium-audio-media)) | Audio files | Reads WAV and AIFF a quarter of a second at a time, so that a page can draw in between. | [`src/song.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/04-slow-downer/src/song.rs) |
-| [`aethergate`](https://crates.io/crates/aethergate) 0.1.0 ([source](https://github.com/signalsandsorcery/aethergate-audio-platform)) | The audio callback | Is the one interface the engine is written for. It also runs the engine with no device, for WAV files and tests. | [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/04-slow-downer/src/engine.rs) |
-| [`aethergate-cpal`](https://crates.io/crates/aethergate-cpal) 0.1.0 ([source](https://github.com/signalsandsorcery/aethergate-audio-platform)) | Loudspeakers on a computer | Plays the engine on Windows, macOS and Linux. | [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/04-slow-downer/src/main.rs) |
-| [`aethergate-web`](https://crates.io/crates/aethergate-web) 0.1.0 ([source](https://github.com/signalsandsorcery/aethergate-audio-platform)) | Loudspeakers in a browser | Plays the same engine in a web page. | [`web/src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/04-slow-downer/web/src/lib.rs) |
-| [`runecraft-core`](https://crates.io/crates/runecraft-core) 0.4.1 ([source](https://github.com/signalsandsorcery/runecraft-audio-core)) | A queue with no lock | Carries your orders and the song to the audio thread, and back where in the song it is. | [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/04-slow-downer/src/engine.rs) |
-| [`runecraft-rt`](https://crates.io/crates/runecraft-rt) 0.4.1 ([source](https://github.com/signalsandsorcery/runecraft-audio-core)) | A guard for the audio thread | Stops the program if the audio callback ever asks for memory. | [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/04-slow-downer/src/main.rs) |
+| [`cantrips`](https://github.com/signalsandsorcery/cantrips-audio-dsp/tree/b5a6abf9b870975451c5b6f2e52d2167bf1e9650/crates/cantrips) at `b5a6abf` | Time-stretch, gain | Plays the song at another speed or another pitch, repeats a part and joins its end to its beginning. Fades Play and Pause. | [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/e940ebf7d47a77cbb1502001b470ca866e7bdc2c/next/04-slow-downer/src/engine.rs) |
+| [`scriptorium-codec`](https://crates.io/crates/scriptorium-codec) 0.1.0 ([source](https://github.com/signalsandsorcery/scriptorium-audio-media)) | Audio files | Reads WAV and AIFF a quarter of a second at a time, so that a page can draw in between. | [`src/song.rs`](https://github.com/signalsandsorcery/blueprints/blob/e940ebf7d47a77cbb1502001b470ca866e7bdc2c/next/04-slow-downer/src/song.rs) |
+| [`aethergate`](https://crates.io/crates/aethergate) 0.1.0 ([source](https://github.com/signalsandsorcery/aethergate-audio-platform)) | The audio callback | Is the one interface the engine is written for. It also runs the engine with no device, for WAV files and tests. | [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/e940ebf7d47a77cbb1502001b470ca866e7bdc2c/next/04-slow-downer/src/engine.rs) |
+| [`aethergate-cpal`](https://crates.io/crates/aethergate-cpal) 0.1.0 ([source](https://github.com/signalsandsorcery/aethergate-audio-platform)) | Loudspeakers on a computer | Plays the engine on Windows, macOS and Linux. | [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/e940ebf7d47a77cbb1502001b470ca866e7bdc2c/next/04-slow-downer/src/main.rs) |
+| [`aethergate-web`](https://crates.io/crates/aethergate-web) 0.1.0 ([source](https://github.com/signalsandsorcery/aethergate-audio-platform)) | Loudspeakers in a browser | Plays the same engine in a web page. | [`web/src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/e940ebf7d47a77cbb1502001b470ca866e7bdc2c/next/04-slow-downer/web/src/lib.rs) |
+| [`runecraft-core`](https://crates.io/crates/runecraft-core) 0.4.1 ([source](https://github.com/signalsandsorcery/runecraft-audio-core)) | A queue with no lock | Carries your orders and the song to the audio thread, and back where in the song it is. | [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/e940ebf7d47a77cbb1502001b470ca866e7bdc2c/next/04-slow-downer/src/engine.rs) |
+| [`runecraft-rt`](https://crates.io/crates/runecraft-rt) 0.4.1 ([source](https://github.com/signalsandsorcery/runecraft-audio-core)) | A guard for the audio thread | Stops the program if the audio callback ever asks for memory. | [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/e940ebf7d47a77cbb1502001b470ca866e7bdc2c/next/04-slow-downer/src/main.rs) |
 
 </div>
 
 ### The app's own part
 
-- **Getting faster:** it notices each new round and sets the next speed: [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/04-slow-downer/src/engine.rs).
-- **The song in memory and its outline**, for the drawn wave: [`src/song.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/04-slow-downer/src/song.rs). Reading a file in pieces and
-  its outline are in [blueprint 03](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/blueprints/03-media-player/README.md) too. A candidate for `scriptorium-codec`.
-- **A solo to practise**, from plain arithmetic: [`src/demo.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/04-slow-downer/src/demo.rs).
+- **Getting faster:** it notices each new round and sets the next speed: [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/e940ebf7d47a77cbb1502001b470ca866e7bdc2c/next/04-slow-downer/src/engine.rs).
+- **The song in memory and its outline**, for the drawn wave: [`src/song.rs`](https://github.com/signalsandsorcery/blueprints/blob/e940ebf7d47a77cbb1502001b470ca866e7bdc2c/next/04-slow-downer/src/song.rs). Reading a file in pieces and
+  its outline are in [blueprint 03](https://github.com/signalsandsorcery/blueprints/blob/e940ebf7d47a77cbb1502001b470ca866e7bdc2c/blueprints/03-media-player/README.md) too. A candidate for `scriptorium-codec`.
+- **A solo to practise**, from plain arithmetic: [`src/demo.rs`](https://github.com/signalsandsorcery/blueprints/blob/e940ebf7d47a77cbb1502001b470ca866e7bdc2c/next/04-slow-downer/src/demo.rs).
 - **Running an engine inside a browser's audio thread, the clock of what is heard, and handing files to it**:
-  [`web/src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/04-slow-downer/web/src/lib.rs) and the shared page scripts. A candidate for `aethergate-web`.
+  [`web/src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/e940ebf7d47a77cbb1502001b470ca866e7bdc2c/next/04-slow-downer/web/src/lib.rs) and the shared page scripts. A candidate for `aethergate-web`.
 
-To build it step by step, read the [tutorial](https://github.com/signalsandsorcery/blueprints/blob/705e095cb2225cc94f1b4a4442d6f6225533aeb4/next/04-slow-downer/TUTORIAL.md).
+To build it step by step, read the [tutorial](https://github.com/signalsandsorcery/blueprints/blob/e940ebf7d47a77cbb1502001b470ca866e7bdc2c/next/04-slow-downer/TUTORIAL.md).
 
 ## The next one
 
 <div class="music-actions"><a class="music-button primary" href="/examples/patch-bay/tutorial/">Build the patch bay</a><a class="music-button secondary" href="/examples/">All example apps</a></div>
 
-<!-- Made by scripts/example-tutorials.mjs from next/04-slow-downer at 705e095cb2225cc94f1b4a4442d6f6225533aeb4. Do not edit: af2bb943a45b7410 -->
+<!-- Made by scripts/example-tutorials.mjs from next/04-slow-downer at e940ebf7d47a77cbb1502001b470ca866e7bdc2c. Do not edit: 19ecbe4181abfaad -->

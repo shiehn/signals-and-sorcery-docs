@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/signalsandsorcery/blueprints",
-  "commit": "705e095cb2225cc94f1b4a4442d6f6225533aeb4",
+  "commit": "e940ebf7d47a77cbb1502001b470ca866e7bdc2c",
   "apps": [
     { "page": "drum-machine", "name": "drum machine", "folder": "blueprints/05-all-platform-drum-machine" },
     { "page": "build-your-own-synth", "name": "synth", "folder": "next/32-build-your-own-synth" },
