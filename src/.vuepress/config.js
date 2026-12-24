@@ -26,17 +26,19 @@ const SITE_NAME = 'Signals & Sorcery';
 // The example apps: each is one finished HTML file in public/examples/<name>/index.html, kept exactly as it was built.
 // To renew one, replace the file. What a shared link shows (address, title, picture) is added to the built site here.
 const EXAMPLE_APPS = {
-    'drum-machine': { picture: 'drum-machine.jpg', alt: 'The drum machine playing a beat: eight drums by sixteen steps' },
+    'drum-machine': { picture: 'drum-machine.jpg', alt: 'The drum machine playing a hip hop beat: eight drums in rows, sixteen steps, and a light on the step that sounds' },
     'music-theory-explorer': { picture: 'music-theory-explorer.jpg', alt: 'The music theory explorer: the seven chords of C major, and G leading home to C' },
     'media-player': { picture: 'media-player.jpg', alt: 'The media player: the wave of a file with a stretch marked to repeat, and a list of three files' },
     'wave-editor': { picture: 'wave-editor.jpg', alt: 'The wave editor: a guitar take with a noise marked to be deleted' },
     'adaptive-soundtrack': { picture: 'adaptive-soundtrack.jpg', alt: 'The adaptive soundtrack: a map with a camp, a forest, a ravine and a keep, and a wolf coming near' },
     'build-your-own-synth': { picture: 'build-your-own-synth.jpg', alt: 'The synth: knobs for oscillator, filter, envelope, LFO and voices, the wave and the filter curve, and piano keys' },
+    'patch-bay': { picture: 'patch-bay.jpg', alt: 'The patch bay: oscillators, a filter and an echo on a dark table, joined by coloured cables from socket to socket' },
     'sampler': { picture: 'sampler.jpg', alt: 'The sampler: the wave of a reed with a green stretch that repeats, the join drawn large, sliders for fades and tuning, and piano keys' },
     'piano-roll': { picture: 'piano-roll.jpg', alt: 'The piano roll: notes on a grid with piano keys at the side, a line where it plays, and a bar for the strength of each note' },
     'arranger': { picture: 'arranger.jpg', alt: 'The arranger: coloured clips with their waves on five tracks, a line where it plays, and fades where two clips meet' },
     'pedalboard': { picture: 'pedalboard.jpg', alt: 'The pedalboard: four guitar pedals in a row, Squeeze, Echo, Drive and Tone, each with its sliders and a switch' },
     'mixer': { picture: 'mixer.jpg', alt: 'The mixer: eight strips and a master, each with a fader, a meter, pan, mute, solo, an effect and two sends' },
+    'automation': { picture: 'automation.jpg', alt: 'Automation: four lanes with a curve each, for level, filter, pan and echo, and a playhead over them' },
     'clip-launcher': { picture: 'clip-launcher.jpg', alt: 'The clip launcher: twenty loops in a grid of five tracks and five scenes, three playing and two waiting for the next bar' },
     'song-inspector': { picture: 'song-inspector.jpg', alt: 'The song inspector: a whole song with its five scenes, their length, tempo and loudness' },
     'sound-check': { picture: 'sound-check.jpg', alt: 'The sound check counting down, with a quiet tone and no late call so far' },

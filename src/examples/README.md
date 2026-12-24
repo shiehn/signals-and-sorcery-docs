@@ -7,7 +7,7 @@ description: "Small, complete audio apps built from the published Signals & Sorc
 
 A blueprint is a complete small app built only from the published Signals & Sorcery Rust crates, so you can read it, copy it and start your own from it.
 
-**Click and play:** [drum machine](/examples/drum-machine/) · [music theory explorer](/examples/music-theory-explorer/) · [media player](/examples/media-player/) · [wave editor](/examples/wave-editor/) · [adaptive soundtrack](/examples/adaptive-soundtrack/) · [build your own synth](/examples/build-your-own-synth/) · [sampler](/examples/sampler/) · [piano roll](/examples/piano-roll/) · [arranger](/examples/arranger/) · [pedalboard](/examples/pedalboard/) · [mixer](/examples/mixer/) · [clip launcher](/examples/clip-launcher/) · [song inspector](/examples/song-inspector/) · [sound check](/examples/sound-check/)
+**Click and play:** [drum machine](/examples/drum-machine/) · [music theory explorer](/examples/music-theory-explorer/) · [media player](/examples/media-player/) · [wave editor](/examples/wave-editor/) · [adaptive soundtrack](/examples/adaptive-soundtrack/) · [build your own synth](/examples/build-your-own-synth/) · [patch bay](/examples/patch-bay/) · [sampler](/examples/sampler/) · [piano roll](/examples/piano-roll/) · [arranger](/examples/arranger/) · [pedalboard](/examples/pedalboard/) · [mixer](/examples/mixer/) · [automation](/examples/automation/) · [clip launcher](/examples/clip-launcher/) · [song inspector](/examples/song-inspector/) · [sound check](/examples/sound-check/)
 
 ## In your browser
 
@@ -15,7 +15,7 @@ Nothing to install and no account. Each app is one page, and each has its source
 
 ### Drum machine
 
-<a href="/examples/drum-machine/"><img src="/examples/drum-machine/drum-machine.jpg" width="1200" height="630" style="height:auto" alt="The drum machine playing a beat: eight drums by sixteen steps, with tempo, swing and volume"></a>
+<a href="/examples/drum-machine/"><img src="/examples/drum-machine/drum-machine.jpg" width="1200" height="630" style="height:auto" alt="The drum machine playing a hip hop beat: eight drums in rows, sixteen steps, and a light on the step that sounds"></a>
 
 Eight drums, sixteen steps, swing, 4/4 or 7/8. Five styles bring a beat with its own drum sounds: rock, house, hip hop, swing and one in seven. Four sets of drum sounds, three of them made of our own samples, go with any beat. Shuffle gives one drum, or all of them, another sound while the beat goes on, and Undo brings the last one back. Tempo, pattern and sounds can change while it plays. The engine is Rust, compiled to WebAssembly, and runs in the page. The whole app is one file that loads nothing else and sends nothing.
 
@@ -161,6 +161,30 @@ A classic synthesizer to play and to change: an oscillator with four waves, nois
 
 How the parts are joined to one voice, and the table of knobs, are the app's own part. Change them and you have a synth of your own.
 
+### Patch bay
+
+<a href="/examples/patch-bay/"><img src="/examples/patch-bay/patch-bay.jpg" width="1200" height="630" style="height:auto" alt="The patch bay: oscillators, a filter and an echo on a dark table, joined by coloured cables from socket to socket"></a>
+
+Oscillators, filters and echoes, joined with cables. Pull a cable and put it somewhere else while it sounds: nothing clicks, nothing stops, and an echo goes on ringing after its input is gone. A cable that would lead the sound in a circle is refused, and the page says why. Undo takes a change back while it plays.
+
+<div class="music-actions"><a class="music-button primary" href="/examples/patch-bay/">Play it</a></div>
+
+- **Checked in:** Chrome, and WebKit (Safari's engine) on macOS. It has not been tried on a real phone yet.
+- **Not in it yet:** a keyboard or MIDI to play it with, and modules beyond these three kinds.
+- **Source:** [the patch bay on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/19-patch-bay). It also runs in a terminal. It is in the folder `next`, for examples that use parts not yet on crates.io.
+- **Tutorial:** [build it in nine steps](https://github.com/signalsandsorcery/blueprints/blob/main/next/19-patch-bay/TUTORIAL.md), one component at a time.
+
+#### How it is made
+
+| Part of the app | Component |
+| --- | --- |
+| Every change while it sounds: what is new fades in, what is gone fades out, and every module keeps its memory | [Leyline](/components/leyline-audio-graph/) (`leyline`) |
+| The oscillator, the filter, and knobs that glide | [Cantrips](/components/cantrips-audio-dsp/) (`cantrips-synth`) |
+| The echo, and the limiter at the way out | [Cantrips](/components/cantrips-audio-dsp/) (`cantrips`) |
+| Sound in the browser | [Aethergate](/components/aethergate-audio-platform/) (`aethergate`, `aethergate-web`) |
+
+What a patch is, which cable may go where, the words for a refusal and the commands are the app's own part.
+
 ### Sampler
 
 <a href="/examples/sampler/"><img src="/examples/sampler/sampler.jpg" width="1200" height="630" style="height:auto" alt="The sampler: the wave of a reed with a green stretch that repeats, the join drawn large, sliders for fades and tuning, and piano keys"></a>
@@ -190,12 +214,12 @@ Finding a smooth loop, the tune and the three sounds are the app's own part.
 
 <a href="/examples/piano-roll/"><img src="/examples/piano-roll/piano-roll.jpg" width="1200" height="630" style="height:auto" alt="The piano roll: notes on a grid with piano keys at the side, a line where it plays, and a bar for the strength of each note"></a>
 
-Draw notes, hear them, and change them while they sound. Drag a note that is sounding and it ends at once; make it longer and it sounds on. Only the note you touch changes, all others go on. Up to sixteen bars go round, and a whole drag is one step of Undo.
+Draw notes, hear them, and change them while they sound. Drag a note that is sounding and it ends at once; make it longer and it sounds on. Only the note you touch changes, all others go on. Up to sixteen bars go round, and a whole drag is one step of Undo. Open a MIDI file, or drop one on the page, change it, and save it as a MIDI file again.
 
 <div class="music-actions"><a class="music-button primary" href="/examples/piano-roll/">Play it</a></div>
 
 - **Checked in:** Chrome, and WebKit (Safari's engine) on macOS. It has not been tried on a real phone yet.
-- **Not in it yet:** MIDI files (they come next), other sounds than the piano, and keeping your notes when the page is closed; it asks before you leave.
+- **Not in it yet:** other sounds than the piano, and keeping your notes when the page is closed; it asks before you leave.
 - **Source:** [the piano roll on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/26-piano-roll). It also runs in a terminal. It is in the folder `next`, for examples that use parts not yet on crates.io.
 - **Tutorial:** [build it in nine steps](/examples/piano-roll/tutorial/), one component at a time.
 
@@ -206,6 +230,7 @@ Draw notes, hear them, and change them while they sound. Drag a note that is sou
 | Every note on its exact place in time, and what a change means for the notes that sound | [Procession](/components/procession-timeline-engine/) (`procession`) |
 | Tempo and meter | [Orrery](/components/orrery-musical-time/) (`orrery-time`) |
 | The piano and the limiter | [Cantrips](/components/cantrips-audio-dsp/) (`cantrips`) |
+| MIDI files, in and out | [Scriptorium](/components/scriptorium-audio-media/) (`scriptorium-midi`) |
 | The grid you draw on, and the sliders | [Glyphwork](/components/glyphwork-audio-ui/) |
 | Notes on their way to the sound | [Runecraft](/components/runecraft-audio-core/) (`runecraft-core`) |
 | Sound in the browser | [Aethergate](/components/aethergate-audio-platform/) (`aethergate`, `aethergate-web`) |
@@ -286,6 +311,33 @@ Eight tracks play a small song in a loop. Pull it apart: solo the bass, throw th
 | Sound in the browser | [Aethergate](/components/aethergate-audio-platform/) (`aethergate`, `aethergate-web`) |
 
 What the hands can set, what mute and solo mean, Undo and the song are the app's own part.
+
+### Automation
+
+<a href="/examples/automation/"><img src="/examples/automation/automation.jpg" width="1200" height="630" style="height:auto" alt="Automation: four lanes with a curve each, for level, filter, pan and echo, and a playhead over them"></a>
+
+A loop plays, and four curves move it: how loud it is, a filter, left and right, and an echo. Press in a lane to put a point in, drag it, and hear it at once. Turn a knob while it plays and your hand comes first; let go, and the curve is back.
+
+<div class="music-actions"><a class="music-button primary" href="/examples/automation/">Play it</a></div>
+
+- **Checked in:** Chrome, and WebKit (Safari's engine) on macOS. It has not been tried on a real phone yet.
+- **Not in it yet:** your own sound under the curves, and curves that are kept when you close the page.
+- **Source:** [automation on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/31-automation). It also runs in a terminal. It is in the folder `next`, for examples that use parts not yet on crates.io.
+- **Tutorial:** [build it in twelve steps](https://github.com/signalsandsorcery/blueprints/blob/main/next/31-automation/TUTORIAL.md), one component at a time.
+
+#### How it is made
+
+| Part of the app | Component |
+| --- | --- |
+| Points and lines become a value for every single sample | [Procession](/components/procession-timeline-engine/) (`procession`) |
+| Tempo: on which sample a point lies | [Orrery](/components/orrery-musical-time/) (`orrery-time`) |
+| The voice of the loop and its filter | [Cantrips](/components/cantrips-audio-dsp/) (`cantrips-synth`) |
+| Level, pan, echo and limiter | [Cantrips](/components/cantrips-audio-dsp/) (`cantrips`) |
+| Curves and hands to the audio thread | [Runecraft](/components/runecraft-audio-core/) (`runecraft-core`) |
+| The curves and knobs on the page | [Glyphwork](/components/glyphwork-audio-ui/) |
+| Sound in the browser | [Aethergate](/components/aethergate-audio-platform/) (`aethergate`, `aethergate-web`) |
+
+The curves as plain points, the way over a jump and the hand on a knob are the app's own part.
 
 ### Clip launcher
 
