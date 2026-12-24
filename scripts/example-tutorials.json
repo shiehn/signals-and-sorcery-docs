@@ -1,0 +1,9 @@
+{
+  "repository": "https://github.com/signalsandsorcery/blueprints",
+  "commit": "7391e6c6ba85fcace9f7918ee600733cfd537f26",
+  "apps": [
+    { "page": "drum-machine", "name": "drum machine", "folder": "blueprints/05-all-platform-drum-machine" },
+    { "page": "build-your-own-synth", "name": "synth", "folder": "next/32-build-your-own-synth" },
+    { "page": "piano-roll", "name": "piano roll", "folder": "next/26-piano-roll" }
+  ]
+}
