@@ -27,6 +27,8 @@ A DAW doesn't need a huge DSP library to work. It needs a handful of units that 
 - **Analysis of a recording:** where it sounds, and how strong the music is over time. Also newer than 0.5.0.
 - **Smaller parts:** a biquad filter, a stereo send delay with feedback, and one small dual-oscillator MIDI synth, `cantrips::synth`.
 
+**To build a synth of your own** there is a second crate in the repository, `cantrips-synth`: oscillators, noise, a filter, an envelope, an LFO, and a frame that makes one voice you write an instrument with many notes. It is not on crates.io yet. [Play the example](/examples/build-your-own-synth/), and read how it is made.
+
 Each unit is a plain Rust type that works on `f32` buffers you own. An application can wrap a unit in its own [Leyline](/components/leyline-audio-graph/) node.
 
 ## Usage example

@@ -31,6 +31,7 @@ const EXAMPLE_APPS = {
     'media-player': { picture: 'media-player.jpg', alt: 'The media player: the wave of a file with a stretch marked to repeat, and a list of three files' },
     'wave-editor': { picture: 'wave-editor.jpg', alt: 'The wave editor: a guitar take with a noise marked to be deleted' },
     'adaptive-soundtrack': { picture: 'adaptive-soundtrack.jpg', alt: 'The adaptive soundtrack: a map with a camp, a forest, a ravine and a keep, and a wolf coming near' },
+    'build-your-own-synth': { picture: 'build-your-own-synth.jpg', alt: 'The synth: knobs for oscillator, filter, envelope, LFO and voices, the wave and the filter curve, and piano keys' },
     'sound-check': { picture: 'sound-check.jpg', alt: 'The sound check counting down, with a quiet tone and no late call so far' },
 };
 const exampleHeads = () => ({

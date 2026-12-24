@@ -7,7 +7,7 @@ description: "Small, complete audio apps built from the published Signals & Sorc
 
 A blueprint is a complete small app built only from the published Signals & Sorcery Rust crates, so you can read it, copy it and start your own from it.
 
-**Click and play:** [drum machine](/examples/drum-machine/) · [music theory explorer](/examples/music-theory-explorer/) · [media player](/examples/media-player/) · [wave editor](/examples/wave-editor/) · [adaptive soundtrack](/examples/adaptive-soundtrack/) · [sound check](/examples/sound-check/)
+**Click and play:** [drum machine](/examples/drum-machine/) · [music theory explorer](/examples/music-theory-explorer/) · [media player](/examples/media-player/) · [wave editor](/examples/wave-editor/) · [adaptive soundtrack](/examples/adaptive-soundtrack/) · [build your own synth](/examples/build-your-own-synth/) · [sound check](/examples/sound-check/)
 
 ## In your browser
 
@@ -136,6 +136,30 @@ Walk across a small map. Each place has its own music, and the music follows you
 | Sound in the browser | [Aethergate](/components/aethergate-audio-platform/) (`aethergate`, `aethergate-web`) |
 
 The map, the walking, the wolf and the music itself are the app's own part.
+
+### Build your own synth
+
+<a href="/examples/build-your-own-synth/"><img src="/examples/build-your-own-synth/build-your-own-synth.jpg" width="1200" height="630" style="height:auto" alt="The synth: knobs for oscillator, filter, envelope, LFO and voices, the wave and the filter's curve, and piano keys"></a>
+
+A classic synthesizer to play and to change: an oscillator with four waves, noise, a filter with cutoff and resonance, an envelope and an LFO. Play chords, or one voice that glides. You write one voice, about fifty lines of Rust, and the synth kit makes it an instrument: sixteen notes at once, knobs that never click, and every note on its exact frame.
+
+<div class="music-actions"><a class="music-button primary" href="/examples/build-your-own-synth/">Play it</a></div>
+
+- **Checked in:** Chrome, and WebKit (Safari's engine) on macOS. It has not been tried on a real phone yet.
+- **Not in it yet:** effects, a second oscillator, a MIDI keyboard, and saving a sound.
+- **Source:** [the synth on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/32-build-your-own-synth). It also runs in a terminal. It is in the folder `next`, for examples that use parts not yet on crates.io.
+- **Tutorial:** [build it in eleven steps](https://github.com/signalsandsorcery/blueprints/blob/main/next/32-build-your-own-synth/TUTORIAL.md): first the voice, then the app around it.
+
+#### How it is made
+
+| Part of the app | Component |
+| --- | --- |
+| Oscillator, noise, filter, envelope, LFO, and the frame that makes one voice an instrument | [Cantrips](/components/cantrips-audio-dsp/) (`cantrips-synth`) |
+| Knobs, piano keys and the two drawings | [Glyphwork](/components/glyphwork-audio-ui/) |
+| Keys and knobs on their way to the sound | [Runecraft](/components/runecraft-audio-core/) (`runecraft-core`) |
+| Sound in the browser | [Aethergate](/components/aethergate-audio-platform/) (`aethergate`, `aethergate-web`) |
+
+How the parts are joined to one voice, and the table of knobs, are the app's own part. Change them and you have a synth of your own.
 
 ### Sound check
 

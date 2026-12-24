@@ -1,13 +1,13 @@
 ---
 title: "Glyphwork: audio UI helpers in TypeScript"
-description: "Glyphwork is a set of TypeScript helpers for audio user interfaces: meter scaling, transport text and waveform peaks, and a slider as the first widget. More widgets are planned. MIT-licensed."
+description: "Glyphwork is a set of TypeScript helpers for audio user interfaces: meter scaling, transport text and waveform peaks, and the first widgets: a slider, a knob, piano keys and a line view. More are planned. MIT-licensed."
 ---
 
 <ComponentHero repo="glyphwork-audio-ui"/>
 
 # Glyphwork
 
-**Audio UI helpers in TypeScript, and a first widget: a slider. More widgets are planned.**
+**Audio UI helpers in TypeScript, and the first widgets: a slider, a knob, piano keys and a line view. More are planned.**
 
 Glyphwork is the component for the familiar controls and displays of an audio application. It is part of [Signals & Sorcery](/), a coherent set of [Rust audio building blocks](/components/) for audio apps, plugins, players and DAWs.
 
@@ -24,8 +24,13 @@ Every audio application redraws the same controls: a level meter that doesn't fl
 - **Waveforms:** reduce samples to the lowest and highest value per column.
 - **Stems and trigger pads:** work out which stems are heard under mute and solo, and whether a pad is active, waiting or idle.
 - **A slider:** the browser's own range input with its value and unit beside it. It works with keys and touch, screen readers speak its value, and a double-click or double-tap goes back to a first value.
+- **A knob:** the same input drawn round and turned by dragging up and down, finely with Shift. Both take a scale on which every octave is as wide as the others.
+- **Piano keys:** for a mouse, several fingers and the computer's keyboard, with how hard a key was struck. Keys light up when something else plays.
+- **A line view:** a wave or a filter's curve, sharp on dense screens.
 
-**Planned:** the other widgets: level meters, knobs, faders, waveform views and a piano roll.
+The knob, the keys and the line view are in the [build your own synth](/examples/build-your-own-synth/) example, and the slider is in most of the [others](/examples/). They were tried there in Chrome and in WebKit (Safari's engine), not yet in Firefox or on a real phone.
+
+**Planned:** the other widgets: level meters, faders, waveform views and a piano roll.
 
 ## Usage example
 
