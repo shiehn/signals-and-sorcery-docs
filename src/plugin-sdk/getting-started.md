@@ -28,6 +28,90 @@ If you only want to use an existing plugin, skip this page and read
 [Install a Plugin](./install-a-plugin.md) instead.
 :::
 
+## The Smallest Complete Plugin
+
+Three files, no build and no packages. Its panel has one button, which writes four notes on a track of its own. Make a folder `four-notes` in the plugins directory, put these files into it and restart Studio.
+
+`plugin.json` says what the plugin is and where its two parts are:
+
+```json
+{
+  "id": "four-notes",
+  "displayName": "Four Notes",
+  "version": "1.0.0",
+  "description": "Writes four notes",
+  "generatorType": "midi",
+  "main": "index.js",
+  "renderer": "panel.js",
+  "capabilities": { "requiresSurgeXT": true }
+}
+```
+
+`index.js` is the plugin. Studio's main process loads it:
+
+```javascript
+// Studio's main process loads this file. It looks for these members.
+module.exports = {
+  id: 'four-notes',
+  displayName: 'Four Notes',
+  version: '1.0.0',
+  description: 'Writes four notes',
+  generatorType: 'midi',
+  async activate(host) {},
+  async deactivate() {},
+  getUIComponent() { return () => null; }, // the panel itself is in panel.js
+};
+```
+
+`panel.js` is the panel. Studio's window loads it, and it registers its component under a name made from the ID:
+
+```javascript
+// Studio's window loads this file as a script. React is already there.
+(() => {
+  const { createElement: h, useState } = window.React;
+
+  // Studio's page gives a button no look of its own.
+  const BUTTON = { padding: '8px 12px', border: '1px solid #555', borderRadius: 4, background: '#333', color: '#eee' };
+
+  function Panel({ host, activeSceneId, isConnected }) {
+    const [said, setSaid] = useState('');
+
+    async function write() {
+      try {
+        const [mine] = await host.getPluginTracks();
+        const track = mine || await host.createTrack({ name: 'Four Notes', role: 'lead', loadSynth: true });
+        const { bpm, bars, timeSignature } = await host.getMusicalContext();
+        const beats = bars * Number(timeSignature.split('/')[0]);
+        await host.writeMidiClip(track.id, {
+          startTime: 0,
+          endTime: (beats * 60) / bpm,
+          tempo: bpm,
+          notes: [60, 63, 67, 72].map((pitch, beat) => ({ pitch, startBeat: beat, durationBeats: 0.9, velocity: 100 })),
+        });
+        setSaid('Written. Press Play.');
+      } catch (error) {
+        setSaid(String(error.message || error));
+      }
+    }
+
+    return h('div', { style: { padding: 12 } },
+      h('button', { style: BUTTON, onClick: write, disabled: !activeSceneId || !isConnected }, 'Write four notes'),
+      h('p', { role: 'status' }, said));
+  }
+
+  // The name is SASPlugin_ and the id, with every sign that is no letter or digit as _.
+  window.SASPlugin_four_notes = { Panel };
+})();
+```
+
+Those are the two halves every installed plugin has. With TypeScript, JSX and the SDK's components a bundler makes both files: the [Plugin Template](https://github.com/shiehn/sas-plugin-template) is set up for that, and the [tutorial](./tutorial.md) builds one from an empty folder.
+
+**No panel in Studio?** Look at these first:
+
+- The folder has the same name as the `id`, all in lower case and without a scope.
+- `renderer` in `plugin.json` names a file that is there.
+- The name in that file is `SASPlugin_` and the ID, with `_` for every other sign: `four-notes` is `SASPlugin_four_notes`.
+
 ## Prerequisites
 
 - **Studio** v4.2.0 or later (plugin SDK contract 3.x); install the SDK with `npm install @signalsandsorcery/plugin-sdk` (currently v3.24.3; the `PLUGIN_SDK_VERSION` constant in that release reads `3.24.0`, the contract version)
@@ -111,9 +195,10 @@ A minimal plugin looks like this:
 ```
 my-plugin/
 ├── plugin.json       # Required: manifest
-├── index.ts          # Required: GeneratorPlugin entry point
+├── index.ts          # Required: GeneratorPlugin entry point, built into "main"
+├── ui.ts             # Exports the panel, built into "renderer"
 └── components/
-    └── Panel.tsx      # Optional: React UI component
+    └── Panel.tsx     # The panel: a React component
 ```
 
 A more complete plugin might include:
@@ -122,6 +207,8 @@ A more complete plugin might include:
 my-plugin/
 ├── plugin.json
 ├── index.ts
+├── ui.ts
+├── tsup.config.ts
 ├── components/
 │   ├── Panel.tsx
 │   └── Controls.tsx
@@ -140,12 +227,13 @@ Every plugin requires a `plugin.json` manifest in its root directory:
 
 ```json
 {
-  "id": "@my-org/my-plugin",
+  "id": "my-plugin",
   "displayName": "My Plugin",
   "version": "1.0.0",
   "description": "A short description of what this plugin does",
   "generatorType": "midi",
   "main": "dist/index.js",
+  "renderer": "dist/ui.bundle.js",
   "icon": "assets/icon.svg",
   "author": "Your Name",
   "license": "MIT",
@@ -158,7 +246,7 @@ Every plugin requires a `plugin.json` manifest in its root directory:
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `id` | `string` | Unique ID using npm-style scoping: `@scope/name` |
+| `id` | `string` | Unique ID, and the name of the plugin's folder: `my-plugin`. The next Studio release takes a scope, `@scope/name`, too |
 | `displayName` | `string` | Human-readable name shown in the accordion header |
 | `version` | `string` | Semver version string (e.g., `1.0.0`) |
 | `description` | `string` | Short description for the settings panel |
@@ -245,7 +333,7 @@ import { MyPanel } from './components/Panel';
 
 export class MyPlugin implements GeneratorPlugin {
   // --- Required readonly properties ---
-  readonly id = '@my-org/my-plugin';
+  readonly id = 'my-plugin';
   readonly displayName = 'My Plugin';
   readonly version = '1.0.0';
   readonly description = 'Does something useful';
@@ -464,10 +552,11 @@ Your plugin lands like this (macOS example):
 
 ```
 ~/Library/Application Support/signals-and-sorcery/plugins/
-└── @my-org/my-plugin/
+└── my-plugin/
     ├── plugin.json
     ├── dist/
-    │   └── index.js
+    │   ├── index.js
+    │   └── ui.bundle.js
     └── ...
 ```
 

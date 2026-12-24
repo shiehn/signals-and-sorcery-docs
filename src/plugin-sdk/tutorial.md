@@ -42,12 +42,13 @@ npm install --save-dev @signalsandsorcery/plugin-sdk react react-dom @types/reac
 
 ```json
 {
-  "id": "@tutorial/euclidean-rhythm",
+  "id": "euclidean-rhythm",
   "displayName": "Euclidean Rhythms",
   "version": "1.0.0",
   "description": "Generate polyrhythmic patterns using the Euclidean algorithm",
   "generatorType": "midi",
   "main": "dist/index.js",
+  "renderer": "dist/ui.bundle.js",
   "minHostVersion": "3.0.0",
   "capabilities": {
     "requiresSurgeXT": true
@@ -66,6 +67,8 @@ npm install --save-dev @signalsandsorcery/plugin-sdk react react-dom @types/reac
 ```
 
 We declare `requiresSurgeXT` because we'll load Surge XT as the drum synth.
+
+A plugin has two built files. `main` is the plugin itself. `renderer` is its panel, and Studio's window loads it: today's Studio releases show no panel without it. Step 6 builds both. Name the folder like the `id`, and leave a scope such as `@you/` out of the `id`: today's releases do not find the panel otherwise.
 
 ## Step 2: The Euclidean Algorithm
 
@@ -159,7 +162,7 @@ export interface PatternConfig {
 
 export const DEFAULT_LAYERS: LayerConfig[] = [
   { steps: 16, pulses: 4, rotation: 0, pitch: 36, velocity: 110, enabled: true },  // Kick
-  { steps: 16, pulses: 4, rotation: 4, pitch: 38, velocity: 100, enabled: true },  // Snare
+  { steps: 16, pulses: 2, rotation: 4, pitch: 38, velocity: 100, enabled: true },  // Snare
   { steps: 16, pulses: 5, rotation: 0, pitch: 42, velocity: 90, enabled: true },   // Hi-hat
 ];
 
@@ -170,7 +173,7 @@ export const DEFAULT_CONFIG: PatternConfig = {
 };
 
 export class EuclideanRhythmPlugin implements GeneratorPlugin {
-  readonly id = '@tutorial/euclidean-rhythm';
+  readonly id = 'euclidean-rhythm';
   readonly displayName = 'Euclidean Rhythms';
   readonly version = '1.0.0';
   readonly description = 'Generate polyrhythmic patterns using the Euclidean algorithm';
@@ -230,6 +233,10 @@ import { euclidean } from '../lib/euclidean';
 import type { PatternConfig, LayerConfig } from '../index';
 import { DEFAULT_CONFIG } from '../index';
 
+// Studio's page gives fields and buttons no look of their own.
+const FIELD = { width: '48px', padding: '2px 4px', color: '#eee', background: '#222', border: '1px solid #555' };
+const BUTTON = { padding: '8px 12px', color: '#eee', background: '#333', border: '1px solid #555', borderRadius: '4px' };
+
 export function EuclideanPanel({ host, activeSceneId, isConnected, onLoading }: PluginUIProps) {
   const [config, setConfig] = React.useState<PatternConfig>(DEFAULT_CONFIG);
   const [isGenerating, setIsGenerating] = React.useState(false);
@@ -281,23 +288,25 @@ export function EuclideanPanel({ host, activeSceneId, isConnected, onLoading }: 
       const beatsPerBar = parseInt(context.timeSignature.split('/')[0], 10);
       const totalBeats = context.bars * beatsPerBar;
 
-      // Generate notes from all enabled layers
+      // Generate notes from all enabled layers: the pattern fills one bar, and every bar has it
       const allNotes: PluginMidiNote[] = [];
 
       for (const layer of config.layers) {
         if (!layer.enabled) continue;
 
         const pattern = euclidean(layer.steps, layer.pulses, layer.rotation);
-        const beatStep = totalBeats / layer.steps;
+        const beatStep = beatsPerBar / layer.steps;
 
-        for (let i = 0; i < pattern.length; i++) {
-          if (pattern[i]) {
-            allNotes.push({
-              pitch: layer.pitch,
-              startBeat: i * beatStep,
-              durationBeats: beatStep * 0.8,  // Slightly shorter than grid
-              velocity: layer.velocity,
-            });
+        for (let bar = 0; bar < context.bars; bar++) {
+          for (let i = 0; i < pattern.length; i++) {
+            if (pattern[i]) {
+              allNotes.push({
+                pitch: layer.pitch,
+                startBeat: bar * beatsPerBar + i * beatStep,
+                durationBeats: beatStep * 0.8,  // Slightly shorter than grid
+                velocity: layer.velocity,
+              });
+            }
           }
         }
       }
@@ -331,7 +340,7 @@ export function EuclideanPanel({ host, activeSceneId, isConnected, onLoading }: 
   };
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', padding: '12px' }}>
       {/* Layer Controls */}
       {config.layers.map((layer, i) => (
         <LayerRow
@@ -362,6 +371,7 @@ export function EuclideanPanel({ host, activeSceneId, isConnected, onLoading }: 
 
       {/* Generate Button */}
       <button
+        style={BUTTON}
         onClick={handleGenerate}
         disabled={isGenerating || !activeSceneId || !isConnected}
       >
@@ -413,21 +423,21 @@ function LayerRow({
       <label>
         S:<input
           type="number" min={2} max={32} value={layer.steps}
-          style={{ width: '40px' }}
+          style={FIELD}
           onChange={e => onChange({ steps: Number(e.target.value) })}
         />
       </label>
       <label>
         P:<input
           type="number" min={0} max={layer.steps} value={layer.pulses}
-          style={{ width: '40px' }}
+          style={FIELD}
           onChange={e => onChange({ pulses: Number(e.target.value) })}
         />
       </label>
       <label>
         R:<input
           type="number" min={0} max={layer.steps - 1} value={layer.rotation}
-          style={{ width: '40px' }}
+          style={FIELD}
           onChange={e => onChange({ rotation: Number(e.target.value) })}
         />
       </label>
@@ -500,17 +510,58 @@ const clipDuration = totalBeats * secondsPerBeat;
 
 ## Step 6: Install and Test
 
-1. Bundle your TypeScript into `dist/index.js` (the `main` entry in `plugin.json`), keeping React and the SDK external as the plugin template does:
+1. Say what the panel's file holds. Create `ui.ts`:
 
-```bash
-npx tsup index.ts --format cjs --external react --external react-dom --external @signalsandsorcery/plugin-sdk
+```typescript
+// Studio's window shows the export named Panel.
+export { EuclideanPanel as Panel } from './components/Panel';
 ```
 
-2. Restart Signals & Sorcery Studio
+2. Create `tsup.config.ts`. The plugin itself keeps React and the SDK outside. The panel's file takes them from Studio's window, where they are `window.React` and `window.__SAS_SDK__`:
 
-3. Your plugin should appear as an accordion section in the Loop Workstation
+```typescript
+import { defineConfig } from 'tsup';
 
-4. Create a scene, then click **Generate Pattern**
+const fromStudio = {
+  name: 'from-studio',
+  setup(build: any) {
+    const code: Record<string, string> = {
+      react: 'module.exports = window.React;',
+      '@signalsandsorcery/plugin-sdk': 'module.exports = window.__SAS_SDK__;',
+    };
+    build.onResolve({ filter: /^(react|@signalsandsorcery\/plugin-sdk)$/ }, ({ path }: any) => ({ path, namespace: 'studio' }));
+    build.onLoad({ filter: /.*/, namespace: 'studio' }, ({ path }: any) => ({ contents: code[path] }));
+  },
+};
+
+export default defineConfig([
+  // "main": the plugin.
+  { entry: ['index.ts'], format: ['cjs'], external: ['react', '@signalsandsorcery/plugin-sdk'] },
+  // "renderer": the panel. Its name is SASPlugin_ and the id, with _ for every sign that is no letter or digit.
+  {
+    entry: ['ui.ts'],
+    format: ['iife'],
+    globalName: 'SASPlugin_euclidean_rhythm',
+    outExtension: () => ({ js: '.bundle.js' }),
+    noExternal: [/.*/],
+    esbuildPlugins: [fromStudio],
+  },
+]);
+```
+
+3. Build:
+
+```bash
+npx tsup
+```
+
+There are two files now, `dist/index.js` and `dist/ui.bundle.js`.
+
+4. Restart Signals & Sorcery Studio
+
+5. Your plugin should appear as an accordion section in the Loop Workstation
+
+6. Create a scene, then click **Generate Pattern**
 
 ### Testing Checklist
 
