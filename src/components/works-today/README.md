@@ -6,7 +6,7 @@ sidebar: false
 
 # What works today
 
-One row for each thing people ask about first. Checked on 2026-12-23 against the main branch of each repository.
+One row for each thing people ask about first. Checked on 2026-12-24 against the main branch of each repository.
 
 - **Tested** links to automated tests, which the repository's CI is set up to run on that platform. Open the repository's Actions tab for the latest result.
 - **Builds** means that the code compiles for that platform and no test runs there.
@@ -18,14 +18,14 @@ This page is about the component libraries. For the desktop app, see [Studio](/a
 
 | | macOS | Windows | Linux | Web | iOS | Android |
 | --- | --- | --- | --- | --- | --- | --- |
-| **Audio output** ([Aethergate](/components/aethergate-audio-platform/)) | Simulated and real | Simulated and real | Simulated and real | Parts only | Simulator | Emulator |
+| **Audio output** ([Aethergate](/components/aethergate-audio-platform/)) | Simulated and real | Simulated and real | Simulated and real | By hand | Simulator | Emulator |
 | **Audio input** (Aethergate) | Simulated | Simulated and real | No real run yet | No | No | No |
 | **ASIO, WASAPI exclusive** | | Not run yet | | | | |
 | **Crash-safe recording to disk** ([Scriptorium](/components/scriptorium-audio-media/)) | [Tested](https://github.com/signalsandsorcery/scriptorium-audio-media/blob/main/crates/scriptorium-record/tests/kill.rs) | Tested | Tested | Builds | Builds | Builds |
 | **WAV, RF64 and AIFF** (Scriptorium) | [Tested](https://github.com/signalsandsorcery/scriptorium-audio-media/tree/main/crates/scriptorium-codec/tests) | Tested | Tested | Tested in Chrome | Builds | Builds |
 | **MIDI files and MIDI devices** | No | No | No | No | No | No |
 
-**Simulated** means automated tests on a simulated device, on Linux also with a [JACK server](https://github.com/signalsandsorcery/aethergate-audio-platform/blob/main/crates/aethergate-cpal/tests/linux_jack.rs). **Real** means that it has [run on a real device](https://github.com/signalsandsorcery/aethergate-audio-platform/blob/main/docs/real-devices.md).
+**Simulated** means automated tests on a simulated device, on Linux also with a [JACK server](https://github.com/signalsandsorcery/aethergate-audio-platform/blob/main/crates/aethergate-cpal/tests/linux_jack.rs). **Real** means that it has [run on a real device](https://github.com/signalsandsorcery/aethergate-audio-platform/blob/main/docs/real-devices.md). **By hand** means that a [metronome example](https://github.com/signalsandsorcery/aethergate-audio-platform/tree/main/crates/aethergate-web/examples/metronome) was tried in Chrome and WebKit; no automated test plays sound in a browser.
 
 No test has yet measured the sound that leaves a real device against a reference.
 
@@ -35,6 +35,7 @@ No test has yet measured the sound that leaves a real device against a reference
 | --- | --- | --- | --- |
 | **Plug-in delay compensation** ([Leyline](/components/leyline-audio-graph/)) | [Tested](https://github.com/signalsandsorcery/leyline-audio-graph/blob/main/crates/leyline/tests/delay.rs) | Builds | Builds |
 | **Sample-accurate notes and automation** ([Procession](/components/procession-timeline-engine/)) | [Tested](https://github.com/signalsandsorcery/procession-timeline-engine/blob/main/crates/procession/tests/exact.rs) | Builds | Builds |
+| **Follow rules: what plays after a clip or scene** (Procession) | [Tested](https://github.com/signalsandsorcery/procession-timeline-engine/blob/main/crates/procession/tests/follow.rs) | Builds | Builds |
 | **Compressor, limiter, EQ and meters** ([Cantrips](/components/cantrips-audio-dsp/)) | [Tested](https://github.com/signalsandsorcery/cantrips-audio-dsp/tree/main/crates/cantrips/tests) | Tested in Chrome | Builds |
 
 ## Plug-ins

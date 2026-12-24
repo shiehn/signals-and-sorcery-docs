@@ -22,7 +22,10 @@ Media answers one question: "give me this range of this source, in time". Script
 - **Streaming voices.** Long files are read ahead on a background thread into a ring a realtime voice reads from. A seek is a request, not a wait. An underrun is reported, never hidden.
 - **Crash-safe recording.** A writer streams a take to disk from a non-realtime thread. After a crash, `recover` finishes the take the next time the app starts. Large takes become RF64 automatically.
 
-**Planned:** waveform peaks at several zoom levels.
+**In the repository, newer than the published crate:**
+
+- **The outline of a file.** `extend_outline` in `scriptorium-codec` gives the lowest and highest sample of each stretch, for drawing a waveform.
+- **FLAC.** `scriptorium-flac` reads and writes 16 and 24-bit stereo FLAC. It has no published crate yet, and doesn't take mono or more than two channels.
 
 ## Usage example
 

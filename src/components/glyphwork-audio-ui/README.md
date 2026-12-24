@@ -63,7 +63,7 @@ Helpers take display data in. Editing goes the other way: a control reports what
 
 Glyphwork is in the **extend and display** row, beside [Familiar](/components/familiar-plugin-sdk/). It needs no other component to run. Dependencies point down, never up.
 
-**Below it:** nothing. Two connections are planned: meters that read [Aethergate](/components/aethergate-audio-platform/)'s shared-memory meters, and edits that go through [Grimoire](/components/grimoire-daw-engine/)'s protocol.
+**Below it:** nothing. One connection is planned: edits that go through [Grimoire](/components/grimoire-daw-engine/)'s protocol. For levels, an application passes in the numbers of a meter such as those in [Cantrips](/components/cantrips-audio-dsp/).
 
 **Beside it:** [Familiar](/components/familiar-plugin-sdk/) ([repo](https://github.com/signalsandsorcery/familiar-plugin-sdk)) panels are meant to use it for their controls.
 

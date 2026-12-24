@@ -21,7 +21,8 @@ Between "the project says this clip starts at bar 9" and "the sampler starts thi
 - **Notes.** Which MIDI notes start and end in a block, at exact offsets, including notes already sounding when playback starts or jumps.
 - **Automation.** Curve values at block and sub-block resolution, delivered as timed parameter changes.
 - **Loops, seeks and tempo changes.** A block that crosses one is split at the right sample, so nothing drifts.
-- **Launching.** Quantised launching of clips and scenes: a launch requested now lands on the next bar, beat or grid line. Follow rules for what plays after are planned.
+- **Launching.** Quantised launching of clips and scenes: a launch requested now lands on the next bar, beat or grid line.
+- **Follow rules.** A `Follower` plays a list of clips or scenes. Each has a length and says what comes after it: the next, the previous, the first, the last, itself again, any other, a given one, or a stop. This is in the repository and newer than the published 0.1.0.
 
 Its input is a **compact playback description** (regions, notes, curves and launch rules), much smaller than a full project. A simple stem player, a game's music system or a sequencer can use Procession without any session model at all.
 

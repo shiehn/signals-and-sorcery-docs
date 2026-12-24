@@ -72,7 +72,7 @@ The four stems take about 85 MB of disk space per minute of audio.
 
 ## Disk space
 
-- **The app:** about 1.5 GB installed. The installers download 0.8 to 0.9 GB.
+- **The app:** about 1.5 GB installed. The installers download about 0.7 to 1.1 GB, depending on your system.
 - **Your work:** projects, renders, frozen tracks and stems need more. Stems take about 85 MB per minute of audio.
 
 [Download Studio](/downloads/) · [Getting Started](/getting-started/)

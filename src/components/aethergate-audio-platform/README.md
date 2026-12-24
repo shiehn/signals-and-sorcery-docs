@@ -23,7 +23,8 @@ An engine needs a callback that runs once per hardware block, with input and out
 - **A simulated device**, `FakeHost`, for tests with no hardware.
 - **No device at all**, `Offline`, for offline render: the callback runs as fast as the computer allows.
 
-**Planned: shared-memory meters.** An engine whose user interface runs in another process (a web view, an Electron shell, a Python notebook) needs levels at display rate without a round trip per frame. The plan is a block of shared memory written by the audio side and read by any process that maps it. None of this exists yet.
+- **Web pages:** `aethergate-web` has the scripts that run a WebAssembly engine in an AudioWorklet, and tell the page which step is at the loudspeaker now. Its metronome example has been checked by hand in Chrome and WebKit, not on a phone and not in Firefox. These scripts are in the repository and newer than the published 0.1.0.
+- **iOS and Android:** output only, so far run in the iOS simulator and the Android emulator, never on a phone or tablet.
 
 ## Usage example
 
@@ -84,7 +85,6 @@ Aethergate is in the **sound and devices** row. Dependencies point down, never u
 
 - [Leyline](/components/leyline-audio-graph/) ([repo](https://github.com/signalsandsorcery/leyline-audio-graph)) can run its graph inside Aethergate's callback.
 - [Grimoire](/components/grimoire-daw-engine/) ([repo](https://github.com/signalsandsorcery/grimoire-daw-engine)) is the engine meant to choose the device and record through it. Its current code does not use Aethergate yet.
-- [Glyphwork](/components/glyphwork-audio-ui/) ([repo](https://github.com/signalsandsorcery/glyphwork-audio-ui)) and other user interfaces will read the shared-memory meters once those exist.
 
 **What it deliberately doesn't do:** no processing (it moves buffers; the graph fills them), no replacing cpal (cpal stays the portable backend), no MIDI hardware (crates such as midir), and no file I/O (that is [Scriptorium](/components/scriptorium-audio-media/)).
 

@@ -27,6 +27,8 @@ An audio callback counts samples. Musicians count bars and beats. Almost every a
 
 - **`TempoMap`** converts between musical ticks and audio frames across tempo and meter changes. Build the map off the audio thread because construction allocates memory.
 
+**In the repository, newer than the published 0.4.0:** a tempo that ramps to the next one (a ritardando, an accelerando), and **`Position`**, the bar, beat and tick for a ruler or position display.
+
 ## Usage example
 
 A sequencer can use the transport to locate the current block within a loop. At 120 BPM, two bars of 4/4 last four seconds. The block below starts halfway through the loop.

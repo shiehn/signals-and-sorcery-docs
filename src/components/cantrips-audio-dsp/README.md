@@ -23,6 +23,8 @@ A DAW doesn't need a huge DSP library to work. It needs a handful of units that 
 - **Meters:** sample peak and RMS, true peak, and loudness.
 - **Compressor:** threshold, ratio, a soft knee and a side-chain.
 - **Limiter:** a peak limiter with a guaranteed ceiling.
+- **Equaliser:** 1 to 8 bands (shelves, peaks and passes) whose settings glide. In the repository, newer than the published 0.5.0.
+- **Analysis of a recording:** where it sounds, and how strong the music is over time. Also newer than 0.5.0.
 - **Smaller parts:** a biquad filter, a stereo send delay with feedback, and one small dual-oscillator MIDI synth, `cantrips::synth`.
 
 Each unit is a plain Rust type that works on `f32` buffers you own. An application can wrap a unit in its own [Leyline](/components/leyline-audio-graph/) node.
