@@ -19,7 +19,7 @@ This SDK builds panels for [Studio](/app/), and works today. For extensions of a
 The app has a built-in installer. Paste a GitHub URL and click Install;
 no terminal needed.
 
-1. In Studio: **Settings → Plugins → Add Plugin**
+1. In Studio: **Settings → Manage Plugins → Add Plugin**
 2. Paste `https://github.com/shiehn/sas-texture-plugin` (or any plugin repo)
 3. Click Install, then **Restart Now** when prompted
 
@@ -74,7 +74,7 @@ Built-in plugins that ship with Studio. Source is open for study or forking.
 
 ### Additional Plugins
 
-Installable via **Settings → Plugins → Add Plugin** (paste the GitHub URL).
+Installable via **Settings → Manage Plugins → Add Plugin** (paste the GitHub URL).
 
 | Plugin | Link |
 |--------|------|
@@ -91,7 +91,7 @@ Every plugin implements the `GeneratorPlugin` interface. The host calls these me
 | `activate` | `(host: PluginHost) => Promise<void>` | Called when the plugin is activated. Receives the scoped `PluginHost` instance. Initialize state, load saved data, subscribe to events here. |
 | `deactivate` | `() => Promise<void>` | Called when the plugin is deactivated (5-second timeout). Clean up listeners, save state, release resources. |
 | `getUIComponent` | `() => ComponentType<PluginUIProps>` | Return the React component to render in the accordion section. |
-| `getSettingsSchema` | `() => PluginSettingsSchema \| null` | Return a JSON schema for auto-rendered settings, or `null` for no settings UI. |
+| `getSettingsSchema` | `() => PluginSettingsSchema \| null` | Return a JSON schema of your settings, or `null`. Studio does not draw a form from it yet. |
 | `onSceneChanged` | `(sceneId: string \| null) => Promise<void>` | **Optional.** Called when the active scene changes. Reload scene-specific state here. |
 | `onContextChanged` | `(context: MusicalContext) => void` | **Optional.** Called when musical context changes (BPM, key, chords). Update UI or recalculate patterns. |
 | `getSkills` | `() => PluginSkill[]` | **Optional.** Declare actions agents can call. Each is registered as a tool named `plugin:<pluginId>:<id>`. `PluginAction` is an alias of `PluginSkill`. |

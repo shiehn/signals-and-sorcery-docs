@@ -14,15 +14,16 @@ want to **build** a plugin, head to
 Signals & Sorcery Studio has a built-in installer. You don't need the terminal.
 
 1. Open the app.
-2. Go to **Settings → Plugins**.
+2. Go to **Settings → Manage Plugins**.
 3. Click **Add Plugin**.
 4. Paste a GitHub URL, e.g. `https://github.com/shiehn/sas-texture-plugin`.
 5. Click **Install**; the app runs `git clone --depth 1` for you and drops
-   the plugin in the right folder.
+   the plugin in the right folder. The repository has to contain the built
+   files (`dist/`): Studio does not build it.
 6. Wait for *"Plugin installed: restart the app to activate"*.
 7. **Restart the app.**
 
-The plugin then appears in **Settings → Plugins** under **External** (or
+The plugin then appears in **Settings → Manage Plugins** under **External** (or
 **Built-in** if it shipped with the app). Flip its toggle to enable it;
 the app will prompt you to restart one more time for the change to
 propagate to the editor.
@@ -49,7 +50,7 @@ The path depends on your OS:
 | Linux   | `~/.config/signals-and-sorcery/plugins/` |
 
 ::: tip Shortcut
-In-app, go to **Settings → Plugins → Open Folder**. The app reveals the
+In-app, go to **Settings → Manage Plugins → Open Folder**. The app reveals the
 correct folder in Finder / Explorer / your file manager without you
 having to remember the path.
 :::
@@ -81,18 +82,18 @@ check the repo's README.
 ### 3. Restart Studio
 
 Plugins are discovered on startup only. After restart, the plugin appears
-in **Settings → Plugins**.
+in **Settings → Manage Plugins**.
 
 ## Worked example: install `sas-texture-plugin`
 
 This is the texture-generation plugin that ships disabled by default.
 Here's how a user turns it on end-to-end.
 
-1. In the app: **Settings → Plugins**. Find **Texture** under **Built-in**.
+1. In the app: **Settings → Manage Plugins**. Find **Texture** under **Built-in**.
    It's there but shown as *disabled*.
 2. Click the toggle to enable it.
 3. A **Restart Required** modal appears. Click **Restart Now**.
-4. The app relaunches. Open **Settings → Plugins** again; Texture is now
+4. The app relaunches. Open **Settings → Manage Plugins** again; Texture is now
    **active**.
 5. In the main workstation, the **Texture** accordion section now renders.
    Open it and click **Generate Texture** on a scene with a contract.
@@ -104,7 +105,7 @@ external (user-installed) plugins.
 
 ## Enable / disable an already-installed plugin
 
-Toggles for every plugin live in **Settings → Plugins**. The app persists
+Toggles for every plugin live in **Settings → Manage Plugins**. The app persists
 your choice to its DB; if you disable a plugin, it stays disabled across
 restarts until you toggle it back on.
 
@@ -135,8 +136,8 @@ Built-in plugins have no Remove button; they ship with the app.
 - Did the plugin's `dist/` build? Look for `dist/index.js` or similar. If
   missing, `cd` into the folder and run `npm install && npm run build`.
 
-**"The plugin shows as 'failed' in Settings → Plugins."**
-- Hover over the error message in the plugin row. Common causes:
+**"The plugin shows as 'failed' in Settings → Manage Plugins."**
+- Read the error message in the plugin row. Common causes:
   - The plugin's `minHostVersion` is newer than your Studio
     version; update the app.
   - The plugin requires a capability (e.g. network access) not declared

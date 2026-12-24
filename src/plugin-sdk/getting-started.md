@@ -15,10 +15,10 @@ cd ~/Library/Application\ Support/signals-and-sorcery/plugins/
 git clone https://github.com/shiehn/sas-plugin-template.git @my-org/my-plugin
 cd @my-org/my-plugin
 npm install && npm run build
-# Restart Signals & Sorcery; the plugin appears in the workstation
+# Restart Studio; the plugin appears in the workstation
 ```
 
-Easier shortcut: in-app, go to **Settings → Plugins → Open Folder** to
+Easier shortcut: in-app, go to **Settings → Manage Plugins → Open Folder** to
 reveal the plugins directory in Finder/Explorer without having to remember
 the path.
 :::
@@ -222,6 +222,14 @@ Capabilities declare what platform features your plugin needs. The host enforces
 ## Implementing GeneratorPlugin
 
 Your entry point module implements the `GeneratorPlugin` interface in a class and exports an instance of it as the default export (a named `plugin` export also works). The host checks that export for `activate()`, `deactivate()` and `getUIComponent()`:
+
+::: warning Two things today's Studio releases need
+- **Export an instance, not the class.** A plugin whose default export is the class itself does not load.
+- **Set `renderer` in `plugin.json`.** Without it the plugin loads, but no panel is shown.
+
+The next Studio release takes a class too, and shows the component that `getUIComponent()` returns when there is no
+`renderer`. Doing both works in every release.
+:::
 
 ```typescript
 import type {
@@ -447,7 +455,7 @@ depends on your OS:
 | Windows | `%APPDATA%\signals-and-sorcery\plugins\` |
 | Linux   | `~/.config/signals-and-sorcery/plugins/` |
 
-The in-app **Settings → Plugins → Open Folder** button reveals this
+The in-app **Settings → Manage Plugins → Open Folder** button reveals this
 directory without you having to remember the path.
 
 Your plugin lands like this (macOS example):
@@ -464,14 +472,14 @@ Your plugin lands like this (macOS example):
 Scoped plugin IDs (`@org/name`) create a nested directory; unscoped IDs
 sit at the top level.
 
-Restart Studio. The plugin appears under **Settings → Plugins**
+Restart Studio. The plugin appears under **Settings → Manage Plugins**
 and, once enabled, in the workstation accordion. See
 [Install a Plugin](./install-a-plugin.md) for the full user-facing flow
 including the enable/disable toggle + restart-required modal.
 
 ## Settings Form
 
-If your plugin returns a schema from `getSettingsSchema()`, the host auto-renders a settings form in the Plugin Manager panel. Settings are persisted globally via `host.settings`:
+Studio does not draw a form from `getSettingsSchema()` yet: put your settings into your panel. Settings are persisted globally via `host.settings`:
 
 ```typescript
 // Read a setting (with default)

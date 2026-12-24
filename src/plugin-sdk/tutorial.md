@@ -28,7 +28,7 @@ mkdir -p ~/Library/Application\ Support/signals-and-sorcery/plugins/euclidean-rh
 cd ~/Library/Application\ Support/signals-and-sorcery/plugins/euclidean-rhythm
 ```
 
-Easier shortcut: open **Settings → Plugins → Open Folder** in the app to
+Easier shortcut: open **Settings → Manage Plugins → Open Folder** in the app to
 reveal the correct plugins directory, then `cd` into it.
 
 Install the SDK, its React peer dependencies, and a bundler:
