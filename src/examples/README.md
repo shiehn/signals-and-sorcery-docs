@@ -7,7 +7,7 @@ description: "Small, complete audio apps built from the published Signals & Sorc
 
 A blueprint is a complete small app built only from the published Signals & Sorcery Rust crates, so you can read it, copy it and start your own from it.
 
-**Click and play:** [drum machine](/examples/drum-machine/) · [music theory explorer](/examples/music-theory-explorer/) · [media player](/examples/media-player/) · [wave editor](/examples/wave-editor/) · [adaptive soundtrack](/examples/adaptive-soundtrack/) · [build your own synth](/examples/build-your-own-synth/) · [sampler](/examples/sampler/) · [sound check](/examples/sound-check/)
+**Click and play:** [drum machine](/examples/drum-machine/) · [music theory explorer](/examples/music-theory-explorer/) · [media player](/examples/media-player/) · [wave editor](/examples/wave-editor/) · [adaptive soundtrack](/examples/adaptive-soundtrack/) · [build your own synth](/examples/build-your-own-synth/) · [sampler](/examples/sampler/) · [piano roll](/examples/piano-roll/) · [arranger](/examples/arranger/) · [pedalboard](/examples/pedalboard/) · [sound check](/examples/sound-check/)
 
 ## In your browser
 
@@ -185,6 +185,83 @@ Drop a sound onto the page and play it over the keys. Set where it starts and en
 | The sliders | [Glyphwork](/components/glyphwork-audio-ui/) |
 
 Finding a smooth loop, the tune and the three sounds are the app's own part.
+
+### Piano roll
+
+<a href="/examples/piano-roll/"><img src="/examples/piano-roll/piano-roll.jpg" width="1200" height="630" style="height:auto" alt="The piano roll: notes on a grid with piano keys at the side, a line where it plays, and a bar for the strength of each note"></a>
+
+Draw notes, hear them, and change them while they sound. Drag a note that is sounding and it ends at once; make it longer and it sounds on. Only the note you touch changes, all others go on. Up to sixteen bars go round, and a whole drag is one step of Undo.
+
+<div class="music-actions"><a class="music-button primary" href="/examples/piano-roll/">Play it</a></div>
+
+- **Checked in:** Chrome, and WebKit (Safari's engine) on macOS. It has not been tried on a real phone yet.
+- **Not in it yet:** MIDI files (they come next), other sounds than the piano, and keeping your notes when the page is closed; it asks before you leave.
+- **Source:** [the piano roll on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/26-piano-roll). It also runs in a terminal. It is in the folder `next`, for examples that use parts not yet on crates.io.
+- **Tutorial:** [build it in nine steps](https://github.com/signalsandsorcery/blueprints/blob/main/next/26-piano-roll/TUTORIAL.md), one component at a time.
+
+#### How it is made
+
+| Part of the app | Component |
+| --- | --- |
+| Every note on its exact place in time, and what a change means for the notes that sound | [Procession](/components/procession-timeline-engine/) (`procession`) |
+| Tempo and meter | [Orrery](/components/orrery-musical-time/) (`orrery-time`) |
+| The piano and the limiter | [Cantrips](/components/cantrips-audio-dsp/) (`cantrips`) |
+| The grid you draw on, and the sliders | [Glyphwork](/components/glyphwork-audio-ui/) |
+| Notes on their way to the sound | [Runecraft](/components/runecraft-audio-core/) (`runecraft-core`) |
+| Sound in the browser | [Aethergate](/components/aethergate-audio-platform/) (`aethergate`, `aethergate-web`) |
+
+The notes, every change to them, Undo and the piano's tone are the app's own part.
+
+### Arranger
+
+<a href="/examples/arranger/"><img src="/examples/arranger/arranger.jpg" width="1200" height="630" style="height:auto" alt="The arranger: coloured clips with their waves on five tracks, a line where it plays, and fades where two clips meet"></a>
+
+Place sounds on a timeline, move them, cut them, repeat them, and pull one over the other so that they fade into each other, all while it plays. Cut anywhere: the parts together sound exactly as before. Seven sounds and a short song come with it, your own WAV and AIFF files stay on your device, and Save writes what you hear as a WAV file.
+
+<div class="music-actions"><a class="music-button primary" href="/examples/arranger/">Play it</a></div>
+
+- **Checked in:** Chrome, and WebKit (Safari's engine) on macOS. It has not been tried on a real phone yet.
+- **Not in it yet:** saving the arrangement itself (only its sound), changing the speed of a sound with the tempo, FLAC and MP3 files.
+- **Source:** [the arranger on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/29-arranger). It also runs in a terminal. It is in the folder `next`, for examples that use parts not yet on crates.io.
+- **Tutorial:** [build it in ten steps](https://github.com/signalsandsorcery/blueprints/blob/main/next/29-arranger/TUTORIAL.md), one component at a time.
+
+#### How it is made
+
+| Part of the app | Component |
+| --- | --- |
+| Clips: a part of a sound with a level and two fades, cut and mixed | [Cantrips](/components/cantrips-audio-dsp/) (`cantrips`) |
+| Reading WAV and AIFF files, and saving the song | [Scriptorium](/components/scriptorium-audio-media/) (`scriptorium-codec`) |
+| Each new arrangement on its way to the sound | [Runecraft](/components/runecraft-audio-core/) (`runecraft-core`) |
+| Sound in the browser | [Aethergate](/components/aethergate-audio-platform/) (`aethergate`, `aethergate-web`) |
+| The sliders | [Glyphwork](/components/glyphwork-audio-ui/) |
+
+The timeline, what happens where two clips overlap, Undo, the seven sounds and the song are the app's own part.
+
+### Pedalboard
+
+<a href="/examples/pedalboard/"><img src="/examples/pedalboard/pedalboard.jpg" width="1200" height="630" style="height:auto" alt="The pedalboard: four guitar pedals in a row, Squeeze, Echo, Drive and Tone, each with its sliders and a switch"></a>
+
+Four guitar pedals in a row. Drag one to another place while the music plays, and hear why the order matters: an echo before the drive is clipped together with the next notes, after it the repeats stay clear. Nothing clicks, and an echo goes on ringing while you carry its pedal. Three riffs come with it, or open a recording of your own.
+
+<div class="music-actions"><a class="music-button primary" href="/examples/pedalboard/">Play it</a></div>
+
+- **Checked in:** Chrome, and WebKit (Safari's engine) on macOS. It has not been tried on a real phone yet.
+- **Not in it yet:** playing your own guitar through it, an amplifier and a loudspeaker cabinet, FLAC and MP3 files.
+- **Source:** [the pedalboard on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/08-pedalboard). It also runs in a terminal. It is in the folder `next`, for examples that use parts not yet on crates.io.
+- **Tutorial:** [build it in nine steps](https://github.com/signalsandsorcery/blueprints/blob/main/next/08-pedalboard/TUTORIAL.md), one component at a time.
+
+#### How it is made
+
+| Part of the app | Component |
+| --- | --- |
+| The four effects, the riff that repeats, and the limiter | [Cantrips](/components/cantrips-audio-dsp/) (`cantrips`) |
+| The pedals in the order of the cables, with a fade for each cable that changes | [Leyline](/components/leyline-audio-graph/) (`leyline-audio-graph`) |
+| Reading WAV and AIFF files | [Scriptorium](/components/scriptorium-audio-media/) (`scriptorium-codec`) |
+| Play, Stop and sounds on their way to the audio thread | [Runecraft](/components/runecraft-audio-core/) (`runecraft-core`) |
+| Sound in the browser | [Aethergate](/components/aethergate-audio-platform/) (`aethergate`, `aethergate-web`) |
+| The sliders | [Glyphwork](/components/glyphwork-audio-ui/) |
+
+Lifting a pedal before it is put down, so that the cables never go round in a circle, the switches and the three riffs are the app's own part.
 
 ### Sound check
 
