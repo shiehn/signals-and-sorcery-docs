@@ -32,7 +32,7 @@ The [downloads page](/downloads/) lists the current public installer for each pl
 | [Audio Output](/api-server/audio-routing.html) | Choosing the output device and channels |
 | [Arrange Mode](/arrange/) | Turning scenes into a full song, and exporting it |
 | [Custom Sounds](/custom-sounds/) | Your own sample libraries and VST3 or AU instruments |
-| [Ableton Live Integration](/ableton/) | Sending scenes and songs to Ableton Live |
+| [Ableton Live Integration](/ableton/) | Sending scenes and songs to Ableton Live (not available in the current version: export audio instead) |
 | Release notes: [macOS 6.0.1](/release-notes/6.0.1.html), [Linux 6.0.4](/release-notes/6.0.4.html), [Windows 6.0.5](/release-notes/6.0.5.html) | What the current installer for your system does, and what it does not do yet |
 
 ## Automation and the CLI

@@ -12,7 +12,7 @@ description: "What Signals & Sorcery Studio, the desktop DAW, is, who it is for 
 
 This page is part of the [Signals & Sorcery Studio](/app/) section. Studio is a desktop music workstation, separate from the open-source [Rust audio building blocks](/components/) the rest of this site describes.
 
-Studio is a **Generative Audio Workstation (GAW)**, a new kind of music tool built around contract-based composing. Define a musical contract (key, chords, tempo, bars), then generate MIDI via **Gemini** and audio via **Stable Audio** and **Lyria** within those constraints. Preview and refine your layers, arrange your scenes into a full song, then export a mix, a master or stems, or send everything to Ableton Live.
+Studio is a **Generative Audio Workstation (GAW)**, a new kind of music tool built around contract-based composing. Define a musical contract (key, chords, tempo, bars), then generate MIDI via **Gemini** and audio via **Stable Audio** and **Lyria** within those constraints. Preview and refine your layers, arrange your scenes into a full song, then export a mix, a master or stems.
 
 Most generative music tools are one-shot: type a prompt, get a finished song, and you're done. That works for background music, but it skips the creative process. Studio takes the opposite approach. You generate infinite MIDI and audio layers within a contract you define, then compose, preview, and arrange them yourself. You get the speed of generation without giving up creative control.
 
@@ -22,7 +22,7 @@ Most generative music tools are one-shot: type a prompt, get a finished song, an
 - **Songwriters & Composers** who sketch sections quickly and arrange them into full songs
 - **Live Coders & Experimental Artists** who want intuitive, prompt-driven music generation
 - **Streamers & Content Creators** who want to make music while broadcasting
-- **Ableton Live users** who want to generate parts and finish them in Live
+- **Ableton Live users** who want to generate parts, export them as audio and finish them in Live
 
 ## How does it work?
 
@@ -42,14 +42,14 @@ Most generative music tools are one-shot: type a prompt, get a finished song, an
 3. **Preview** - Press Play to hear the scene in the composer
 4. **Refine** - Iterate on the generation until you're satisfied
 5. **Arrange** - Lay your scenes out as a song in [Arrange mode](/arrange/)
-6. **Export** - Render a mix, a master or stems, or send the song to Ableton Live
+6. **Export** - Render a mix, a master or stems
 
 ### Key Features
 
 - **Contract-Based Generation**: Musical contracts ensure coherent compositions across tracks
 - **Gemini MIDI + Stable Audio & Lyria**: Purpose-built models for music generation
 - **Arrange Mode**: Build a full song from your scenes with copies, linked copies, bar-by-bar layers, fades and effects
-- **Export**: A reference mix, a loudness-targeted master, stems that sum to the mix, and a hand-off to Ableton Live
+- **Export**: A reference mix, a loudness-targeted master, and stems that sum to the mix
 - **Plugin SDK**: Built-in synth, drum, instrument, sample, and audio generators plus a chat assistant, with upcoming integrations for Splice, ElevenLabs, live coding, and agentic prompting
 - **Custom Instruments**: Load any VST3/AU synth plugin alongside or instead of the default Surge XT
 

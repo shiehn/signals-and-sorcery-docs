@@ -2,7 +2,7 @@
 head:
   - - meta
     - name: description
-      content: Signals & Sorcery Studio integrates with Ableton Live. Send any scene into Live's Session view as audio + MIDI clips at the right tempo, or hand off a whole arranged song to Live's Arrangement view as stems with a locator per section. The companion extension installs itself.
+      content: How Signals & Sorcery Studio sends music to Ableton Live. Not available in the current version, where you export audio instead. Send any scene into Live's Session view as audio + MIDI clips at the right tempo, or hand off a whole arranged song to Live's Arrangement view as stems with a locator per section. The companion extension installs itself.
   - - meta
     - name: keywords
       content: Ableton, Ableton Live, Ableton integration, export to Ableton, Ableton Session view, Ableton Arrangement view, Ableton extension, MIDI to Ableton, stems to Ableton, generative music Ableton, Signals and Sorcery Ableton
@@ -10,8 +10,8 @@ head:
 
 # Ableton Live Integration
 
-::: warning Studio 6.0.1 for Mac
-Direct export to Ableton Live is unavailable in this version. Export audio from Studio and import it into Live. The integration steps below apply only to builds with the extension enabled. [See all preview limitations.](/release-notes/6.0.1.html#not-in-this-preview-yet)
+::: warning Not available in the current version
+Studio 6.0 cannot send scenes or songs to Ableton Live yet, on any system. Export audio from Studio and import it into Live. The integration steps below apply only to builds with the extension enabled. [See all preview limitations.](/release-notes/6.0.1.html#not-in-this-preview-yet)
 :::
 
 Signals & Sorcery Studio sends your work **straight into Ableton Live**, two ways:

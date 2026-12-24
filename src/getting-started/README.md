@@ -19,7 +19,7 @@ description: "Download and install Signals & Sorcery Studio for macOS, Windows o
 - **Internet connection** for generation features
 - **A free account** (email or Google sign-in)
 - **Any stereo audio output**: built-in speakers, headphones or an audio interface
-- **Optional [Ableton Live](/ableton/) integration** (unavailable on Mac 6.0.1). Ableton Live 12 Suite (beta build 12.4.5+) is required in supported builds
+- **Optional [Ableton Live](/ableton/) integration** (not available in the current version). Ableton Live 12 Suite (beta build 12.4.5+) is required in supported builds
 
 ### Installation
 
@@ -74,7 +74,7 @@ Studio is a **Generative Audio Workstation (GAW)** built around contract-based c
 
 4. **Arrange** - Drop your scenes onto the timeline at the bottom and shape them into a song (see [Arrange mode](/arrange/))
 
-5. **Export** - Render a mix, a master or stems, or send the song to Ableton Live
+5. **Export** - Render a mix, a master or stems
 
 ### Audio Output
 
@@ -118,7 +118,7 @@ See [Audio Output](/api-server/audio-routing.html) for details, including a tip 
 - Experiment with different sound descriptions and musical contracts
 - [Arrange your scenes into a song](/arrange/) at the bottom of the workstation, then export it
 - [Bring your own sounds](/custom-sounds/): add your own sample files to a track or load your own VST3/AU instruments (importing a whole sample library is not available in Studio 6.x yet)
-- [Export to Ableton Live](/ableton/): check your build first. On Mac 6.0.1, export audio and import it into Live
+- [Export to Ableton Live](/ableton/): not available in the current version. Export audio and import it into Live
 - Set up your [audio output](/api-server/audio-routing.html)
 - Check the [Features](/api-server/) section for advanced capabilities
 - Read the [Plugin SDK](/plugin-sdk/) documentation to build custom generators

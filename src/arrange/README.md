@@ -1,7 +1,7 @@
 ---
 sidebar: auto
 title: Arrange Mode
-description: Compose scenes on top, arrange them into a full song at the bottom. Place, copy and link sections, select and paste clips, paint layers bar by bar, add fades and effects, hear your real mix, and export a mix, a master, stems or an Ableton hand-off.
+description: Compose scenes on top, arrange them into a full song at the bottom. Place, copy and link sections, select and paste clips, paint layers bar by bar, add fades and effects, hear your real mix, and export a mix, a master or stems.
 ---
 
 # Arrange Mode
@@ -30,7 +30,7 @@ when you open the arranger.
 2. Press **Arrange** in the bottom row. You get one of each scene, in order, with every layer playing.
 3. Drag scenes from the palette to build the song, click or paint layers on and off, and press **Play**.
 4. Keep composing. Mix changes are heard instantly; sound changes re-render only the layers you touched.
-5. Press **Export…** for a mix, a master, stems or an Ableton hand-off.
+5. Press **Export…** for a mix, a master or stems.
 :::
 
 ---
