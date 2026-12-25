@@ -72,7 +72,17 @@
       "repository": "https://github.com/signalsandsorcery/cantrips-audio-dsp"
     },
     {
+      "name": "cantrips-synth",
+      "version": "0.1.0",
+      "repository": "https://github.com/signalsandsorcery/cantrips-audio-dsp"
+    },
+    {
       "name": "scriptorium-codec",
+      "version": "0.3.0",
+      "repository": "https://github.com/signalsandsorcery/scriptorium-audio-media"
+    },
+    {
+      "name": "scriptorium-midi",
       "version": "0.3.0",
       "repository": "https://github.com/signalsandsorcery/scriptorium-audio-media"
     },
@@ -121,7 +131,12 @@
       "name": "runepact",
       "version": "0.1.0",
       "repository": "https://github.com/signalsandsorcery/runepact-contract",
-      "note": "The parser of the first draft, a manifest. For the songs of today use runepact-reader and runepact-writer from the repository."
+      "note": "The parser of the first draft, a manifest. For the songs of today use runepact-reader (on crates.io) and runepact-writer (from the repository)."
+    },
+    {
+      "name": "runepact-reader",
+      "version": "0.1.0",
+      "repository": "https://github.com/signalsandsorcery/runepact-contract"
     },
     {
       "name": "wayfinder-music",
