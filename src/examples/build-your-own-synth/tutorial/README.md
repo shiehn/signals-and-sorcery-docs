@@ -10,7 +10,7 @@ editLink: false
 
 This is what you will have at the end.
 
-<div class="music-actions"><a class="music-button primary" href="/examples/build-your-own-synth/">Play it</a><a class="music-button secondary" href="https://github.com/signalsandsorcery/blueprints/tree/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/32-build-your-own-synth">Read its code</a></div>
+<div class="music-actions"><a class="music-button primary" href="/examples/build-your-own-synth/">Play it</a><a class="music-button secondary" href="https://github.com/signalsandsorcery/blueprints/tree/6de2d59f7ca9483ce7c953dff9c0edb1499dc6e9/next/32-build-your-own-synth">Read its code</a></div>
 
 To run the commands below, install [Rust](https://rustup.rs) and get the code:
 
@@ -26,17 +26,18 @@ have a synth. Part 2 is enough to hear it anywhere.
 
 The code is the app's own, cut to the lines that matter; `// …` stands for lines left out. The commands run the
 finished app, so you need not type the code to hear a step. Run them from the folder `next/`. The
-[root README](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/README.md) says what to install.
+[root README](https://github.com/signalsandsorcery/blueprints/blob/6de2d59f7ca9483ce7c953dff9c0edb1499dc6e9/README.md) says what to install.
 
 The words used here: a **frame** is one sample of every channel, 48 000 of them a second on most devices. A **voice** is
 what plays one note. The **callback** is the function the audio device calls whenever it needs the next frames.
 
 Every command of part 1 writes a WAV file. To hear a step at once, put `--play` where it says `--render step.wav`.
+`--replace` lets it write over the file of the step before.
 
 ## Part 1: the voice
 
 One voice is one note: an oscillator makes a tone, an envelope gives it a beginning and an end, a filter colours it, and
-modulation makes it move. The kit then makes sixteen of it. All of the voice is in [`src/voice.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/32-build-your-own-synth/src/voice.rs), and
+modulation makes it move. The kit then makes sixteen of it. All of the voice is in [`src/voice.rs`](https://github.com/signalsandsorcery/blueprints/blob/6de2d59f7ca9483ce7c953dff9c0edb1499dc6e9/next/32-build-your-own-synth/src/voice.rs), and
 its heart is ten lines.
 
 ## Step 1: an oscillator
@@ -46,7 +47,7 @@ Component: [`cantrips-synth`](https://github.com/signalsandsorcery/cantrips-audi
 An oscillator repeats one shape many times a second. How often is the pitch, and the shape is the colour: a sine is
 bare, a saw is bright, a pulse is hollow. A voice holds one, made for the device's sample rate.
 
-From [`src/voice.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/32-build-your-own-synth/src/voice.rs):
+From [`src/voice.rs`](https://github.com/signalsandsorcery/blueprints/blob/6de2d59f7ca9483ce7c953dff9c0edb1499dc6e9/next/32-build-your-own-synth/src/voice.rs):
 
 ```rust
 osc: Oscillator::new(rate, Shape::Saw),
@@ -54,7 +55,7 @@ osc: Oscillator::new(rate, Shape::Saw),
 
 Each sample, it is asked for its next value at a pitch in Hz. A little noise can be added.
 
-From [`src/voice.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/32-build-your-own-synth/src/voice.rs):
+From [`src/voice.rs`](https://github.com/signalsandsorcery/blueprints/blob/6de2d59f7ca9483ce7c953dff9c0edb1499dc6e9/next/32-build-your-own-synth/src/voice.rs):
 
 ```rust
 let raw = self.osc.tick(pitch) + c[NOISE] * self.noise.tick();
@@ -68,7 +69,7 @@ first program measures the difference: `cargo run -p cantrips-synth --example st
 
 ```sh
 cargo run --release -p build-your-own-synth -- --render step.wav --set cutoff=20000 --set sweep=0 --set sustain=1
-cargo run --release -p build-your-own-synth -- --render step.wav --set cutoff=20000 --set sweep=0 --set sustain=1 --set shape=pulse --set width=0.15
+cargo run --release -p build-your-own-synth -- --render step.wav --replace --set cutoff=20000 --set sweep=0 --set sustain=1 --set shape=pulse --set width=0.15
 ```
 
 ## Step 2: an envelope
@@ -79,7 +80,7 @@ A tone that is switched on and off clicks, and it is not a note. An envelope giv
 while the attack lasts, falls to the sustain level while the decay lasts, stays there while the key is down, and dies
 away over the release. The voice opens it when a key goes down and lets it go when the key goes up.
 
-From [`src/voice.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/32-build-your-own-synth/src/voice.rs):
+From [`src/voice.rs`](https://github.com/signalsandsorcery/blueprints/blob/6de2d59f7ca9483ce7c953dff9c0edb1499dc6e9/next/32-build-your-own-synth/src/voice.rs):
 
 ```rust
 self.env.gate(true); // key down
@@ -89,7 +90,7 @@ self.env.gate(false); // key up
 
 Each sample it gives a level from 0 to 1, and the sound is multiplied by it.
 
-From [`src/voice.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/32-build-your-own-synth/src/voice.rs):
+From [`src/voice.rs`](https://github.com/signalsandsorcery/blueprints/blob/6de2d59f7ca9483ce7c953dff9c0edb1499dc6e9/next/32-build-your-own-synth/src/voice.rs):
 
 ```rust
 let level = self.env.tick();
@@ -98,7 +99,7 @@ let level = self.env.tick();
 **Hear it.** A slow attack and a long release turn the same saw into a pad:
 
 ```sh
-cargo run --release -p build-your-own-synth -- --render step.wav --set attack=0.4 --set release=2 --set sustain=0.8
+cargo run --release -p build-your-own-synth -- --render step.wav --replace --set attack=0.4 --set release=2 --set sustain=0.8
 ```
 
 ## Step 3: a filter
@@ -109,7 +110,7 @@ A saw has every harmonic, and a filter takes some away. A low pass keeps what is
 dark and a high one is bright. Resonance lifts what is right at the cutoff: a little makes the sound nasal, a lot makes
 it sing. The oscillator goes in, and the envelope's level is applied to what comes out.
 
-From [`src/voice.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/32-build-your-own-synth/src/voice.rs):
+From [`src/voice.rs`](https://github.com/signalsandsorcery/blueprints/blob/6de2d59f7ca9483ce7c953dff9c0edb1499dc6e9/next/32-build-your-own-synth/src/voice.rs):
 
 ```rust
 self.filter.set(cutoff, c[RESONANCE]);
@@ -120,9 +121,9 @@ let out = self.filter.tick(raw) * level * note.velocity * c[VOLUME];
 **Hear it.** Dark, then singing, then only what is above the cutoff:
 
 ```sh
-cargo run --release -p build-your-own-synth -- --render step.wav --set sweep=0 --set cutoff=300
-cargo run --release -p build-your-own-synth -- --render step.wav --set sweep=0 --set cutoff=700 --set resonance=12
-cargo run --release -p build-your-own-synth -- --render step.wav --set sweep=0 --set cutoff=2000 --set kind=high
+cargo run --release -p build-your-own-synth -- --render step.wav --replace --set sweep=0 --set cutoff=300
+cargo run --release -p build-your-own-synth -- --render step.wav --replace --set sweep=0 --set cutoff=700 --set resonance=12
+cargo run --release -p build-your-own-synth -- --render step.wav --replace --set sweep=0 --set cutoff=2000 --set kind=high
 ```
 
 ## Step 4: modulation
@@ -136,7 +137,7 @@ moves all the time.
 Both are counted in semitones, and `ratio` turns semitones into a factor. The LFO bends the pitch: vibrato. The
 envelope opens the filter with each note and lets it close again, and the LFO can move the cutoff as well.
 
-From [`src/voice.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/32-build-your-own-synth/src/voice.rs):
+From [`src/voice.rs`](https://github.com/signalsandsorcery/blueprints/blob/6de2d59f7ca9483ce7c953dff9c0edb1499dc6e9/next/32-build-your-own-synth/src/voice.rs):
 
 ```rust
 let sway = self.lfo.tick(c[LFO]);
@@ -148,9 +149,9 @@ let cutoff = c[CUTOFF] * ratio(c[SWEEP] * level + c[WOBBLE] * sway);
 **Hear it.** A filter that opens five octaves with each note, then vibrato, then a slow wobble of the cutoff:
 
 ```sh
-cargo run --release -p build-your-own-synth -- --render step.wav --set cutoff=100 --set sweep=60 --set resonance=5
-cargo run --release -p build-your-own-synth -- --render step.wav --set vibrato=0.4
-cargo run --release -p build-your-own-synth -- --render step.wav --set sweep=0 --set wobble=20 --set lfo=1.5 --set resonance=6
+cargo run --release -p build-your-own-synth -- --render step.wav --replace --set cutoff=100 --set sweep=60 --set resonance=5
+cargo run --release -p build-your-own-synth -- --render step.wav --replace --set vibrato=0.4
+cargo run --release -p build-your-own-synth -- --render step.wav --replace --set sweep=0 --set wobble=20 --set lfo=1.5 --set resonance=6
 ```
 
 ## Step 5: voices
@@ -161,7 +162,7 @@ So far there is one note. An instrument plays chords, and that is where synths g
 what happens when all are in use, how a knob reaches every voice without a click. The kit's frame does all of that. It
 is given the table of controls, a number of notes and a function that makes one voice.
 
-From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/32-build-your-own-synth/src/engine.rs):
+From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/6de2d59f7ca9483ce7c953dff9c0edb1499dc6e9/next/32-build-your-own-synth/src/engine.rs):
 
 ```rust
 let mut synth = Instrument::new(rate, &TABLE, NOTES, |number| MyVoice::new(rate, number))?;
@@ -171,7 +172,7 @@ When a 17th note comes, the frame takes the oldest away: it fades for 5 ms while
 tells the voice to forget what it was doing, so that its next note begins from silence. That is the one thing a voice
 must do for the frame.
 
-From [`src/voice.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/32-build-your-own-synth/src/voice.rs):
+From [`src/voice.rs`](https://github.com/signalsandsorcery/blueprints/blob/6de2d59f7ca9483ce7c953dff9c0edb1499dc6e9/next/32-build-your-own-synth/src/voice.rs):
 
 ```rust
 fn reset(&mut self) {
@@ -187,8 +188,8 @@ there and does not start the note again.
 **Hear it.** The chords of the tune, and then the same keys with one voice and a slow glide:
 
 ```sh
-cargo run --release -p build-your-own-synth -- --render step.wav
-cargo run --release -p build-your-own-synth -- --render step.wav --set voices=one --set glide=0.2
+cargo run --release -p build-your-own-synth -- --render step.wav --replace
+cargo run --release -p build-your-own-synth -- --render step.wav --replace --set voices=one --set glide=0.2
 ```
 
 ## Part 2: make it an app
@@ -203,7 +204,7 @@ Component: [`aethergate`](https://crates.io/crates/aethergate), the audio callba
 A device asks for sound by calling a function with a buffer to fill, a few hundred frames at a time. `aethergate` gives
 that function one shape on every platform, `Process`. The engine fills the buffer from the instrument.
 
-From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/32-build-your-own-synth/src/engine.rs):
+From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/6de2d59f7ca9483ce7c953dff9c0edb1499dc6e9/next/32-build-your-own-synth/src/engine.rs):
 
 ```rust
 fn process(&mut self, io: &mut Io<'_>) {
@@ -216,7 +217,7 @@ fn process(&mut self, io: &mut Io<'_>) {
 
 The same crate can run a `Process` with no device at all. That is how the self-test and the WAV file are made.
 
-From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/32-build-your-own-synth/src/engine.rs):
+From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/6de2d59f7ca9483ce7c953dff9c0edb1499dc6e9/next/32-build-your-own-synth/src/engine.rs):
 
 ```rust
 let renderer = Offline::new(rate, 2, max_frames, process);
@@ -235,7 +236,7 @@ Component: [`runecraft-core`](https://crates.io/crates/runecraft-core), a queue 
 The callback runs on a thread of its own and must never wait: not for a lock, not for memory. Your keyboard and your
 knobs are on another thread. Between them is a ring: one side pushes, the other pops, and neither ever waits.
 
-From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/32-build-your-own-synth/src/engine.rs):
+From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/6de2d59f7ca9483ce7c953dff9c0edb1499dc6e9/next/32-build-your-own-synth/src/engine.rs):
 
 ```rust
 let (to_audio, from_control) = ring::<Message>(MESSAGES);
@@ -245,7 +246,7 @@ Every message carries the output frame it is meant for. The callback takes them 
 instrument how many frames ahead each one is. So a note starts, and a knob begins to turn, on its exact frame, wherever
 the block happens to begin.
 
-From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/32-build-your-own-synth/src/engine.rs):
+From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/6de2d59f7ca9483ce7c953dff9c0edb1499dc6e9/next/32-build-your-own-synth/src/engine.rs):
 
 ```rust
 } => self.synth.note_on(NoteId(id), key, velocity, ahead(at)),
@@ -266,7 +267,7 @@ Component: [`scriptorium-codec`](https://crates.io/crates/scriptorium-codec), au
 
 What the engine rendered with no device is two lists of samples. One call makes a WAV file of them.
 
-From [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/32-build-your-own-synth/src/main.rs):
+From [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/6de2d59f7ca9483ce7c953dff9c0edb1499dc6e9/next/32-build-your-own-synth/src/main.rs):
 
 ```rust
 scriptorium_codec::encode_wav(&[&left, &right], RATE, scriptorium_codec::SampleFormat::I24)
@@ -285,7 +286,7 @@ Component: [`aethergate-cpal`](https://crates.io/crates/aethergate-cpal), loudsp
 The same `Process` goes to the system's default output device. The device says which sample rate it runs at, and the
 engine is built for that rate when it is known.
 
-From [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/32-build-your-own-synth/src/main.rs):
+From [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/6de2d59f7ca9483ce7c953dff9c0edb1499dc6e9/next/32-build-your-own-synth/src/main.rs):
 
 ```rust
 let stream = CpalHost::new()
@@ -306,7 +307,7 @@ A callback that asks the system for memory can be made to wait, and then the sou
 make everything before the first note. The guard proves it: with it installed, the program stops at once if the
 callback ever allocates.
 
-From [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/32-build-your-own-synth/src/main.rs):
+From [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/6de2d59f7ca9483ce7c953dff9c0edb1499dc6e9/next/32-build-your-own-synth/src/main.rs):
 
 ```rust
 #[global_allocator]
@@ -326,7 +327,7 @@ Component: [`aethergate-web`](https://crates.io/crates/aethergate-web), loudspea
 The engine compiles to WebAssembly as it is. `WebRunner` takes the same object as the sound card in step 9, and the
 browser's audio thread asks it for 128 frames at a time.
 
-From [`web/src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/32-build-your-own-synth/web/src/lib.rs):
+From [`web/src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/6de2d59f7ca9483ce7c953dff9c0edb1499dc6e9/next/32-build-your-own-synth/web/src/lib.rs):
 
 ```rust
 let runner = WebRunner::new(process, sample_rate, 2, MAX_FRAMES);
@@ -335,7 +336,7 @@ let runner = WebRunner::new(process, sample_rate, 2, MAX_FRAMES);
 The page starts the module a second time and asks it what to show: the table of controls, the value a knob position
 means, and the two drawings. A new row in your table is a new knob on the page, with nothing changed in the page.
 
-From [`web/src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/32-build-your-own-synth/web/src/lib.rs):
+From [`web/src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/6de2d59f7ca9483ce7c953dff9c0edb1499dc6e9/next/32-build-your-own-synth/web/src/lib.rs):
 
 ```rust
 pub extern "C" fn value_at(control: usize, position: f32) -> f32 {
@@ -364,31 +365,31 @@ part** = a synthesizer. Every component is a Rust crate that you can use in your
 
 | Component | It gives | What it does here | Where |
 | --- | --- | --- | --- |
-| [`cantrips-synth`](https://github.com/signalsandsorcery/cantrips-audio-dsp/tree/7b56e3a5dd43ae0b6cbf5ff5623dccac33933b03/crates/cantrips-synth) at `7b56e3a` | A synth kit | Gives the voice its oscillator, noise, filter, envelope and LFO. Turns that one voice into sixteen: chords, stealing, exact frames, smooth controls, a limiter. | [`src/voice.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/32-build-your-own-synth/src/voice.rs) |
-| [`aethergate`](https://crates.io/crates/aethergate) 0.1.0 ([source](https://github.com/signalsandsorcery/aethergate-audio-platform)) | The audio callback | Is the one interface the engine is written for. It also runs the engine with no device, for WAV files and tests. | [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/32-build-your-own-synth/src/engine.rs) |
-| [`runecraft-core`](https://crates.io/crates/runecraft-core) 0.4.1 ([source](https://github.com/signalsandsorcery/runecraft-audio-core)) | A queue with no lock | Carries keys and knobs to the audio thread, which never waits. | [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/32-build-your-own-synth/src/engine.rs) |
-| [`aethergate-cpal`](https://crates.io/crates/aethergate-cpal) 0.1.0 ([source](https://github.com/signalsandsorcery/aethergate-audio-platform)) | Loudspeakers on a computer | Plays the engine on Windows, macOS and Linux. | [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/32-build-your-own-synth/src/main.rs) |
-| [`aethergate-web`](https://crates.io/crates/aethergate-web) 0.1.0 ([source](https://github.com/signalsandsorcery/aethergate-audio-platform)) | Loudspeakers in a browser | Plays the same engine in a web page. | [`web/src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/32-build-your-own-synth/web/src/lib.rs) |
-| [`runecraft-rt`](https://crates.io/crates/runecraft-rt) 0.4.1 ([source](https://github.com/signalsandsorcery/runecraft-audio-core)) | A guard for the audio thread | Stops the program if the audio callback ever asks for memory. | [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/32-build-your-own-synth/src/main.rs) |
-| [`scriptorium-codec`](https://crates.io/crates/scriptorium-codec) 0.1.0 ([source](https://github.com/signalsandsorcery/scriptorium-audio-media)) | Audio files | Writes what the synth plays to a WAV file. | [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/32-build-your-own-synth/src/main.rs) |
+| [`cantrips-synth`](https://github.com/signalsandsorcery/cantrips-audio-dsp/tree/7b56e3a5dd43ae0b6cbf5ff5623dccac33933b03/crates/cantrips-synth) at `7b56e3a` | A synth kit | Gives the voice its oscillator, noise, filter, envelope and LFO. Turns that one voice into sixteen: chords, stealing, exact frames, smooth controls, a limiter. | [`src/voice.rs`](https://github.com/signalsandsorcery/blueprints/blob/6de2d59f7ca9483ce7c953dff9c0edb1499dc6e9/next/32-build-your-own-synth/src/voice.rs) |
+| [`aethergate`](https://crates.io/crates/aethergate) 0.1.0 ([source](https://github.com/signalsandsorcery/aethergate-audio-platform)) | The audio callback | Is the one interface the engine is written for. It also runs the engine with no device, for WAV files and tests. | [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/6de2d59f7ca9483ce7c953dff9c0edb1499dc6e9/next/32-build-your-own-synth/src/engine.rs) |
+| [`runecraft-core`](https://crates.io/crates/runecraft-core) 0.4.1 ([source](https://github.com/signalsandsorcery/runecraft-audio-core)) | A queue with no lock | Carries keys and knobs to the audio thread, which never waits. | [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/6de2d59f7ca9483ce7c953dff9c0edb1499dc6e9/next/32-build-your-own-synth/src/engine.rs) |
+| [`aethergate-cpal`](https://crates.io/crates/aethergate-cpal) 0.1.0 ([source](https://github.com/signalsandsorcery/aethergate-audio-platform)) | Loudspeakers on a computer | Plays the engine on Windows, macOS and Linux. | [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/6de2d59f7ca9483ce7c953dff9c0edb1499dc6e9/next/32-build-your-own-synth/src/main.rs) |
+| [`aethergate-web`](https://crates.io/crates/aethergate-web) 0.1.0 ([source](https://github.com/signalsandsorcery/aethergate-audio-platform)) | Loudspeakers in a browser | Plays the same engine in a web page. | [`web/src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/6de2d59f7ca9483ce7c953dff9c0edb1499dc6e9/next/32-build-your-own-synth/web/src/lib.rs) |
+| [`runecraft-rt`](https://crates.io/crates/runecraft-rt) 0.4.1 ([source](https://github.com/signalsandsorcery/runecraft-audio-core)) | A guard for the audio thread | Stops the program if the audio callback ever asks for memory. | [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/6de2d59f7ca9483ce7c953dff9c0edb1499dc6e9/next/32-build-your-own-synth/src/main.rs) |
+| [`scriptorium-codec`](https://crates.io/crates/scriptorium-codec) 0.1.0 ([source](https://github.com/signalsandsorcery/scriptorium-audio-media)) | Audio files | Writes what the synth plays to a WAV file. | [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/6de2d59f7ca9483ce7c953dff9c0edb1499dc6e9/next/32-build-your-own-synth/src/main.rs) |
 
 </div>
 
 ### The app's own part
 
 - **The voice:** which parts of the kit one note is made of and how they are joined, and the table of controls:
-  [`src/voice.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/32-build-your-own-synth/src/voice.rs). This is the part that makes it this synth and not another.
+  [`src/voice.rs`](https://github.com/signalsandsorcery/blueprints/blob/6de2d59f7ca9483ce7c953dff9c0edb1499dc6e9/next/32-build-your-own-synth/src/voice.rs). This is the part that makes it this synth and not another.
 - **Messages with a frame:** a key or a knob, and the output frame it is meant for:
-  [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/32-build-your-own-synth/src/engine.rs). The kit does each on its frame.
-- **A tune:** four bars as a list of notes, [`src/tune.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/32-build-your-own-synth/src/tune.rs). A real app has a sequencer here.
-- **Two drawings:** the oscillator's wave and the filter's curve as numbers, [`src/picture.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/32-build-your-own-synth/src/picture.rs).
-- **The page:** the engine behind plain functions for a browser, [`web/src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/32-build-your-own-synth/web/src/lib.rs), and the page that
-  calls them, [`web/page/`](https://github.com/signalsandsorcery/blueprints/tree/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/32-build-your-own-synth/web/page). The page builds its knobs from the engine's own table of controls.
+  [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/6de2d59f7ca9483ce7c953dff9c0edb1499dc6e9/next/32-build-your-own-synth/src/engine.rs). The kit does each on its frame.
+- **A tune:** four bars as a list of notes, [`src/tune.rs`](https://github.com/signalsandsorcery/blueprints/blob/6de2d59f7ca9483ce7c953dff9c0edb1499dc6e9/next/32-build-your-own-synth/src/tune.rs). A real app has a sequencer here.
+- **Two drawings:** the oscillator's wave and the filter's curve as numbers, [`src/picture.rs`](https://github.com/signalsandsorcery/blueprints/blob/6de2d59f7ca9483ce7c953dff9c0edb1499dc6e9/next/32-build-your-own-synth/src/picture.rs).
+- **The page:** the engine behind plain functions for a browser, [`web/src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/6de2d59f7ca9483ce7c953dff9c0edb1499dc6e9/next/32-build-your-own-synth/web/src/lib.rs), and the page that
+  calls them, [`web/page/`](https://github.com/signalsandsorcery/blueprints/tree/6de2d59f7ca9483ce7c953dff9c0edb1499dc6e9/next/32-build-your-own-synth/web/page). The page builds its knobs from the engine's own table of controls.
 
-More on these under [Gaps](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/32-build-your-own-synth/README.md#gaps). To build it step by step, read the [tutorial](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/32-build-your-own-synth/TUTORIAL.md).
+More on these under [Gaps](https://github.com/signalsandsorcery/blueprints/blob/6de2d59f7ca9483ce7c953dff9c0edb1499dc6e9/next/32-build-your-own-synth/README.md#gaps). To build it step by step, read the [tutorial](https://github.com/signalsandsorcery/blueprints/blob/6de2d59f7ca9483ce7c953dff9c0edb1499dc6e9/next/32-build-your-own-synth/TUTORIAL.md).
 
 ## The next one
 
 <div class="music-actions"><a class="music-button primary" href="/examples/piano-roll/tutorial/">Build the piano roll</a><a class="music-button secondary" href="/examples/">All example apps</a></div>
 
-<!-- Made by scripts/example-tutorials.mjs from next/32-build-your-own-synth at 3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713. Do not edit: f7f63fec7f9c694e -->
+<!-- Made by scripts/example-tutorials.mjs from next/32-build-your-own-synth at 6de2d59f7ca9483ce7c953dff9c0edb1499dc6e9. Do not edit: 672a0055bf55556b -->
