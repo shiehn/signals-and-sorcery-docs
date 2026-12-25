@@ -39,33 +39,33 @@ What works today on each platform, with the test that shows it: https://signalsa
 
 ## Published on crates.io
 
-Checked 2026-12-24. All versions start with 0, and a repository's main branch can be ahead of its crate. Components not listed here have no published crate. The same list as data: https://signalsandsorcery.com/crates.json
+Checked 2026-12-25. All versions start with 0, and a repository's main branch can be ahead of its crate. Components not listed here have no published crate. The same list as data: https://signalsandsorcery.com/crates.json
 
 - `cargo add runecraft-contracts`: 0.4.1. Repository: https://github.com/signalsandsorcery/runecraft-audio-core
 - `cargo add runecraft-core`: 0.4.1. Repository: https://github.com/signalsandsorcery/runecraft-audio-core
-- `cargo add runecraft-ipc`: 0.4.1. Repository: https://github.com/signalsandsorcery/runecraft-audio-core
+- `cargo add runecraft-ipc`: 0.4.2. Repository: https://github.com/signalsandsorcery/runecraft-audio-core
 - `cargo add runecraft-log`: 0.4.1. Repository: https://github.com/signalsandsorcery/runecraft-audio-core
 - `cargo add runecraft-rt`: 0.4.1. Repository: https://github.com/signalsandsorcery/runecraft-audio-core
-- `cargo add orrery-time`: 0.4.0. Repository: https://github.com/signalsandsorcery/orrery-musical-time
-- `cargo add aethergate`: 0.1.0. Repository: https://github.com/signalsandsorcery/aethergate-audio-platform
-- `cargo add aethergate-cpal`: 0.1.0. Repository: https://github.com/signalsandsorcery/aethergate-audio-platform
-- `cargo add aethergate-coreaudio`: 0.1.0. Repository: https://github.com/signalsandsorcery/aethergate-audio-platform
-- `cargo add aethergate-wasapi`: 0.1.0. Repository: https://github.com/signalsandsorcery/aethergate-audio-platform
-- `cargo add aethergate-ios`: 0.1.0. Repository: https://github.com/signalsandsorcery/aethergate-audio-platform
-- `cargo add aethergate-android`: 0.1.0. Repository: https://github.com/signalsandsorcery/aethergate-audio-platform
-- `cargo add aethergate-web`: 0.1.0. Repository: https://github.com/signalsandsorcery/aethergate-audio-platform
-- `cargo add cantrips`: 0.5.0. Repository: https://github.com/signalsandsorcery/cantrips-audio-dsp
-- `cargo add scriptorium-codec`: 0.1.0. Repository: https://github.com/signalsandsorcery/scriptorium-audio-media
-- `cargo add summoner`: 0.4.1. Repository: https://github.com/signalsandsorcery/summoner-plugin-host
-- `cargo add summoner-plugin`: 0.4.1. Repository: https://github.com/signalsandsorcery/summoner-plugin-host
-- `cargo add summoner-proto`: 0.4.1. Repository: https://github.com/signalsandsorcery/summoner-plugin-host
-- `cargo add summoner-rt`: 0.4.1. Repository: https://github.com/signalsandsorcery/summoner-plugin-host
-- `cargo add leyline-audio-graph`: 0.2.0. Repository: https://github.com/signalsandsorcery/leyline-audio-graph (The crate named leyline on crates.io is another project.)
-- `cargo add procession`: 0.1.0. Repository: https://github.com/signalsandsorcery/procession-timeline-engine
+- `cargo add orrery-time`: 0.4.1. Repository: https://github.com/signalsandsorcery/orrery-musical-time
+- `cargo add aethergate`: 0.2.0. Repository: https://github.com/signalsandsorcery/aethergate-audio-platform
+- `cargo add aethergate-cpal`: 0.2.0. Repository: https://github.com/signalsandsorcery/aethergate-audio-platform
+- `cargo add aethergate-coreaudio`: 0.2.0. Repository: https://github.com/signalsandsorcery/aethergate-audio-platform
+- `cargo add aethergate-wasapi`: 0.2.0. Repository: https://github.com/signalsandsorcery/aethergate-audio-platform
+- `cargo add aethergate-ios`: 0.2.0. Repository: https://github.com/signalsandsorcery/aethergate-audio-platform
+- `cargo add aethergate-android`: 0.2.0. Repository: https://github.com/signalsandsorcery/aethergate-audio-platform
+- `cargo add aethergate-web`: 0.2.0. Repository: https://github.com/signalsandsorcery/aethergate-audio-platform
+- `cargo add cantrips`: 0.6.0. Repository: https://github.com/signalsandsorcery/cantrips-audio-dsp
+- `cargo add scriptorium-codec`: 0.3.0. Repository: https://github.com/signalsandsorcery/scriptorium-audio-media
+- `cargo add summoner`: 0.4.3. Repository: https://github.com/signalsandsorcery/summoner-plugin-host
+- `cargo add summoner-plugin`: 0.4.3. Repository: https://github.com/signalsandsorcery/summoner-plugin-host
+- `cargo add summoner-proto`: 0.4.3. Repository: https://github.com/signalsandsorcery/summoner-plugin-host
+- `cargo add summoner-rt`: 0.4.3. Repository: https://github.com/signalsandsorcery/summoner-plugin-host
+- `cargo add leyline-audio-graph`: 0.6.0. Repository: https://github.com/signalsandsorcery/leyline-audio-graph (The crate named leyline on crates.io is another project.)
+- `cargo add procession`: 0.2.0. Repository: https://github.com/signalsandsorcery/procession-timeline-engine
 - `cargo add tapestry-store`: 0.1.0. Repository: https://github.com/signalsandsorcery/tapestry-session-model
-- `cargo add grimoire-core`: 0.1.0. Repository: https://github.com/signalsandsorcery/grimoire-daw-engine
+- `cargo add grimoire-core`: 0.2.0. Repository: https://github.com/signalsandsorcery/grimoire-daw-engine
 - `cargo add runepact`: 0.1.0. Repository: https://github.com/signalsandsorcery/runepact-contract (The parser of the first draft, a manifest. For the songs of today use runepact-reader and runepact-writer from the repository.)
-- `cargo add wayfinder-music`: 0.1.0. Repository: https://github.com/signalsandsorcery/wayfinder-interactive-music (The crate named wayfinder on crates.io is another project.)
+- `cargo add wayfinder-music`: 0.2.0. Repository: https://github.com/signalsandsorcery/wayfinder-interactive-music (The crate named wayfinder on crates.io is another project.)
 
 ## Components
 
