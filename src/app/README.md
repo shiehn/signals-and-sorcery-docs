@@ -13,7 +13,7 @@ The [Studio contributor source](https://github.com/signalsandsorcery/studio) is 
 
 ## From Studio to Lab
 
-Lab is the planned name for the authoring app. Today Studio exports a fixed performance or individual stems. The next step is to let an artist prepare transitions between parts and export a single `.sasplay` file for Minstrel. The [draft interactive music contract](https://github.com/signalsandsorcery/runepact-contract) describes the player manifest. The [arrangement export contract](/contract/arrangement-export/) describes the fixed export Studio writes today.
+Lab is the planned name for the authoring app. The current installers export a fixed performance or individual stems. A coming version also lets you make transitions between your scenes and export the song as one `.sasplay` file, which players such as Minstrel can play in more than one order. You can already read that part in the [source](https://github.com/signalsandsorcery/studio), and the file in the [song format](/contract/interactive/). The [arrangement export contract](/contract/arrangement-export/) describes the fixed export Studio writes today.
 
 [Trace a route through a song](/#interactive-music) or [compare the components behind both products](/components/).
 

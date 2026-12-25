@@ -46,6 +46,6 @@ These cover synth preset history across freeze and reopen, plus stem model setup
 - [Automate Studio](/automation/) from the command line or HTTP API.
 - [Create a generator plug-in](/plugin-sdk/getting-started.html) for the workstation.
 - [Read an arrangement export](/contract/arrangement-export/) to use a fixed performance and its stems.
-- [Explore the draft interactive format](https://github.com/signalsandsorcery/runepact-contract) and its [JSON Schema](/contract/interactive/v1/schema.json) for future Minstrel playback.
+- [Read about the draft `.sasplay` format](/contract/interactive/): one file with a song, its scenes and its transitions, which Minstrel plays.
 
 Ask development questions in [GitHub Discussions](https://github.com/orgs/signalsandsorcery/discussions).

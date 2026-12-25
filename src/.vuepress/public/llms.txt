@@ -64,7 +64,7 @@ Checked 2026-12-24. All versions start with 0, and a repository's main branch ca
 - `cargo add procession`: 0.1.0. Repository: https://github.com/signalsandsorcery/procession-timeline-engine
 - `cargo add tapestry-store`: 0.1.0. Repository: https://github.com/signalsandsorcery/tapestry-session-model
 - `cargo add grimoire-core`: 0.1.0. Repository: https://github.com/signalsandsorcery/grimoire-daw-engine
-- `cargo add runepact`: 0.1.0. Repository: https://github.com/signalsandsorcery/runepact-contract
+- `cargo add runepact`: 0.1.0, the parser of the first draft (a manifest). For the songs of today use `runepact-reader` and `runepact-writer` from the repository. Repository: https://github.com/signalsandsorcery/runepact-contract
 - `cargo add wayfinder-music`: 0.1.0. Repository: https://github.com/signalsandsorcery/wayfinder-interactive-music (The crate named wayfinder on crates.io is another project.)
 
 ## Components
@@ -99,7 +99,7 @@ Checked 2026-12-24. All versions start with 0, and a repository's main branch ca
 
 - [Wayfinder](https://github.com/signalsandsorcery/wayfinder-interactive-music): adaptive music: timed transitions and layers, a developer preview.
 - [Minstrel](https://github.com/signalsandsorcery/minstrel-audio-player): the audio player, a developer preview.
-- [Interactive music contract](https://github.com/signalsandsorcery/runepact-contract): draft .sasplay format. [Manifest schema](https://signalsandsorcery.com/contract/interactive/v1/schema.json)
+- [Interactive music contract](https://github.com/signalsandsorcery/runepact-contract): draft .sasplay format, version 3 today. [Manifest schema of the first draft, version 1](https://signalsandsorcery.com/contract/interactive/v1/schema.json)
 - [Terminal City](https://terminalcity.music/): planned home of the first interactive music made with Lab.
 
 ## Signals & Sorcery Studio (current desktop release)
