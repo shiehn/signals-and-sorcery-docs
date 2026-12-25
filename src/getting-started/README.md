@@ -100,6 +100,23 @@ See [Audio Output](/api-server/audio-routing.html) for details, including a tip 
 - **Check Playback** - Press play to start playback
 - **Rate Limits** - Daily token limits are set per user for the free tier
 
+### Where Your Songs Are, and Uninstalling
+
+New projects go to `Signals and Sorcery` in your Music folder, or wherever you save them.
+
+::: warning Windows: keep projects out of the folder Studio is installed in
+An update replaces that folder and deletes everything in it, your own files too. If you ever saved a project there, open it and
+use **Save As** to put it into your Music folder before you update.
+:::
+
+Uninstalling removes the program. Your songs, recorded takes, samples and settings stay. To free the rest, delete Studio's own
+folders afterwards. The first one also holds takes that you have not put into a project.
+
+| System | Folders |
+|---|---|
+| Windows | `%APPDATA%\signals-and-sorcery`, then `%LOCALAPPDATA%\signals-and-sorcery` |
+| macOS | `~/Library/Application Support/signals-and-sorcery` |
+
 ### Tips for Best Results
 
 - **Be Specific** - Describe sounds in detail: "punchy techno kick with long decay" works better than just "kick"
