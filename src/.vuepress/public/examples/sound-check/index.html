@@ -100,10 +100,36 @@ footer p { margin: 0; color: var(--quiet); font-size: .9rem; }
   .made tr:first-child { display: none; }
   .made td { display: block; padding: 1px 0; border: 0; }
 }
+/* What every page has besides its own style: the last line, and the rules for enlarged pages and for a person's own colours. Whoever
+   takes one page for an app of their own takes this file along. */
+
 /* The way out of every page: the last line, under everything else. */
 .more { margin: 0; padding: 0 12px max(12px, env(safe-area-inset-bottom)); text-align: center; color: var(--quiet); font-size: .8rem; }
 .more a { display: inline-block; padding: 8px 10px; color: inherit; text-underline-offset: 3px; text-decoration-color: #ffffff55; }
 .more a:hover { color: var(--text); }
+
+/* The table of components is wider than the page when somebody has made the letters large. Then it moves sideways by itself. */
+.made { overflow-x: auto; }
+/* What stays at the lower edge of a phone would cover half of a page that is enlarged fourfold. There it goes with the rest. */
+@media (max-width: 479px) and (max-height: 360px) { .desk, .controls, #keyboard { position: relative; } }
+/* Somebody who has chosen a few colours of their own gets no backgrounds and no shadows from the browser. What only those show has a
+   frame or one of that person's colours here. A page adds what no other page has. */
+@media (forced-colors: active) {
+  :where([aria-pressed=true]:not(.play)) { outline: 3px solid; }
+  [aria-pressed=true]:focus-visible { outline: 6px double; }
+  .play { border: 2px solid; }
+  /* A knob is drawn as its own background, and keeps it. */
+  input[type=range] { forced-color-adjust: none; }
+  input[type=range]::-webkit-slider-runnable-track { background: linear-gradient(90deg, Highlight var(--fill, 0%), GrayText var(--fill, 0%)); }
+  input[type=range]::-moz-range-track { background: linear-gradient(90deg, Highlight var(--fill, 0%), GrayText var(--fill, 0%)); }
+  input[type=range]::-webkit-slider-thumb { background: CanvasText; }
+  input[type=range]::-moz-range-thumb { background: CanvasText; }
+  /* What is drawn keeps its colours, and the dark ground that they are made for. */
+  canvas { background-color: var(--well, #101216); forced-color-adjust: none; }
+  :is(.beats, .dots, .place, .lamp) i { outline: 1px solid; }
+  :is(.beats, .dots, .place) i.lit, .lamp.lit i { background: Highlight; forced-color-adjust: none; }
+  :is(#keyboard, #piano) b:is(.lit, .down) { background: Highlight; color: HighlightText; forced-color-adjust: none; }
+}
 
 </style>
 </head>
@@ -360,7 +386,8 @@ function open() {
       }
     };
     node.onprocessorerror = () => say('The sound stopped. Reload the page to start it again.');
-    live = { context, node, volume };
+    const mine = live = { context, node, volume };
+    context.onstatechange = () => heldBack(mine);
     // The page may have changed while the engine started.
     for (const message of first()) node.port.postMessage(message);
     return live;
@@ -399,11 +426,30 @@ document.addEventListener('visibilitychange', async () => {
   letGo();
 });
 
+// A call or another app can also stop the sound under somebody's eyes. Then ask for it again, and if it does not come, say why nothing is
+// heard. The engine keeps all it has: the browser may start it again a minute later.
+let saidHeld = false;
+async function heldBack(was) {
+  if (document.hidden || live !== was) return; // a hidden page is asked when it is looked at
+  if (was.context.state === 'running') {
+    if (saidHeld) say('');
+    saidHeld = false;
+  } else if (playing) {
+    was.context.resume();
+    await new Promise((done) => setTimeout(done, 400));
+    if (document.hidden || live !== was || was.context.state === 'running') return;
+    saidHeld = true;
+    say('The browser holds the sound back. It goes on when the browser lets it.');
+  }
+}
+
 // Give the sound back to the browser. The next press makes a new one.
 function letGo() {
   live.node.port.onmessage = null;
   live.context.close();
   sound = live = context = undefined;
+  if (saidHeld) say('');
+  saidHeld = false;
   coming = [];
   readings = [];
   move(-1);
