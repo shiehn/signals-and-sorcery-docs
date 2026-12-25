@@ -1,6 +1,6 @@
 ---
 title: "Glyphwork: audio widgets in TypeScript"
-description: "Glyphwork is a set of audio widgets for web pages: a knob, a fader, a slider, a level meter, piano keys, a piano roll, a curve lane and waveforms. No dependencies. MIT-licensed."
+description: "Glyphwork is a set of audio widgets for web pages: a knob, a fader, a slider, a pan control, a level meter, a transport display, piano keys, a piano roll, a curve lane and waveforms. No dependencies. MIT-licensed."
 ---
 
 <ComponentHero repo="glyphwork-audio-ui"/>
@@ -20,7 +20,7 @@ Every audio application redraws the same controls: a level meter that doesn't fl
 **What you get today,** in TypeScript with no dependencies, for a browser, Electron or Tauri:
 
 - **Meters:** turn a linear level into decibels and into how full a meter bar is.
-- **Transport:** format bar, beat and tempo as text.
+- **Transport text:** format bar, beat and tempo as one line.
 - **Waveforms:** reduce samples to the lowest and highest value per column.
 - **Stems and trigger pads:** work out which stems are heard under mute and solo, and whether a pad is active, waiting or idle.
 - **A slider:** the browser's own range input with its value and unit beside it. It works with keys and touch, screen readers speak its value, and a double-click or double-tap goes back to a first value.
@@ -29,12 +29,12 @@ Every audio application redraws the same controls: a level meter that doesn't fl
 - **A line view:** a wave or a filter's curve, sharp on dense screens.
 - **A piano roll:** notes on a grid that a person draws, moves, lengthens and shapes, with a mouse, with fingers and with the keyboard.
 - **A fader and a level meter** as on a mixing desk: the fader is fine around 0 dB, the meter shows average, peak and overload.
+- **A pan control:** a short bar that fills from its middle to the side. It is pulled sideways, finely with Shift, holds on to the middle for a moment, and says "left 30" on screen and to a screen reader.
+- **A transport display:** bar, beat and time in digits that stand still while they count.
 - **A curve lane:** the points of a curve over time, for automation.
 - **A waveform view:** a recording at any zoom, with a stretch that a hand marks and a play head.
 
-See them at work: the knob, the keys and the line view in [build your own synth](/examples/build-your-own-synth/), the fader and the meter in the [mixer](/examples/mixer/), the piano roll in the [piano roll](/examples/piano-roll/), the curve lane in [automation](/examples/automation/). The examples run in Chrome and in WebKit, Safari's engine; Firefox and real phones are next on our list.
-
-**Next:** pan controls and transport displays.
+See them at work: the knob, the keys and the line view in [build your own synth](/examples/build-your-own-synth/), the fader and the meter in the [mixer](/examples/mixer/), the piano roll in the [piano roll](/examples/piano-roll/), the curve lane in [automation](/examples/automation/). The pan control and the transport display are new and in no example yet. The examples run in Chrome and in WebKit, Safari's engine; Firefox and real phones are next on our list.
 
 ## Usage example
 
@@ -58,7 +58,7 @@ It is not on npm yet, and you don't need npm to try it. Copy the widget you want
 In a TypeScript project:
 
 ::: tip Runs as shown
-Checked against [src/index.ts](https://github.com/signalsandsorcery/glyphwork-audio-ui/blob/main/src/index.ts) at commit `bcb0cdd`. The API may still change.
+Checked against [src/index.ts](https://github.com/signalsandsorcery/glyphwork-audio-ui/blob/main/src/index.ts) at commit `fa00fe9`. The API may still change.
 :::
 
 ```ts
@@ -98,6 +98,22 @@ const tempo = bindSlider(document.querySelector("#tempo"), document.querySelecto
 });
 tempo.show(98); // from your application: onInput does not hear of it
 ```
+
+A pan control and a transport display, for `<input id="pan" type="range" min="-100" max="100" value="0" aria-label="Pan"> <output id="panText"></output>` and an empty `<div id="place"></div>`:
+
+```ts
+import { bindPan, bindTransport } from "@signalsandsorcery/glyphwork";
+
+const pan = bindPan(document.querySelector("#pan"), document.querySelector("#panText"), {
+  onInput: (place) => console.log(place), // -100 is left, 100 is right
+});
+pan.show(-30); // writes and speaks "left 30"
+
+const place = bindTransport(document.querySelector("#place"));
+place.show({ bar: 9, beat: 1, seconds: 16.2 }); // 9.1  0:16
+```
+
+The pan control says a place, not a level: how loud each side gets for it is your mixer's rule. Call the display's `show` for each picture of the screen; it touches the page only when a digit changes.
 
 Helpers take display data in. Editing goes the other way: a control reports what the user did as a `GlyphworkIntent`, and your application decides what that edit means.
 

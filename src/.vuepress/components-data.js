@@ -177,7 +177,7 @@ export const COMPONENTS = [
     image: 'audio-ui',
     row: 'Extend and display',
     status: "Ready to use",
-    statusDetail: "Nine widgets for web pages: slider, knob, fader, level meter, piano keys, piano roll, curve lane, line view and waveform view, with keyboard and touch. No dependencies: take one file from the repository (it is not on npm yet). At work in nine of our example apps, tried in Chrome and in WebKit, Safari's engine.",
+    statusDetail: "Eleven widgets for web pages: slider, knob, fader, pan control, level meter, transport display, piano keys, piano roll, curve lane, line view and waveform view, with keyboard and touch. No dependencies: take one file from the repository (it is not on npm yet). Nine of them at work in our example apps, tried in Chrome and in WebKit, Safari's engine.",
     statusSource: '/blob/main/src/index.ts',
     tagline: 'Knobs, faders, meters, piano keys, a piano roll and waveforms for web pages.',
     role: 'Audio widgets in TypeScript: knobs, faders, meters, piano keys, a piano roll, waveforms',

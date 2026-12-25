@@ -49,8 +49,11 @@ header h1 { flex: none; }
 .ghost { position: fixed; z-index: 3; margin: -34px 0 0 12px; padding: 5px 10px; border-radius: 8px; background: #2b323b; border: 1px solid #5a6572; pointer-events: none; }
 
 .time { flex: none; margin: 0; font-size: 1.55rem; font-weight: 500; font-variant-numeric: tabular-nums; line-height: 1.2; }
-.time small { display: block; font-size: .85rem; font-weight: 400; color: var(--quiet); }
-.loud { color: #ff8f7a; }
+/* The time stands under the bar and the beat. */
+.time [data-glyphwork=transport] { display: grid; gap: 0; }
+#time [data-part=place] { min-width: 4ch; }
+.time [data-part=time], .time small { font-size: .85rem; font-weight: 400; color: var(--quiet); }
+#loud:not([hidden]) { display: block; color: #ff8f7a; }
 
 .timeline { height: 350px; border-radius: 10px; background: var(--well); touch-action: none; user-select: none; -webkit-user-select: none; box-shadow: 0 0 0 1px #ffffff0b; overflow: hidden; }
 .timeline canvas { display: block; width: 100%; height: 100%; }
@@ -212,7 +215,7 @@ kbd { font: inherit; color: var(--text); padding: 1px 6px; border-radius: 4px; b
     <button class="play" id="play" aria-pressed="false" aria-label="Play">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path class="go" d="M8 5.2v13.6L19 12z"/><path class="halt" d="M6.5 6.5h11v11h-11z"/></svg>
     </button>
-    <p class="time"><span id="time">1.1</span> <small id="clock"></small></p>
+    <div class="time"><div id="time"></div><small id="loud" hidden>Too loud</small></div>
     <div class="switches"><button id="again" aria-pressed="false">Repeat all</button></div>
     <div class="dial">
       <label for="volume">Volume</label>
@@ -389,54 +392,276 @@ async function fileBytes(file, most) {
   }
 }
 
-// Glyphwork's slider, compiled from TypeScript with nothing changed but the word `export`. It is copied because the package
-// has not been published yet. Source: https://github.com/signalsandsorcery/glyphwork-audio-ui, src/slider.ts at commit
-// bcb0cdde2679173bd5b71ace4ce6fc293420b677, MIT license.
-
+/* Glyphwork 0.1.0, MIT, https://github.com/signalsandsorcery/glyphwork-audio-ui. Built by scripts/build.mjs from sources 238e633f808d261c0fd8b0e8f974d1ead2b160319c8cf6cb32fa723b85d4a6de */
+var Glyphwork = Object.assign(Glyphwork || {}, (() => {
+"use strict";
+const scale = (() => {
+/** Equal ways are equal ratios, as the ear hears frequency: from 20 to 20000 the middle is 632. Both ends are above 0. */
+function ratioScale(low, high) {
+    const all = Math.log(high / low);
+    return { place: (value) => Math.log(value / low) / all, value: (place) => low * Math.exp(place * all) };
+}
+return { ratioScale };
+})();
+const pull = (() => {
+/** What a knob, a fader and a pan control share: a range input that is drawn by its own background and pulled. Not for applications. */
+/** With Shift the hand moves the value a tenth as far. */
+const FINE = 0.1;
+/** Puts a widget's own style into the page, once. */
+function oneStyle(page, name, text) {
+    if (page.querySelector(`style[data-glyphwork=${name}]`))
+        return;
+    const style = page.createElement("style");
+    style.dataset.glyphwork = name;
+    style.textContent = text;
+    page.head.append(style);
+}
+/** Rules that hide what the browser draws of a range input. */
+const bareRange = (one) => `
+${one} { appearance: none; -webkit-appearance: none; box-sizing: border-box; margin: 0; padding: 0; border: 0; touch-action: none; cursor: ns-resize; }
+${one}::-webkit-slider-runnable-track { appearance: none; -webkit-appearance: none; background: none; border: 0; }
+${one}::-webkit-slider-thumb { appearance: none; -webkit-appearance: none; width: 0; height: 0; opacity: 0; }
+${one}::-moz-range-track, ${one}::-moz-range-progress { background: none; border: 0; }
+${one}::-moz-range-thumb { width: 0; height: 0; opacity: 0; }
+`;
 /**
- * A slider: the browser's own range input, with its value as text beside it.
- * The input keeps what the browser gives it: arrow, Page, Home and End keys, touch, and its role for screen readers.
+ * Up is more, or `sideways` right is, and `way()` pixels are the whole way from one end to the other. Nothing jumps to where it is
+ * pressed. `settle` may hold a value at a place that is easy to hit; with Shift it is not asked. The input says "input" and "change" as
+ * if the browser had moved it.
  */
+function pullAlong(input, way, signal, { sideways = false, settle = (at) => at } = {}) {
+    /** The finger that pulls, where it was last, and where it has pulled the input to, between the steps too. */
+    let hand = null;
+    const along = (event) => (sideways ? event.clientX : -event.clientY);
+    const say = (what) => { input.dispatchEvent(new Event(what, { bubbles: true })); };
+    input.addEventListener("pointerdown", (event) => {
+        if (event.button || hand || input.disabled)
+            return;
+        input.focus({ preventScroll: true });
+        input.setPointerCapture(event.pointerId);
+        hand = { id: event.pointerId, from: along(event), at: Number(input.value), pulled: false };
+    }, { signal });
+    input.addEventListener("pointermove", (event) => {
+        if (hand?.id !== event.pointerId)
+            return;
+        const [min, max, was] = [Number(input.min || 0), Number(input.max || 100), input.value];
+        const more = ((along(event) - hand.from) / Math.max(1, way())) * (event.shiftKey ? FINE : 1);
+        hand.from = along(event);
+        hand.at = Math.min(max, Math.max(min, hand.at + more * (max - min)));
+        input.value = String(event.shiftKey ? hand.at : settle(hand.at));
+        if (input.value === was)
+            return;
+        hand.pulled = true;
+        say("input");
+    }, { signal });
+    const release = (event) => {
+        if (hand?.id !== event.pointerId)
+            return;
+        const { pulled } = hand;
+        hand = null;
+        if (pulled)
+            say("change");
+    };
+    for (const type of ["pointerup", "pointercancel", "lostpointercapture"])
+        input.addEventListener(type, release, { signal });
+    // Otherwise the browser moves the input itself, to where it was pressed. A touch that catches the page while it still
+    // scrolls cannot be stopped, and asking for it only fills the console.
+    for (const type of ["mousedown", "touchstart"])
+        input.addEventListener(type, (event) => { if (event.cancelable)
+            event.preventDefault(); }, { passive: false, signal });
+}
+return { oneStyle, bareRange, pullAlong };
+})();
+const transport = (() => {
+/** Where the music is: bar and beat, and the time, in digits that stand still while they count. */
+const { oneStyle } = pull;
+const STYLE = `
+[data-glyphwork="transport"] { display: inline-flex; gap: 1em; contain: layout; font-variant-numeric: tabular-nums; white-space: nowrap; }
+[data-glyphwork="transport"] [data-part="place"] { min-width: 6ch; }
+[data-glyphwork="transport"] [data-part="time"] { min-width: 5ch; }
+[data-glyphwork="transport"] [data-part="time"]:empty { display: none; }
+[data-glyphwork="transport"] [data-part="words"] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+`;
+/** Seconds as a clock shows them: "0:07", "12:30", "1:02:03". What has begun but is not over does not count. */
+function clockText(seconds) {
+    const whole = Math.floor(Math.abs(seconds));
+    const [hours, minutes, rest] = [Math.floor(whole / 3600), Math.floor(whole / 60) % 60, whole % 60];
+    const two = (value) => String(value).padStart(2, "0");
+    return `${seconds <= -1 ? "-" : ""}${hours ? `${hours}:${two(minutes)}` : minutes}:${two(rest)}`;
+}
+/**
+ * Makes `host`, an empty element, a display of the place in the music. Font, size and colour are the page's; its parts are
+ * `[data-part="place"]` and `[data-part="time"]`. A screen reader reads it when asked, and does not count along.
+ */
+function bindTransport(host, options = {}) {
+    const { label = "Position", format = ({ bar, beat }, time) => `bar ${bar}, beat ${beat}${time && `, ${time}`}` } = options;
+    const page = host.ownerDocument;
+    oneStyle(page, "transport", STYLE);
+    host.dataset.glyphwork = "transport";
+    const attributes = { role: "timer", "aria-live": "off", "aria-label": label };
+    for (const [name, value] of Object.entries(attributes))
+        host.setAttribute(name, value);
+    const parts = ["place", "time", "words"].map((name) => {
+        const part = page.createElement("span");
+        part.dataset.part = name;
+        if (name !== "words")
+            part.setAttribute("aria-hidden", "true");
+        return part;
+    });
+    host.replaceChildren(...parts);
+    const shown = ["", "", ""];
+    return {
+        show(place) {
+            const time = place.seconds === undefined ? "" : clockText(place.seconds);
+            const digits = `${place.bar}.${place.beat}`;
+            if (digits === shown[0] && time === shown[1])
+                return;
+            [digits, time, format(place, time)].forEach((text, i) => {
+                if (text !== shown[i])
+                    parts[i].textContent = shown[i] = text;
+            });
+        },
+        remove() {
+            host.replaceChildren();
+            delete host.dataset.glyphwork;
+            for (const name of Object.keys(attributes))
+                host.removeAttribute(name);
+        },
+    };
+}
+return { clockText, bindTransport };
+})();
+return { ...scale, ...transport };
+})());
+
+/* Glyphwork 0.1.0, MIT, https://github.com/signalsandsorcery/glyphwork-audio-ui. Built by scripts/build.mjs from sources 238e633f808d261c0fd8b0e8f974d1ead2b160319c8cf6cb32fa723b85d4a6de */
+var Glyphwork = Object.assign(Glyphwork || {}, (() => {
+"use strict";
+const scale = (() => {
+/** Equal ways are equal ratios, as the ear hears frequency: from 20 to 20000 the middle is 632. Both ends are above 0. */
+function ratioScale(low, high) {
+    const all = Math.log(high / low);
+    return { place: (value) => Math.log(value / low) / all, value: (place) => low * Math.exp(place * all) };
+}
+return { ratioScale };
+})();
+const slider = (() => {
 /** Two presses this close in time are one double press. */
 const DOUBLE_MS = 350;
+/** With a scale the input knows no steps of its own: what an arrow and a Page key move. */
+const ARROW = 0.01;
+const PAGE = 0.1;
 /**
  * Makes `input`, an `<input type="range">` with its `min`, `max` and `step`, a slider that writes its value to `output`.
- * How far it is filled is the style property `--fill`, from 0% to 100%, for the track's background.
+ * How far it is filled is the style property `--fill`, from 0% to 100%, for the track's background, and `--at`, from 0 to 1.
  */
 function bindSlider(input, output, options) {
-    const { unit, home, format = String, onInput } = options;
+    const { unit, home, format = String, scale, onInput, onEnd } = options;
+    let chosen = false; // since the last end
+    const stop = new AbortController();
+    const listen = { signal: stop.signal };
+    const range = () => [Number(input.min || 0), Number(input.max || 100)];
+    const [min, max] = range();
+    const step = Number(input.step || 1); // not a number for "any"
+    let kept = Number(input.value);
+    const own = { min: input.min, max: input.max, step: input.step };
+    if (scale)
+        Object.assign(input, { min: "0", max: "1", step: "0.0001" });
+    /** Within the range and on the steps that the input had. */
+    const onStep = (value) => {
+        const near = step > 0 ? min + Math.round((value - min) / step) * step : value;
+        return Number(Math.min(max, Math.max(min, near)).toPrecision(12));
+    };
+    /** The value at the place where the input is. */
+    const read = () => (scale ? onStep(scale.value(Number(input.value))) : Number(input.value));
     const show = (value) => {
-        input.value = String(value);
-        // The input keeps the value within its range and on its steps.
-        const kept = Number(input.value);
-        const [min, max] = [Number(input.min || 0), Number(input.max || 100)];
-        input.style.setProperty("--fill", `${max > min ? (100 * (kept - min)) / (max - min) : 0}%`);
-        const small = input.ownerDocument.createElement("small");
-        small.textContent = unit;
-        output.replaceChildren(`${format(kept)} `, small);
-        input.setAttribute("aria-valuetext", `${format(kept)} ${unit}`);
+        kept = scale ? onStep(value) : value;
+        input.value = String(scale ? scale.place(kept) : value);
+        // Without a scale the input keeps the value within its range and on its steps.
+        if (!scale)
+            kept = Number(input.value);
+        const [low, high] = range(); // a page may change them
+        const place = high > low ? (Number(input.value) - low) / (high - low) : 0;
+        input.style.setProperty("--fill", `${100 * place}%`);
+        input.style.setProperty("--at", String(place));
+        const text = format(kept);
+        if (unit) {
+            const small = input.ownerDocument.createElement("small");
+            small.textContent = unit;
+            output.replaceChildren(`${text} `, small);
+        }
+        else
+            output.replaceChildren(text);
+        input.setAttribute("aria-valuetext", unit ? `${text} ${unit}` : text);
     };
     const choose = (value) => {
         show(value);
-        onInput(Number(input.value));
+        chosen = true;
+        onInput(kept);
     };
-    input.addEventListener("input", () => choose(Number(input.value)));
+    const end = () => {
+        if (!chosen)
+            return;
+        chosen = false;
+        onEnd?.(kept);
+    };
+    input.addEventListener("input", () => {
+        // The input stays where the hand is, also between two steps of the value.
+        const hand = input.value;
+        if (!scale || read() !== kept)
+            choose(read());
+        if (scale)
+            input.value = hand;
+    }, listen);
+    // The browser says "change" when the hand lets go, and not when the scrolling page took the finger away.
+    input.addEventListener("change", end, listen);
+    input.addEventListener("pointercancel", end, listen);
+    if (scale) {
+        input.addEventListener("keydown", (event) => {
+            const way = { ArrowRight: ARROW, ArrowUp: ARROW, ArrowLeft: -ARROW, ArrowDown: -ARROW, PageUp: PAGE, PageDown: -PAGE }[event.key];
+            if (!way || event.ctrlKey || event.metaKey || event.altKey)
+                return;
+            event.preventDefault();
+            const next = onStep(scale.value(Math.min(1, Math.max(0, scale.place(kept) + way))));
+            // At least one step, where the steps are wider than the way.
+            const to = next === kept ? onStep(kept + Math.sign(way) * (step || 0)) : next;
+            if (to === kept)
+                return;
+            choose(to);
+            end();
+        }, listen);
+    }
     if (home !== undefined) {
         // By pointers and not by "dblclick" or "click": a finger on a range input makes neither. A press that dragged is no press.
-        let last = { at: -Infinity, x: 0 };
-        let down = 0;
-        input.addEventListener("pointerdown", (event) => { down = event.clientX; });
+        const never = { at: -Infinity, x: 0, y: 0 };
+        let last = never;
+        let down = { x: 0, y: 0 };
+        const near = (a, b, way) => Math.abs(a.x - b.x) < way && Math.abs(a.y - b.y) < way;
+        input.addEventListener("pointerdown", (event) => { down = { x: event.clientX, y: event.clientY }; }, listen);
         input.addEventListener("pointerup", (event) => {
-            const still = Math.abs(event.clientX - down) < 6;
-            const again = still && event.timeStamp - last.at < DOUBLE_MS && Math.abs(event.clientX - last.x) < 24;
-            last = again || !still ? { at: -Infinity, x: 0 } : { at: event.timeStamp, x: event.clientX };
-            if (again)
-                choose(home);
-        });
+            const up = { at: event.timeStamp, x: event.clientX, y: event.clientY };
+            const still = near(up, down, 6);
+            const again = still && up.at - last.at < DOUBLE_MS && near(up, last, 24);
+            last = again || !still ? never : up;
+            if (!again)
+                return;
+            choose(home);
+            end();
+        }, listen);
     }
-    show(Number(input.value));
-    return { show };
+    show(kept);
+    return {
+        show,
+        remove() {
+            stop.abort();
+            Object.assign(input, own, { value: String(kept) });
+        },
+    };
 }
+return { bindSlider };
+})();
+return { ...scale, ...slider };
+})());
 
 // Starting the sound, and following what is heard. Every blueprint's page begins with this.
 //
@@ -640,6 +865,7 @@ const { instance: { exports: desk } } = await WebAssembly.instantiate(wasm);
 
 const RATE = 48000; // every sound is brought to this rate when it is read
 const TRACKS = 5;
+const { bindSlider, bindTransport } = Glyphwork;
 
 // Let the page draw. A hidden page draws nothing, and its timers can take a second each.
 const breathe = () => (document.hidden ? undefined : new Promise((done) => setTimeout(done)));
@@ -937,11 +1163,12 @@ function zoom(by, share = 0.5) {
   look(view[0] + long * share * (1 - by), long * by);
 }
 
-const barAndBeat = (at) => {
+const placeOf = (at) => {
   const beats = at / beat() + 1e-6;
-  return `${Math.floor(beats / 4) + 1}.${Math.floor(beats % 4) + 1}`;
+  return { bar: Math.floor(beats / 4) + 1, beat: Math.floor(beats % 4) + 1 };
 };
-const seconds = (at) => `${Math.floor(at / RATE / 60)}:${(Math.floor((at / RATE) * 10) / 10 % 60).toFixed(1).padStart(4, '0')}`;
+const barAndBeat = (at) => Object.values(placeOf(at)).join('.');
+const position = bindTransport($('time'));
 const decibels = (gain) => Math.round(40 * Math.log10(gain)) / 2;
 
 const HUES = [28, 350, 265, 205, 165, 95, 225, 310, 60];
@@ -1079,10 +1306,10 @@ function paint() {
   context.lineTo(x(at) + 7 * scale, 0);
   context.lineTo(x(at), 10 * scale);
   context.fill();
-  const [now, loud] = [barAndBeat(at), performance.now() < loudUntil];
-  if ($('time').textContent !== now) $('time').textContent = now;
-  $('clock').textContent = loud ? 'Too loud' : seconds(at);
-  $('clock').classList.toggle('loud', loud);
+  // While it is too loud, that stands where the time was.
+  const loud = performance.now() < loudUntil;
+  position.show({ ...placeOf(at), seconds: loud ? undefined : at / RATE });
+  $('loud').hidden = !loud;
 }
 
 // Every picture while something moves.

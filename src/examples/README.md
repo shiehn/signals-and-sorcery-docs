@@ -7,7 +7,7 @@ description: "Small, complete audio apps built from the published Signals & Sorc
 
 Small music apps that play in your browser, with nothing to install and no account. New here? Begin with the [drum machine](/examples/drum-machine/): choose a style and press Play.
 
-**Click and play:** [drum machine](/examples/drum-machine/) · [music theory explorer](/examples/music-theory-explorer/) · [media player](/examples/media-player/) · [wave editor](/examples/wave-editor/) · [adaptive soundtrack](/examples/adaptive-soundtrack/) · [build your own synth](/examples/build-your-own-synth/) · [looper](/examples/looper/) · [slow-downer](/examples/slow-downer/) · [patch bay](/examples/patch-bay/) · [sampler](/examples/sampler/) · [piano roll](/examples/piano-roll/) · [play it in](/examples/play-it-in/) · [song from text](/examples/song-from-text/) · [demo tape](/examples/demo-tape/) · [arranger](/examples/arranger/) · [pedalboard](/examples/pedalboard/) · [mixer](/examples/mixer/) · [automation](/examples/automation/) · [clip launcher](/examples/clip-launcher/) · [song inspector](/examples/song-inspector/) · [sound check](/examples/sound-check/)
+**Click and play:** [drum machine](/examples/drum-machine/) · [music theory explorer](/examples/music-theory-explorer/) · [media player](/examples/media-player/) · [wave editor](/examples/wave-editor/) · [adaptive soundtrack](/examples/adaptive-soundtrack/) · [build your own synth](/examples/build-your-own-synth/) · [looper](/examples/looper/) · [slow-downer](/examples/slow-downer/) · [patch bay](/examples/patch-bay/) · [sampler](/examples/sampler/) · [piano roll](/examples/piano-roll/) · [play it in](/examples/play-it-in/) · [best take](/examples/best-take/) · [tracks from disk](/examples/tracks-from-disk/) · [tempo track](/examples/tempo-track/) · [song from text](/examples/song-from-text/) · [demo tape](/examples/demo-tape/) · [arranger](/examples/arranger/) · [pedalboard](/examples/pedalboard/) · [mixer](/examples/mixer/) · [automation](/examples/automation/) · [clip launcher](/examples/clip-launcher/) · [song inspector](/examples/song-inspector/) · [sound check](/examples/sound-check/)
 
 ## In your browser
 
@@ -315,6 +315,87 @@ Four bars go round with a beat. What you play over them, with your computer's ke
 | The sliders and the keys on the page | [Glyphwork](/components/glyphwork-audio-ui/) |
 
 The beat, the instrument's sound, the four bars and the rules for tightening are the app's own part.
+
+### Best take
+
+<a href="/examples/best-take/"><img src="/examples/best-take/best-take.jpg" width="1200" height="630" style="height:auto" alt="Best take: three recordings of the same four bars under each other as waves, with the chosen stretch of each in its colour, and above them the best of all three"></a>
+
+You have played the same four bars three times, and each time something else went wrong. Swipe across the good part of each take, and they become one while you listen. A cut makes no click, and a note that begins on a cut keeps its attack. Three takes come with it, or open your own: WAV and AIFF files stay on your device. Save writes what you hear.
+
+<div class="music-actions"><a class="music-button primary" href="/examples/best-take/">Play it</a></div>
+
+- **Checked in:** Chrome, and WebKit (Safari's engine) on macOS. It has not been tried on a real phone yet.
+- **Not in it yet:** recording (the demo tape does that), moving a take in time, and more than three takes.
+- **Source:** [best take on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/35-best-take). It also runs in a terminal. It is in the folder `next`, for examples that use parts not yet on crates.io.
+- **Tutorial:** [build it in eight steps](/examples/best-take/tutorial/), one component at a time.
+
+#### How it is made
+
+| Part of the app | Component |
+| --- | --- |
+| The join at a cut, and pieces with their fades | [Cantrips](/components/cantrips-audio-dsp/) (`cantrips`) |
+| Reading the takes, and saving the result | [Scriptorium](/components/scriptorium-audio-media/) (`scriptorium-codec`) |
+| Takes and choices on their way to the sound | [Runecraft](/components/runecraft-audio-core/) (`runecraft-core`) |
+| A guard that stops the terminal app if its sound thread ever asks for memory | [Runecraft](/components/runecraft-audio-core/) (`runecraft-rt`) |
+| The sliders | [Glyphwork](/components/glyphwork-audio-ui/) |
+| Sound in the browser | [Aethergate](/components/aethergate-audio-platform/) (`aethergate`, `aethergate-web`) |
+
+The waves on the page, the choice of a stretch from each take, the plan of pieces and the three takes are the app's own part.
+
+### Tracks from disk
+
+<a href="/examples/tracks-from-disk/"><img src="/examples/tracks-from-disk/tracks-from-disk.jpg" width="1200" height="630" style="height:auto" alt="Tracks from disk: 24 long tracks as a grid of small boxes, each with a bar that shows how much of it is read ahead, and above them a slider at 42:14 of an hour"></a>
+
+Up to 24 long recordings together, as long as you like. Only a few seconds of each are in memory; the rest is read while it plays. Go anywhere in the hour and all of them come in on the same frame. A song of 24 tracks and an hour comes with it, made up while it plays. A slider makes the disk slow: tracks that are late fade out, and come back where they should be by then. Or choose your own WAV and AIFF files; they stay on your device.
+
+<div class="music-actions"><a class="music-button primary" href="/examples/tracks-from-disk/">Play it</a></div>
+
+- **Checked in:** Chrome, and WebKit (Safari's engine) on macOS. It has not been tried on a real phone yet.
+- **Not in it yet:** faders and meters (the mixer has them), files with different sample rates, FLAC and MP3 files.
+- **Source:** [tracks from disk on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/36-tracks-from-disk). It also runs in a terminal. It is in the folder `next`, for examples that use parts not yet on crates.io.
+- **Tutorial:** [build it in eight steps](/examples/tracks-from-disk/tutorial/), one component at a time.
+
+#### How it is made
+
+| Part of the app | Component |
+| --- | --- |
+| Each file, played while it is read | [Scriptorium](/components/scriptorium-audio-media/) (`scriptorium-stream`) |
+| Finding the sound in WAV and AIFF files | [Scriptorium](/components/scriptorium-audio-media/) (`scriptorium-codec`) |
+| The 5 ms in which the sound falls and rises at a jump | [Cantrips](/components/cantrips-audio-dsp/) (`cantrips`) |
+| Play, Stop and jumps on their way to the sound | [Runecraft](/components/runecraft-audio-core/) (`runecraft-core`) |
+| A guard that stops the terminal app if its sound thread ever asks for memory | [Runecraft](/components/runecraft-audio-core/) (`runecraft-rt`) |
+| The sliders | [Glyphwork](/components/glyphwork-audio-ui/) |
+| Sound in the browser | [Aethergate](/components/aethergate-audio-platform/) (`aethergate`, `aethergate-web`) |
+
+Waiting until every track has the new place, what happens when the disk is late, and the made-up song are the app's own part.
+
+### Tempo track
+
+<a href="/examples/tempo-track/"><img src="/examples/tempo-track/tempo-track.jpg" width="1200" height="630" style="height:auto" alt="Tempo track: a line for the tempo drawn over eight bars, with the wave of a drum loop below it"></a>
+
+Draw the tempo over eight bars: points, with the tempo held or ramped between them. A bass line and a drum loop follow while you draw, and the drum loop keeps its pitch. Or drop in a loop of your own: a WAV or AIFF file of 1, 2, 4, 8, 16 or 32 beats.
+
+<div class="music-actions"><a class="music-button primary" href="/examples/tempo-track/">Play it</a></div>
+
+- **Checked in:** Chrome, and WebKit (Safari's engine) on macOS. It has not been tried on a real phone yet.
+- **Not in it yet:** other metres than four beats in a bar, finding the tempo of a recording by itself, and saving. The drum loop is within 6 ms of its place, not on the frame as the notes are.
+- **Source:** [the tempo track on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/37-tempo-track). In a terminal it writes the song as a WAV file. It is in the folder `next`, for examples that use parts not yet on crates.io.
+- **Tutorial:** [build it in ten steps](/examples/tempo-track/tutorial/), one component at a time.
+
+#### How it is made
+
+| Part of the app | Component |
+| --- | --- |
+| The tempo map: which frame a place in the bars falls on, also in a ramp | [Orrery](/components/orrery-musical-time/) (`orrery-time`) |
+| Every note on its frame | [Procession](/components/procession-timeline-engine/) (`procession`) |
+| The loop, slower or faster at its pitch | [Cantrips](/components/cantrips-audio-dsp/) (`cantrips`) |
+| The bass and the sounds of the drums | [Cantrips](/components/cantrips-audio-dsp/) (`cantrips-synth`) |
+| Reading a loop of your own | [Scriptorium](/components/scriptorium-audio-media/) (`scriptorium-codec`) |
+| A new tempo line on its way to the sound | [Runecraft](/components/runecraft-audio-core/) (`runecraft-core`) |
+| The tempo line and the wave on the page | [Glyphwork](/components/glyphwork-audio-ui/) |
+| Sound in the browser | [Aethergate](/components/aethergate-audio-platform/) (`aethergate`, `aethergate-web`) |
+
+Steering the loop to its place, the built-in drums and the bass line are the app's own part.
 
 ### Song from text
 
