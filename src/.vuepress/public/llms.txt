@@ -64,7 +64,7 @@ Checked 2026-12-24. All versions start with 0, and a repository's main branch ca
 - `cargo add procession`: 0.1.0. Repository: https://github.com/signalsandsorcery/procession-timeline-engine
 - `cargo add tapestry-store`: 0.1.0. Repository: https://github.com/signalsandsorcery/tapestry-session-model
 - `cargo add grimoire-core`: 0.1.0. Repository: https://github.com/signalsandsorcery/grimoire-daw-engine
-- `cargo add runepact`: 0.1.0, the parser of the first draft (a manifest). For the songs of today use `runepact-reader` and `runepact-writer` from the repository. Repository: https://github.com/signalsandsorcery/runepact-contract
+- `cargo add runepact`: 0.1.0. Repository: https://github.com/signalsandsorcery/runepact-contract (The parser of the first draft, a manifest. For the songs of today use runepact-reader and runepact-writer from the repository.)
 - `cargo add wayfinder-music`: 0.1.0. Repository: https://github.com/signalsandsorcery/wayfinder-interactive-music (The crate named wayfinder on crates.io is another project.)
 
 ## Components

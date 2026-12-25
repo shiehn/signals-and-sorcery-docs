@@ -120,7 +120,8 @@
     {
       "name": "runepact",
       "version": "0.1.0",
-      "repository": "https://github.com/signalsandsorcery/runepact-contract"
+      "repository": "https://github.com/signalsandsorcery/runepact-contract",
+      "note": "The parser of the first draft, a manifest. For the songs of today use runepact-reader and runepact-writer from the repository."
     },
     {
       "name": "wayfinder-music",
