@@ -57,6 +57,12 @@ function fetchManifest() {
   return manifestPromise;
 }
 
+const sourceLink = (entry) => (
+  entry && typeof entry.sourceUrl === 'string' && /^https:\/\/github\.com\/signalsandsorcery\/studio\//.test(entry.sourceUrl)
+    ? [' · ', h('a', { href: entry.sourceUrl, target: '_blank', rel: 'noopener noreferrer' }, 'Source of this version')]
+    : []
+);
+
 const DownloadLinks = defineComponent({
   name: 'DownloadLinks',
   setup() {
@@ -82,6 +88,7 @@ const DownloadLinks = defineComponent({
         return h('li', { style: 'margin: 10px 0;' }, [
           h('strong', [h('a', { href: entry.url }, label)]),
           `${version}: ${blurb}`,
+          ...sourceLink(entry),
         ]);
       }
       return h('li', { style: 'margin: 10px 0;' }, [h('strong', label), ': coming soon']);
@@ -125,6 +132,7 @@ const comingSoon = () => h('p', [h('strong', 'Coming soon.')]);
 const installer = (entry, label, note) => h('li', { class: 'sas-download' }, [
   h('a', { href: entry.url }, label),
   versionText(entry) ? ` (${versionText(entry)})` : '',
+  ...sourceLink(entry),
   h('br'),
   note,
 ]);
