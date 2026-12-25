@@ -300,7 +300,7 @@ Four bars go round with a beat. What you play over them, with your computer's ke
 - **Checked in:** Chrome, and WebKit (Safari's engine) on macOS. It has not been tried on a real phone yet.
 - **Not in it yet:** more than one instrument, more than four bars, and notes that are kept when you close the page.
 - **Source:** [the play it in on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/33-play-it-in). It also runs in a terminal. It is in the folder `next`, for examples that use parts not yet on crates.io.
-- **Tutorial:** [build it in ten steps](/examples/play-it-in/tutorial/), one component at a time.
+- **Tutorial:** [build it in eleven steps](/examples/play-it-in/tutorial/), one component at a time.
 
 #### How it is made
 
@@ -506,7 +506,7 @@ Lifting a pedal before it is put down, so that the cables never go round in a ci
 
 <a href="/examples/mixer/"><img src="/examples/mixer/mixer.jpg" width="1200" height="630" style="height:auto" alt="The mixer: eight strips and a master, each with a fader, a meter, pan, mute, solo, an effect and two sends"></a>
 
-Eight tracks play a small song in a loop. Pull it apart: solo the bass, throw the strings to the left, put another effect in the drums while they play. Each strip has a fader with a meter, pan, mute, solo, one effect, and two sends, an echo and a room. Changing an effect fades the old one into the new one, and the other tracks do not lose a sample. Undo takes back the last move.
+Eight tracks play a small song in a loop. Pull it apart: solo the bass, throw the strings to the left, put another effect in the drums while they play. Each strip has a fader with a meter, pan, mute, solo, one effect, and two sends, an echo and a room. Changing an effect fades the old one into the new one, and the other tracks do not lose a sample. Put Duck into the bass, and it steps aside with each beat of the kick. Undo takes back the last move.
 
 <div class="music-actions"><a class="music-button primary" href="/examples/mixer/">Play it</a></div>
 
@@ -642,6 +642,16 @@ Tap in a tune, type `!`, and the program dies in the middle of a save, as if you
 - **Built with:** [Tapestry](/components/tapestry-session-model/), [Aethergate](/components/aethergate-audio-platform/), [Runecraft](/components/runecraft-audio-core/), [Cantrips](/components/cantrips-audio-dsp/) and [Scriptorium](/components/scriptorium-audio-media/).
 - **Source:** [the unbreakable sketchpad on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/blueprints/18-unbreakable-sketchpad).
 - **Tutorial:** [build it step by step](https://github.com/signalsandsorcery/blueprints/blob/main/blueprints/18-unbreakable-sketchpad/TUTORIAL.md).
+
+### Unbreakable recorder
+
+Record, pull the plug, start it again: the take is there. It says all the time which second is safe, and while the disk keeps up at most one second is at risk. It runs in a terminal and records an input that sings; your microphone is opened only if you ask for it with `--microphone`.
+
+- **Tested:** cut off at each of the disk's 57 steps in a take of four seconds, in eight ways each, on a simulated disk that also hangs and runs full; and eight recorders were ended while they wrote on a real disk. Nothing that was called safe was missing. That is not the same as a real power cut, which nobody has tried yet, and no real microphone has been tried either.
+- **Not in it yet:** a click or playing along, more than two channels, and waiting for a device that went away.
+- **Built with:** [Scriptorium](/components/scriptorium-audio-media/), [Aethergate](/components/aethergate-audio-platform/), [Runecraft](/components/runecraft-audio-core/) and [Cantrips](/components/cantrips-audio-dsp/).
+- **Source:** [the unbreakable recorder on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/38-unbreakable-recorder). It is in the folder `next`, for examples that use parts not yet on crates.io.
+- **Tutorial:** [build it step by step](https://github.com/signalsandsorcery/blueprints/blob/main/next/38-unbreakable-recorder/TUTORIAL.md).
 
 ### Mastering command line
 

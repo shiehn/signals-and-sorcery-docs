@@ -10,7 +10,7 @@ editLink: false
 
 This is what you will have at the end.
 
-<div class="music-actions"><a class="music-button primary" href="/examples/tempo-track/">Play it</a><a class="music-button secondary" href="https://github.com/signalsandsorcery/blueprints/tree/391624d466064b42749aae1fbec57d266e29899e/next/37-tempo-track">Read its code</a></div>
+<div class="music-actions"><a class="music-button primary" href="/examples/tempo-track/">Play it</a><a class="music-button secondary" href="https://github.com/signalsandsorcery/blueprints/tree/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/37-tempo-track">Read its code</a></div>
 
 To run the commands below, install [Rust](https://rustup.rs) and get the code:
 
@@ -20,8 +20,8 @@ cd blueprints
 ```
 
 Each step adds one component and ends with something you can hear or see. The code is the app's own, cut to the lines
-that matter; `// …` stands for lines left out. Run the commands from the folder [`next/`](https://github.com/signalsandsorcery/blueprints/tree/391624d466064b42749aae1fbec57d266e29899e/next). The
-[root README](https://github.com/signalsandsorcery/blueprints/blob/391624d466064b42749aae1fbec57d266e29899e/README.md) says what to install.
+that matter; `// …` stands for lines left out. Run the commands from the folder [`next/`](https://github.com/signalsandsorcery/blueprints/tree/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next). The
+[root README](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/README.md) says what to install.
 
 The words used here: a **frame** is one sample of every channel. The **callback** is the function the audio device
 calls whenever it needs the next frames. A **tick** is a small part of a beat: musical time, which the tempo turns
@@ -35,7 +35,7 @@ The bass line is played by one small voice: a saw, a low-pass filter over it, an
 It is notes and not a recording, because notes can be put on any frame. That makes them the measure for the rest: the
 question of this app is where a note falls when the tempo moves.
 
-From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/391624d466064b42749aae1fbec57d266e29899e/next/37-tempo-track/src/engine.rs):
+From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/37-tempo-track/src/engine.rs):
 
 ```rust
 VOICE * self.filter.tick(self.oscillator.tick(self.hz)) * self.envelope.tick()
@@ -55,7 +55,7 @@ The tempo line is a row of points. Each has a tick, a tempo, and a word on how i
 next point, or it ramps to the next point's tempo. `orrery-time` makes a map of them. The map says on which frame a
 tick falls, which is all an engine needs to know of a tempo.
 
-From [`src/song.rs`](https://github.com/signalsandsorcery/blueprints/blob/391624d466064b42749aae1fbec57d266e29899e/next/37-tempo-track/src/song.rs):
+From [`src/song.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/37-tempo-track/src/song.rs):
 
 ```rust
 let change = TempoChange::new(tempo.at, tempo.milli_bpm);
@@ -82,7 +82,7 @@ The sequencer has the notes on a timeline, in ticks, and the map. It works a lit
 it asks the map for the frame and sends the note to the audio side with that frame on it. A new tempo line is one
 call, also while it plays. The song then plays on from the same place in the bars.
 
-From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/391624d466064b42749aae1fbec57d266e29899e/next/37-tempo-track/src/engine.rs):
+From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/37-tempo-track/src/engine.rs):
 
 ```rust
 let map = Arc::new(next.tempo_map(self.rate)?);
@@ -92,7 +92,7 @@ effective = self.seq.set_time_map(map, at).map_err(why)?.effective;
 The audio side makes the frames up to each event and then takes the event in. So a note begins on its own frame, in
 the middle of a block if need be, and blocks of any size give the same sound.
 
-Also from [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/391624d466064b42749aae1fbec57d266e29899e/next/37-tempo-track/src/engine.rs):
+Also from [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/37-tempo-track/src/engine.rs):
 
 ```rust
 self.player
@@ -119,7 +119,7 @@ own speed. So the loop is not on the timeline. In its place the timeline gets a 
 0 to beat 32, with a point on every sixteenth. It is a curve like one for a filter, but what it says is how far the
 song has come.
 
-From [`src/song.rs`](https://github.com/signalsandsorcery/blueprints/blob/391624d466064b42749aae1fbec57d266e29899e/next/37-tempo-track/src/song.rs):
+From [`src/song.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/37-tempo-track/src/song.rs):
 
 ```rust
 let points = (0..=steps)
@@ -133,7 +133,7 @@ let points = (0..=steps)
 For every sixteenth the sequencer now sends an event: on this frame the song is at this beat, and by that frame it
 will be at the next sixteenth. The audio side keeps the last one. From it follows how many beats go by in one frame:
 
-From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/391624d466064b42749aae1fbec57d266e29899e/next/37-tempo-track/src/engine.rs):
+From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/37-tempo-track/src/engine.rs):
 
 ```rust
 Ramp::Linear { until, to } if until > self.from => {
@@ -159,7 +159,7 @@ their product is the speed.
 The stretch takes a new speed in with its next piece, so it is always a little off. Every 64 frames the engine looks
 how far, and adds to the speed or takes from it what makes the distance up in a tenth of a second.
 
-From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/391624d466064b42749aae1fbec57d266e29899e/next/37-tempo-track/src/engine.rs):
+From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/37-tempo-track/src/engine.rs):
 
 ```rust
 // Where the recording should be on this frame, and how many of its frames go by in one of the device's.
@@ -190,7 +190,7 @@ Component: [`scriptorium-codec`](https://crates.io/crates/scriptorium-codec), au
 app guesses from the length: of 1, 2, 4, 8, 16 and 32 beats, the one that puts the loop's own tempo between 70 and
 140 beats a minute.
 
-From [`src/loops.rs`](https://github.com/signalsandsorcery/blueprints/blob/391624d466064b42749aae1fbec57d266e29899e/next/37-tempo-track/src/loops.rs):
+From [`src/loops.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/37-tempo-track/src/loops.rs):
 
 ```rust
 let decoded = decode(bytes, 2).map_err(|error| error.to_string())?;
@@ -210,7 +210,7 @@ Component: [`runecraft-core`](https://crates.io/crates/runecraft-core), queues t
 The callback must never wait for another thread, so nothing is handed to it under a lock. The notes go through one
 queue and the orders through another: a new loop, or two new levels. Each order has the frame it happens on.
 
-From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/391624d466064b42749aae1fbec57d266e29899e/next/37-tempo-track/src/engine.rs):
+From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/37-tempo-track/src/engine.rs):
 
 ```rust
 let (to_audio, from_control) = ring::<Event>(EVENT_RING);
@@ -234,7 +234,7 @@ The engine is written once, as a `Process`: a function that fills the next frame
 device, from a browser, or from a plain loop with no device at all. The terminal program and the self-test use the
 last.
 
-From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/391624d466064b42749aae1fbec57d266e29899e/next/37-tempo-track/src/engine.rs):
+From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/37-tempo-track/src/engine.rs):
 
 ```rust
 let (process, arrives) = deferred();
@@ -254,7 +254,7 @@ Component: [`runecraft-rt`](https://crates.io/crates/runecraft-rt), a guard for 
 Asking for memory can take any length of time, and the callback has none to spare. `runecraft-rt`'s allocator counts
 every request, so a test can say that there were none.
 
-From [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/391624d466064b42749aae1fbec57d266e29899e/next/37-tempo-track/src/main.rs):
+From [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/37-tempo-track/src/main.rs):
 
 ```rust
 #[global_allocator]
@@ -274,7 +274,7 @@ Component: [`aethergate-web`](https://crates.io/crates/aethergate-web), loudspea
 The same engine is built as WebAssembly and runs in the browser's audio thread. A browser asks for 128 frames at a
 time.
 
-From [`web/src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/391624d466064b42749aae1fbec57d266e29899e/next/37-tempo-track/web/src/lib.rs):
+From [`web/src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/37-tempo-track/web/src/lib.rs):
 
 ```rust
 let (process, ready) = engine::deferred();
@@ -294,8 +294,8 @@ cargo run --release -p tempo-track-web
 
 ## Where to go next
 
-- [`README.md`](https://github.com/signalsandsorcery/blueprints/blob/391624d466064b42749aae1fbec57d266e29899e/next/37-tempo-track/README.md) has the gaps: what the loop cannot do yet, and what nobody has heard.
-- Blueprint 31, [automation](https://github.com/signalsandsorcery/blueprints/tree/391624d466064b42749aae1fbec57d266e29899e/next/31-automation), draws curves for a filter and a level with the same sequencer.
+- [`README.md`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/37-tempo-track/README.md) has the gaps: what the loop cannot do yet, and what nobody has heard.
+- Blueprint 31, [automation](https://github.com/signalsandsorcery/blueprints/tree/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/31-automation), draws curves for a filter and a level with the same sequencer.
 - Blueprint 04, the slow-downer, uses the same stretch on a whole song.
 
 ## The formula
@@ -308,33 +308,33 @@ in your own app.
 
 | Component | It gives | What it does here | Where |
 | --- | --- | --- | --- |
-| [`orrery-time`](https://github.com/signalsandsorcery/orrery-musical-time/tree/8f1e3c6bc7352d15419ccaefa1fafea9d39708bd/crates/orrery-time) at `8f1e3c6` | Tempo and meter | Is the tempo map: it says on which frame a place in the bars falls, with tempos that hold, jump and ramp. | [`src/song.rs`](https://github.com/signalsandsorcery/blueprints/blob/391624d466064b42749aae1fbec57d266e29899e/next/37-tempo-track/src/song.rs) |
-| [`procession`](https://crates.io/crates/procession) 0.1.0 ([source](https://github.com/signalsandsorcery/procession-timeline-engine)) | A sequencer | Gives every note the frame it is due on, by the map, and says where in the bars the song is and how fast it moves. It keeps back a note that only goes on where Play begins, and ends the note that sounds when it stops: the engine has no line for either. | [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/391624d466064b42749aae1fbec57d266e29899e/next/37-tempo-track/src/engine.rs) |
-| [`cantrips`](https://github.com/signalsandsorcery/cantrips-audio-dsp/tree/7b56e3a5dd43ae0b6cbf5ff5623dccac33933b03/crates/cantrips) at `7b56e3a` | Effects | The stretch, which plays the drum loop slower or faster at the pitch it has, and a limiter at the end. | [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/391624d466064b42749aae1fbec57d266e29899e/next/37-tempo-track/src/engine.rs) |
-| [`cantrips-synth`](https://github.com/signalsandsorcery/cantrips-audio-dsp/tree/7b56e3a5dd43ae0b6cbf5ff5623dccac33933b03/crates/cantrips-synth) at `7b56e3a` | A synth kit | The voice of the bass line, and the filter and the noise of the built-in drums. | [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/391624d466064b42749aae1fbec57d266e29899e/next/37-tempo-track/src/engine.rs) |
-| [`scriptorium-codec`](https://crates.io/crates/scriptorium-codec) 0.1.0 ([source](https://github.com/signalsandsorcery/scriptorium-audio-media)) | WAV and AIFF files | Reads a loop that is dropped in. | [`src/loops.rs`](https://github.com/signalsandsorcery/blueprints/blob/391624d466064b42749aae1fbec57d266e29899e/next/37-tempo-track/src/loops.rs) |
-| [`runecraft-core`](https://crates.io/crates/runecraft-core) 0.4.1 ([source](https://github.com/signalsandsorcery/runecraft-audio-core)) | Queues that never lock | Carry the notes, a new loop and the two levels from the control side to the audio side. | [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/391624d466064b42749aae1fbec57d266e29899e/next/37-tempo-track/src/engine.rs) |
-| [`aethergate`](https://crates.io/crates/aethergate) 0.1.0 ([source](https://github.com/signalsandsorcery/aethergate-audio-platform)) | The audio callback | Is the one interface the engine is written for, with a device or without one. It never asks for more frames at once than it promised, and splits a larger call of the device: the engine makes its room once and checks no size. | [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/391624d466064b42749aae1fbec57d266e29899e/next/37-tempo-track/src/engine.rs) |
-| [`aethergate-web`](https://crates.io/crates/aethergate-web) 0.1.0 ([source](https://github.com/signalsandsorcery/aethergate-audio-platform)) | Loudspeakers in a browser | Plays the engine in a web page, with the same promise about the size of a call. | [`web/src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/391624d466064b42749aae1fbec57d266e29899e/next/37-tempo-track/web/src/lib.rs) |
-| [`runecraft-rt`](https://crates.io/crates/runecraft-rt) 0.4.1 ([source](https://github.com/signalsandsorcery/runecraft-audio-core)) | A guard for the audio thread | Counts for the self-test that the audio callback never asks for memory, and ends the program if the callback asks for any or frees any. | [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/391624d466064b42749aae1fbec57d266e29899e/next/37-tempo-track/src/main.rs) |
+| [`orrery-time`](https://github.com/signalsandsorcery/orrery-musical-time/tree/8f1e3c6bc7352d15419ccaefa1fafea9d39708bd/crates/orrery-time) at `8f1e3c6` | Tempo and meter | Is the tempo map: it says on which frame a place in the bars falls, with tempos that hold, jump and ramp. | [`src/song.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/37-tempo-track/src/song.rs) |
+| [`procession`](https://crates.io/crates/procession) 0.1.0 ([source](https://github.com/signalsandsorcery/procession-timeline-engine)) | A sequencer | Gives every note the frame it is due on, by the map, and says where in the bars the song is and how fast it moves. It keeps back a note that only goes on where Play begins, and ends the note that sounds when it stops: the engine has no line for either. | [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/37-tempo-track/src/engine.rs) |
+| [`cantrips`](https://github.com/signalsandsorcery/cantrips-audio-dsp/tree/7b56e3a5dd43ae0b6cbf5ff5623dccac33933b03/crates/cantrips) at `7b56e3a` | Effects | The stretch, which plays the drum loop slower or faster at the pitch it has, and a limiter at the end. | [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/37-tempo-track/src/engine.rs) |
+| [`cantrips-synth`](https://github.com/signalsandsorcery/cantrips-audio-dsp/tree/7b56e3a5dd43ae0b6cbf5ff5623dccac33933b03/crates/cantrips-synth) at `7b56e3a` | A synth kit | The voice of the bass line, and the filter and the noise of the built-in drums. | [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/37-tempo-track/src/engine.rs) |
+| [`scriptorium-codec`](https://crates.io/crates/scriptorium-codec) 0.1.0 ([source](https://github.com/signalsandsorcery/scriptorium-audio-media)) | WAV and AIFF files | Reads a loop that is dropped in. | [`src/loops.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/37-tempo-track/src/loops.rs) |
+| [`runecraft-core`](https://crates.io/crates/runecraft-core) 0.4.1 ([source](https://github.com/signalsandsorcery/runecraft-audio-core)) | Queues that never lock | Carry the notes, a new loop and the two levels from the control side to the audio side. | [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/37-tempo-track/src/engine.rs) |
+| [`aethergate`](https://crates.io/crates/aethergate) 0.1.0 ([source](https://github.com/signalsandsorcery/aethergate-audio-platform)) | The audio callback | Is the one interface the engine is written for, with a device or without one. It never asks for more frames at once than it promised, and splits a larger call of the device: the engine makes its room once and checks no size. | [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/37-tempo-track/src/engine.rs) |
+| [`aethergate-web`](https://crates.io/crates/aethergate-web) 0.1.0 ([source](https://github.com/signalsandsorcery/aethergate-audio-platform)) | Loudspeakers in a browser | Plays the engine in a web page, with the same promise about the size of a call. | [`web/src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/37-tempo-track/web/src/lib.rs) |
+| [`runecraft-rt`](https://crates.io/crates/runecraft-rt) 0.4.1 ([source](https://github.com/signalsandsorcery/runecraft-audio-core)) | A guard for the audio thread | Counts for the self-test that the audio callback never asks for memory, and ends the program if the callback asks for any or frees any. | [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/37-tempo-track/src/main.rs) |
 
 </div>
 
 The lane you draw in, the picture of the loop, the bar and beat, and the two sliders are
 [Glyphwork](https://github.com/signalsandsorcery/glyphwork-audio-ui)'s, our component for audio controls. It is
-JavaScript and no crate, so it has no row: [`crates/blueprint-web`](https://github.com/signalsandsorcery/blueprints/tree/391624d466064b42749aae1fbec57d266e29899e/crates/blueprint-web) keeps unchanged copies
+JavaScript and no crate, so it has no row: [`crates/blueprint-web`](https://github.com/signalsandsorcery/blueprints/tree/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/crates/blueprint-web) keeps unchanged copies
 of its built files.
 
 ### The app's own part
 
-- **The tempo line as plain data,** what a line may be, and the bass line: [`src/song.rs`](https://github.com/signalsandsorcery/blueprints/blob/391624d466064b42749aae1fbec57d266e29899e/next/37-tempo-track/src/song.rs).
-- **How many beats a loop has,** and the built-in drums: [`src/loops.rs`](https://github.com/signalsandsorcery/blueprints/blob/391624d466064b42749aae1fbec57d266e29899e/next/37-tempo-track/src/loops.rs).
-- **Keeping a recording in its place:** `Rig::steer` in [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/391624d466064b42749aae1fbec57d266e29899e/next/37-tempo-track/src/engine.rs).
+- **The tempo line as plain data,** what a line may be, and the bass line: [`src/song.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/37-tempo-track/src/song.rs).
+- **How many beats a loop has,** and the built-in drums: [`src/loops.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/37-tempo-track/src/loops.rs).
+- **Keeping a recording in its place:** `Rig::steer` in [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/37-tempo-track/src/engine.rs).
 
-To build it step by step, read the [tutorial](https://github.com/signalsandsorcery/blueprints/blob/391624d466064b42749aae1fbec57d266e29899e/next/37-tempo-track/TUTORIAL.md).
+To build it step by step, read the [tutorial](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/37-tempo-track/TUTORIAL.md).
 
 ## The next one
 
 <div class="music-actions"><a class="music-button primary" href="/examples/song-from-text/tutorial/">Build the song from text</a><a class="music-button secondary" href="/examples/">All example apps</a></div>
 
-<!-- Made by scripts/example-tutorials.mjs from next/37-tempo-track at 391624d466064b42749aae1fbec57d266e29899e. Do not edit: a1268e05167afb14 -->
+<!-- Made by scripts/example-tutorials.mjs from next/37-tempo-track at 3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713. Do not edit: 8f2021e06d1011b7 -->

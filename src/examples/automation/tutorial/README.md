@@ -10,7 +10,7 @@ editLink: false
 
 This is what you will have at the end.
 
-<div class="music-actions"><a class="music-button primary" href="/examples/automation/">Play it</a><a class="music-button secondary" href="https://github.com/signalsandsorcery/blueprints/tree/391624d466064b42749aae1fbec57d266e29899e/next/31-automation">Read its code</a></div>
+<div class="music-actions"><a class="music-button primary" href="/examples/automation/">Play it</a><a class="music-button secondary" href="https://github.com/signalsandsorcery/blueprints/tree/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/31-automation">Read its code</a></div>
 
 To run the commands below, install [Rust](https://rustup.rs) and get the code:
 
@@ -20,7 +20,7 @@ cd blueprints
 ```
 
 Each step adds one component and ends with something you can hear or see. The code is the app's own, cut to the lines that
-matter; `// …` stands for lines left out. Run the commands from the folder [`next/`](https://github.com/signalsandsorcery/blueprints/tree/391624d466064b42749aae1fbec57d266e29899e/next). The [root README](https://github.com/signalsandsorcery/blueprints/blob/391624d466064b42749aae1fbec57d266e29899e/README.md) says
+matter; `// …` stands for lines left out. Run the commands from the folder [`next/`](https://github.com/signalsandsorcery/blueprints/tree/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next). The [root README](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/README.md) says
 what to install.
 
 The words used here: a **frame** is one sample of every channel. The **callback** is the function the audio device calls
@@ -35,7 +35,7 @@ The loop is 32 notes on one small voice: an oscillator, shaped by an envelope. W
 length in frames and keeps it whatever the tempo is. Notes are played where the tempo puts them. So the curves, which are
 drawn in beats, and the sound stay together at any tempo.
 
-From [`src/sound.rs`](https://github.com/signalsandsorcery/blueprints/blob/391624d466064b42749aae1fbec57d266e29899e/next/31-automation/src/sound.rs):
+From [`src/sound.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/31-automation/src/sound.rs):
 
 ```rust
 VOICE * self.oscillator.tick(self.hz) * self.envelope.tick()
@@ -54,7 +54,7 @@ Component: [`procession`](https://crates.io/crates/procession), a sequencer.
 A curve is a row of points. Each has a tick, a value, and the line to the next point: a step, a straight line or a bent
 one. The sequencer takes them as a region on a lane of its own, one lane for each parameter.
 
-From [`src/curves.rs`](https://github.com/signalsandsorcery/blueprints/blob/391624d466064b42749aae1fbec57d266e29899e/next/31-automation/src/curves.rs):
+From [`src/curves.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/31-automation/src/curves.rs):
 
 ```rust
 let curve = Source::Automation {
@@ -81,7 +81,7 @@ The tempo map says on which frame a tick falls. The points are in ticks, so anot
 with them. A tempo may change in the middle of a line. The sequencer ends the line there and begins another, because a line
 that is straight in beats has a bend in frames at that place.
 
-From [`src/curves.rs`](https://github.com/signalsandsorcery/blueprints/blob/391624d466064b42749aae1fbec57d266e29899e/next/31-automation/src/curves.rs):
+From [`src/curves.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/31-automation/src/curves.rs):
 
 ```rust
 TempoMap::new(rate, &tempos, &[MeterChange::new(0, BEATS as u16, 4)])
@@ -100,7 +100,7 @@ Component: [`procession`](https://crates.io/crates/procession), whose events kno
 The audio side keeps the last event of each parameter. For every frame it asks that event what the value is. It does not
 matter how many frames the device asks for at once: frame 96 000 gets the value of frame 96 000.
 
-From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/391624d466064b42749aae1fbec57d266e29899e/next/31-automation/src/engine.rs):
+From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/31-automation/src/engine.rs):
 
 ```rust
 let curve = || self.ramp.value_at(self.from, self.value, frame);
@@ -108,7 +108,7 @@ let curve = || self.ramp.value_at(self.from, self.value, frame);
 
 The block is made in pieces: the frames up to an event, then the event, then the frames after it.
 
-From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/391624d466064b42749aae1fbec57d266e29899e/next/31-automation/src/engine.rs):
+From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/31-automation/src/engine.rs):
 
 ```rust
 rig.run(start, done, at);
@@ -129,7 +129,7 @@ Component: [`cantrips`](https://github.com/signalsandsorcery/cantrips-audio-dsp/
 The level is drawn in dB, and its gain is made on every frame. A straight line in dB is a fade that sounds even. A straight
 line in gain is not: it seems to do nothing for a long time and then falls away.
 
-From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/391624d466064b42749aae1fbec57d266e29899e/next/31-automation/src/engine.rs):
+From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/31-automation/src/engine.rs):
 
 ```rust
 db_to_gain(db)
@@ -138,7 +138,7 @@ db_to_gain(db)
 The filter is the kit's, and its cutoff may move at every sample. The echo gets the sound times the echo's value, and what
 comes back is added.
 
-From [`src/sound.rs`](https://github.com/signalsandsorcery/blueprints/blob/391624d466064b42749aae1fbec57d266e29899e/next/31-automation/src/sound.rs):
+From [`src/sound.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/31-automation/src/sound.rs):
 
 ```rust
 self.filter.set(cutoff, RESONANCE);
@@ -161,7 +161,7 @@ Component: [`cantrips-synth`](https://github.com/signalsandsorcery/cantrips-audi
 That sweep ends at 8 000 Hz and begins again at 200 Hz. A value that jumps is a click. When something changes, the audio
 side looks at the value before and after on that same frame. The difference is kept as a remainder.
 
-From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/391624d466064b42749aae1fbec57d266e29899e/next/31-automation/src/engine.rs):
+From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/31-automation/src/engine.rs):
 
 ```rust
 let before = self.wanted(frame);
@@ -175,7 +175,7 @@ if jump != 0.0 {
 The remainder goes to nothing in 5 ms, and the sound gets the curve plus the remainder. Where nothing jumps there is no
 remainder, so a line stays exact.
 
-From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/391624d466064b42749aae1fbec57d266e29899e/next/31-automation/src/engine.rs):
+From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/31-automation/src/engine.rs):
 
 ```rust
 self.wanted(frame) + self.remainder.tick(0.0)
@@ -195,7 +195,7 @@ A hand does not go through the sequencer. It has a queue of its own and says on 
 then on the hand's value counts, and the curve runs on underneath. Taking and letting go are changes like any other, so
 neither clicks.
 
-From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/391624d466064b42749aae1fbec57d266e29899e/next/31-automation/src/engine.rs):
+From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/31-automation/src/engine.rs):
 
 ```rust
 self.moving[hand.parameter].change(frame, |moving| moving.hand = hand.value);
@@ -214,7 +214,7 @@ Component: [`aethergate`](https://crates.io/crates/aethergate), the audio callba
 The engine is written for one interface. A device calls it, and so does the offline renderer, as fast as the computer can.
 So a program with no loudspeaker can prove on which frame a value was.
 
-From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/391624d466064b42749aae1fbec57d266e29899e/next/31-automation/src/engine.rs):
+From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/31-automation/src/engine.rs):
 
 ```rust
 let renderer = Offline::new(rate, 2, max_frames, process);
@@ -232,7 +232,7 @@ Component: [`scriptorium-codec`](https://crates.io/crates/scriptorium-codec), WA
 
 The offline renderer gives plain samples. One call makes a WAV file with 24 bits a sample of them.
 
-From [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/391624d466064b42749aae1fbec57d266e29899e/next/31-automation/src/main.rs):
+From [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/31-automation/src/main.rs):
 
 ```rust
 let bytes = scriptorium_codec::encode_wav(&sides, RATE, scriptorium_codec::SampleFormat::I24)
@@ -251,7 +251,7 @@ Component: [`aethergate-cpal`](https://crates.io/crates/aethergate-cpal), Window
 Opening the device calls `prepare` once, with the rate that was granted. There the engine is built, and its control side is
 sent back. The control side then wakes every few milliseconds and sends the next events ahead.
 
-From [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/391624d466064b42749aae1fbec57d266e29899e/next/31-automation/src/main.rs):
+From [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/31-automation/src/main.rs):
 
 ```rust
 let stream = CpalHost::new()
@@ -271,7 +271,7 @@ Component: [`runecraft-rt`](https://crates.io/crates/runecraft-rt), a guard for 
 A callback must never ask for memory, because that can take long. The guard sees every request in the program, and stops it
 at one from the callback.
 
-From [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/391624d466064b42749aae1fbec57d266e29899e/next/31-automation/src/main.rs):
+From [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/31-automation/src/main.rs):
 
 ```rust
 static GUARD: runecraft_rt::alloc_guard::GuardedAlloc = runecraft_rt::alloc_guard::GuardedAlloc;
@@ -291,7 +291,7 @@ Component: [`aethergate-web`](https://crates.io/crates/aethergate-web), loudspea
 The same engine runs in a web page, as WebAssembly on the browser's audio thread. The crate calls it in the blocks of 128
 frames that a browser asks for.
 
-From [`web/src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/391624d466064b42749aae1fbec57d266e29899e/next/31-automation/web/src/lib.rs):
+From [`web/src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/31-automation/web/src/lib.rs):
 
 ```rust
 let runner = WebRunner::new(process, sample_rate, 2, MAX_FRAMES);
@@ -300,7 +300,7 @@ let runner = WebRunner::new(process, sample_rate, 2, MAX_FRAMES);
 A page cannot hand over Rust's data, so the curves cross as one row of numbers. The module reads it into the same curves
 as the terminal's options make, and refuses a row that cannot be, with the reason.
 
-From [`web/src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/391624d466064b42749aae1fbec57d266e29899e/next/31-automation/web/src/lib.rs):
+From [`web/src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/31-automation/web/src/lib.rs):
 
 ```rust
 song.set_point(parameter, before, value as f32, line)?;
@@ -321,29 +321,29 @@ automation. Every component is a Rust crate that you can use in your own app.
 
 | Component | It gives | What it does here | Where |
 | --- | --- | --- | --- |
-| [`procession`](https://crates.io/crates/procession) 0.1.0 ([source](https://github.com/signalsandsorcery/procession-timeline-engine)) | A sequencer | Turns points and lines into "this value on this frame, and this line to that frame". Its own arithmetic gives the value of every frame. | [`src/curves.rs`](https://github.com/signalsandsorcery/blueprints/blob/391624d466064b42749aae1fbec57d266e29899e/next/31-automation/src/curves.rs) |
-| [`orrery-time`](https://github.com/signalsandsorcery/orrery-musical-time/tree/8f1e3c6bc7352d15419ccaefa1fafea9d39708bd/crates/orrery-time) at `8f1e3c6` | Tempo and meter | Says on which frame a tick falls, also when the tempo changes. | [`src/curves.rs`](https://github.com/signalsandsorcery/blueprints/blob/391624d466064b42749aae1fbec57d266e29899e/next/31-automation/src/curves.rs) |
-| [`cantrips-synth`](https://github.com/signalsandsorcery/cantrips-audio-dsp/tree/7b56e3a5dd43ae0b6cbf5ff5623dccac33933b03/crates/cantrips-synth) at `7b56e3a` | A synth kit | The voice of the loop, a filter whose cutoff may move at every sample, and the glide that takes a jump away. | [`src/sound.rs`](https://github.com/signalsandsorcery/blueprints/blob/391624d466064b42749aae1fbec57d266e29899e/next/31-automation/src/sound.rs) |
-| [`cantrips`](https://github.com/signalsandsorcery/cantrips-audio-dsp/tree/7b56e3a5dd43ae0b6cbf5ff5623dccac33933b03/crates/cantrips) at `7b56e3a` | Effects | The gain of a level in dB, the pan, the echo, and a limiter at the end. | [`src/sound.rs`](https://github.com/signalsandsorcery/blueprints/blob/391624d466064b42749aae1fbec57d266e29899e/next/31-automation/src/sound.rs) |
-| [`runecraft-core`](https://crates.io/crates/runecraft-core) 0.4.1 ([source](https://github.com/signalsandsorcery/runecraft-audio-core)) | Queues that never lock | Carry the curves and the hand from the control side to the audio side. | [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/391624d466064b42749aae1fbec57d266e29899e/next/31-automation/src/engine.rs) |
-| [`aethergate`](https://crates.io/crates/aethergate) 0.1.0 ([source](https://github.com/signalsandsorcery/aethergate-audio-platform)) | The audio callback | Is the one interface the engine is written for, with a device or without one. | [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/391624d466064b42749aae1fbec57d266e29899e/next/31-automation/src/engine.rs) |
-| [`aethergate-web`](https://crates.io/crates/aethergate-web) 0.1.0 ([source](https://github.com/signalsandsorcery/aethergate-audio-platform)) | Loudspeakers in a browser | Plays the same engine in a web page. | [`web/src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/391624d466064b42749aae1fbec57d266e29899e/next/31-automation/web/src/lib.rs) |
-| [`aethergate-cpal`](https://crates.io/crates/aethergate-cpal) 0.1.0 ([source](https://github.com/signalsandsorcery/aethergate-audio-platform)) | Loudspeakers on a computer | Plays it on Windows, macOS and Linux. | [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/391624d466064b42749aae1fbec57d266e29899e/next/31-automation/src/main.rs) |
-| [`runecraft-rt`](https://crates.io/crates/runecraft-rt) 0.4.1 ([source](https://github.com/signalsandsorcery/runecraft-audio-core)) | A guard for the audio thread | Stops the program if the audio callback ever asks for memory. | [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/391624d466064b42749aae1fbec57d266e29899e/next/31-automation/src/main.rs) |
-| [`scriptorium-codec`](https://crates.io/crates/scriptorium-codec) 0.1.0 ([source](https://github.com/signalsandsorcery/scriptorium-audio-media)) | WAV files | Writes the loop to a file. | [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/391624d466064b42749aae1fbec57d266e29899e/next/31-automation/src/main.rs) |
+| [`procession`](https://crates.io/crates/procession) 0.1.0 ([source](https://github.com/signalsandsorcery/procession-timeline-engine)) | A sequencer | Turns points and lines into "this value on this frame, and this line to that frame". Its own arithmetic gives the value of every frame. | [`src/curves.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/31-automation/src/curves.rs) |
+| [`orrery-time`](https://github.com/signalsandsorcery/orrery-musical-time/tree/8f1e3c6bc7352d15419ccaefa1fafea9d39708bd/crates/orrery-time) at `8f1e3c6` | Tempo and meter | Says on which frame a tick falls, also when the tempo changes. | [`src/curves.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/31-automation/src/curves.rs) |
+| [`cantrips-synth`](https://github.com/signalsandsorcery/cantrips-audio-dsp/tree/7b56e3a5dd43ae0b6cbf5ff5623dccac33933b03/crates/cantrips-synth) at `7b56e3a` | A synth kit | The voice of the loop, a filter whose cutoff may move at every sample, and the glide that takes a jump away. | [`src/sound.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/31-automation/src/sound.rs) |
+| [`cantrips`](https://github.com/signalsandsorcery/cantrips-audio-dsp/tree/7b56e3a5dd43ae0b6cbf5ff5623dccac33933b03/crates/cantrips) at `7b56e3a` | Effects | The gain of a level in dB, the pan, the echo, and a limiter at the end. | [`src/sound.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/31-automation/src/sound.rs) |
+| [`runecraft-core`](https://crates.io/crates/runecraft-core) 0.4.1 ([source](https://github.com/signalsandsorcery/runecraft-audio-core)) | Queues that never lock | Carry the curves and the hand from the control side to the audio side. | [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/31-automation/src/engine.rs) |
+| [`aethergate`](https://crates.io/crates/aethergate) 0.1.0 ([source](https://github.com/signalsandsorcery/aethergate-audio-platform)) | The audio callback | Is the one interface the engine is written for, with a device or without one. | [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/31-automation/src/engine.rs) |
+| [`aethergate-web`](https://crates.io/crates/aethergate-web) 0.1.0 ([source](https://github.com/signalsandsorcery/aethergate-audio-platform)) | Loudspeakers in a browser | Plays the same engine in a web page. | [`web/src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/31-automation/web/src/lib.rs) |
+| [`aethergate-cpal`](https://crates.io/crates/aethergate-cpal) 0.1.0 ([source](https://github.com/signalsandsorcery/aethergate-audio-platform)) | Loudspeakers on a computer | Plays it on Windows, macOS and Linux. | [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/31-automation/src/main.rs) |
+| [`runecraft-rt`](https://crates.io/crates/runecraft-rt) 0.4.1 ([source](https://github.com/signalsandsorcery/runecraft-audio-core)) | A guard for the audio thread | Stops the program if the audio callback ever asks for memory. | [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/31-automation/src/main.rs) |
+| [`scriptorium-codec`](https://crates.io/crates/scriptorium-codec) 0.1.0 ([source](https://github.com/signalsandsorcery/scriptorium-audio-media)) | WAV files | Writes the loop to a file. | [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/31-automation/src/main.rs) |
 
 </div>
 
 ### The app's own part
 
-- **The curves as plain data,** what a point may be, and the curves that it comes with: [`src/curves.rs`](https://github.com/signalsandsorcery/blueprints/blob/391624d466064b42749aae1fbec57d266e29899e/next/31-automation/src/curves.rs).
-- **The notes of the loop** and the order of the four things that the curves move: [`src/sound.rs`](https://github.com/signalsandsorcery/blueprints/blob/391624d466064b42749aae1fbec57d266e29899e/next/31-automation/src/sound.rs).
-- **The way over a jump, and the hand:** `Moving` in [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/391624d466064b42749aae1fbec57d266e29899e/next/31-automation/src/engine.rs).
+- **The curves as plain data,** what a point may be, and the curves that it comes with: [`src/curves.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/31-automation/src/curves.rs).
+- **The notes of the loop** and the order of the four things that the curves move: [`src/sound.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/31-automation/src/sound.rs).
+- **The way over a jump, and the hand:** `Moving` in [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/31-automation/src/engine.rs).
 
-To build it step by step, read the [tutorial](https://github.com/signalsandsorcery/blueprints/blob/391624d466064b42749aae1fbec57d266e29899e/next/31-automation/TUTORIAL.md).
+To build it step by step, read the [tutorial](https://github.com/signalsandsorcery/blueprints/blob/3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713/next/31-automation/TUTORIAL.md).
 
 ## The next one
 
 <div class="music-actions"><a class="music-button primary" href="/examples/looper/tutorial/">Build the looper</a><a class="music-button secondary" href="/examples/">All example apps</a></div>
 
-<!-- Made by scripts/example-tutorials.mjs from next/31-automation at 391624d466064b42749aae1fbec57d266e29899e. Do not edit: 129b3a933fec2ef9 -->
+<!-- Made by scripts/example-tutorials.mjs from next/31-automation at 3cf2d36bfa6d71fb6e9fcd87e14f7920fbb88713. Do not edit: f25d268ffdb9ddc7 -->
