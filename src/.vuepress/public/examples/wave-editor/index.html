@@ -45,9 +45,14 @@ h2 { margin: 0; min-width: 0; font-size: 1.55rem; font-weight: 600; letter-spaci
 .time { flex: none; margin: 0; font-size: 1.55rem; font-weight: 500; font-variant-numeric: tabular-nums; line-height: 1.2; }
 .time small { font-size: .95rem; font-weight: 400; color: var(--quiet); }
 
-#overview { display: block; width: 100%; height: 34px; margin-bottom: 6px; border-radius: 6px; background: var(--well); cursor: grab; touch-action: pan-y; }
-.wave { height: 270px; border-radius: 10px; background: var(--well); cursor: text; touch-action: pan-y; user-select: none; -webkit-user-select: none; box-shadow: 0 0 0 1px #ffffff0b; overflow: hidden; }
-.wave canvas { display: block; width: 100%; height: 100%; }
+#overview { height: 34px; overflow: hidden; margin-bottom: 6px; border-radius: 6px; background: var(--well); cursor: grab; touch-action: pan-y; }
+#all { height: 100%; --wave-line: #66727f; --wave-stretch: #aab4bf; }
+.wave { display: flex; flex-direction: column; height: 270px; border-radius: 10px; background: var(--well); cursor: text; box-shadow: 0 0 0 1px #ffffff0b; overflow: hidden; }
+#ruler { flex: none; display: block; width: 100%; height: 18px; }
+#wave { flex: 1; min-height: 0; --wave-head: #8db4ee; }
+#wave:focus-visible { outline: none; }
+.wave:has(#wave:focus-visible) { outline: 2px solid var(--lamp); outline-offset: 2px; }
+#wave.runs { --wave-head: #ffb765; }
 .kind { display: flex; justify-content: space-between; gap: 16px; min-height: 1.4em; margin: 8px 0 0; color: var(--quiet); font-size: .9rem; font-variant-numeric: tabular-nums; }
 #selection { color: #8db4ee; text-align: right; }
 
@@ -195,9 +200,10 @@ kbd { font: inherit; color: var(--text); padding: 1px 6px; border-radius: 4px; b
     <p class="time"><span id="time">0:00.000</span> <small id="length"></small></p>
   </div>
 
-  <canvas id="overview" aria-hidden="true"></canvas>
-  <div class="wave" id="wave" role="group" tabindex="0" aria-label="Wave. Arrow keys move, with Shift they select" aria-describedby="selection">
-    <canvas id="canvas"></canvas>
+  <div id="overview"><div id="all" inert></div></div>
+  <div class="wave">
+    <canvas id="ruler" aria-hidden="true"></canvas>
+    <div id="wave" aria-describedby="selection"></div>
   </div>
   <p class="kind"><span id="kind"></span> <span id="selection" aria-live="polite"></span></p>
 
@@ -388,54 +394,407 @@ async function fileBytes(file, most) {
   }
 }
 
-// Glyphwork's slider, compiled from TypeScript with nothing changed but the word `export`. It is copied because the package
-// has not been published yet. Source: https://github.com/signalsandsorcery/glyphwork-audio-ui, src/slider.ts at commit
-// bcb0cdde2679173bd5b71ace4ce6fc293420b677, MIT license.
-
-/**
- * A slider: the browser's own range input, with its value as text beside it.
- * The input keeps what the browser gives it: arrow, Page, Home and End keys, touch, and its role for screen readers.
- */
-/** Two presses this close in time are one double press. */
-const DOUBLE_MS = 350;
-/**
- * Makes `input`, an `<input type="range">` with its `min`, `max` and `step`, a slider that writes its value to `output`.
- * How far it is filled is the style property `--fill`, from 0% to 100%, for the track's background.
- */
-function bindSlider(input, output, options) {
-    const { unit, home, format = String, onInput } = options;
-    const show = (value) => {
-        input.value = String(value);
-        // The input keeps the value within its range and on its steps.
-        const kept = Number(input.value);
-        const [min, max] = [Number(input.min || 0), Number(input.max || 100)];
-        input.style.setProperty("--fill", `${max > min ? (100 * (kept - min)) / (max - min) : 0}%`);
-        const small = input.ownerDocument.createElement("small");
-        small.textContent = unit;
-        output.replaceChildren(`${format(kept)} `, small);
-        input.setAttribute("aria-valuetext", `${format(kept)} ${unit}`);
-    };
-    const choose = (value) => {
-        show(value);
-        onInput(Number(input.value));
-    };
-    input.addEventListener("input", () => choose(Number(input.value)));
-    if (home !== undefined) {
-        // By pointers and not by "dblclick" or "click": a finger on a range input makes neither. A press that dragged is no press.
-        let last = { at: -Infinity, x: 0 };
-        let down = 0;
-        input.addEventListener("pointerdown", (event) => { down = event.clientX; });
-        input.addEventListener("pointerup", (event) => {
-            const still = Math.abs(event.clientX - down) < 6;
-            const again = still && event.timeStamp - last.at < DOUBLE_MS && Math.abs(event.clientX - last.x) < 24;
-            last = again || !still ? { at: -Infinity, x: 0 } : { at: event.timeStamp, x: event.clientX };
-            if (again)
-                choose(home);
-        });
-    }
-    show(Number(input.value));
-    return { show };
+/* Glyphwork 0.1.0, MIT, https://github.com/signalsandsorcery/glyphwork-audio-ui. Built by scripts/build.mjs from sources df2d1fbcdd6746a7acff002354c2ec0f89382f6fde35fab2553c30add0cec4b2 */
+var Glyphwork = Object.assign(Glyphwork || {}, (() => {
+"use strict";
+const scale = (() => {
+/** Equal ways are equal ratios, as the ear hears frequency: from 20 to 20000 the middle is 632. Both ends are above 0. */
+function ratioScale(low, high) {
+    const all = Math.log(high / low);
+    return { place: (value) => Math.log(value / low) / all, value: (place) => low * Math.exp(place * all) };
 }
+return { ratioScale };
+})();
+const waveform = (() => {
+/** A view of a recording: its wave, a stretch that a hand marks, a play head, and parts with colours and cuts between them. */
+const STILL_PX = 6;
+const [MOUSE, FINGER] = [8, 24];
+const COLOURS = { line: "#aab7c6", played: "", stretch: "#8db4ee", head: "#ffb765", cut: "#f2f4f6", pointer: "#ffffff66" };
+/**
+ * Makes `host` a view of a wave. Its colours are style properties of the host: `--wave-line`, `--wave-stretch`, `--wave-head`,
+ * `--wave-cut`, `--wave-pointer`, and `--wave-played` if what lies before the head has one of its own. The ground is the host's own background.
+ */
+function bindWaveform(host, on, options) {
+    const { label, format, formatCut = format, bar = 0 } = options;
+    const page = host.ownerDocument;
+    const window = page.defaultView;
+    const canvas = page.createElement("canvas");
+    Object.assign(canvas.style, { display: "block", width: "100%", height: "100%" });
+    canvas.setAttribute("aria-hidden", "true");
+    // A finger that goes up or down scrolls the page. The browser then takes the finger away, and nothing has happened.
+    host.style.touchAction = "pan-y";
+    host.style.userSelect = host.style.webkitUserSelect = "none";
+    host.tabIndex = 0;
+    host.setAttribute("role", "slider");
+    host.setAttribute("aria-label", label);
+    if (on.cut)
+        host.setAttribute("aria-keyshortcuts", "Alt+ArrowLeft Alt+ArrowRight");
+    host.append(canvas);
+    let wave = null;
+    let view = [0, 1];
+    let marked = null;
+    let stays;
+    let parts = [];
+    /** Where the cut is that the keys move, until Alt is let go. */
+    let nudged = null;
+    let head = null;
+    let pointer = null; // where the mouse is, in pixels
+    const xOf = (frame, width) => ((frame - view[0]) / (view[1] - view[0])) * width;
+    const inside = (frame) => Math.min(wave.frames, Math.max(0, Math.round(frame)));
+    // ───────────── drawing ─────────────
+    /** The wave does not change while it plays, so it is drawn once in each colour, on a canvas of its own. */
+    let drawn = { key: "", pictures: new WeakMap() };
+    const picture = (of, colour, width, height, dense) => {
+        const key = [...view, width, height].join();
+        if (drawn.key !== key)
+            drawn = { key, pictures: new WeakMap() };
+        if (!drawn.pictures.has(of))
+            drawn.pictures.set(of, new Map());
+        const pictures = drawn.pictures.get(of);
+        const already = pictures.get(colour);
+        if (already)
+            return already;
+        const made = page.createElement("canvas");
+        [made.width, made.height] = [width, height];
+        drawWave(of, made.getContext("2d"), colour, width, height, dense);
+        pictures.set(colour, made);
+        return made;
+    };
+    function drawWave(of, pen, colour, width, height, dense) {
+        const { frames, peaks, top = 1, channels = 1 } = of;
+        pen.fillStyle = pen.strokeStyle = colour;
+        const [from, to] = [Math.max(0, Math.floor(view[0])), Math.min(frames, Math.ceil(view[1]))];
+        const [left, right] = [xOf(from, width), xOf(to, width)];
+        const wide = bar ? Math.max(1, Math.round(bar * dense)) : 1;
+        const each = bar ? wide + Math.max(1, Math.round(wide / 2)) : 1;
+        const columns = Math.floor((right - left) / each);
+        if (to <= from || columns < 1)
+            return;
+        const lane = height / channels;
+        for (let channel = 0; channel < channels; channel += 1) {
+            const y = (sample) => lane * (channel + 0.5) - (Math.min(top, Math.max(-top, sample)) / top) * (lane / 2 - dense);
+            if (to - from < columns) {
+                // So close that each sample has more than a column: a line through them.
+                const samples = peaks.call(of, from, to, to - from, channel);
+                pen.lineWidth = 1.5 * dense;
+                pen.lineJoin = "round";
+                pen.beginPath();
+                for (let n = 0; n < to - from; n += 1)
+                    pen.lineTo(xOf(from + n + 0.5, width), y(samples[2 * n]));
+                pen.stroke();
+                // And a dot for each when there is room.
+                const apart = (right - left) / (to - from);
+                if (apart > 5 * dense)
+                    for (let n = 0; n < to - from; n += 1) {
+                        pen.beginPath();
+                        pen.arc(xOf(from + n + 0.5, width), y(samples[2 * n]), Math.min(apart / 5, 3 * dense), 0, 2 * Math.PI);
+                        pen.fill();
+                    }
+                continue;
+            }
+            const values = peaks.call(of, from, to, columns, channel);
+            for (let n = 0; n < columns; n += 1) {
+                const [low, high] = [y(values[2 * n]), y(values[2 * n + 1])];
+                const tall = Math.max(wide, dense, low - high);
+                pen.fillRect(left + n * each, (low + high - tall) / 2, wide, tall);
+            }
+        }
+    }
+    let due = 0;
+    const paint = () => {
+        due || (due = window.requestAnimationFrame(() => {
+            due = 0;
+            draw();
+        }));
+    };
+    function draw() {
+        const dense = window.devicePixelRatio || 1;
+        const [width, height] = [Math.round(host.clientWidth * dense), Math.round(host.clientHeight * dense)];
+        if (!width || !height)
+            return;
+        if (canvas.width !== width)
+            canvas.width = width;
+        if (canvas.height !== height)
+            canvas.height = height;
+        const pen = canvas.getContext("2d");
+        pen.clearRect(0, 0, width, height);
+        if (!wave?.frames)
+            return;
+        // Each time, so that the page can change them while it plays.
+        const style = window.getComputedStyle(host);
+        const colour = (name) => style.getPropertyValue(`--wave-${name}`).trim() || COLOURS[name];
+        const thin = Math.max(1, Math.round(dense));
+        const x = (frame) => Math.round(Math.min(width, Math.max(0, xOf(frame, width))));
+        const spans = [{ from: -Infinity }, ...parts].map((part, n) => ({ ...part, left: n ? x(part.from) : 0, right: n < parts.length ? x(parts[n].from) : width }));
+        pen.globalAlpha = 0.14;
+        for (const { colour, left, right } of spans) {
+            if (!colour || right <= left)
+                continue;
+            pen.fillStyle = colour;
+            pen.fillRect(left, 0, right - left, height);
+        }
+        pen.globalAlpha = 1;
+        if (marked) {
+            const [from, to] = [xOf(marked[0], width), xOf(marked[1], width)];
+            pen.fillStyle = colour("stretch");
+            pen.globalAlpha = 0.2;
+            pen.fillRect(from, 0, to - from, height);
+            pen.globalAlpha = 1;
+            for (const edge of [from, to - 2 * thin])
+                pen.fillRect(edge, 0, 2 * thin, height);
+        }
+        const at = head === null ? 0 : Math.round(Math.min(width, Math.max(0, xOf(head, width))));
+        const played = colour("played") ? at : 0;
+        const strip = (of, its, left, right) => {
+            if (right > left)
+                pen.drawImage(picture(of, its, width, height, dense), left, 0, right - left, height, left, 0, right - left, height);
+        };
+        for (const { wave: of = wave, colour: its, left, right } of spans) {
+            if (its)
+                strip(of, its, left, right);
+            else {
+                strip(of, colour("played"), left, Math.min(right, played));
+                strip(of, colour("line"), Math.max(left, played), right);
+            }
+        }
+        pen.font = `600 ${13 * dense}px ${style.fontFamily}`;
+        for (const { name, colour: its, left, right } of spans) {
+            if (!name || pen.measureText(name).width + 14 * dense > right - left)
+                continue;
+            pen.fillStyle = its || colour("line");
+            pen.fillText(name, left + 7 * dense, 16 * dense);
+        }
+        pen.fillStyle = colour("cut");
+        if (on.cut)
+            for (const { from } of parts) {
+                if (from <= Math.max(0, view[0]) || from >= view[1])
+                    continue;
+                pen.fillRect(x(from), 0, thin, height);
+                // Something that a thumb can find.
+                pen.beginPath();
+                pen.roundRect(x(from) - 4 * thin, height / 2 - 13 * dense, 9 * thin, 26 * dense, 4 * dense);
+                pen.fill();
+            }
+        // The ends of the stretch have a grip, inside of it, if there is room for both.
+        const [grip, tall] = [8 * dense, Math.min(height, 36 * dense)];
+        const ends = marked && on.stretch ? marked.map((frame) => xOf(frame, width)) : [0, 0];
+        pen.fillStyle = colour("stretch");
+        if (ends[1] - ends[0] > 4 * grip)
+            for (const left of [ends[0], ends[1] - grip]) {
+                pen.beginPath();
+                pen.roundRect(left, (height - tall) / 2, grip, tall, 3 * dense);
+                pen.fill();
+            }
+        if (pointer !== null) {
+            pen.fillStyle = colour("pointer");
+            pen.fillRect(Math.round(pointer * dense), 0, thin, height);
+        }
+        if (head !== null && head >= view[0] && head <= view[1]) {
+            pen.fillStyle = colour("head");
+            pen.fillRect(Math.min(width - 2 * thin, Math.max(0, at - thin)), 0, 2 * thin, height);
+        }
+    }
+    const watch = new window.ResizeObserver(paint);
+    watch.observe(host);
+    // ───────────── what is said ─────────────
+    const say = (name, value) => { if (host.getAttribute(name) !== value)
+        host.setAttribute(name, value); };
+    const tell = () => {
+        const name = parts.filter(({ from }) => from <= (head ?? 0)).at(-1)?.name;
+        const text = wave ? format(head ?? 0) + (name ? `, ${name}` : "") + (marked ? `, marked from ${format(marked[0])} to ${format(marked[1])}` : "") + (nudged === null ? "" : `, cut at ${formatCut(nudged)}`) : "empty";
+        if (host.getAttribute("aria-valuetext") === text)
+            return;
+        say("aria-valuetext", text);
+        say("aria-valuemin", "0");
+        say("aria-valuemax", String(wave?.frames ?? 0));
+        say("aria-valuenow", String(Math.round(head ?? 0)));
+    };
+    tell();
+    let hold = null;
+    const pixel = (event) => event.clientX - host.getBoundingClientRect().left;
+    const frameAt = (x) => view[0] + (x / Math.max(1, host.clientWidth)) * (view[1] - view[0]);
+    /** The edge of the stretch that is under the hand: 0, 1, or -1 for none. */
+    const edgeAt = (x, reach) => {
+        if (!marked || !on.stretch)
+            return -1;
+        const far = marked.map((frame) => Math.abs(xOf(frame, host.clientWidth) - x));
+        const near = far[1] <= far[0] ? 1 : 0;
+        return far[near] <= reach ? near : -1;
+    };
+    /** The cut that is under the hand: the number of the part after it, or -1. */
+    const cutAt = (x, reach) => {
+        let [near, least] = [-1, reach];
+        if (on.cut)
+            parts.forEach(({ from }, n) => {
+                const far = Math.abs(xOf(from, host.clientWidth) - x);
+                if (from > 0 && far <= least)
+                    [near, least] = [n, far];
+            });
+        return near;
+    };
+    const taken = (x, reach) => edgeAt(x, reach) >= 0 || cutAt(x, reach) >= 0;
+    const reachOf = (event) => (event.pointerType === "mouse" ? MOUSE : FINGER);
+    const between = (a, b) => (a < b ? [a, b] : [b, a]);
+    const down = (event) => {
+        if (event.button || hold || !wave?.frames)
+            return;
+        const x = pixel(event);
+        const edge = edgeAt(x, reachOf(event));
+        const cut = edge < 0 ? cutAt(x, reachOf(event)) : -1;
+        host.setPointerCapture(event.pointerId);
+        const at = frameAt(x);
+        const far = marked ? marked[at - marked[0] < marked[1] - at ? 1 : 0] : head ?? 0;
+        const more = event.shiftKey && cut < 0 && Boolean(on.stretch); // the hand has moved already: from the end that stays to here
+        const from = edge >= 0 ? marked[1 - edge] : inside(more ? stays ?? far : at);
+        const off = edge >= 0 ? marked[edge] - frameAt(x) : cut >= 0 ? parts[cut].from - frameAt(x) : 0;
+        hold = { finger: event.pointerId, x, from, off, edge: edge >= 0, cut, moved: more };
+        if (more)
+            on.stretch(between(from, inside(at + off)), from);
+    };
+    const move = (event) => {
+        const x = pixel(event);
+        if (event.pointerType === "mouse") {
+            pointer = x;
+            host.style.cursor = hold?.edge || (hold?.cut ?? -1) >= 0 || taken(x, MOUSE) ? "ew-resize" : "";
+            paint();
+        }
+        if (hold?.finger !== event.pointerId || (hold.cut < 0 && !on.stretch) || !wave)
+            return;
+        if (!hold.moved && Math.abs(x - hold.x) < STILL_PX)
+            return;
+        hold.moved = true;
+        const to = inside(frameAt(x) + hold.off);
+        if (hold.cut >= 0)
+            on.cut(hold.cut, to);
+        else
+            on.stretch(between(hold.from, to), hold.from);
+    };
+    const up = (event) => {
+        if (hold?.finger !== event.pointerId)
+            return;
+        const { moved } = hold;
+        hold = null;
+        if (event.type !== "pointerup") {
+            if (moved)
+                on.cancel?.();
+        }
+        else if (moved)
+            on.drop?.();
+        else if (wave)
+            on.seek(inside(frameAt(pixel(event))));
+    };
+    const leave = () => { pointer = null; paint(); };
+    /** The browser asks before the first move whether the page may scroll: not with an edge under the finger. */
+    const touch = (event) => {
+        if (event.cancelable && event.touches.length === 1 && taken(pixel(event.touches[0]), FINGER))
+            event.preventDefault();
+    };
+    // ───────────── keys ─────────────
+    /** The end that stays while Shift and the arrows move the other one, and the stretch that they have made. */
+    let anchor = null;
+    /** The cut that is nearest to a frame, or undefined. */
+    const cutBy = (frame) => {
+        const far = (part) => Math.abs(part.from - frame);
+        return parts.filter(({ from }) => from > 0).sort((a, b) => far(a) - far(b))[0];
+    };
+    /** Alt and an arrow: the cut nearest to the play head goes a tenth of a step. The same one stays taken until Alt is let go. */
+    const nudge = (event) => {
+        const way = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+        const cut = cutBy(nudged ?? head ?? 0);
+        if (!way || !cut || !on.cut || event.ctrlKey || event.metaKey || event.shiftKey)
+            return;
+        event.preventDefault();
+        event.stopPropagation();
+        if (hold)
+            return; // a hand has one already
+        const to = inside(cut.from + way * Math.max(1, Math.round(wave.step / 10)));
+        on.cut(parts.indexOf(cut), to);
+        on.drop?.();
+        nudged = cutBy(to)?.from ?? null; // where your application let it go
+        tell();
+    };
+    const keydown = (event) => {
+        if (event.altKey && wave?.frames)
+            return nudge(event);
+        if (event.ctrlKey || event.metaKey || event.altKey || !wave?.frames)
+            return;
+        const { step } = wave;
+        const by = { ArrowLeft: -step, ArrowRight: step, PageDown: -10 * step, PageUp: 10 * step }[event.key];
+        const end = { Home: 0, End: wave.frames }[event.key];
+        if (event.key === "Escape") {
+            if (hold) {
+                const { moved } = hold;
+                hold = null;
+                if (moved)
+                    on.cancel?.();
+            }
+            else if (marked && on.stretch) {
+                anchor = null;
+                on.stretch(null);
+                on.drop?.();
+            }
+            else
+                return;
+        }
+        else if (by === undefined && end === undefined)
+            return;
+        else if (event.shiftKey && on.stretch) {
+            anchor ?? (anchor = { from: inside(head ?? 0), to: inside(head ?? 0) });
+            anchor.to = inside(end ?? anchor.to + by);
+            on.stretch(anchor.from === anchor.to ? null : between(anchor.from, anchor.to), anchor.from);
+            on.drop?.();
+        }
+        else {
+            anchor = null;
+            on.seek(inside(end ?? (head ?? 0) + by));
+        }
+        event.preventDefault();
+        event.stopPropagation();
+    };
+    const keyup = (event) => {
+        if (event.key === "Shift")
+            anchor = null;
+        if (event.key === "Alt")
+            release();
+    };
+    const release = () => { nudged = null; tell(); };
+    const blur = () => { anchor = null; release(); };
+    const listeners = [
+        ["pointerdown", down], ["pointermove", move], ["pointerup", up], ["pointercancel", up], ["lostpointercapture", up], ["pointerleave", leave],
+        ["touchstart", touch], ["keydown", keydown], ["keyup", keyup], ["blur", blur],
+    ];
+    for (const [name, listener] of listeners)
+        host.addEventListener(name, listener, { passive: false });
+    return {
+        show(next) {
+            if (next !== wave) {
+                view = [0, next?.frames || 1];
+                hold = anchor = nudged = null; // the hand was on the one before
+                stays = undefined;
+            }
+            wave = next;
+            drawn.key = "";
+            tell();
+            paint();
+        },
+        look(from, to) { if (to > from)
+            view = [from, to]; paint(); },
+        mark(stretch, end) { marked = stretch; stays = end; tell(); paint(); },
+        divide(next) { parts = next; tell(); paint(); },
+        playhead(frame) { head = frame; tell(); paint(); },
+        remove() {
+            watch.disconnect();
+            window.cancelAnimationFrame(due);
+            for (const [name, listener] of listeners)
+                host.removeEventListener(name, listener);
+            canvas.remove();
+        },
+    };
+}
+return { bindWaveform };
+})();
+return { ...scale, ...waveform };
+})());
 
 // Starting the sound, and following what is heard. Every blueprint's page begins with this.
 //
@@ -654,7 +1013,6 @@ let frames = 0; // the length now
 let rate = 48000;
 let savedAt = 0; // how many edits were done when it was saved last
 let busy = false; // a file is being read or written
-let version = 0; // counts the changes of the sound, for what is drawn
 
 let selection = [0, 0]; // two equal frames are a place
 let held = 0; // the end of the selection that stays when the other moves
@@ -687,9 +1045,8 @@ async function openBytes(title, put) {
   if (live) letGo();
   contextRate = rate;
   desk.set_smooth(smooth);
-  version += 1;
-  drag = undefined;
   shown = [0, frames];
+  showWave();
   select(0, 0);
   say('');
   return true;
@@ -757,8 +1114,7 @@ function history(done, word) {
 function changed(what) {
   const before = frames;
   frames = desk.frames();
-  version += 1;
-  drag = undefined; // It began on the sound as it was. The next press begins another.
+  showWave();
   // What was seen whole stays whole, and nothing behind the end is shown.
   if (shown[0] <= 0 && shown[1] >= before) shown = [0, frames];
   else look(...shown);
@@ -906,63 +1262,31 @@ function clock(at, digits = 3) {
 }
 const length = ([from, to]) => `${((to - from) / rate).toFixed(3)} s`;
 
-// Draw the frames from `from` to `to` of a channel into a box, in one colour.
-function drawWave(context, channel, [from, to], [left, top, width, height], colour, scale) {
-  const first = Math.floor(from);
-  const last = Math.min(frames, Math.ceil(to) + 1);
-  const each = width / (to - from); // the width of a frame
-  const middle = top + height / 2;
-  const reach = height / 2 - scale;
-  const y = (sample) => middle - Math.min(Math.max(sample, -1), 1) * reach;
-  context.fillStyle = context.strokeStyle = colour;
-  if (each > 1) {
-    // Close up: every sample, joined by a line, and as a dot when there is room.
-    const at = desk.view(channel, first, last, last - first);
-    const samples = new Float32Array(desk.memory.buffer, at, 2 * (last - first));
-    context.lineWidth = 1.2 * scale;
-    context.beginPath();
-    for (let n = 0; n < last - first; n++) context.lineTo(left + (first + n - from + 0.5) * each, y(samples[2 * n]));
-    context.stroke();
-    if (each > 5 * scale) {
-      for (let n = 0; n < last - first; n++) {
-        context.beginPath();
-        context.arc(left + (first + n - from + 0.5) * each, y(samples[2 * n]), Math.min(each / 5, 3 * scale), 0, 7);
-        context.fill();
-      }
-    }
-    return;
-  }
-  const columns = Math.round(width);
-  const at = desk.view(channel, Math.round(from), Math.round(to), columns);
-  const points = new Float32Array(desk.memory.buffer, at, 2 * columns);
-  for (let n = 0; n < columns; n++) {
-    const high = y(points[2 * n + 1]);
-    context.fillRect(left + n, high, 1, Math.max(scale, y(points[2 * n]) - high));
-  }
+// The lowest and highest samples, as Glyphwork's view asks for them when it draws. The address first: asking for it can move
+// the memory.
+function outline(from, to, columns, channel) {
+  const at = desk.view(channel, from, to, columns);
+  return new Float32Array(desk.memory.buffer, at, 2 * columns);
 }
 
-// What does not change while it plays is drawn once, on a canvas of its own.
-const layers = {};
-function layer(key, made, width, height, draw) {
-  if (layers[key]?.made !== made) {
-    const canvas = new OffscreenCanvas(Math.max(1, width), Math.max(1, height));
-    draw(canvas.getContext('2d'));
-    layers[key] = { made, canvas };
-  }
-  return layers[key].canvas;
-}
-
-function sized(canvas) {
-  const scale = devicePixelRatio || 1;
-  const [width, height] = [Math.round(canvas.clientWidth * scale), Math.round(canvas.clientHeight * scale)];
-  if (canvas.width !== width || canvas.height !== height) [canvas.width, canvas.height] = [width, height];
-  const context = canvas.getContext('2d');
-  context.clearRect(0, 0, width, height);
-  return { context, width, height, scale };
+// The sound is another one. What a hand began on the one before is over: the next press begins again.
+function showWave() {
+  before = undefined;
+  wave.show({ frames, channels: desk.channels(), peaks: outline, get step() { return nudge(); } });
+  overview.show({ frames, step: rate, peaks: (from, to, columns) => outline(from, to, columns, 0) });
 }
 
 // The times above the wave, as many as there is room for.
-function drawRuler(context, width, scale) {
+let ruled = '';
+function drawRuler() {
+  const canvas = $('ruler');
+  const scale = devicePixelRatio || 1;
+  const [width, height] = [Math.round(canvas.clientWidth * scale), Math.round(canvas.clientHeight * scale)];
+  const now = [...shown, rate, width, height].join();
+  if (now === ruled || !width) return;
+  ruled = now;
+  [canvas.width, canvas.height] = [width, height]; // this empties it too
+  const context = canvas.getContext('2d');
   const second = (rate * width) / (shown[1] - shown[0]); // its width
   const step = [1e-5, 1e-4, 1e-3, 1e-2, 0.1, 1, 10, 60, 600].flatMap((s) => (s < 60 ? [s, 2 * s, 5 * s] : [s, 5 * s]))
     .find((s) => s * second > 80 * scale) ?? 3600;
@@ -976,68 +1300,22 @@ function drawRuler(context, width, scale) {
   }
 }
 
-const canvas = $('canvas');
-const RULER = 18;
-
 function paint() {
-  if (!frames) {
-    sized(canvas);
-    sized($('overview'));
-    showTime(0);
-    return;
-  }
-  const at = playing || moving ? here() : selection[0];
-  // Turn the page when the playhead leaves it.
+  if (!frames) return showTime(0);
+  const running = playing || moving;
+  const at = running ? here() : selection[0];
+  // Turn the page when the playhead leaves it, but not under a hand.
   if (moving && !fingers.size && at >= shown[1] && shown[1] < frames) return look(at, at + shown[1] - shown[0]);
-  const { context, width, height, scale } = sized(canvas);
-  const channels = desk.channels();
-  const x = (frame) => ((frame - shown[0]) / (shown[1] - shown[0])) * width;
-  const [from, to] = selection.map(x);
-  if (to > from) {
-    context.fillStyle = '#8db4ee38';
-    context.fillRect(from, 0, to - from, height);
-  }
-  const made = [version, ...shown, width, height].join();
-  context.drawImage(layer('wave', made, width, height, (own) => {
-    drawRuler(own, width, scale);
-    const tall = (height - RULER * scale) / channels;
-    for (let channel = 0; channel < channels; channel++) {
-      const top = RULER * scale + channel * tall;
-      own.fillStyle = '#ffffff14';
-      own.fillRect(0, Math.round(top + tall / 2), width, scale);
-      drawWave(own, channel, shown, [0, top, width, tall], '#aab7c6', scale);
-    }
-  }), 0, 0);
-  context.fillStyle = '#8db4ee';
-  if (to > from) for (const edge of [from, to - scale]) context.fillRect(edge, 0, scale, height);
-  else context.fillRect(from - scale / 2, 0, 1.5 * scale, height);
-  if (playing || moving) {
-    context.fillStyle = '#ffb765';
-    context.fillRect(x(at) - scale, 0, 2 * scale, height);
-  }
-  paintOverview(at);
+  drawRuler();
+  wave.look(...shown);
+  wave.mark(selection[0] < selection[1] ? selection : null, held);
+  wave.playhead(at);
+  // Standing still, the line is the place where the next edit is done.
+  $('wave').classList.toggle('runs', running);
+  overview.mark(shown[0] > 0 || shown[1] < frames ? shown : null);
+  overview.divide(selection[0] < selection[1] ? [{ from: selection[0], colour: '#8db4ee' }, { from: selection[1] }] : []);
+  overview.playhead(running ? at : null);
   showTime(at);
-}
-
-function paintOverview(at) {
-  const { context, width, height, scale } = sized($('overview'));
-  const x = (frame) => (frame / frames) * width;
-  context.fillStyle = '#8db4ee55';
-  context.fillRect(x(selection[0]), 0, x(selection[1]) - x(selection[0]), height);
-  context.drawImage(layer('overview', [version, width, height].join(), width, height, (own) => {
-    drawWave(own, 0, [0, frames], [0, 0, width, height], '#66727f', scale);
-  }), 0, 0);
-  const [from, to] = shown.map(x);
-  context.fillStyle = '#0d0f12a0';
-  context.fillRect(0, 0, from, height);
-  context.fillRect(to, 0, width - to, height);
-  context.strokeStyle = '#aab4bf';
-  context.lineWidth = scale;
-  if (to - from < width - 1) context.strokeRect(from + scale / 2, scale / 2, Math.max(2, to - from - scale), height - scale);
-  if (playing || moving) {
-    context.fillStyle = '#ffb765';
-    context.fillRect(x(at), 0, scale, height);
-  }
 }
 
 function showTime(at) {
@@ -1109,89 +1387,82 @@ function showSwitches() {
 // ───────────────────────── hands ─────────────────────────
 
 const fingers = new Map(); // what touches the wave: pointer → its place, 0 to 1
-let drag; // { keep, moved, x }
 let pinch; // { parts, shown } at the moment the second finger came
+let before; // what was selected before the hand that drags across the wave
 
-const share = (event, box = canvas.getBoundingClientRect()) => (event.clientX - box.left) / box.width;
-const frameAt = (part) => shown[0] + Math.min(Math.max(part, 0), 1) * (shown[1] - shown[0]);
-const near = (event) => {
-  const { width } = canvas.getBoundingClientRect();
-  if (selection[0] === selection[1]) return -1;
-  return selection.findIndex((at) => Math.abs((at - shown[0]) / (shown[1] - shown[0]) - share(event)) * width < 7);
-};
+// The view of the wave says what a hand asks for. Two fingers and the wheel are this page's own: they move what is in view.
+const wave = Glyphwork.bindWaveform($('wave'), {
+  seek(at) {
+    if (busy || pinch) return;
+    at = snapped(at);
+    select(at, at);
+    if (playing) send({ play: Math.min(selection[0], frames - 1) });
+  },
+  stretch(next, stays) {
+    if (busy || pinch || !next) return;
+    before ??= { selection, held };
+    select(stays, next[stays === next[0] ? 1 : 0], stays);
+  },
+  drop() {
+    if (!before) return;
+    before = undefined;
+    const stay = snapped(held);
+    select(stay, snapped(selection[held === selection[0] ? 1 : 0]), stay);
+  },
+  cancel: putBack,
+}, { label: 'Wave. Arrow keys move, with Shift they select', format: (at) => clock(at, 0) });
 
-$('wave').onpointerdown = (event) => {
+function putBack() {
+  if (!before) return;
+  const { selection: was, held: end } = before;
+  before = undefined;
+  select(end, was[end === was[0] ? 1 : 0], end);
+}
+
+const overview = Glyphwork.bindWaveform($('all'), { seek() {} }, { label: 'All of it', format: (at) => clock(at, 0) });
+
+const share = (event, of = $('wave')) => { const box = of.getBoundingClientRect(); return (event.clientX - box.left) / box.width; };
+
+$('wave').addEventListener('pointerdown', (event) => {
   if (event.button || !frames || busy) return;
   fingers.set(event.pointerId, share(event));
-  $('wave').setPointerCapture(event.pointerId);
-  if (fingers.size === 2) {
-    if (drag) select(...drag.before);
-    drag = undefined;
-    pinch = { parts: [...fingers.values()], shown };
-  } else if (fingers.size === 1) {
-    const edge = near(event);
-    // Shift moves the nearer end; an edge that is taken hold of moves too, and the other one stays.
-    const keep = edge >= 0 ? selection[1 - edge] : event.shiftKey ? held : frameAt(share(event));
-    drag = { keep, moved: event.shiftKey, x: event.clientX, before: selection };
-    if (event.shiftKey) select(keep, frameAt(share(event)), keep);
-  }
-};
-$('wave').onpointermove = (event) => {
-  if (!fingers.has(event.pointerId)) {
-    $('wave').style.cursor = frames && near(event) >= 0 ? 'ew-resize' : '';
-    return;
-  }
+  if (fingers.size !== 2) return;
+  putBack();
+  pinch = { parts: [...fingers.values()], shown };
+}, { capture: true });
+$('wave').addEventListener('pointermove', (event) => {
+  if (!fingers.has(event.pointerId)) return;
   fingers.set(event.pointerId, share(event));
-  if (pinch && fingers.size === 2) {
-    const [a, b] = pinch.parts;
-    const [c, d] = [...fingers.values()];
-    const wide = pinch.shown[1] - pinch.shown[0];
-    const next = Math.min(Math.max((wide * Math.abs(b - a)) / Math.max(Math.abs(d - c), 0.01), 16), frames);
-    // What was between the fingers stays between them.
-    const from = pinch.shown[0] + ((a + b) / 2) * wide - ((c + d) / 2) * next;
-    look(from, from + next);
-  } else if (drag && (drag.moved || Math.abs(event.clientX - drag.x) > 4)) {
-    drag.moved = true;
-    select(drag.keep, frameAt(share(event)), drag.keep);
-  }
-};
-$('wave').onpointerup = (event) => {
-  if (!fingers.delete(event.pointerId)) return;
-  if (pinch) {
+  if (!pinch || fingers.size !== 2) return;
+  const [a, b] = pinch.parts;
+  const [c, d] = [...fingers.values()];
+  const wide = pinch.shown[1] - pinch.shown[0];
+  const next = Math.min(Math.max((wide * Math.abs(b - a)) / Math.max(Math.abs(d - c), 0.01), 16), frames);
+  // What was between the fingers stays between them.
+  const from = pinch.shown[0] + ((a + b) / 2) * wide - ((c + d) / 2) * next;
+  look(from, from + next);
+});
+// The view hears of it first, so that the end of two fingers is no press on a place.
+for (const type of ['pointerup', 'pointercancel']) {
+  $('wave').addEventListener(type, (event) => {
+    fingers.delete(event.pointerId);
     if (!fingers.size) pinch = undefined;
-    return;
-  }
-  if (!drag) return;
-  const { keep, moved } = drag;
-  drag = undefined;
-  if (moved) {
-    const [stay, to] = [snapped(keep), snapped(frameAt(share(event)))];
-    return select(stay, to, stay);
-  }
-  const at = snapped(frameAt(share(event)));
-  select(at, at);
-  if (playing) send({ play: Math.min(selection[0], frames - 1) });
-};
-$('wave').onpointercancel = (event) => {
-  fingers.delete(event.pointerId);
-  if (drag) select(...drag.before);
-  drag = undefined;
-  if (!fingers.size) pinch = undefined;
-};
+  });
+}
 $('wave').ondblclick = () => select(0, frames);
 $('wave').addEventListener('wheel', (event) => {
   if (!frames) return;
   event.preventDefault();
   const unit = event.deltaMode ? 20 : 1;
   if (Math.abs(event.deltaX) > Math.abs(event.deltaY) || event.shiftKey) {
-    const by = ((event.deltaX || event.deltaY) * unit * (shown[1] - shown[0])) / canvas.clientWidth;
+    const by = ((event.deltaX || event.deltaY) * unit * (shown[1] - shown[0])) / $('wave').clientWidth;
     look(shown[0] + by, shown[1] + by);
   } else zoom(Math.exp(-event.deltaY * unit * (event.ctrlKey ? 0.01 : 0.004)), share(event));
 }, { passive: false });
 
 // On the overview a press moves what is in view.
 function pan(event) {
-  const middle = share(event, $('overview').getBoundingClientRect()) * frames;
+  const middle = share(event, $('overview')) * frames;
   const half = (shown[1] - shown[0]) / 2;
   look(middle - half, middle + half);
 }
@@ -1246,6 +1517,7 @@ function typed(event) {
   if (event.altKey || !Object.hasOwn(keys, key) || (event.target.matches('input, select') && key !== ' ')) return;
   // Everywhere on the page, so Space must not press the button that has the focus as well. Enter still does.
   event.preventDefault();
+  event.stopPropagation();
   if (event.type === 'keydown' && !(event.repeat && key === ' ')) keys[key](event);
 }
 
@@ -1272,7 +1544,7 @@ $('smooth').onclick = () => {
   smooth = !smooth;
   store.set('smooth', smooth);
   desk.set_smooth(smooth);
-  version += 1;
+  showWave();
   showSwitches();
   show();
   paint();
@@ -1294,8 +1566,9 @@ $('chooser').onchange = () => {
   openFile($('chooser').files[0]);
   $('chooser').value = '';
 };
-document.addEventListener('keydown', typed);
-document.addEventListener('keyup', typed);
+// Before the view of the wave, which would move by keys of its own.
+document.addEventListener('keydown', typed, true);
+document.addEventListener('keyup', typed, true);
 addEventListener('beforeunload', (event) => { if (desk.edits_done() !== savedAt) event.preventDefault(); });
 addEventListener('dragover', (event) => { event.preventDefault(); $('drop').hidden = false; });
 addEventListener('dragleave', (event) => { if (!event.relatedTarget) $('drop').hidden = true; });
@@ -1304,7 +1577,7 @@ addEventListener('drop', (event) => {
   $('drop').hidden = true;
   openFile(event.dataTransfer.files[0]);
 });
-new ResizeObserver(paint).observe(canvas);
+new ResizeObserver(paint).observe($('ruler'));
 
 showVolume();
 showSwitches();

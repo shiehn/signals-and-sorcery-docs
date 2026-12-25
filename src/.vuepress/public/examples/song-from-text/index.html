@@ -945,7 +945,10 @@ function say(words) {
   said = words;
   showStatus();
 }
-const seconds = (frames) => `${Math.floor(frames / 48000 / 60)}:${String(Math.round((frames / 48000) % 60)).padStart(2, '0')}`;
+const seconds = (frames) => {
+  const whole = Math.round(frames / 48000);
+  return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, '0')}`;
+};
 function showStatus() {
   let words = said;
   if (!words && making !== undefined) words = made && playing ? 'Making it anew. The song before plays on.' : 'Making the song, a few seconds…';

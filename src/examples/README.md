@@ -66,7 +66,7 @@ The chords, their names and what leads where are the app's own part: plain Rust 
 
 <a href="/examples/media-player/"><img src="/examples/media-player/media-player.jpg" width="1200" height="630" style="height:auto" alt="The media player: the wave of a file with a stretch marked to repeat, and a list of three files"></a>
 
-Open some WAV or AIFF files and play them: no gap between them, no click when you jump, and any stretch repeats. Your files stay on your device. Three small pieces are in the list to begin with.
+Open some WAV or AIFF files and play them: no gap between them, no click when you jump, and any stretch repeats. The loop has grips at both ends, wide enough for a finger. Your files stay on your device. Three small pieces are in the list to begin with.
 
 <div class="music-actions"><a class="music-button primary" href="/examples/media-player/">Play it</a></div>
 
@@ -82,6 +82,7 @@ Open some WAV or AIFF files and play them: no gap between them, no click when yo
 | Playing a file from any frame, sample rates, and the loudness meter | [Cantrips](/components/cantrips-audio-dsp/) (`cantrips`) |
 | Reading WAV and AIFF | [Scriptorium](/components/scriptorium-audio-media/) (`scriptorium-codec`) |
 | Files and orders to the audio thread | [Runecraft](/components/runecraft-audio-core/) (`runecraft-core`) |
+| The wave on the page, and the loop's grips | [Glyphwork](/components/glyphwork-audio-ui/) |
 | Sound in the browser | [Aethergate](/components/aethergate-audio-platform/) (`aethergate`, `aethergate-web`) |
 
 What plays next, and on which frame, is the app's own part.
@@ -90,7 +91,7 @@ What plays next, and on which frame, is the app's own part.
 
 <a href="/examples/wave-editor/"><img src="/examples/wave-editor/wave-editor.jpg" width="1200" height="630" style="height:auto" alt="The wave editor: a guitar take with a noise marked to be deleted"></a>
 
-Cut, copy, paste, fade and repair a recording, down to the single sample. Every step can be undone exactly, and your files stay on your device. A take with things to repair is open to begin with.
+Cut, copy, paste, fade and repair a recording, down to the single sample. The selection has grips at both ends, wide enough for a finger. Shift and a press moves its end, and you can drag on from there. Every step can be undone exactly, and your files stay on your device. A take with things to repair is open to begin with.
 
 <div class="music-actions"><a class="music-button primary" href="/examples/wave-editor/">Try it</a></div>
 
@@ -106,6 +107,7 @@ Cut, copy, paste, fade and repair a recording, down to the single sample. Every 
 | Reading WAV and AIFF, saving WAV | [Scriptorium](/components/scriptorium-audio-media/) (`scriptorium-codec`) |
 | Sample rates, and the largest sample for Normalize | [Cantrips](/components/cantrips-audio-dsp/) (`cantrips`) |
 | Each new edit to the audio thread | [Runecraft](/components/runecraft-audio-core/) (`runecraft-core`) |
+| The wave on the page, and the selection's grips | [Glyphwork](/components/glyphwork-audio-ui/) |
 | Sound in the browser | [Aethergate](/components/aethergate-audio-platform/) (`aethergate`, `aethergate-web`) |
 
 The list of pieces that makes up an edit, and Undo, are the app's own part.
@@ -192,7 +194,7 @@ What is recorded when, which sample comes round when, and how the end meets the 
 
 <a href="/examples/slow-downer/"><img src="/examples/slow-downer/slow-downer.jpg" width="1200" height="630" style="height:auto" alt="The slow-downer: the wave of a guitar solo with one bar marked, a large knob for the speed and a smaller one for the pitch"></a>
 
-Open a song and slow it down: the notes stay where they are. Drag across the hard part and it repeats, a little faster each time, until you play it at full speed. Or keep the speed and move the song up or down by semitones. Your files stay on your device. A solo to practise comes with it.
+Open a song and slow it down: the notes stay where they are. Drag across the hard part and it repeats, a little faster each time, until you play it at full speed. The part that repeats has grips at both ends: pull one, or hold Shift and press where it should end. Or keep the speed and move the song up or down by semitones. Your files stay on your device. A solo to practise comes with it.
 
 <div class="music-actions"><a class="music-button primary" href="/examples/slow-downer/">Play it</a></div>
 
@@ -208,7 +210,7 @@ Open a song and slow it down: the notes stay where they are. Drag across the har
 | Another speed, another pitch, and a part that repeats without a seam | [Cantrips](/components/cantrips-audio-dsp/) (`cantrips`) |
 | Reading WAV and AIFF files | [Scriptorium](/components/scriptorium-audio-media/) (`scriptorium-codec`) |
 | Knobs and buttons to the audio thread, and the place in the song back | [Runecraft](/components/runecraft-audio-core/) (`runecraft-core`) |
-| The knobs on the page | [Glyphwork](/components/glyphwork-audio-ui/) |
+| The knobs and the wave on the page | [Glyphwork](/components/glyphwork-audio-ui/) |
 | Sound in the browser | [Aethergate](/components/aethergate-audio-platform/) (`aethergate`, `aethergate-web`) |
 
 When a new round begins, and how fast it is, are the app's own part.
@@ -320,7 +322,7 @@ The beat, the instrument's sound, the four bars and the rules for tightening are
 
 <a href="/examples/best-take/"><img src="/examples/best-take/best-take.jpg" width="1200" height="630" style="height:auto" alt="Best take: three recordings of the same four bars under each other as waves, with the chosen stretch of each in its colour, and above them the best of all three"></a>
 
-You have played the same four bars three times, and each time something else went wrong. Swipe across the good part of each take, and they become one while you listen. A cut makes no click, and a note that begins on a cut keeps its attack. Three takes come with it, or open your own: WAV and AIFF files stay on your device. Save writes what you hear.
+You have played the same four bars three times, and each time something else went wrong. Swipe across the good part of each take, and they become one while you listen. A cut makes no click, and a note that begins on a cut keeps its attack. Hold Alt and press an arrow key to move a cut by a hair; a screen reader hears where it is. Three takes come with it, or open your own: WAV and AIFF files stay on your device. Save writes what you hear.
 
 <div class="music-actions"><a class="music-button primary" href="/examples/best-take/">Play it</a></div>
 
@@ -337,10 +339,10 @@ You have played the same four bars three times, and each time something else wen
 | Reading the takes, and saving the result | [Scriptorium](/components/scriptorium-audio-media/) (`scriptorium-codec`) |
 | Takes and choices on their way to the sound | [Runecraft](/components/runecraft-audio-core/) (`runecraft-core`) |
 | A guard that stops the terminal app if its sound thread ever asks for memory | [Runecraft](/components/runecraft-audio-core/) (`runecraft-rt`) |
-| The sliders | [Glyphwork](/components/glyphwork-audio-ui/) |
+| The waves with their cuts, and the sliders | [Glyphwork](/components/glyphwork-audio-ui/) |
 | Sound in the browser | [Aethergate](/components/aethergate-audio-platform/) (`aethergate`, `aethergate-web`) |
 
-The waves on the page, the choice of a stretch from each take, the plan of pieces and the three takes are the app's own part.
+The choice of a stretch from each take, the plan of pieces and the three takes are the app's own part.
 
 ### Tracks from disk
 
