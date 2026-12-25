@@ -55,4 +55,4 @@ The [plain-text component index](/llms.txt) summarizes what is available and lin
 
 ## License and release status
 
-The audio components are MIT-licensed. Most of them are ready to use, and our own [example apps](/examples/) are made from them. Versions still start with 0, so a new one can rename things; pin the version you build with, and each changelog says what changed. [Signals & Sorcery Studio](/app/) is the separate desktop DAW, with its own release and source-publication status.
+The audio components are MIT-licensed. Most of them are ready to use, and our own [example apps](/examples/) are made from them. Versions still start with 0, so a new one can rename things; pin the version you build with, and each changelog says what changed. [Signals & Sorcery Lab](/app/) is the separate desktop DAW, with its own release and source-publication status.

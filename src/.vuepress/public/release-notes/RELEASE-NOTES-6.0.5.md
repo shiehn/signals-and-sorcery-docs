@@ -1,12 +1,12 @@
-# Signals & Sorcery Studio 6.0.5 (beta)
+# Signals & Sorcery Lab 6.0.5 (beta)
 
-Signals & Sorcery Studio 6.0.5 is the first Windows build on the new audio engine, which the macOS and Linux builds have as well: a beta for 64-bit Windows 10 and 11, with a standard installer. It follows version 5.1.0 on Windows. This release also makes stem splitting more dependable and explains problems more clearly. It is a beta: the list below names what it does not do yet. The [system requirements](https://signalsandsorcery.com/system-requirements/) say what your computer needs.
+Signals & Sorcery Lab 6.0.5 is the first Windows build on the new audio engine, which the macOS and Linux builds have as well: a beta for 64-bit Windows 10 and 11, with a standard installer. It follows version 5.1.0 on Windows. This release also makes stem splitting more dependable and explains problems more clearly. It is a beta: the list below names what it does not do yet. The [system requirements](https://signalsandsorcery.com/system-requirements/) say what your computer needs.
 
 ## What's new in 6.0.5
 
-**A new name.** The app is now called Signals & Sorcery Studio.
+**A new name.** The app is now called Signals & Sorcery Lab.
 
-**Studio on Windows.** Install it with the Windows installer (64-bit). The Windows installer is not signed, so Windows SmartScreen warns before the first start. VST3 plugins are found and load, and the app plays through your Windows audio output. On a Windows version older than 10, the installer stops and tells you what is needed instead of installing an app that cannot start.
+**Lab on Windows.** Install it with the Windows installer (64-bit). The Windows installer is not signed, so Windows SmartScreen warns before the first start. VST3 plugins are found and load, and the app plays through your Windows audio output. On a Windows version older than 10, the installer stops and tells you what is needed instead of installing an app that cannot start.
 
 **Audio advice for Windows.** "Open the sound settings" in Settings → Audio opens Windows Sound settings, and when Windows refuses or loses the audio output, the message points you to Windows Sound settings.
 
@@ -14,11 +14,11 @@ Signals & Sorcery Studio 6.0.5 is the first Windows build on the new audio engin
 
 **Stem splitting runs to the end.** A split keeps going as long as it is making progress, instead of stopping after a fixed 15 minutes, and a notice tells you about how many minutes are left on your computer. If the split stalls, it stops and says where.
 
-**A clear answer when your processor can't split stems.** Stem splitting needs a processor with AVX2 and FMA. On an older processor Studio now says so before it starts, instead of failing partway.
+**A clear answer when your processor can't split stems.** Stem splitting needs a processor with AVX2 and FMA. On an older processor Lab now says so before it starts, instead of failing partway.
 
-**Clearer messages when something is missing.** When the disk is too full to export, render, bounce or split stems, Studio says how much space it needs and how much is free. If a file the app needs for compressing audio is missing from the installation, it says to reinstall. Both link to the System requirements page.
+**Clearer messages when something is missing.** When the disk is too full to export, render, bounce or split stems, Lab says how much space it needs and how much is free. If a file the app needs for compressing audio is missing from the installation, it says to reinstall. Both link to the System requirements page.
 
-**Engine fix.** Fixes a case where Studio could mistake a running engine for a stopped one, or refuse it, while starting up.
+**Engine fix.** Fixes a case where Lab could mistake a running engine for a stopped one, or refuse it, while starting up.
 
 ## Requirements
 

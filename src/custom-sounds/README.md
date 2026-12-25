@@ -11,7 +11,7 @@ title: "Custom Sounds: Bring Your Own"
 You can import individual audio files into a project. Sample pack downloads and importing a whole pack into the library are unavailable in this preview. [See all preview limitations.](/release-notes/6.0.1.html#not-in-this-preview-yet)
 :::
 
-Signals & Sorcery Studio ships with curated sample packs and **Surge XT** as the default
+Signals & Sorcery Lab ships with curated sample packs and **Surge XT** as the default
 synth, but you are never limited to what comes in the box. You can bring your own
 sounds in two ways:
 
@@ -32,12 +32,12 @@ sounds in two ways:
 ## Import your own sample libraries
 
 The **drum** and **instrument** generators play sample-based kits. By default they
-use the packs Studio provides, but you can import your own WAV libraries and they will
+use the packs Lab provides, but you can import your own WAV libraries and they will
 sit **alongside** the factory sounds (or replace them, for drums). Your imported
 sounds are then picked up automatically by generation, shuffle, and the sound
 browser, with no per-track wiring needed.
 
-Your imports are kept **completely separate** from the packs Studio ships: they live in
+Your imports are kept **completely separate** from the packs Lab ships: they live in
 their own folder, are never overwritten by app updates or pack re-installs, and can
 be backed up as a single archive.
 
@@ -97,7 +97,7 @@ or the **"Import Samples"** button in the **Instrument** generator panel. Two di
 - You map your folders onto **instrument categories** (pianos, pads, strings, brass, …)
   instead of drum roles.
 - An optional **"Analyze pitch"** checkbox (off by default) detects each sample's root
-  note when the filename and embedded metadata don't already specify one. Studio reads the
+  note when the filename and embedded metadata don't already specify one. Lab reads the
   root note from the WAV's metadata or a note in the filename (e.g. `Grand_C3.wav`) first;
   turn this on for samples that have neither.
 
@@ -117,7 +117,7 @@ the generators already use. You don't pick them by hand:
 Everything lives under **Settings → Sample Library**:
 
 - **Imported Packs** lists each pack with its kind, file count, and size.
-- **"Remove"** deletes a pack. Before it does, Studio runs a usage check and warns you
+- **"Remove"** deletes a pack. Before it does, Lab runs a usage check and warns you
   if any tracks depend on it, e.g. *"3 tracks across 2 projects use this pack — 3 will
   fall silent."*, and asks you to confirm with **"Remove anyway"**. (Removal is
   whole-pack.)
@@ -154,11 +154,11 @@ Install your plugin the normal way for your OS so it lands in a standard locatio
 - **VST3** → `~/Library/Audio/Plug-Ins/VST3` (or `/Library/Audio/Plug-Ins/VST3`)
 - **AudioUnit** → `~/Library/Audio/Plug-Ins/Components` (or `/Library/Audio/Plug-Ins/Components`)
 
-Studio scans these standard system folders automatically, and it does not read from custom
+Lab scans these standard system folders automatically, and it does not read from custom
 plugin directories.
 
-::: tip After installing a new plugin, restart Studio
-Studio scans for plugins when it starts up and caches the results. A plugin you install
+::: tip After installing a new plugin, restart Lab
+Lab scans for plugins when it starts up and caches the results. A plugin you install
 while the app is already running may not appear in the list right away. **Restart the
 app** to pick it up reliably.
 :::
@@ -206,12 +206,12 @@ They are restored when you reopen the scene, or save and reload the project, per
 ---
 
 ::: tip Plugins run out of process
-Studio loads VST3 and AU instruments in a separate helper process, so a misbehaving plugin can't take Studio down with it. That approach is being packaged as [Summoner](/components/summoner-plugin-host/) ([repo](https://github.com/signalsandsorcery/summoner-plugin-host)), an open-source, MIT-licensed plugin host.
+Lab loads VST3 and AU instruments in a separate helper process, so a misbehaving plugin can't take Lab down with it. That approach is being packaged as [Summoner](/components/summoner-plugin-host/) ([repo](https://github.com/signalsandsorcery/summoner-plugin-host)), an open-source, MIT-licensed plugin host.
 :::
 
 ## Next steps
 
-- [Getting Started](/getting-started/): install Studio and learn the core workflow.
+- [Getting Started](/getting-started/): install Lab and learn the core workflow.
 - [Features](/api-server/): the full capability overview.
 - [Tutorials](/tutorials/): video walkthroughs, including a samples demo.
 - [Plugin SDK](/plugin-sdk/): build your own generator plugins (a different kind of

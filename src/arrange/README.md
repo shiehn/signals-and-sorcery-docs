@@ -7,10 +7,10 @@ description: Compose scenes on top, arrange them into a full song at the bottom.
 # Arrange Mode
 
 ::: warning Not everything is in the current version
-You can arrange, play and export on your computer. Cloud sync, sharing, treatments, takes, Match and direct Ableton export are not in Studio 6.0 yet, on any system. [See all preview limitations.](/release-notes/6.0.1.html#not-in-this-preview-yet)
+You can arrange, play and export on your computer. Cloud sync, sharing, treatments, takes, Match and direct Ableton export are not in Lab 6.0 yet, on any system. [See all preview limitations.](/release-notes/6.0.1.html#not-in-this-preview-yet)
 :::
 
-Signals & Sorcery Studio has two rows. **You compose scenes on top and arrange them into a
+Signals & Sorcery Lab has two rows. **You compose scenes on top and arrange them into a
 song at the bottom.** The arrangement is a horizontal timeline: you drop scenes onto
 it, repeat them, switch layers on and off bar by bar, copy and paste parts, add fades
 and effects, and export the result. It plays your real mix, with your faders, pan and
@@ -700,7 +700,7 @@ one track per stem at **0 dB and centred** (your mix is already in the audio), a
 **locator at every section**, and any editable stems **muted** and ready to swap in. The
 tracks arrive in the order of your arranger's rows (see [Reorder the rows](#reorder-the-rows));
 the numbered files in the export folder keep their usual order. It
-needs the S&S Ableton extension **1.4.0**, which Studio installs for you. See
+needs the S&S Ableton extension **1.4.0**, which Lab installs for you. See
 [Ableton Integration](/ableton/#hand-off-a-song-to-arrangement-view) for details.
 
 ---
@@ -720,7 +720,7 @@ signed in; turn it off and nothing leaves this computer.
 - **Your edits sync right away.**
 - **The audio uploads gently, in the background.** Each layer's stems go up only while your computer is idle: never while you play, render or export, and not on battery or in Low Power Mode. It never slows the app down, so for a big project it can take a while.
 - **Sync now** (in the badge's menu) uploads everything right away, at full speed.
-- **Pause until restart** pauses the background uploads until you restart Studio; **Resume** carries on.
+- **Pause until restart** pauses the background uploads until you restart Lab; **Resume** carries on.
 
 The **sync badge** at the right of the arranger header shows what is happening, for
 example **Synced**, **Syncing…**, **Uploading in the background · 12 of 65 files
@@ -739,7 +739,7 @@ Changes from another device arrive on their own, with a quiet note such as
 device's own edits: ⌘Z here takes back what you did on this computer, and the note's
 button takes back the other device's changes.
 
-If the two copies ever drift too far apart to merge, Studio saves your desktop
+If the two copies ever drift too far apart to merge, Lab saves your desktop
 version in **History**, switches to the cloud version, and re-applies the edits that
 hadn't synced yet. You never get stuck, and nothing is lost.
 
@@ -747,12 +747,12 @@ hadn't synced yet. You never get stuck, and nothing is lost.
 
 Your phone plays the audio your computer prepares. With **Prepare every scene for the
 web** on (it sits under Auto Sync Arrangements, and is on by default while sync is on),
-Studio prepares every scene's
+Lab prepares every scene's
 audio in the background: one scene at a time, smallest first, only after you have been
 away for a couple of minutes and never while anything plays. It stays within your plan's
 storage and waits if your disk is nearly full. The badge shows the progress, like
 "For the web: 3 of 12 scenes ready". **Pause until restart** pauses it until you restart
-Studio (the badge says **Paused**); **Resume** carries on.
+Lab (the badge says **Paused**); **Resume** carries on.
 
 ### On your phone
 
@@ -780,8 +780,8 @@ The **Arrangement** tab is the arranger described on this page. The **Cloud** ta
 the older cloud arranger, which needs you to sign in; it is separate from your
 project's arrangement.
 
-::: info Not in Studio 6.x
-Share links and cloud sync are not available in Studio 6.x (see the release notes' "Not in this preview yet").
+::: info Not in Lab 6.x
+Share links and cloud sync are not available in Lab 6.x (see the release notes' "Not in this preview yet").
 :::
 
 ---

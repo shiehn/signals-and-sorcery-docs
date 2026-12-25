@@ -1,21 +1,17 @@
 ---
-title: Signals & Sorcery Studio
-description: "Signals & Sorcery Studio, the desktop DAW for Apple silicon Mac, Windows x64 and Linux x86_64: download it, then read the user guide, the automation and CLI reference, and the plugin SDK."
+title: Signals & Sorcery Lab
+description: "Signals & Sorcery Lab on the web and desktop (Apple silicon Mac, Windows x64, Linux x86_64): launch Web Lab, download Desktop Lab, and read the user guide, CLI reference, and plugin SDK."
 ---
 
-![Glyphwork audio UI illustration for Signals & Sorcery Studio](/images/components/audio-ui-md.webp)
+![Glyphwork audio UI illustration for Signals & Sorcery Lab](/images/components/audio-ui-md.webp)
 
-# Signals & Sorcery Studio
+# Signals & Sorcery Lab
 
-Signals & Sorcery Studio is a desktop music workstation (a DAW) for Apple silicon Mac, Windows x64 (beta) and 64-bit Linux (beta). You define a musical contract (key, chords, tempo, bars), generate MIDI and audio layers within it, preview and refine them, arrange your scenes into a song, then export a mix, a master or stems.
+Signals & Sorcery Lab is our music workstation (DAW) available both in the browser as **[Web Lab](https://signalsandsorceryapi.com/lab/)** (no install required, cloud project sync, Surge XT synths, drum packs) and as **[Desktop Lab](/downloads/)** (Electron) for Apple silicon Mac, Windows x64 (beta) and 64-bit Linux (beta). You define a musical contract (key, chords, tempo, bars), generate MIDI and audio layers within it, preview and refine them, arrange your scenes into a song, then export a mix, a master, stems, or interactive `.sasplay` files.
 
-The [Studio contributor source](https://github.com/signalsandsorcery/studio) is available under [GPL-3.0-only](https://github.com/signalsandsorcery/studio/blob/main/LICENSE). The [Rust audio building blocks](/components/) have their own MIT-licensed repositories and release schedules. Studio 6.0 introduced its Rust audio engine. The [Grimoire engine prototype](/components/grimoire-daw-engine/) is a separate project.
+The [Lab contributor source](https://github.com/signalsandsorcery/studio) is available under [GPL-3.0-only](https://github.com/signalsandsorcery/studio/blob/main/LICENSE). The [Rust audio building blocks](/components/) have their own MIT-licensed repositories and release schedules. Lab 6.0 introduced its Rust audio engine. The [Grimoire engine prototype](/components/grimoire-daw-engine/) is a separate project.
 
-## From Studio to Lab
-
-Lab is the planned name for the authoring app. The current installers export a fixed performance or individual stems. A coming version also lets you make transitions between your scenes and export the song as one `.sasplay` file, which players such as Minstrel can play in more than one order. You can already read that part in the [source](https://github.com/signalsandsorcery/studio), and the file in the [song format](/contract/interactive/). The [arrangement export contract](/contract/arrangement-export/) describes the fixed export Studio writes today.
-
-[Trace a route through a song](/#interactive-music) or [compare the components behind both products](/components/).
+[Launch Web Lab →](https://signalsandsorceryapi.com/lab/) · [Download Desktop Lab](/downloads/) · [Trace a route through a song](/#interactive-music) · [Compare the components](/components/)
 
 ## Download
 
@@ -25,7 +21,7 @@ The [downloads page](/downloads/) lists the current public installer for each pl
 
 | Page | What it covers |
 |---|---|
-| [Overview](/prologue/) | What Studio is, who it is for, and how it works |
+| [Overview](/prologue/) | What Lab is, who it is for, and how it works |
 | [Getting Started](/getting-started/) | Download, install, sign in and the core workflow |
 | [Video Tutorials](/tutorials/) | Demos of the main features |
 | [Core Features](/api-server/) | Every feature in one place |
@@ -37,11 +33,11 @@ The [downloads page](/downloads/) lists the current public installer for each pl
 
 ## Automation and the CLI
 
-Anything Studio can do, a script or an agent can drive through the `sas` CLI and the local HTTP API.
+Anything Lab can do, a script or an agent can drive through the `sas` CLI and the local HTTP API.
 
 | Page | What it covers |
 |---|---|
-| [Automating Studio](/automation/) | How automation works and the quick start |
+| [Automating Lab](/automation/) | How automation works and the quick start |
 | [`sas` CLI reference](/automation/cli-reference.html) | Every command and option |
 | [For agents](/automation/for-agents.html) | The guide written for agents driving the app |
 | [Worked examples](/automation/examples.html) | End-to-end scripts |
@@ -53,7 +49,7 @@ Anything Studio can do, a script or an agent can drive through the `sas` CLI and
 
 | Page | What it covers |
 |---|---|
-| [Plugin SDK](/plugin-sdk/) | Building panels for Studio |
+| [Plugin SDK](/plugin-sdk/) | Building panels for Lab |
 | [Install a Plugin](/plugin-sdk/install-a-plugin.html) | Adding a third-party panel |
 | [SDK Getting Started](/plugin-sdk/getting-started.html) | Your first plugin |
 | [Tutorial: Euclidean Rhythm Generator](/plugin-sdk/tutorial.html) | A complete plugin, step by step |
@@ -63,11 +59,11 @@ Anything Studio can do, a script or an agent can drive through the `sas` CLI and
 
 ## Related components
 
-Some Studio features use the same ideas the open-source components package for everyone:
+Some Lab features use the same ideas the open-source components package for everyone:
 
-- **Plugins run out of process.** Studio loads VST3 and AU instruments in a helper process, an approach also implemented by [Summoner](/components/summoner-plugin-host/) ([source](https://github.com/signalsandsorcery/summoner-plugin-host)).
-- **Everything is scriptable.** Studio's automation surface follows the headless-first rule that [Grimoire](/components/grimoire-daw-engine/) ([repo](https://github.com/signalsandsorcery/grimoire-daw-engine)) is designed around.
-- **Panels extend Studio.** Studio's [Plugin SDK](/plugin-sdk/) is its own; [Familiar](/components/familiar-plugin-sdk/) ([repo](https://github.com/signalsandsorcery/familiar-plugin-sdk)) is the SDK project for engines built from the components.
+- **Plugins run out of process.** Lab loads VST3 and AU instruments in a helper process, an approach also implemented by [Summoner](/components/summoner-plugin-host/) ([source](https://github.com/signalsandsorcery/summoner-plugin-host)).
+- **Everything is scriptable.** Lab's automation surface follows the headless-first rule that [Grimoire](/components/grimoire-daw-engine/) ([repo](https://github.com/signalsandsorcery/grimoire-daw-engine)) is designed around.
+- **Panels extend Lab.** Lab's [Plugin SDK](/plugin-sdk/) is its own; [Familiar](/components/familiar-plugin-sdk/) ([repo](https://github.com/signalsandsorcery/familiar-plugin-sdk)) is the SDK project for engines built from the components.
 
 ## About
 

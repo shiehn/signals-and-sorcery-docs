@@ -1,10 +1,10 @@
-# Signals & Sorcery Studio 6.0.1 (preview)
+# Signals & Sorcery Lab 6.0.1 (preview)
 
-Signals & Sorcery Studio runs on its own new audio engine. It is a preview: the list below names what it does not do yet. Porting continues after this release.
+Signals & Sorcery Lab runs on its own new audio engine. It is a preview: the list below names what it does not do yet. Porting continues after this release.
 
 ## What's new in 6.0.1
 
-- **A new name.** The app is now called Signals & Sorcery Studio: in its windows, menus, About box and installer, and in the command-line tool and the Ableton Live extension. The app stays where it is installed, and your projects, settings and other data are unchanged.
+- **A new name.** The app is now called Signals & Sorcery Lab: in its windows, menus, About box and installer, and in the command-line tool and the Ableton Live extension. The app stays where it is installed, and your projects, settings and other data are unchanged.
 - **Steady bus meters.** The level meters on each panel's bus keep a fixed height, so the panel no longer shifts when levels appear or the clip warning lights up.
 - **Engine fix.** Fixes a rare case where the engine could signal an unrelated process after a plugin host exited.
 

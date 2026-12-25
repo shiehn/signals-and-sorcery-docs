@@ -4,12 +4,12 @@ sidebar: auto
 
 # Plugin SDK
 
-Signals & Sorcery Studio has an extensible plugin system that lets you build custom **input generators** for the Loop Workstation. Plugins can generate MIDI patterns, manage audio samples, create generative audio textures, or combine all three.
+Signals & Sorcery Lab has an extensible plugin system that lets you build custom **input generators** for the Loop Workstation. Plugins can generate MIDI patterns, manage audio samples, create generative audio textures, or combine all three.
 
 Each plugin gets its own accordion section in the workstation UI and a scoped `PluginHost` API for interacting with tracks, MIDI, audio, and more. Plugins never access the audio engine directly; all interaction goes through the `PluginHost`, which enforces ownership scoping, capability gating, and track limits.
 
-::: tip Part of Signals & Sorcery Studio
-This SDK builds panels for [Studio](/app/), and works today. For extensions of an engine built from the open-source [components](/components/), see the planned [Familiar](/components/familiar-plugin-sdk/) SDK ([repo](https://github.com/signalsandsorcery/familiar-plugin-sdk)) and the [Glyphwork](/components/glyphwork-audio-ui/) widgets ([repo](https://github.com/signalsandsorcery/glyphwork-audio-ui)).
+::: tip Part of Signals & Sorcery Lab
+This SDK builds panels for [Lab](/app/), and works today. For extensions of an engine built from the open-source [components](/components/), see the planned [Familiar](/components/familiar-plugin-sdk/) SDK ([repo](https://github.com/signalsandsorcery/familiar-plugin-sdk)) and the [Glyphwork](/components/glyphwork-audio-ui/) widgets ([repo](https://github.com/signalsandsorcery/glyphwork-audio-ui)).
 :::
 
 ## Start Here
@@ -19,7 +19,7 @@ This SDK builds panels for [Studio](/app/), and works today. For extensions of a
 The app has a built-in installer. Paste a GitHub URL and click Install;
 no terminal needed.
 
-1. In Studio: **Settings → Manage Plugins → Add Plugin**
+1. In Lab: **Settings → Manage Plugins → Add Plugin**
 2. Paste the address of the plugin's GitHub repository
 3. Click Install, then **Restart Now** when prompted
 
@@ -38,7 +38,7 @@ cd hello-world
 npm install && npm run build
 ```
 
-Restart Studio; your plugin appears in the workstation. Edit the source, rebuild, and iterate.
+Restart Lab; your plugin appears in the workstation. Edit the source, rebuild, and iterate.
 
 **[Plugin Template on GitHub](https://github.com/shiehn/sas-plugin-template)**: fully commented hello-world plugin with examples of track creation, MIDI writing, and all common patterns. It builds against plugin SDK 3.x.
 
@@ -63,7 +63,7 @@ Restart Studio; your plugin appears in the workstation. Edit the source, rebuild
 
 ### Reference Plugins
 
-Built-in plugins that ship with Studio. Source is open for study or forking.
+Built-in plugins that ship with Lab. Source is open for study or forking.
 
 | Plugin | Link |
 |--------|------|
@@ -91,7 +91,7 @@ Every plugin implements the `GeneratorPlugin` interface. The host calls these me
 | `activate` | `(host: PluginHost) => Promise<void>` | Called when the plugin is activated. Receives the scoped `PluginHost` instance. Initialize state, load saved data, subscribe to events here. |
 | `deactivate` | `() => Promise<void>` | Called when the plugin is deactivated (5-second timeout). Clean up listeners, save state, release resources. |
 | `getUIComponent` | `() => ComponentType<PluginUIProps>` | Return the React component to render in the accordion section. |
-| `getSettingsSchema` | `() => PluginSettingsSchema \| null` | Return a JSON schema of your settings, or `null`. Studio does not draw a form from it yet. |
+| `getSettingsSchema` | `() => PluginSettingsSchema \| null` | Return a JSON schema of your settings, or `null`. Lab does not draw a form from it yet. |
 | `onSceneChanged` | `(sceneId: string \| null) => Promise<void>` | **Optional.** Called when the active scene changes. Reload scene-specific state here. |
 | `onContextChanged` | `(context: MusicalContext) => void` | **Optional.** Called when musical context changes (BPM, key, chords). Update UI or recalculate patterns. |
 | `getSkills` | `() => PluginSkill[]` | **Optional.** Declare actions agents can call. Each is registered as a tool named `plugin:<pluginId>:<id>`. `PluginAction` is an alias of `PluginSkill`. |
@@ -416,7 +416,7 @@ All errors thrown by the host are `PluginError` instances with a typed `code` pr
 
 ## Built-in Plugins
 
-These ship with Studio and serve as reference implementations:
+These ship with Lab and serve as reference implementations:
 
 | Plugin | Type | Description |
 |--------|------|-------------|

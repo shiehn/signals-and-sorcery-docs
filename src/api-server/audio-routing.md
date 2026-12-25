@@ -6,10 +6,10 @@ title: Audio Output
 # Audio Output
 
 ::: warning Not everything is in the current version
-Studio plays through outputs 1 and 2 of one device. Changing output pairs or buffer size and following the system default are not in Studio 6.0 yet, on any system. [See all preview limitations.](/release-notes/6.0.1.html#not-in-this-preview-yet)
+Lab plays through outputs 1 and 2 of one device. Changing output pairs or buffer size and following the system default are not in Lab 6.0 yet, on any system. [See all preview limitations.](/release-notes/6.0.1.html#not-in-this-preview-yet)
 :::
 
-Signals & Sorcery Studio plays everything on **one stereo output**: the scene you are
+Signals & Sorcery Lab plays everything on **one stereo output**: the scene you are
 composing, the arrangement and previews. There is nothing to route
 by hand. Any output works, from built-in speakers and headphones to a multi-output
 audio interface, on macOS (Core Audio) and Windows (WASAPI).
@@ -22,7 +22,7 @@ Open **Settings → Audio In / Out**.
 
 The panel shows the current output device and how many channels it has.
 
-- **Follow system output device** (on by default): Studio switches
+- **Follow system output device** (on by default): Lab switches
   automatically when your computer's default output changes, for example when you
   plug in headphones or an interface.
 - To use a different device, change the system output (the **Change device in
@@ -73,7 +73,7 @@ renders, freezes or exports, so your files stay clean.
 
 ## Streaming
 
-To send Studio to OBS or a similar app, make a virtual audio device your
+To send Lab to OBS or a similar app, make a virtual audio device your
 system output ([BlackHole](https://existential.audio/blackhole/) on macOS,
 [VB-Audio Virtual Cable](https://vb-audio.com/Cable/) on Windows) and capture it
 in your streaming app. On macOS, a **Multi-Output Device** (Audio MIDI Setup) that
@@ -86,7 +86,7 @@ room or headphones, not for your audience.
 
 ## If a device disappears
 
-If the output device is unplugged, Studio falls back to the built-in
+If the output device is unplugged, Lab falls back to the built-in
 output and shows a warning.
 
 ---

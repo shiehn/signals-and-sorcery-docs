@@ -1,12 +1,12 @@
 ---
 sidebar: auto
-title: "Getting started with Studio"
-description: "Download and install Signals & Sorcery Studio for macOS, Windows or Linux, sign in, and learn the core workflow: contract, generate, preview, arrange and export."
+title: "Getting started with Lab"
+description: "Download and install Signals & Sorcery Lab for macOS, Windows or Linux, sign in, and learn the core workflow: contract, generate, preview, arrange and export."
 ---
 
-![Aethergate audio platform illustration for getting started with Studio](/images/components/audio-platform-md.webp)
+![Aethergate audio platform illustration for getting started with Lab](/images/components/audio-platform-md.webp)
 
-# Getting started with Signals & Sorcery Studio
+# Getting started with Signals & Sorcery Lab
 
 ## Quick Start Guide
 
@@ -23,7 +23,7 @@ description: "Download and install Signals & Sorcery Studio for macOS, Windows o
 
 ### Installation
 
-#### 1. Download Signals & Sorcery Studio
+#### 1. Download Signals & Sorcery Lab
 
 Use the [downloads page](/downloads/) for all supported platforms, including the Linux beta .deb and AppImage.
 
@@ -35,12 +35,12 @@ Before starting a project, check what your version does not do yet: [macOS 6.0.1
 
 1. Double-click the downloaded DMG file to open it
 2. Drag Signals & Sorcery to your Applications folder
-3. Open Studio from the Applications folder.
+3. Open Lab from the Applications folder.
 
 **On Windows:**
 
 1. Run the downloaded installer (`signals-and-sorcery-…-win-x64.exe`) and follow the prompts.
-2. Open Studio from the Start menu.
+2. Open Lab from the Start menu.
 
 **On Linux (beta):**
 
@@ -54,7 +54,7 @@ Before starting a project, check what your version does not do yet: [macOS 6.0.1
 
 ### The Workflow
 
-Studio is a **Generative Audio Workstation (GAW)** built around contract-based composing. Define a musical contract, generate layers, preview them, and arrange your scenes into a song.
+Lab is a **Generative Audio Workstation (GAW)** built around contract-based composing. Define a musical contract, generate layers, preview them, and arrange your scenes into a song.
 
 #### Core Concepts
 
@@ -78,7 +78,7 @@ Studio is a **Generative Audio Workstation (GAW)** built around contract-based c
 
 ### Audio Output
 
-Everything plays on one stereo output: outputs 1 and 2 of one device. In the current version you cannot choose another pair or change the buffer size, and Studio does not follow when your computer changes to another output device.
+Everything plays on one stereo output: outputs 1 and 2 of one device. In the current version you cannot choose another pair or change the buffer size, and Lab does not follow when your computer changes to another output device.
 
 See [Audio Output](/api-server/audio-routing.html) for details, including a tip for streaming.
 
@@ -87,7 +87,7 @@ See [Audio Output](/api-server/audio-routing.html) for details, including a tip 
 #### Audio Not Playing
 - **Check Audio Settings** - Ensure your audio output device is correctly configured
 - **Verify Surge XT Installation** - The setup wizard should have installed Surge XT automatically
-- **Restart Studio** - Close and reopen the app
+- **Restart Lab** - Close and reopen the app
 
 #### Surge XT Not Loading
 - **Re-run Setup Wizard** - Go to Settings and re-run the plugin installation
@@ -104,12 +104,12 @@ See [Audio Output](/api-server/audio-routing.html) for details, including a tip 
 
 New projects go to `Signals and Sorcery` in your Music folder, or wherever you save them.
 
-::: warning Windows: keep projects out of the folder Studio is installed in
+::: warning Windows: keep projects out of the folder Lab is installed in
 An update replaces that folder and deletes everything in it, your own files too. If you ever saved a project there, open it and
 use **Save As** to put it into your Music folder before you update.
 :::
 
-Uninstalling removes the program. Your songs, recorded takes, samples and settings stay. To free the rest, delete Studio's own
+Uninstalling removes the program. Your songs, recorded takes, samples and settings stay. To free the rest, delete Lab's own
 folders afterwards. The first one also holds takes that you have not put into a project.
 
 | System | Folders |
@@ -130,7 +130,7 @@ folders afterwards. The first one also holds takes that you have not put into a 
 - Watch the [Video Tutorials](/tutorials/) to see each feature in action
 - Experiment with different sound descriptions and musical contracts
 - [Arrange your scenes into a song](/arrange/) at the bottom of the workstation, then export it
-- [Bring your own sounds](/custom-sounds/): add your own sample files to a track or load your own VST3/AU instruments (importing a whole sample library is not available in Studio 6.x yet)
+- [Bring your own sounds](/custom-sounds/): add your own sample files to a track or load your own VST3/AU instruments (importing a whole sample library is not available in Lab 6.x yet)
 - [Export to Ableton Live](/ableton/): not available in the current version. Export audio and import it into Live
 - Set up your [audio output](/api-server/audio-routing.html)
 - Check the [Features](/api-server/) section for advanced capabilities

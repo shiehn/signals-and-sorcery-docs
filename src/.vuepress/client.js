@@ -146,7 +146,7 @@ const StudioDownload = defineComponent({
         const mac = published(DOWNLOAD_PLATFORMS.mac?.arm64);
         if (!mac) return comingSoon();
         return h('ul', { class: 'sas-downloads' }, [
-          installer(mac, 'Download Signals & Sorcery Studio for Mac (.dmg)', 'For Macs with Apple silicon (M1 or later).'),
+          installer(mac, 'Download Signals & Sorcery Lab for Mac (.dmg)', 'For Macs with Apple silicon (M1 or later).'),
         ]);
       }
       if (props.platform === 'linux') {

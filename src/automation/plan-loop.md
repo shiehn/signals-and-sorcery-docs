@@ -10,7 +10,7 @@ title: The plan-as-artifact loop
 > command surface that lets the agent inspect → plan → validate →
 > preview → commit → undo.*
 
-Signals & Sorcery Studio takes that pattern literally. Every mutation an agent triggers
+Signals & Sorcery Lab takes that pattern literally. Every mutation an agent triggers
 begins life as a **typed JSON Plan**, a self-describing artifact the
 agent can read, edit, validate against current state, hand to the
 executor, and undo cleanly if the result misses the mark.
@@ -274,7 +274,7 @@ the engine needs.
 
 ## Undo: the safety net
 
-In Studio 6.0 every project runs on the new audio engine, which keeps **one
+In Lab 6.0 every project runs on the new audio engine, which keeps **one
 undo history** per project: every edit, the user's and the agent's, lands on
 it, and it survives reopening the project. `apply` makes the whole plan **one
 undo step**:
