@@ -14,7 +14,7 @@ Signals & Sorcery is a platform for creating and playing interactive music. An a
 
 - **Musicians and producers.** [Studio](/app/) is the desktop app available today. Set a key, chords and tempo, generate MIDI and audio parts that fit, then arrange and export the song.
 - **Artists who want listeners to shape a song.** The Lab and Minstrel workflow below is in development. You author the parts and the transitions between them, and each listener chooses a path.
-- **Game and app developers who need adaptive music.** Start with [Wayfinder](https://github.com/signalsandsorcery/wayfinder-interactive-music) for timed transitions, the [`.sasplay` format](https://github.com/signalsandsorcery/runepact-contract) and the [Minstrel](https://github.com/signalsandsorcery/minstrel-audio-player) player prototype.
+- **Game and app developers who need adaptive music.** Start with [Wayfinder](https://github.com/signalsandsorcery/wayfinder-interactive-music) for timed transitions, the [`.sasplay` format](https://github.com/signalsandsorcery/runepact-contract) and [Minstrel](https://github.com/signalsandsorcery/minstrel-audio-player), the player.
 - **Audio developers working in Rust.** Take one library or the whole engine from the [component catalog](/components/).
 - **People automating music work with scripts or agents.** Studio is scriptable through [its CLI and local HTTP API](/automation/).
 
@@ -22,7 +22,7 @@ Signals & Sorcery is a platform for creating and playing interactive music. An a
 
 - **Author in Lab.** Define the key, chords, tempo and length. Generate MIDI and audio, then refine the parts and the transitions between them.
 - **Share one file.** The [draft `.sasplay` format](https://github.com/signalsandsorcery/runepact-contract) carries the stems, timing and rules for moving between parts.
-- **Listen in Minstrel.** The [player prototype](https://github.com/signalsandsorcery/minstrel-audio-player) explores listener choices and automatic transitions. The target platforms are web, Android and iOS.
+- **Listen in Minstrel.** The [player](https://github.com/signalsandsorcery/minstrel-audio-player) opens a `.sasplay` file, plays its scenes with their transitions, and can stay in a scene or start from another one. It is a developer preview for the web and the desktop; Android and iOS are being built.
 
 The [desktop app](/app/) is available today as Studio. It exports linear audio. Lab is its planned name. The [shared audio components](/components/) are open source and available to other developers, too.
 

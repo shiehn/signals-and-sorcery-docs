@@ -50,7 +50,7 @@ Before starting a project, check what your version does not do yet: [macOS 6.0.1
 **After installing:**
 
 1. **The setup wizard will guide you through installing Surge XT and configuring everything automatically**
-2. **Sign in or create your free account** when prompted; it takes about 30 seconds and no credit card is required
+2. **Sign in or create your free account** when prompted. No credit card is required
 
 ### The Workflow
 

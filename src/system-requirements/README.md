@@ -58,8 +58,7 @@ Stem splitting separates a song into vocals, drums, bass and other, using the ht
 | | macOS | Windows (beta) | Linux (beta) |
 |---|---|---|---|
 | Processor | Any Apple silicon Mac | AVX2 and FMA: Intel Haswell or AMD Excavator or newer, from about 2013 | Any 64-bit x86 |
-| Free memory while splitting | About 3 GB | About 3 GB | About 3 GB |
-| Typical time, 3-minute song | 30 seconds to 5 minutes | About an hour on a 4-core desktop processor | Too slow to finish: see below |
+| Time for a 3-minute song | About half an hour on an M1 | Can take an hour or more | Too slow to finish: see below |
 
 - **Windows:** Studio checks the processor first. Without AVX2 and FMA, it says the processor can't split stems; the rest of Studio works normally. A split keeps going as long as it is making progress, and Studio tells you how long it expects to take once it knows.
 - **Linux:** in the current Linux beta, stem splitting is much slower than on the other platforms, and a split stops after 15 minutes. In practice it completes only on very short clips.
@@ -68,7 +67,7 @@ The four stems take about 85 MB of disk space per minute of audio.
 
 ## Memory
 
-8 GB of RAM is recommended. Stem splitting needs about 3 GB of free memory while it runs; close other apps if a split fails for lack of memory.
+8 GB of RAM is recommended. Stem splitting is what needs the most memory; close other apps if a split fails for lack of memory.
 
 ## Disk space
 

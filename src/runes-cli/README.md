@@ -13,7 +13,7 @@ Start with the [public Studio repository](https://github.com/signalsandsorcery/s
 
 Studio runs an Electron app and a separate native audio engine called `sas-core`. They communicate over JSON-RPC. The desktop UI and the `sas` command line share the same project and audio services. The [architecture guide](https://github.com/signalsandsorcery/studio/blob/main/ARCHITECTURE.md) maps the app, engine bridge, plug-ins and gateway.
 
-[Grimoire](/components/grimoire-daw-engine/) is a separate headless Rust engine prototype. You can [build a custom audio app](/build-audio-apps/) with individual components without compiling Studio.
+[Grimoire](/components/grimoire-daw-engine/) is a separate headless Rust engine, a [developer preview](/components/#what-the-status-means). You can [build a custom audio app](/build-audio-apps/) with individual components without compiling Studio.
 
 ## Building from source
 
