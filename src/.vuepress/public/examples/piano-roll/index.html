@@ -114,7 +114,8 @@ kbd { font: inherit; color: var(--text); padding: 1px 6px; border-radius: 4px; b
   header { padding: 0 12px; min-height: 24px; }
   h1 { font-size: 1.1rem; }
   /* The tools are one line that a finger moves sideways, and the notes get the room. */
-  .tools { flex: none; flex-wrap: nowrap; gap: 14px; margin: 10px 0; padding: 0 12px; overflow-x: auto; scrollbar-width: none; }
+  /* One line that a finger moves sideways. It fades where it goes on, and what is last has room to come out of that. */
+  .tools { flex: none; flex-wrap: nowrap; gap: 14px; margin: 10px 0; padding: 0 64px 0 12px; overflow-x: auto; scrollbar-width: none; mask-image: linear-gradient(90deg, #000 calc(100% - 64px), transparent); }
   .tools .switches { flex: none; margin: 0; }
   .switches button { min-width: 44px; min-height: 44px; }
   .roll { flex: 1; height: auto; min-height: 0; border-radius: 0; }
@@ -134,13 +135,15 @@ kbd { font: inherit; color: var(--text); padding: 1px 6px; border-radius: 4px; b
   .made td { display: block; padding: 1px 0; border: 0; }
 }
 @media (max-width: 380px) { .dial output small { display: none; } }
+/* So that something of Open is to be seen beside Redo. */
+@media (max-width: 345px) { .tools { gap: 8px; } .tools .switches { gap: 4px; } .tools button { padding-inline: 8px; } }
 /* Higher for a finger, in the same room. */
 @media (pointer: coarse) { .dial input { height: 44px; margin: -8px 0; } }
 /* On its side a phone has little height: the title goes, and what is below the notes is one line. */
 @media (max-width: 960px) and (max-height: 500px) and (orientation: landscape) {
   .machine { display: flex; flex-direction: column; height: 100vh; height: 100dvh; min-height: 0; padding: 0; }
   header { position: absolute; width: 1px; height: 1px; min-height: 0; padding: 0; overflow: hidden; clip-path: inset(50%); }
-  .tools { flex: none; flex-wrap: nowrap; margin: 6px 0; padding: 0 12px; overflow-x: auto; scrollbar-width: none; }
+  .tools { flex: none; flex-wrap: nowrap; margin: 6px 0; padding: 0 64px 0 12px; overflow-x: auto; scrollbar-width: none; }
   .tools .switches { flex: none; }
   .roll { flex: 1; height: auto; min-height: 0; }
   .desk { flex: none; display: flex; gap: 10px; margin: 0; padding: 4px 12px max(4px, env(safe-area-inset-bottom)); }
@@ -350,7 +353,7 @@ async function fileBytes(file, most) {
   }
 }
 
-/* Glyphwork 0.1.0, MIT, https://github.com/signalsandsorcery/glyphwork-audio-ui. Built by scripts/build.mjs from sources f4d549ac7fc07115b8f955884c31143d532b2ac77f1a8c6cf32c2843b864a7ad */
+/* Glyphwork 0.1.0, MIT, https://github.com/signalsandsorcery/glyphwork-audio-ui. Built by scripts/build.mjs from sources df2d1fbcdd6746a7acff002354c2ec0f89382f6fde35fab2553c30add0cec4b2 */
 var Glyphwork = Object.assign(Glyphwork || {}, (() => {
 "use strict";
 const scale = (() => {
@@ -1085,7 +1088,7 @@ return { keyName, snapMove, keepView, noteAt, bindPianoRoll };
 return { ...scale, ...place, ...piano_roll };
 })());
 
-/* Glyphwork 0.1.0, MIT, https://github.com/signalsandsorcery/glyphwork-audio-ui. Built by scripts/build.mjs from sources f4d549ac7fc07115b8f955884c31143d532b2ac77f1a8c6cf32c2843b864a7ad */
+/* Glyphwork 0.1.0, MIT, https://github.com/signalsandsorcery/glyphwork-audio-ui. Built by scripts/build.mjs from sources df2d1fbcdd6746a7acff002354c2ec0f89382f6fde35fab2553c30add0cec4b2 */
 var Glyphwork = Object.assign(Glyphwork || {}, (() => {
 "use strict";
 const scale = (() => {
@@ -1339,21 +1342,28 @@ function sendLast() {
 
 // The context's time at the loudspeaker, in seconds, less the page's own clock. The context renders ahead of what is
 // heard, by up to a third of a second with some wireless headphones, so a light that followed `currentTime` would run
-// early.
+// early. Undefined as long as nothing is heard.
 function clockReading({ context }) {
-  const { contextTime = 0, performanceTime = 0 } = context.getOutputTimestamp?.() ?? {};
+  const said = context.getOutputTimestamp?.();
+  const known = said?.contextTime > 0 && said.performanceTime > 0;
+  // A context that has just started says 0 until the first sound is out, and says 0 for the loudspeaker's delay as well: a
+  // light that believed it would run early by all of that delay. A browser that still says 0 after three seconds has no
+  // better answer to give.
+  if (said && !known && context.currentTime < 3) return undefined;
   const reckoned = context.currentTime - (context.outputLatency || context.baseLatency || 0) - performance.now() / 1000;
-  // A context that has just started says 0 for a moment, long before anything is heard. And not every browser takes the
-  // loudspeaker's delay into this answer, so the later of the two is used.
-  return contextTime > 0 && performanceTime > 0 ? Math.min(contextTime - performanceTime / 1000, reckoned) : reckoned;
+  // Not every browser takes the loudspeaker's delay into its answer, so the later of the two is used.
+  return known ? Math.min(said.contextTime - said.performanceTime / 1000, reckoned) : reckoned;
 }
 
-// The frame at the loudspeaker now. Single readings jump by some milliseconds when the computer is busy, so this takes
-// the latest-running of the last half second: the light may then be a few milliseconds behind, but not ahead.
+// The frame at the loudspeaker now, or -1 as long as nothing is heard. Single readings jump by some milliseconds when the
+// computer is busy, so this takes the latest-running of the last half second: the light may then be a few milliseconds
+// behind, but not ahead.
 let readings = [];
 function heardFrame(running) {
-  readings.push(clockReading(running));
+  const reading = clockReading(running);
+  if (reading !== undefined) readings.push(reading);
   if (readings.length > 30) readings.shift();
+  if (!readings.length) return -1;
   return (Math.min(...readings) + performance.now() / 1000) * running.context.sampleRate;
 }
 

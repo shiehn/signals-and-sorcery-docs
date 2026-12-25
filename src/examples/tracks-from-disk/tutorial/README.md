@@ -10,7 +10,7 @@ editLink: false
 
 This is what you will have at the end.
 
-<div class="music-actions"><a class="music-button primary" href="/examples/tracks-from-disk/">Play it</a><a class="music-button secondary" href="https://github.com/signalsandsorcery/blueprints/tree/dcc795824264a6d6eede15f7c55417c9132c10cb/next/36-tracks-from-disk">Read its code</a></div>
+<div class="music-actions"><a class="music-button primary" href="/examples/tracks-from-disk/">Play it</a><a class="music-button secondary" href="https://github.com/signalsandsorcery/blueprints/tree/f88168c2ef255bab71345d50a06272085be5eed7/next/36-tracks-from-disk">Read its code</a></div>
 
 To run the commands below, install [Rust](https://rustup.rs) and get the code:
 
@@ -21,7 +21,7 @@ cd blueprints
 
 Each step adds one component and ends with something you can hear or see. The code is the app's own, cut to the lines that
 matter; `// …` stands for lines left out. The commands run the finished app, so you need not type the code to hear a step.
-Run them from the folder `next/`. The [root README](https://github.com/signalsandsorcery/blueprints/blob/dcc795824264a6d6eede15f7c55417c9132c10cb/README.md) says what to install.
+Run them from the folder `next/`. The [root README](https://github.com/signalsandsorcery/blueprints/blob/f88168c2ef255bab71345d50a06272085be5eed7/README.md) says what to install.
 
 The words used here: a **frame** is one sample, 48 000 of them a second in the demo. The **callback** is the function the audio
 device calls whenever it needs the next frames. It has a few milliseconds and must not wait for anything. A disk can take much
@@ -34,7 +34,7 @@ Component: [`scriptorium-codec`](https://github.com/signalsandsorcery/scriptoriu
 An hour of sound is hundreds of megabytes. Its header is a few dozen bytes, and it says all that is needed to begin: the sample
 rate, the channels, the length, and where in the file each frame is.
 
-From [`src/track.rs`](https://github.com/signalsandsorcery/blueprints/blob/dcc795824264a6d6eede15f7c55417c9132c10cb/next/36-tracks-from-disk/src/track.rs):
+From [`src/track.rs`](https://github.com/signalsandsorcery/blueprints/blob/f88168c2ef255bab71345d50a06272085be5eed7/next/36-tracks-from-disk/src/track.rs):
 
 ```rust
 let header = parse_header(file).map_err(|e| format!("{name}: {e}"))?;
@@ -53,7 +53,7 @@ Component: [`scriptorium-stream`](https://github.com/signalsandsorcery/scriptori
 `stream` turns the file into two halves with two seconds of sound between them. The `Reader` goes to the callback and never waits.
 The `Feeder` goes to another thread and may take its time.
 
-From [`src/track.rs`](https://github.com/signalsandsorcery/blueprints/blob/dcc795824264a6d6eede15f7c55417c9132c10cb/next/36-tracks-from-disk/src/track.rs):
+From [`src/track.rs`](https://github.com/signalsandsorcery/blueprints/blob/f88168c2ef255bab71345d50a06272085be5eed7/next/36-tracks-from-disk/src/track.rs):
 
 ```rust
 let (reader, feeder) = stream(file, config).map_err(|e| format!("{name}: {e}"))?;
@@ -62,7 +62,7 @@ let (reader, feeder) = stream(file, config).map_err(|e| format!("{name}: {e}"))?
 One thread is enough for all tracks. Each feeder says how much it needs the next read, and `next_up` picks the one that needs it
 most.
 
-From [`src/feeding.rs`](https://github.com/signalsandsorcery/blueprints/blob/dcc795824264a6d6eede15f7c55417c9132c10cb/next/36-tracks-from-disk/src/feeding.rs):
+From [`src/feeding.rs`](https://github.com/signalsandsorcery/blueprints/blob/f88168c2ef255bab71345d50a06272085be5eed7/next/36-tracks-from-disk/src/feeding.rs):
 
 ```rust
 let needs = self.tracks.iter_mut().enumerate();
@@ -83,7 +83,7 @@ Component: [`aethergate`](https://crates.io/crates/aethergate), the audio callba
 A device asks for the next frames again and again. The app answers through one trait, `Process`, and does not know which device
 it is. The same trait runs in the tests with no device at all.
 
-From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/dcc795824264a6d6eede15f7c55417c9132c10cb/next/36-tracks-from-disk/src/engine.rs):
+From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/f88168c2ef255bab71345d50a06272085be5eed7/next/36-tracks-from-disk/src/engine.rs):
 
 ```rust
 fn process(&mut self, io: &mut Io<'_>) {
@@ -108,7 +108,7 @@ Component: [`runecraft-core`](https://crates.io/crates/runecraft-core), a queue 
 You press a key on one thread, and the sound is made on another. An order goes over in a ring: one side puts it in, the other
 takes it out, and neither ever waits.
 
-From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/dcc795824264a6d6eede15f7c55417c9132c10cb/next/36-tracks-from-disk/src/engine.rs):
+From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/f88168c2ef255bab71345d50a06272085be5eed7/next/36-tracks-from-disk/src/engine.rs):
 
 ```rust
 while let Some(order) = self.orders.pop() {
@@ -131,7 +131,7 @@ Component: [`cantrips`](https://github.com/signalsandsorcery/cantrips-audio-dsp/
 If each track went to the new place at once, each would come in when the disk has got round to it. So first all of them prepare the
 place, while the old one plays on. Only when the last one has it do they go.
 
-From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/dcc795824264a6d6eede15f7c55417c9132c10cb/next/36-tracks-from-disk/src/engine.rs):
+From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/f88168c2ef255bab71345d50a06272085be5eed7/next/36-tracks-from-disk/src/engine.rs):
 
 ```rust
 let place = self.jump.map(|jump| self.before(jump.to));
@@ -140,7 +140,7 @@ let together = place.is_some_and(|place| self.prepared(place));
 
 Going there would be a click, so the sound falls and rises again in 5 ms each. `Join` gives the height for every frame.
 
-From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/dcc795824264a6d6eede15f7c55417c9132c10cb/next/36-tracks-from-disk/src/engine.rs):
+From [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/f88168c2ef255bab71345d50a06272085be5eed7/next/36-tracks-from-disk/src/engine.rs):
 
 ```rust
 let gain = match self.edge {
@@ -162,7 +162,7 @@ Component: [`aethergate-cpal`](https://crates.io/crates/aethergate-cpal), loudsp
 
 The engine goes to the device, and the feeders go to a thread of their own.
 
-From [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/dcc795824264a6d6eede15f7c55417c9132c10cb/next/36-tracks-from-disk/src/main.rs):
+From [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/f88168c2ef255bab71345d50a06272085be5eed7/next/36-tracks-from-disk/src/main.rs):
 
 ```rust
 let disk = std::thread::spawn(move || feeding.run(|error| eprintln!("{error}")));
@@ -180,7 +180,7 @@ Component: [`runecraft-rt`](https://crates.io/crates/runecraft-rt), a guard for 
 
 Asking for memory can take as long as a disk. With this allocator the program stops at once if the callback ever does it.
 
-From [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/dcc795824264a6d6eede15f7c55417c9132c10cb/next/36-tracks-from-disk/src/main.rs):
+From [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/f88168c2ef255bab71345d50a06272085be5eed7/next/36-tracks-from-disk/src/main.rs):
 
 ```rust
 #[global_allocator]
@@ -199,7 +199,7 @@ Component: [`aethergate-web`](https://crates.io/crates/aethergate-web), sound in
 
 The browser's audio thread asks for 128 frames at a time. `WebRunner` takes the same engine and renders them.
 
-From [`web/src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/dcc795824264a6d6eede15f7c55417c9132c10cb/next/36-tracks-from-disk/web/src/lib.rs):
+From [`web/src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/f88168c2ef255bab71345d50a06272085be5eed7/next/36-tracks-from-disk/web/src/lib.rs):
 
 ```rust
 runner: WebRunner::new(process, m.rate, 2, MAX_FRAMES as u32),
@@ -208,7 +208,7 @@ runner: WebRunner::new(process, m.rate, 2, MAX_FRAMES as u32),
 That thread cannot read a file. So the feeder's file is one whose bytes arrive in pieces. After each block the engine says which
 piece it needs next, and the page reads it.
 
-From [`web/src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/dcc795824264a6d6eede15f7c55417c9132c10cb/next/36-tracks-from-disk/web/src/lib.rs):
+From [`web/src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/f88168c2ef255bab71345d50a06272085be5eed7/next/36-tracks-from-disk/web/src/lib.rs):
 
 ```rust
 if let Some(wanted) = pieces.and_then(|pieces| pieces.wanted()) {
@@ -222,9 +222,9 @@ cargo run --release -p tracks-from-disk-web
 
 ## Make it yours
 
-- Give each track a fader. [Blueprint 28](https://github.com/signalsandsorcery/blueprints/blob/dcc795824264a6d6eede15f7c55417c9132c10cb/next/28-mixer/README.md) has them, and its engine takes a sum like this one.
+- Give each track a fader. [Blueprint 28](https://github.com/signalsandsorcery/blueprints/blob/f88168c2ef255bab71345d50a06272085be5eed7/next/28-mixer/README.md) has them, and its engine takes a sum like this one.
 - Let the tracks begin at different places in the song: a line needs its own offset in `Line::place`.
-- Change `AHEAD_SECONDS` in [`src/track.rs`](https://github.com/signalsandsorcery/blueprints/blob/dcc795824264a6d6eede15f7c55417c9132c10cb/next/36-tracks-from-disk/src/track.rs) to 0.5 and run the self-test. It says how long the disk may hang then.
+- Change `AHEAD_SECONDS` in [`src/track.rs`](https://github.com/signalsandsorcery/blueprints/blob/f88168c2ef255bab71345d50a06272085be5eed7/next/36-tracks-from-disk/src/track.rs) to 0.5 and run the self-test. It says how long the disk may hang then.
 
 ## The formula
 
@@ -235,30 +235,30 @@ part** = tracks from disk. Every component is a Rust crate that you can use in y
 
 | Component | It gives | What it does here | Where |
 | --- | --- | --- | --- |
-| [`scriptorium-stream`](https://github.com/signalsandsorcery/scriptorium-audio-media/tree/f2d5139b9c338bce6f1a287b4546b2123a31b673/crates/scriptorium-stream) at `f2d5139` | A file that plays while it is read | Has a reader for the audio thread and a feeder for the disk's thread, for each track, and says which track needs the disk most. | [`src/track.rs`](https://github.com/signalsandsorcery/blueprints/blob/dcc795824264a6d6eede15f7c55417c9132c10cb/next/36-tracks-from-disk/src/track.rs), [`src/feeding.rs`](https://github.com/signalsandsorcery/blueprints/blob/dcc795824264a6d6eede15f7c55417c9132c10cb/next/36-tracks-from-disk/src/feeding.rs) |
-| [`scriptorium-codec`](https://github.com/signalsandsorcery/scriptorium-audio-media/tree/f2d5139b9c338bce6f1a287b4546b2123a31b673/crates/scriptorium-codec) at `f2d5139` | Audio files | Finds the sound in WAV and AIFF files, and writes the result. | [`src/track.rs`](https://github.com/signalsandsorcery/blueprints/blob/dcc795824264a6d6eede15f7c55417c9132c10cb/next/36-tracks-from-disk/src/track.rs), [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/dcc795824264a6d6eede15f7c55417c9132c10cb/next/36-tracks-from-disk/src/main.rs) |
-| [`cantrips`](https://github.com/signalsandsorcery/cantrips-audio-dsp/tree/7b56e3a5dd43ae0b6cbf5ff5623dccac33933b03/crates/cantrips) at `7b56e3a` | A join | Is the 5 ms in which the sound falls and rises when you jump, stop or play. | [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/dcc795824264a6d6eede15f7c55417c9132c10cb/next/36-tracks-from-disk/src/engine.rs) |
-| [`aethergate`](https://crates.io/crates/aethergate) 0.1.0 ([source](https://github.com/signalsandsorcery/aethergate-audio-platform)) | The audio callback | Is the one interface the engine is written for. It also runs the engine with no device, for tests. | [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/dcc795824264a6d6eede15f7c55417c9132c10cb/next/36-tracks-from-disk/src/engine.rs) |
-| [`aethergate-cpal`](https://crates.io/crates/aethergate-cpal) 0.1.0 ([source](https://github.com/signalsandsorcery/aethergate-audio-platform)) | Loudspeakers on a computer | Plays the engine on Windows, macOS and Linux. | [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/dcc795824264a6d6eede15f7c55417c9132c10cb/next/36-tracks-from-disk/src/main.rs) |
-| [`aethergate-web`](https://crates.io/crates/aethergate-web) 0.1.0 ([source](https://github.com/signalsandsorcery/aethergate-audio-platform)) | Loudspeakers in a browser | Runs the same engine in a web page, on the browser's audio thread. | [`web/src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/dcc795824264a6d6eede15f7c55417c9132c10cb/next/36-tracks-from-disk/web/src/lib.rs) |
-| [`runecraft-core`](https://crates.io/crates/runecraft-core) 0.4.1 ([source](https://github.com/signalsandsorcery/runecraft-audio-core)) | A queue with no lock | Carries orders to the audio thread, and back where in the song it is. | [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/dcc795824264a6d6eede15f7c55417c9132c10cb/next/36-tracks-from-disk/src/engine.rs) |
-| [`runecraft-rt`](https://crates.io/crates/runecraft-rt) 0.4.1 ([source](https://github.com/signalsandsorcery/runecraft-audio-core)) | A guard for the audio thread | Stops the program if the audio callback ever asks for memory. | [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/dcc795824264a6d6eede15f7c55417c9132c10cb/next/36-tracks-from-disk/src/main.rs) |
+| [`scriptorium-stream`](https://github.com/signalsandsorcery/scriptorium-audio-media/tree/f2d5139b9c338bce6f1a287b4546b2123a31b673/crates/scriptorium-stream) at `f2d5139` | A file that plays while it is read | Has a reader for the audio thread and a feeder for the disk's thread, for each track, and says which track needs the disk most. | [`src/track.rs`](https://github.com/signalsandsorcery/blueprints/blob/f88168c2ef255bab71345d50a06272085be5eed7/next/36-tracks-from-disk/src/track.rs), [`src/feeding.rs`](https://github.com/signalsandsorcery/blueprints/blob/f88168c2ef255bab71345d50a06272085be5eed7/next/36-tracks-from-disk/src/feeding.rs) |
+| [`scriptorium-codec`](https://github.com/signalsandsorcery/scriptorium-audio-media/tree/f2d5139b9c338bce6f1a287b4546b2123a31b673/crates/scriptorium-codec) at `f2d5139` | Audio files | Finds the sound in WAV and AIFF files, and writes the result. | [`src/track.rs`](https://github.com/signalsandsorcery/blueprints/blob/f88168c2ef255bab71345d50a06272085be5eed7/next/36-tracks-from-disk/src/track.rs), [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/f88168c2ef255bab71345d50a06272085be5eed7/next/36-tracks-from-disk/src/main.rs) |
+| [`cantrips`](https://github.com/signalsandsorcery/cantrips-audio-dsp/tree/7b56e3a5dd43ae0b6cbf5ff5623dccac33933b03/crates/cantrips) at `7b56e3a` | A join | Is the 5 ms in which the sound falls and rises when you jump, stop or play. | [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/f88168c2ef255bab71345d50a06272085be5eed7/next/36-tracks-from-disk/src/engine.rs) |
+| [`aethergate`](https://crates.io/crates/aethergate) 0.1.0 ([source](https://github.com/signalsandsorcery/aethergate-audio-platform)) | The audio callback | Is the one interface the engine is written for. It also runs the engine with no device, for tests. | [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/f88168c2ef255bab71345d50a06272085be5eed7/next/36-tracks-from-disk/src/engine.rs) |
+| [`aethergate-cpal`](https://crates.io/crates/aethergate-cpal) 0.1.0 ([source](https://github.com/signalsandsorcery/aethergate-audio-platform)) | Loudspeakers on a computer | Plays the engine on Windows, macOS and Linux. | [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/f88168c2ef255bab71345d50a06272085be5eed7/next/36-tracks-from-disk/src/main.rs) |
+| [`aethergate-web`](https://crates.io/crates/aethergate-web) 0.1.0 ([source](https://github.com/signalsandsorcery/aethergate-audio-platform)) | Loudspeakers in a browser | Runs the same engine in a web page, on the browser's audio thread. | [`web/src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/f88168c2ef255bab71345d50a06272085be5eed7/next/36-tracks-from-disk/web/src/lib.rs) |
+| [`runecraft-core`](https://crates.io/crates/runecraft-core) 0.4.1 ([source](https://github.com/signalsandsorcery/runecraft-audio-core)) | A queue with no lock | Carries orders to the audio thread, and back where in the song it is. | [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/f88168c2ef255bab71345d50a06272085be5eed7/next/36-tracks-from-disk/src/engine.rs) |
+| [`runecraft-rt`](https://crates.io/crates/runecraft-rt) 0.4.1 ([source](https://github.com/signalsandsorcery/runecraft-audio-core)) | A guard for the audio thread | Stops the program if the audio callback ever asks for memory. | [`src/main.rs`](https://github.com/signalsandsorcery/blueprints/blob/f88168c2ef255bab71345d50a06272085be5eed7/next/36-tracks-from-disk/src/main.rs) |
 
 </div>
 
 ### The app's own part
 
-- **Together after a jump:** every track prepares the new place, and all go there in one step: [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/dcc795824264a6d6eede15f7c55417c9132c10cb/next/36-tracks-from-disk/src/engine.rs).
-- **The loop of the disk's thread:** [`src/feeding.rs`](https://github.com/signalsandsorcery/blueprints/blob/dcc795824264a6d6eede15f7c55417c9132c10cb/next/36-tracks-from-disk/src/feeding.rs).
-- **A file that is made up while it is read**, and a song of 24 of them: [`src/paper.rs`](https://github.com/signalsandsorcery/blueprints/blob/dcc795824264a6d6eede15f7c55417c9132c10cb/next/36-tracks-from-disk/src/paper.rs),
-  [`src/demo.rs`](https://github.com/signalsandsorcery/blueprints/blob/dcc795824264a6d6eede15f7c55417c9132c10cb/next/36-tracks-from-disk/src/demo.rs).
+- **Together after a jump:** every track prepares the new place, and all go there in one step: [`src/engine.rs`](https://github.com/signalsandsorcery/blueprints/blob/f88168c2ef255bab71345d50a06272085be5eed7/next/36-tracks-from-disk/src/engine.rs).
+- **The loop of the disk's thread:** [`src/feeding.rs`](https://github.com/signalsandsorcery/blueprints/blob/f88168c2ef255bab71345d50a06272085be5eed7/next/36-tracks-from-disk/src/feeding.rs).
+- **A file that is made up while it is read**, and a song of 24 of them: [`src/paper.rs`](https://github.com/signalsandsorcery/blueprints/blob/f88168c2ef255bab71345d50a06272085be5eed7/next/36-tracks-from-disk/src/paper.rs),
+  [`src/demo.rs`](https://github.com/signalsandsorcery/blueprints/blob/f88168c2ef255bab71345d50a06272085be5eed7/next/36-tracks-from-disk/src/demo.rs).
 - **The disk of a web page:** the engine asks the page for the bytes it needs next, and the page reads them from your file:
-  [`web/src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/dcc795824264a6d6eede15f7c55417c9132c10cb/next/36-tracks-from-disk/web/src/lib.rs), [`web/page/`](https://github.com/signalsandsorcery/blueprints/tree/dcc795824264a6d6eede15f7c55417c9132c10cb/next/36-tracks-from-disk/web/page).
+  [`web/src/lib.rs`](https://github.com/signalsandsorcery/blueprints/blob/f88168c2ef255bab71345d50a06272085be5eed7/next/36-tracks-from-disk/web/src/lib.rs), [`web/page/`](https://github.com/signalsandsorcery/blueprints/tree/f88168c2ef255bab71345d50a06272085be5eed7/next/36-tracks-from-disk/web/page).
 
-To build it step by step, read the [tutorial](https://github.com/signalsandsorcery/blueprints/blob/dcc795824264a6d6eede15f7c55417c9132c10cb/next/36-tracks-from-disk/TUTORIAL.md).
+To build it step by step, read the [tutorial](https://github.com/signalsandsorcery/blueprints/blob/f88168c2ef255bab71345d50a06272085be5eed7/next/36-tracks-from-disk/TUTORIAL.md).
 
 ## The next one
 
 <div class="music-actions"><a class="music-button primary" href="/examples/tempo-track/tutorial/">Build the tempo track</a><a class="music-button secondary" href="/examples/">All example apps</a></div>
 
-<!-- Made by scripts/example-tutorials.mjs from next/36-tracks-from-disk at dcc795824264a6d6eede15f7c55417c9132c10cb. Do not edit: 658f2d8e1d4ee681 -->
+<!-- Made by scripts/example-tutorials.mjs from next/36-tracks-from-disk at f88168c2ef255bab71345d50a06272085be5eed7. Do not edit: 65c0bb115b58da9a -->
