@@ -58,13 +58,11 @@ canvas { display: block; width: 100%; height: 100%; }
 .knobs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px 22px; margin: 16px 0; padding-top: 14px; border-top: 1px solid var(--edge); }
 .knobs select { justify-self: end; }
 
-.reach { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
-.keys { height: 150px; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; cursor: pointer; border-radius: 0 0 9px 9px; }
-.strip { position: relative; display: flex; height: 100%; }
-.strip button { display: flex; justify-content: center; align-items: end; padding-bottom: 8px; font-size: .8rem; font-weight: 500; touch-action: none; }
-.strip .white { flex: 1; margin-right: 2px; border-radius: 0 0 6px 6px; background: #cfd5db; color: #59626d; }
-.strip .black { position: absolute; top: 0; width: 2.9%; height: 60%; margin-left: -1.5%; border-radius: 0 0 5px 5px; background: #15181d; color: #7b8794; box-shadow: 0 2px 4px #000a, 0 0 0 1px #0b0d10; }
-.strip button.down.down { background: var(--lamp); color: #14171b; }
+.hold { justify-content: center; }
+/* Glyphwork's keyboard: its own style, and here its place and its height. Not all keys fit at a size that is good to hit: a strip
+   above them moves along. */
+#keyboard { height: 182px; margin-top: 8px; --key-min: 46px; }
+#keyboard b.lit { background: var(--lamp); }
 
 select { margin: 0 2px; }
 select, .places input { font: inherit; color: var(--text); background: var(--well); border: 1px solid #343b45; border-radius: 8px; padding: 6px 4px; }
@@ -100,10 +98,9 @@ select, .places input { font: inherit; color: var(--text); background: var(--wel
 .speed .switches button { flex: 1; }
 
 .switches { display: flex; gap: 6px; }
-.switches button, .act { padding: 7px 13px; border-radius: 8px; border: 1px solid #343b45; color: var(--quiet); white-space: nowrap; }
-.switches button:hover, .act:hover { background: #262c34; }
+.switches button { padding: 7px 13px; border-radius: 8px; border: 1px solid #343b45; color: var(--quiet); white-space: nowrap; }
+.switches button:hover { background: #262c34; }
 .switches [aria-pressed=true] { color: var(--text); border-color: #5a6572; background: #262c34; }
-.act { color: var(--text); }
 
 footer { display: flex; align-items: center; justify-content: space-between; gap: 12px 16px; margin-top: 16px; }
 footer p { margin: 0; color: var(--quiet); font-size: .9rem; }
@@ -146,10 +143,7 @@ kbd { font: inherit; color: var(--text); padding: 1px 6px; border-radius: 4px; b
   .join p { margin-bottom: 4px; }
   .join div { height: 60px; }
   .knobs { grid-template-columns: 1fr 1fr; }
-  .keys { flex: none; height: 150px; }
-  .strip { width: 1012px; }
-  .strip .black { width: 32px; margin-left: -17px; }
-  .reach .act { padding: 9px 10px; }
+  #keyboard { flex: none; --key-min: 44px; }
   .switches { flex-wrap: wrap; }
   .switches button { flex: 1; padding: 9px 4px; }
   header .switches { flex: 1 0 100%; }
@@ -177,7 +171,6 @@ kbd { font: inherit; color: var(--text); padding: 1px 6px; border-radius: 4px; b
 /* An enlarged page is this narrow. */
 @media (max-width: 300px) {
   .places { grid-template-columns: minmax(0, 1fr); }
-  .reach { flex-wrap: wrap; }
 }
 @media (forced-colors: active) {
   .switches [aria-pressed=true] { outline: 3px solid; }
@@ -255,12 +248,8 @@ kbd { font: inherit; color: var(--text); padding: 1px 6px; border-radius: 4px; b
     </div>
   </section>
 
-  <div class="reach">
-    <button class="act" id="lower">‹ Lower keys</button>
-    <div class="switches"><button id="hold" aria-pressed="false" title="A key stays down until it is pressed again">Hold</button></div>
-    <button class="act" id="higher">Higher keys ›</button>
-  </div>
-  <div class="keys" id="keys" role="group" aria-label="Keys"></div>
+  <div class="switches hold"><button id="hold" aria-pressed="false" title="A key stays down until it is pressed again">Hold</button></div>
+  <div id="keyboard"></div>
 
   <section class="desk" aria-label="Play">
     <button class="play" id="play" aria-pressed="false" aria-label="Play a tune">
@@ -426,7 +415,277 @@ async function fileBytes(file, most) {
   }
 }
 
-/* Glyphwork 0.1.0, MIT, https://github.com/signalsandsorcery/glyphwork-audio-ui. Built by scripts/build.mjs from sources df2d1fbcdd6746a7acff002354c2ec0f89382f6fde35fab2553c30add0cec4b2 */
+/* Glyphwork 0.1.0, MIT, https://github.com/signalsandsorcery/glyphwork-audio-ui. Built by scripts/build.mjs from sources d339b1dee1a7e132b3e2a703f19d7e60f9218b9c126e30ac4a0ac53b81461e85 */
+var Glyphwork = Object.assign(Glyphwork || {}, (() => {
+"use strict";
+const scale = (() => {
+/** Equal ways are equal ratios, as the ear hears frequency: from 20 to 20000 the middle is 632. Both ends are above 0. */
+function ratioScale(low, high) {
+    const all = Math.log(high / low);
+    return { place: (value) => Math.log(value / low) / all, value: (place) => low * Math.exp(place * all) };
+}
+return { ratioScale };
+})();
+const keyboard = (() => {
+/** Piano keys for a mouse, several fingers and the computer's keyboard. They say which key goes down and up, and light up from outside. */
+const isBlack = (key) => [1, 3, 6, 8, 10].includes(key % 12);
+/** By where a letter lies and not by what it writes, so that it is the same on every keyboard. */
+const LETTERS = ["KeyA", "KeyW", "KeyS", "KeyE", "KeyD", "KeyF", "KeyT", "KeyG", "KeyY", "KeyH", "KeyU", "KeyJ", "KeyK", "KeyO", "KeyL", "KeyP", "Semicolon"];
+const NAMES = ["C", "C sharp", "D", "D sharp", "E", "F", "F sharp", "G", "G sharp", "A", "A sharp", "B"];
+const LETTER_VELOCITY = 100;
+/** A key's name as it is spoken. The octave belongs to the letter: C♭ 4 is the key below C 4, and B♯ 3 is C 4 itself. */
+function spokenName(key, label) {
+    const name = label || NAMES[key % 12];
+    const over = key % 12 === 11 && /^C[♭b]/.test(name) ? 1 : key % 12 === 0 && /^B[♯#]/.test(name) ? -1 : 0;
+    return `${name.replace(/♭/g, " flat").replace(/[♯#]/g, " sharp")} ${Math.floor(key / 12) - 1 + over}`;
+}
+/** Where each key lies: `left` and `width` in white keys from the left. Black keys are drawn over the white ones. */
+function keyLayout(low, high, blackWidth = 0.6) {
+    const from = isBlack(low) ? low - 1 : low;
+    const to = isBlack(high) ? high + 1 : high;
+    const keys = [];
+    let whites = 0;
+    for (let key = from; key <= to; key += 1) {
+        const black = isBlack(key);
+        keys.push(black ? { key, black, left: whites - blackWidth / 2, width: blackWidth } : { key, black, left: whites, width: 1 });
+        if (!black)
+            whites += 1;
+    }
+    return keys;
+}
+const STYLE = `
+:where([data-glyphwork="keyboard"]) { display: flex; flex-direction: column; height: 110px; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+:where([data-glyphwork="keyboard"] .strip) { flex: none; height: 28px; touch-action: none; cursor: grab; border-radius: 6px; background: #0003; position: relative; margin-bottom: 4px; }
+:where([data-glyphwork="keyboard"] .strip[hidden]) { display: none; }
+:where([data-glyphwork="keyboard"] .strip i) { position: absolute; inset: 9px auto; height: 10px; border-radius: 5px; background: #929ba6; }
+:where([data-glyphwork="keyboard"] .view) { flex: 1; min-height: 0; overflow: hidden; }
+:where([data-glyphwork="keyboard"] .keys) { position: relative; height: 100%; touch-action: none; }
+:where([data-glyphwork="keyboard"] .keys b) { position: absolute; top: 0; height: 100%; box-sizing: border-box; border: 1px solid #22272e; border-radius: 0 0 5px 5px; background: #d5dade; color: #22272e; font: 11px sans-serif; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 4px; }
+:where([data-glyphwork="keyboard"] .keys b.black) { height: 62%; z-index: 1; background: #22272e; }
+:where([data-glyphwork="keyboard"] .keys b.lit) { background: #78b9c4; }
+:where([data-glyphwork="keyboard"] .keys b.down) { background: #ffb765; }
+`;
+/**
+ * Fills `element` with the keys from `low` to `high`. They are as wide as it, but no white key is narrower than `--key-min`, 40px;
+ * if they do not all fit then, a strip above them moves along. The keys are `b` elements with the classes `black`, `down`, `lit` and
+ * `marked`; any rule of the page's own style comes before the ones here.
+ */
+function bindKeyboard(element, options) {
+    const { onDown, onUp, letters = true, markedAs } = options;
+    const page = element.ownerDocument;
+    const window = page.defaultView;
+    const layout = keyLayout(options.low, options.high, options.blackWidth);
+    const whites = layout.filter(({ black }) => !black).length;
+    const [first, last] = [layout[0].key, layout[layout.length - 1].key];
+    const make = (tag, name, into) => {
+        const made = page.createElement(tag);
+        made.className = name;
+        into.append(made);
+        return made;
+    };
+    element.dataset.glyphwork = "keyboard";
+    const style = make("style", "", element);
+    style.textContent = STYLE;
+    const strip = make("div", "strip", element);
+    const thumb = make("i", "", strip);
+    strip.setAttribute("aria-hidden", "true");
+    const view = make("div", "view", element);
+    const keys = make("div", "keys", view);
+    const drawn = new Map(layout.map(({ key, black, left, width }) => {
+        const made = make("b", black ? "black" : "white", keys);
+        made.style.left = `${(100 * left) / whites}%`;
+        made.style.width = `${(100 * width) / whites}%`;
+        if (key % 12 === 0)
+            made.textContent = `C${key / 12 - 1}`;
+        made.setAttribute("aria-hidden", "true");
+        return [key, made];
+    }));
+    element.tabIndex = 0;
+    element.setAttribute("role", "application");
+    element.setAttribute("aria-roledescription", "piano keyboard");
+    if (!element.hasAttribute("aria-label"))
+        element.setAttribute("aria-label", "Piano keys. The arrow keys choose a key, Enter plays it");
+    const spoken = make("span", "", element);
+    spoken.setAttribute("aria-live", "polite");
+    Object.assign(spoken.style, { position: "absolute", width: "1px", height: "1px", overflow: "hidden", clipPath: "inset(50%)" });
+    // ───────────── what sounds ─────────────
+    /** Which key each finger, letter or Enter holds. Two may hold the same one: it goes up with the last. */
+    const holds = new Map();
+    const heldBy = (key) => [...holds.values()].includes(key);
+    const hold = (hand, key, event, velocity = LETTER_VELOCITY) => {
+        const was = holds.get(hand);
+        if (was === (key ?? undefined))
+            return;
+        holds.delete(hand);
+        if (was !== undefined && !heldBy(was)) {
+            drawn.get(was).classList.remove("down");
+            onUp(was, event);
+        }
+        if (key === null)
+            return;
+        const already = heldBy(key);
+        holds.set(hand, key);
+        if (already)
+            return;
+        drawn.get(key).classList.add("down");
+        onDown(key, velocity, event);
+    };
+    const letGo = () => { for (const hand of [...holds.keys()])
+        hold(hand, null); };
+    // ───────────── hands ─────────────
+    const under = (event) => {
+        const box = keys.getBoundingClientRect();
+        const [x, y] = [((event.clientX - box.left) / box.width) * whites, (event.clientY - box.top) / box.height];
+        // A finger that slid off the keys holds none.
+        if (y < 0 || y > 1)
+            return null;
+        const over = layout.filter(({ left, width }) => x >= left && x < left + width);
+        const black = drawn.get(over.find((one) => one.black)?.key ?? -1);
+        const tall = black ? black.offsetHeight / box.height : 0;
+        const hit = black && y < tall ? over.find((one) => one.black) : over.find((one) => !one.black);
+        if (!hit)
+            return null;
+        const deep = Math.min(1, y / (hit.black ? tall : 1));
+        return { key: hit.key, velocity: Math.round(50 + 77 * deep) };
+    };
+    const down = (event) => {
+        if (event.button)
+            return;
+        // Every finger tells the keys where it goes, wherever it goes.
+        keys.setPointerCapture(event.pointerId);
+        const at = under(event);
+        if (at)
+            hold(`finger ${event.pointerId}`, at.key, event, at.velocity);
+    };
+    const move = (event) => {
+        if (!keys.hasPointerCapture(event.pointerId))
+            return;
+        const at = under(event);
+        hold(`finger ${event.pointerId}`, at && at.key, event, at?.velocity);
+    };
+    const up = (event) => hold(`finger ${event.pointerId}`, null, event);
+    // ───────────── moving along ─────────────
+    const measure = () => {
+        const least = parseFloat(window.getComputedStyle(element).getPropertyValue("--key-min")) || 40;
+        const wide = Math.max(view.clientWidth, whites * least);
+        keys.style.width = `${wide}px`;
+        strip.hidden = wide <= view.clientWidth;
+        along();
+    };
+    const along = () => {
+        const all = keys.offsetWidth || 1;
+        thumb.style.left = `${(100 * view.scrollLeft) / all}%`;
+        thumb.style.width = `${(100 * view.clientWidth) / all}%`;
+    };
+    const drag = (event) => {
+        if (event.type === "pointerdown")
+            strip.setPointerCapture(event.pointerId);
+        else if (!strip.hasPointerCapture(event.pointerId))
+            return;
+        const box = strip.getBoundingClientRect();
+        view.scrollLeft = ((event.clientX - box.left) / box.width) * keys.offsetWidth - view.clientWidth / 2;
+        along();
+    };
+    const reveal = (from, to = from) => {
+        const [left, right] = [from.offsetLeft, to.offsetLeft + to.offsetWidth];
+        if (left < view.scrollLeft || right > view.scrollLeft + view.clientWidth)
+            view.scrollLeft = (left + right - view.clientWidth) / 2;
+        along();
+    };
+    // ───────────── the computer's keys ─────────────
+    /** The C that the letter A plays, and the key the arrows chose. */
+    const middle = Math.min(Math.max(60, first), last);
+    let base = Math.ceil(first / 12) * 12;
+    while (base + 12 <= middle)
+        base += 12;
+    let chosen = middle;
+    const labels = new Map();
+    const typing = (target) => target instanceof window.HTMLElement && target.matches("input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=button]), textarea, select, [contenteditable]");
+    const keydown = (event) => {
+        if (event.ctrlKey || event.metaKey || event.altKey || typing(event.target))
+            return;
+        if (event.code === "KeyZ" || event.code === "KeyX") {
+            const next = base + (event.code === "KeyZ" ? -12 : 12);
+            // A held letter goes up as the key it went down as.
+            if (!event.repeat && next + 12 > first && next <= last)
+                base = next;
+            return;
+        }
+        const at = LETTERS.indexOf(event.code);
+        if (at < 0 || event.repeat || !drawn.has(base + at))
+            return;
+        hold(event.code, base + at, event);
+    };
+    const keyup = (event) => { hold(event.code, null, event); };
+    /** On the keyboard itself: arrows and Enter, for who does not see it. */
+    const choose = (event) => {
+        const step = { ArrowLeft: -1, ArrowRight: 1, ArrowDown: -12, ArrowUp: 12 }[event.key];
+        if (step) {
+            if (drawn.has(chosen + step))
+                chosen += step;
+            const key = drawn.get(chosen);
+            spoken.textContent = spokenName(chosen, labels.get(chosen)) + (markedAs && key.classList.contains("marked") ? `, ${markedAs}` : "");
+            reveal(key);
+            if (holds.has("Enter"))
+                hold("Enter", chosen, event);
+        }
+        else if (event.key === "Enter") {
+            if (!event.repeat)
+                hold("Enter", chosen, event);
+        }
+        else
+            return;
+        event.preventDefault();
+    };
+    const hidden = () => { if (page.hidden)
+        letGo(); };
+    const listeners = [
+        [keys, "pointerdown", down], [keys, "pointermove", move], [keys, "pointerup", up], [keys, "pointercancel", up], [keys, "lostpointercapture", up],
+        [strip, "pointerdown", drag], [strip, "pointermove", drag], [element, "keydown", choose], [element, "blur", () => hold("Enter", null)],
+        // A key that goes up while the page does not listen would sound for ever.
+        [window, "blur", letGo], [page, "visibilitychange", hidden], [page, "keyup", keyup],
+    ];
+    if (letters)
+        listeners.push([page, "keydown", keydown]);
+    for (const [target, name, listener] of listeners)
+        target.addEventListener(name, listener);
+    const watch = new window.ResizeObserver(measure);
+    watch.observe(element);
+    measure();
+    // The middle of the keys is what a narrow screen shows first.
+    view.scrollLeft = drawn.get(middle).offsetLeft - view.clientWidth / 4;
+    along();
+    return {
+        show(key, on) { drawn.get(key)?.classList.toggle("lit", on); },
+        label(key, text) {
+            const made = drawn.get(key);
+            if (!made)
+                return;
+            labels.set(key, text);
+            made.textContent = text;
+        },
+        mark(key, on) { drawn.get(key)?.classList.toggle("marked", on); },
+        reveal(key, last = key) {
+            const [from, to] = [drawn.get(key), drawn.get(last)];
+            if (from && to)
+                reveal(from, to);
+        },
+        remove() {
+            letGo();
+            watch.disconnect();
+            for (const [target, name, listener] of listeners)
+                target.removeEventListener(name, listener);
+            for (const part of [style, strip, view, spoken])
+                part.remove();
+        },
+    };
+}
+return { keyLayout, bindKeyboard };
+})();
+return { ...scale, ...keyboard };
+})());
+
+/* Glyphwork 0.1.0, MIT, https://github.com/signalsandsorcery/glyphwork-audio-ui. Built by scripts/build.mjs from sources d339b1dee1a7e132b3e2a703f19d7e60f9218b9c126e30ac4a0ac53b81461e85 */
 var Glyphwork = Object.assign(Glyphwork || {}, (() => {
 "use strict";
 const scale = (() => {
@@ -932,98 +1191,22 @@ function placeOf(key, since) {
 const NOTES = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'];
 const noteName = (key) => `${NOTES[key % 12]}${Math.floor(key / 12) - 1}`;
 
-// A keyboard in an element. It knows nothing of the sampler: `press(key, velocity)` and `letGo(key)` say what fingers do,
-// `light(keys)` shows which keys are down, and `turn(way)` moves along if not all of them are in view. So another keyboard
-// with these four can take its place.
-function makeKeyboard(place, { from, to, press: pressed, letGo }) {
-  const strip = document.createElement('div');
-  strip.className = 'strip';
-  const white = (key) => ![1, 3, 6, 8, 10].includes(key % 12);
-  const all = Array.from({ length: to - from + 1 }, (_, n) => from + n);
-  const whites = all.filter(white).length;
-  const buttons = new Map();
-  let left = 0;
-  for (const key of all) {
-    const button = document.createElement('button');
-    button.className = white(key) ? 'white' : 'black';
-    button.dataset.key = key;
-    button.ariaLabel = noteName(key);
-    button.tabIndex = -1;
-    if (white(key)) left += 1;
-    else button.style.left = `${(100 * left) / whites}%`;
-    if (key % 12 === 0) button.textContent = noteName(key);
-    // Screen readers press with no pointer: then it is a short note.
-    button.onclick = (event) => {
-      if (event.detail) return;
-      pressed(key, 0.8);
-      setTimeout(() => letGo(key), 600);
-    };
-    buttons.set(key, button);
-    strip.append(button);
-  }
-  place.append(strip);
-
-  // Each finger holds one key, and sliding goes from key to key.
-  const fingers = new Map();
-  const under = ({ clientX, clientY }) => {
-    const button = document.elementFromPoint(clientX, clientY)?.closest('[data-key]');
-    if (!button || !strip.contains(button)) return undefined;
-    const box = button.getBoundingClientRect();
-    // Harder nearer to the edge, as on a real key.
-    return { key: +button.dataset.key, velocity: 0.55 + 0.45 * Math.min(1, (clientY - box.top) / box.height) };
-  };
-  const go = (finger, next) => {
-    const was = fingers.get(finger);
-    if (was === next?.key) return;
-    // Two fingers can hold one key.
-    if (was !== undefined) {
-      fingers.delete(finger);
-      if (![...fingers.values()].includes(was)) letGo(was);
-    }
-    if (next) {
-      fingers.set(finger, next.key);
-      pressed(next.key, next.velocity);
-    }
-  };
-  place.onpointerdown = (event) => {
-    if (event.button) return;
-    event.preventDefault();
-    place.setPointerCapture(event.pointerId);
-    go(event.pointerId, under(event));
-  };
-  place.onpointermove = (event) => {
-    if (fingers.has(event.pointerId)) go(event.pointerId, under(event) ?? { key: fingers.get(event.pointerId) });
-  };
-  place.onpointerup = place.onpointercancel = (event) => go(event.pointerId, undefined);
-
-  return {
-    light(keys) {
-      for (const [key, button] of buttons) button.classList.toggle('down', keys.has(key));
-    },
-    turn(way) {
-      const wide = buttons.get(from).offsetWidth + 2;
-      const octave = Math.min(7, Math.max(1, Math.floor(place.clientWidth / wide)));
-      place.scrollBy({ left: way * octave * wide, behavior: matchMedia('(prefers-reduced-motion)').matches ? 'instant' : 'smooth' });
-    },
-    show(key) {
-      const { offsetLeft } = buttons.get(key);
-      place.scrollLeft = offsetLeft;
-    },
-  };
-}
-
+// The keys are Glyphwork's. They go down under fingers, with the letters A to K, Z and X, and with the arrows and Enter.
+// How hard a key is struck is 1 to 127, as in MIDI.
+const { bindSlider, bindKeyboard } = Glyphwork;
+const KEYS = { low: 36, high: 96 };
 let holding = false;
-const keyboard = makeKeyboard($('keys'), {
-  from: 48, to: 84,
-  press(key, velocity) {
+const keyboard = bindKeyboard($('keyboard'), {
+  ...KEYS, blackWidth: 0.75,
+  onDown(key, velocity) {
     if (holding && byHand.has(key)) return up(key);
-    down(key, velocity);
+    down(key, velocity / 127);
   },
-  letGo(key) { if (!holding) up(key); },
+  onUp(key) { if (!holding) up(key); },
 });
 
 function showKeys() {
-  keyboard.light(new Set([...byHand.keys(), ...byTune.keys()]));
+  for (let key = KEYS.low; key <= KEYS.high; key++) keyboard.show(key, byHand.has(key) || byTune.has(key));
   animate();
 }
 
@@ -1251,7 +1434,6 @@ $('wave').onpointercancel = () => {
   setPatch({});
 };
 
-const { bindSlider } = Glyphwork;
 const dial = (id, unit, home, onInput) => bindSlider($(id), $(`${id}Text`), { unit, home, onInput });
 const dials = {
   crossfade: dial('crossfade', 'ms', 20, (ms) => setPatch({ [CROSSFADE]: Math.round((ms / 1000) * rate) })),
@@ -1281,33 +1463,11 @@ function setLoop() {
   hearAgain();
 }
 
-// The keys A to K and the row above them, as on a piano.
-const PIANO = 'awsedftgyhujkolp';
-let octave = 60;
-const typing = new Map(); // which key of the piano a key of the computer holds
-function typed(event) {
-  const letter = event.key.toLowerCase();
-  if (event.type === 'keyup') {
-    if (event.key === ' ') event.preventDefault();
-    if (typing.has(event.code)) up(typing.get(event.code));
-    typing.delete(event.code);
-    return;
-  }
-  if (event.altKey || event.ctrlKey || event.metaKey || event.target.matches('select, [type=number]')) return;
-  if (event.key === ' ') {
-    // Everywhere on the page, so it must not press the button that has the focus as well. Enter still does.
-    event.preventDefault();
-    if (!event.repeat) press();
-    return;
-  }
-  if (event.repeat) return;
-  if (letter === 'z') octave = Math.max(24, octave - 12);
-  if (letter === 'x') octave = Math.min(96, octave + 12);
-  const at = PIANO.indexOf(letter);
-  if (at < 0 || letter.length !== 1) return;
-  const key = octave + at;
-  typing.set(event.code, key);
-  down(key, 0.8);
+// Space plays the tune everywhere on the page, so it must not press the button that has the focus as well. Enter still does.
+function space(event) {
+  if (event.key !== ' ' || event.altKey || event.ctrlKey || event.metaKey || event.target.matches('select, [type=number]')) return;
+  event.preventDefault();
+  if (event.type === 'keydown' && !event.repeat) press();
 }
 
 $('play').onclick = press;
@@ -1318,8 +1478,6 @@ $('find').onclick = () => {
 };
 $('closer').onclick = () => { close = !close; showPatch(); };
 $('hold').onclick = () => setHolding(!holding);
-$('lower').onclick = () => keyboard.turn(-1);
-$('higher').onclick = () => keyboard.turn(1);
 for (const button of $('sounds').children) button.onclick = () => takeDemo(+button.dataset.sound);
 $('volume').value = store.get('volume') ?? 80;
 bindSlider($('volume'), $('volumeText'), {
@@ -1330,10 +1488,8 @@ $('chooser').onchange = () => {
   openFile($('chooser').files[0]);
   $('chooser').value = '';
 };
-document.addEventListener('keydown', typed);
-document.addEventListener('keyup', typed);
-// A key that is let go while the page is not looked at sends nothing.
-addEventListener('blur', () => { if (!holding) allUp(); typing.clear(); });
+document.addEventListener('keydown', space);
+document.addEventListener('keyup', space);
 addEventListener('dragover', (event) => { event.preventDefault(); $('drop').hidden = false; });
 addEventListener('dragleave', (event) => { if (!event.relatedTarget) $('drop').hidden = true; });
 addEventListener('drop', (event) => {
@@ -1344,7 +1500,6 @@ addEventListener('drop', (event) => {
 new ResizeObserver(() => { paint(); paintJoin(); }).observe(canvas);
 
 takeDemo(0);
-keyboard.show(60);
 say('Play the keys, or drop a sound of your own.');
 
 </script>

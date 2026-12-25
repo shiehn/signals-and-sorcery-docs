@@ -58,6 +58,7 @@ Press a chord, hear it, and see which chords it leads to and why. Twelve keys, f
 | Tempo, and a meter for every bar | [Orrery](/components/orrery-musical-time/) (`orrery-time`) |
 | Playing the tones, and the limiter | [Cantrips](/components/cantrips-audio-dsp/) (`cantrips`) |
 | Messages between the controls and the sound | [Runecraft](/components/runecraft-audio-core/) (`runecraft-core`) |
+| The piano and the sliders | [Glyphwork](/components/glyphwork-audio-ui/) |
 | Sound in the browser | [Aethergate](/components/aethergate-audio-platform/) (`aethergate`, `aethergate-web`) |
 
 The chords, their names and what leads where are the app's own part: plain Rust that you can read and change.
@@ -260,7 +261,7 @@ Drop a sound onto the page and play it over the keys. Set where it starts and en
 | Reading WAV and AIFF files, a quarter of a second at a time | [Scriptorium](/components/scriptorium-audio-media/) (`scriptorium-codec`) |
 | Keys, sounds and settings on their way to the sound | [Runecraft](/components/runecraft-audio-core/) (`runecraft-core`) |
 | Sound in the browser | [Aethergate](/components/aethergate-audio-platform/) (`aethergate`, `aethergate-web`) |
-| The sliders | [Glyphwork](/components/glyphwork-audio-ui/) |
+| The piano keys and the sliders | [Glyphwork](/components/glyphwork-audio-ui/) |
 
 Finding a smooth loop, the tune and the three sounds are the app's own part.
 
