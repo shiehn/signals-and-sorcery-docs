@@ -22,7 +22,7 @@ how to recover from a missing precondition. Direct tool calls (the
 catalog further down) still work, but the loop is the
 recommended path for any change you might want to undo or iterate on.
 
-> **Undo in Studio 6.0.** An applied plan is **one undo step**: undo it with
+> **Undo in Lab 6.0.** An applied plan is **one undo step**: undo it with
 > `user_undo` (`sas user_undo`). Named checkpoints are not in the 6.0 preview yet. See
 > [The new engine (6.0 preview)](#the-new-engine-6-0-preview).
 
@@ -36,7 +36,7 @@ recommended path for any change you might want to undo or iterate on.
 
 ### Claude Code
 
-Just run `claude` in a terminal while Signals & Sorcery Studio is open. The
+Just run `claude` in a terminal while Signals & Sorcery Lab is open. The
 agent will automatically use the `sas` CLI if it's on your `$PATH`.
 
 Optional: drop a note in your project's `CLAUDE.md` (in whichever dir you
@@ -75,7 +75,7 @@ against them.
 
 Same as Claude Code: OpenClaw has shell access and is bash-fluent. Just
 make sure `sas` is on `$PATH` and give the agent a one-line heads-up that
-Studio is running.
+Lab is running.
 
 ### Terminal (you, a human)
 
@@ -106,12 +106,12 @@ compose-lofi() {
 ## MCP-capable agents
 
 For agents without shell (Cursor Agent, Claude Desktop, some Anthropic API
-clients), use the MCP path. Studio runs an in-process MCP server automatically
+clients), use the MCP path. Lab runs an in-process MCP server automatically
 inside the Electron main process while the app is open:
 
 - **Transport:** SSE over HTTP
 - **Endpoint:** `http://localhost:19100/sse`
-- **Discovery file:** `~/.signals-and-sorcery/mcp.json` (written by Studio at
+- **Discovery file:** `~/.signals-and-sorcery/mcp.json` (written by Lab at
   startup; contains the active port and auth token if applicable)
 
 The MCP server exposes **9 tools**: the six plan-loop primitives, a job
@@ -663,7 +663,7 @@ and [the arrangement export format](/contract/arrangement-export/) for what
 
 ### Cloud sync and the web
 
-Not in Studio 6.0: there are no tools yet for syncing or sharing an
+Not in Lab 6.0: there are no tools yet for syncing or sharing an
 arrangement.
 
 ::: warning A similar name
@@ -857,7 +857,7 @@ sas ui_transport_toggle
 
 ## Skills
 
-Studio ships a set of how-to notes (Studio vocabulary, recipes such as finding a
+Lab ships a set of how-to notes (Lab vocabulary, recipes such as finding a
 file's BPM or splitting stems). `skill_search` finds them by topic (an empty
 query lists them all) and `skill_load` returns one in full. Skills explain;
 tools act, so use `tool_search` to find a tool.
@@ -869,7 +869,7 @@ sas skill_load --name sas-terminology
 
 ## The new engine (6.0 preview)
 
-Since 6.0.0, Studio runs on its own new audio engine, and every project
+Since 6.0.0, Lab runs on its own new audio engine, and every project
 uses it: **New Project...**, `create_project` and `project_create_new_engine`
 all make the same kind of project. The release is a **preview**: a few things
 are not ported yet, and a few tools answer with a refusal instead of running.
@@ -1189,4 +1189,4 @@ the current ones.
 - [Capability tools](./capability-tools.md): filesystem + shell access from the agent, gated by per-call user consent.
 - [Worked examples](./examples.md)
 - [Plugin SDK](/plugin-sdk/): for building your own generator plugins
-- [Plan types in the public Studio source](https://github.com/signalsandsorcery/studio/blob/main/sas-app/src/shared/types/agent-plan.ts)
+- [Plan types in the public Lab source](https://github.com/signalsandsorcery/studio/blob/main/sas-app/src/shared/types/agent-plan.ts)

@@ -1,19 +1,19 @@
 ---
 sidebar: auto
-description: Build Signals & Sorcery Studio from public source, run synthetic tests and choose between CLI automation, plug-in development and the Rust component libraries.
+description: Build Signals & Sorcery Lab from public source, run synthetic tests and choose between CLI automation, plug-in development and the Rust component libraries.
 ---
 
 ![Runecraft audio core illustration for the developer guide](/images/components/audio-core-md.webp)
 
-# Studio developer guide
+# Lab developer guide
 
-Start with the [public Studio repository](https://github.com/signalsandsorcery/studio) to change the desktop workstation. If you want to control an installed copy from a script, go straight to the [CLI reference](/automation/cli-reference.html).
+Start with the [public Lab repository](https://github.com/signalsandsorcery/studio) to change the desktop workstation. If you want to control an installed copy from a script, go straight to the [CLI reference](/automation/cli-reference.html).
 
 ## Architecture overview
 
-Studio runs an Electron app and a separate native audio engine called `sas-core`. They communicate over JSON-RPC. The desktop UI and the `sas` command line share the same project and audio services. The [architecture guide](https://github.com/signalsandsorcery/studio/blob/main/ARCHITECTURE.md) maps the app, engine bridge, plug-ins and gateway.
+Lab runs an Electron app and a separate native audio engine called `sas-core`. They communicate over JSON-RPC. The desktop UI and the `sas` command line share the same project and audio services. The [architecture guide](https://github.com/signalsandsorcery/studio/blob/main/ARCHITECTURE.md) maps the app, engine bridge, plug-ins and gateway.
 
-[Grimoire](/components/grimoire-daw-engine/) is a separate headless Rust engine, a [developer preview](/components/#what-the-status-means). You can [build a custom audio app](/build-audio-apps/) with individual components without compiling Studio.
+[Grimoire](/components/grimoire-daw-engine/) is a separate headless Rust engine, a [developer preview](/components/#what-the-status-means). You can [build a custom audio app](/build-audio-apps/) with individual components without compiling Lab.
 
 ## Building from source
 
@@ -29,7 +29,7 @@ node scripts/ensure-electron.js
 npm run build
 ```
 
-Look in `sas-app/dist` for the main process, preload script, renderer and CLI. Playback and recording need a matching native runtime and resources. For a working desktop installation, [download Studio](/downloads/).
+Look in `sas-app/dist` for the main process, preload script, renderer and CLI. Playback and recording need a matching native runtime and resources. For a working desktop installation, [download Lab](/downloads/).
 
 ## Testing
 
@@ -43,7 +43,7 @@ These cover synth preset history across freeze and reopen, plus stem model setup
 
 ## Choose an integration
 
-- [Automate Studio](/automation/) from the command line or HTTP API.
+- [Automate Lab](/automation/) from the command line or HTTP API.
 - [Create a generator plug-in](/plugin-sdk/getting-started.html) for the workstation.
 - [Read an arrangement export](/contract/arrangement-export/) to use a fixed performance and its stems.
 - [Read about the draft `.sasplay` format](/contract/interactive/): one file with a song, its scenes and its transitions, which Minstrel plays.

@@ -1,14 +1,17 @@
 ---
 title: "Interactive Music and Rust Audio Tools"
-description: "Author interactive music in Lab and explore how Minstrel can play the same song in different ways. See the target design, current Studio downloads and reusable Rust audio components."
+description: "Author interactive music in Lab on the web or desktop, and explore how Minstrel plays the same song in different ways. Launch Web Lab, download Desktop Lab, or use the reusable Rust audio components."
 home: true
 pageClass: music-home
 heroText: "One song, many paths"
 tagline: "Signals & Sorcery is a platform for creating and playing interactive music."
 actions:
-  - text: Download Studio
-    link: /downloads/
+  - text: Launch Web Lab
+    link: https://signalsandsorceryapi.com/lab/
     type: primary
+  - text: Download Desktop Lab
+    link: /downloads/
+    type: secondary
   - text: Explore the components
     link: /components/
     type: secondary
@@ -26,9 +29,9 @@ footer: Made by Steve Hiehn with ❤️
 
 ## For musicians and artists
 
-[Studio](/app/) is the desktop app available today. Set a key, chords and tempo, generate MIDI and audio parts that fit, then arrange and export the song. Artists who want listeners to shape a song can follow the [Lab and Minstrel workflow](/app/#from-studio-to-lab) as it arrives.
+[Signals & Sorcery Lab](/app/) runs in your browser today as [Web Lab](https://signalsandsorceryapi.com/lab/) — no install required, with cloud projects, Surge XT synths, drums, and `.sasplay` export — and as the [Desktop Lab](/downloads/) app for macOS, Windows, and Linux. Set a key, chords and tempo, generate MIDI and audio parts that fit, then arrange and export the song.
 
-[Download Studio](/downloads/) · [Make a sound in your browser](/examples/)
+[Launch Web Lab](https://signalsandsorceryapi.com/lab/) · [Download Desktop Lab](/downloads/) · [Make a sound in your browser](/examples/)
 
 </div>
 

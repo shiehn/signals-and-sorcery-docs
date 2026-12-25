@@ -1,15 +1,15 @@
 ---
 sidebar: auto
-title: "Core features of Studio"
-description: "Every feature of Signals & Sorcery Studio in one place: contract-based composing, Arrange mode, plugin SDK panels, Synth V singing, freeze and audio output."
+title: "Core features of Lab"
+description: "Every feature of Signals & Sorcery Lab in one place: contract-based composing, Arrange mode, plugin SDK panels, Synth V singing, freeze and audio output."
 ---
 
 ![Tapestry session model illustration for the app features](/images/components/session-model-md.webp)
 
-# Core features of Signals & Sorcery Studio
+# Core features of Signals & Sorcery Lab
 
 ::: warning Not everything is in the current version
-Recording, microphone input, parameter sweeps and direct Ableton export are not in Studio 6.0 yet, on any system. Some features below describe other builds. [See all preview limitations.](/release-notes/6.0.1.html#not-in-this-preview-yet)
+Recording, microphone input, parameter sweeps and direct Ableton export are not in Lab 6.0 yet, on any system. Some features below describe other builds. [See all preview limitations.](/release-notes/6.0.1.html#not-in-this-preview-yet)
 :::
 
 ### 🎵 Contract-Based Composing
@@ -58,7 +58,7 @@ Upcoming plugin integrations: **Splice**, **ElevenLabs**, **live coding**, and *
 ### 🎤 Singing with Synth V
 
 The **Synth V** panel sings through Synthesizer V Studio 2 Pro. Say what a section
-should sing about, and Studio chooses how it is sung, writes the words,
+should sing about, and Lab chooses how it is sung, writes the words,
 composes a melody and harmonies that follow your scene's chords, and opens the take
 in Synth V. Once you bounce it there, each voice lands on its own lane, where mixing,
 effects, freeze and export work like on any audio track.

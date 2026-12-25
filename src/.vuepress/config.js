@@ -8,7 +8,7 @@ import { COMPONENTS, GITHUB, ROWS, repoUrl } from './components-data.js';
 
 const SITE_URL = 'https://signalsandsorcery.com';
 
-// Studio installers. sas-app's release script writes public/downloads.json and
+// Lab installers. sas-app's release script writes public/downloads.json and
 // nothing else on this site, and its version check refuses a versioned
 // installer URL in the markdown. So every download link is read from the
 // manifest at build time: the home hero action with `download: <os>.<arch>`
@@ -162,6 +162,7 @@ export default {
         colorModeSwitch: false,
         colorMode: 'dark',
         navbar: [
+            { text: 'Web Lab', link: 'https://signalsandsorceryapi.com/lab/' },
             { text: 'Interactive music', link: '/#interactive-music', activeMatch: '^/$' },
             {
                 text: 'Components',
@@ -188,18 +189,19 @@ export default {
                 ],
             },
             {
-                text: 'Studio',
+                text: 'Lab',
                 children: [
                     {
-                        text: 'Signals & Sorcery Studio',
+                        text: 'Signals & Sorcery Lab',
                         children: [
-                            { text: 'Studio and Lab', link: '/app/' },
-                            { text: 'Downloads', link: '/downloads/' },
+                            { text: 'Launch Web Lab', link: 'https://signalsandsorceryapi.com/lab/' },
+                            { text: 'Lab overview', link: '/app/' },
+                            { text: 'Desktop Downloads', link: '/downloads/' },
                             { text: 'Overview', link: '/prologue/' },
                             { text: 'Getting Started', link: '/getting-started/' },
                             { text: 'System requirements', link: '/system-requirements/' },
                             { text: 'Tutorials', link: '/tutorials/' },
-                            { text: 'Studio developer guide', link: '/runes-cli/' },
+                            { text: 'Lab developer guide', link: '/runes-cli/' },
                             { text: '6.0.1 release notes (macOS)', link: '/release-notes/6.0.1.html' },
                             { text: '6.0.4 release notes (Linux)', link: '/release-notes/6.0.4.html' },
                             { text: '6.0.5 release notes (Windows)', link: '/release-notes/6.0.5.html' },

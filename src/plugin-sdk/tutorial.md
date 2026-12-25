@@ -68,7 +68,7 @@ npm install --save-dev @signalsandsorcery/plugin-sdk react react-dom @types/reac
 
 We declare `requiresSurgeXT` because we'll load Surge XT as the drum synth.
 
-A plugin has two built files. `main` is the plugin itself. `renderer` is its panel, and Studio's window loads it: today's Studio releases show no panel without it. Step 6 builds both. Name the folder like the `id`, and leave a scope such as `@you/` out of the `id`: today's releases do not find the panel otherwise.
+A plugin has two built files. `main` is the plugin itself. `renderer` is its panel, and Lab's window loads it: today's Lab releases show no panel without it. Step 6 builds both. Name the folder like the `id`, and leave a scope such as `@you/` out of the `id`: today's releases do not find the panel otherwise.
 
 ## Step 2: The Euclidean Algorithm
 
@@ -233,7 +233,7 @@ import { euclidean } from '../lib/euclidean';
 import type { PatternConfig, LayerConfig } from '../index';
 import { DEFAULT_CONFIG } from '../index';
 
-// Studio's page gives fields and buttons no look of their own.
+// Lab's page gives fields and buttons no look of their own.
 const FIELD = { width: '48px', padding: '2px 4px', color: '#eee', background: '#222', border: '1px solid #555' };
 const BUTTON = { padding: '8px 12px', color: '#eee', background: '#333', border: '1px solid #555', borderRadius: '4px' };
 
@@ -513,11 +513,11 @@ const clipDuration = totalBeats * secondsPerBeat;
 1. Say what the panel's file holds. Create `ui.ts`:
 
 ```typescript
-// Studio's window shows the export named Panel.
+// Lab's window shows the export named Panel.
 export { EuclideanPanel as Panel } from './components/Panel';
 ```
 
-2. Create `tsup.config.ts`. The plugin itself keeps React and the SDK outside. The panel's file takes them from Studio's window, where they are `window.React` and `window.__SAS_SDK__`:
+2. Create `tsup.config.ts`. The plugin itself keeps React and the SDK outside. The panel's file takes them from Lab's window, where they are `window.React` and `window.__SAS_SDK__`:
 
 ```typescript
 import { defineConfig } from 'tsup';
@@ -557,7 +557,7 @@ npx tsup
 
 There are two files now, `dist/index.js` and `dist/ui.bundle.js`.
 
-4. Restart Signals & Sorcery Studio
+4. Restart Signals & Sorcery Lab
 
 5. Your plugin should appear as an accordion section in the Loop Workstation
 

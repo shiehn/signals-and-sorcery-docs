@@ -5,17 +5,17 @@ title: sas CLI reference
 
 # `sas` CLI reference
 
-The `sas` command is a thin wrapper around the local Studio HTTP API. It asks
+The `sas` command is a thin wrapper around the local Lab HTTP API. It asks
 the app for its tools at every call, so each tool of the app is a `sas`
 command under its own name: the tool `scene_create` is `sas scene_create`.
 
-This page describes the `sas` that Studio 6.0 installs.
+This page describes the `sas` that Lab 6.0 installs.
 
 ## Install
 
 **macOS**: the installer runs automatically on first launch:
 
-1. Launch Signals & Sorcery Studio.
+1. Launch Signals & Sorcery Lab.
 2. On the final wizard screen ("You're all set!") leave
    **"Add `sas` command to your terminal"** checked.
 3. Approve the admin prompt. The app writes a small wrapper to
@@ -184,7 +184,7 @@ without a flag in front are **ignored**, so write
 An action the open project cannot run is left out of the lists, but calling it
 by name still reaches the app: you get its typed refusal (`error:
 "unsupported_in_core_project"`, with the words why) and exit `1`, instead of
-"unknown action". In Studio 6.0 that is how `recording_start` answers, for
+"unknown action". In Lab 6.0 that is how `recording_start` answers, for
 example. `sas app_preview_limitations` lists what the 6.0 preview does not do
 yet.
 
@@ -782,7 +782,7 @@ Default behavior:
    are undone and the reply names the steps that were kept.
    `compensate_per_step` is refused.
 
-No checkpoint is made in Studio 6.0: `--checkpoint-name <name>` and
+No checkpoint is made in Lab 6.0: `--checkpoint-name <name>` and
 `--skip-checkpoint` are accepted and reported as ignored.
 
 Idempotent: re-running an interrupted plan replays from the last
@@ -835,7 +835,7 @@ sas user_undo                                 # undo the newest step
 sas user_redo                                 # bring it back
 ```
 
-In Studio 6.0 every project keeps **one undo history**: every edit, yours
+In Lab 6.0 every project keeps **one undo history**: every edit, yours
 and an agent's, lands on it, and it survives reopening the project.
 `sas_apply_plan` makes a whole plan one step of it. Named checkpoints are not in
 the 6.0 preview. Render cache entries are content-addressable

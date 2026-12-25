@@ -1,13 +1,19 @@
 ---
-title: Download Signals & Sorcery Studio
-description: Download Signals & Sorcery Studio, the desktop DAW, for macOS on Apple silicon, the Linux beta (.deb and AppImage), and Windows.
+title: Signals & Sorcery Lab — Web & Desktop Downloads
+description: Launch Signals & Sorcery Web Lab in your browser or download Desktop Lab (Electron) for macOS on Apple silicon, Linux beta (.deb and AppImage), and Windows.
 ---
 
-# Download Signals & Sorcery Studio
+# Signals & Sorcery Lab
 
-Studio is the Signals & Sorcery desktop DAW. Pick the installer for your system. Each platform is released on its own schedule, so versions can differ between platforms. After installing, follow [Getting Started](/getting-started/#_2-install-and-launch).
+## Web Lab (No Install)
 
-The Studio you download here runs on a computer, not on a phone or tablet. To make a sound right away, on any of them, [play an example app](/examples/) in your browser.
+Create music straight in your browser on desktop or mobile with cloud project sync, Surge XT synths, drum packs, and `.sasplay` export.
+
+**[Launch Web Lab →](https://signalsandsorceryapi.com/lab/)**
+
+## Desktop Lab (Electron)
+
+Pick the installer for your computer. Each platform is released on its own schedule, so versions can differ between platforms. After installing, follow [Getting Started](/getting-started/#_2-install-and-launch).
 
 Check the [system requirements](/system-requirements/) first: macOS 13 on Apple silicon, Windows 10 or 11 (64-bit), or Ubuntu 22.04 or newer on x86_64. Stem splitting on Windows needs a processor with both AVX2 and FMA. These processor features are only required for stem splitting.
 
@@ -31,6 +37,6 @@ Windows support is in beta. [What 6.0.5 does, and what it does not do yet](/rele
 
 ## Source code
 
-The [public Studio repository](https://github.com/signalsandsorcery/studio) has the contributor setup and source license. The [download manifest](/downloads.json) records the version and SHA-256 for each installer offered on this page. Use the entry for your platform. The older Intel Mac entry is historical, has no SHA-256 and is unsupported.
+The [public Lab repository](https://github.com/signalsandsorcery/studio) has the contributor setup and source license. The [download manifest](/downloads.json) records the version and SHA-256 for each installer offered on this page. Use the entry for your platform. The older Intel Mac entry is historical, has no SHA-256 and is unsupported.
 
-[Getting Started](/getting-started/) · [Studio guide](/app/)
+[Launch Web Lab](https://signalsandsorceryapi.com/lab/) · [Getting Started](/getting-started/) · [Lab guide](/app/)

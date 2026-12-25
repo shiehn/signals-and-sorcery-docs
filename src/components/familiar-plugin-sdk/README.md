@@ -46,8 +46,8 @@ Familiar is in the **extend and display** row, beside [Glyphwork](/components/gl
 
 **What it deliberately doesn't do:** no VST3, AU or CLAP authoring (for plugins that run in any DAW, use crates such as nih-plug or clack; to host those, use [Summoner](/components/summoner-plugin-host/)), no engine internals (extensions use published contracts only), and no widget library of its own (that is Glyphwork).
 
-::: tip Not the same as Studio's plugin SDK
-[Signals & Sorcery Studio](/app/), the downloadable DAW, has its own TypeScript [Plugin SDK](/plugin-sdk/) for panels inside Studio, available today. Familiar is the engine-level SDK for anything built on the components: processors and instruments today, panels next.
+::: tip Not the same as Lab's plugin SDK
+[Signals & Sorcery Lab](/app/), the downloadable DAW, has its own TypeScript [Plugin SDK](/plugin-sdk/) for panels inside Lab, available today. Familiar is the engine-level SDK for anything built on the components: processors and instruments today, panels next.
 :::
 
 <LayerStack current="familiar-plugin-sdk"/>

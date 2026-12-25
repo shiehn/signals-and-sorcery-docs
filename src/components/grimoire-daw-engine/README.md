@@ -22,7 +22,7 @@ Grimoire is the primary GitHub entry point for exploring the Signals & Sorcery e
 - [Browser version](https://github.com/signalsandsorcery/grimoire-daw-engine/tree/main/crates/grimoire-web) for the WebAssembly and AudioWorklet paths.
 - [Local server entry point](https://github.com/signalsandsorcery/grimoire-daw-engine/blob/main/crates/grimoire-saas-server/src/main.rs) for the HTTP developer server.
 
-The repository has public source and no tagged release. For the downloadable desktop DAW, see [Studio](/app/) and its [installers](/downloads/).
+The repository has public source and no tagged release. For the downloadable desktop DAW, see [Lab](/app/) and its [installers](/downloads/).
 
 ## How it fits in the ecosystem
 

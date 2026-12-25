@@ -1,20 +1,20 @@
 ---
 sidebar: auto
-title: "Signals & Sorcery Studio overview"
-description: "What Signals & Sorcery Studio, the desktop DAW, is, who it is for and how it works: define a musical contract, generate layers, then compose, arrange and export."
+title: "Signals & Sorcery Lab overview"
+description: "What Signals & Sorcery Lab, the desktop DAW, is, who it is for and how it works: define a musical contract, generate layers, then compose, arrange and export."
 ---
 
-![Glyphwork audio UI illustration for Signals & Sorcery Studio](/images/components/audio-ui-md.webp)
+![Glyphwork audio UI illustration for Signals & Sorcery Lab](/images/components/audio-ui-md.webp)
 
-# Signals & Sorcery Studio overview
+# Signals & Sorcery Lab overview
 
-## What is Signals & Sorcery Studio?
+## What is Signals & Sorcery Lab?
 
-This page is part of the [Signals & Sorcery Studio](/app/) section. Studio is a desktop music workstation, separate from the open-source [Rust audio building blocks](/components/) the rest of this site describes.
+This page is part of the [Signals & Sorcery Lab](/app/) section. Lab is a desktop music workstation, separate from the open-source [Rust audio building blocks](/components/) the rest of this site describes.
 
-Studio is a **Generative Audio Workstation (GAW)**, a new kind of music tool built around contract-based composing. Define a musical contract (key, chords, tempo, bars), then generate MIDI via **Gemini** and audio via **Stable Audio** and **Lyria** within those constraints. Preview and refine your layers, arrange your scenes into a full song, then export a mix, a master or stems.
+Lab is a **Generative Audio Workstation (GAW)**, a new kind of music tool built around contract-based composing. Define a musical contract (key, chords, tempo, bars), then generate MIDI via **Gemini** and audio via **Stable Audio** and **Lyria** within those constraints. Preview and refine your layers, arrange your scenes into a full song, then export a mix, a master or stems.
 
-Most generative music tools are one-shot: type a prompt, get a finished song, and you're done. That works for background music, but it skips the creative process. Studio takes the opposite approach. You generate infinite MIDI and audio layers within a contract you define, then compose, preview, and arrange them yourself. You get the speed of generation without giving up creative control.
+Most generative music tools are one-shot: type a prompt, get a finished song, and you're done. That works for background music, but it skips the creative process. Lab takes the opposite approach. You generate infinite MIDI and audio layers within a contract you define, then compose, preview, and arrange them yourself. You get the speed of generation without giving up creative control.
 
 ## Who is this for?
 
@@ -28,7 +28,7 @@ Most generative music tools are one-shot: type a prompt, get a finished song, an
 
 ### Core Technology
 
-- **Native Audio Engine**: since 6.0.0, Studio runs on its own audio engine, written in Rust and driven over JSON-RPC. The [component source repositories](/components/) describe the related building blocks (see the [6.0.0 release notes](/release-notes/6.0.0.html))
+- **Native Audio Engine**: since 6.0.0, Lab runs on its own audio engine, written in Rust and driven over JSON-RPC. The [component source repositories](/components/) describe the related building blocks (see the [6.0.0 release notes](/release-notes/6.0.0.html))
 - **Generative Models**: Uses **Gemini** for MIDI generation, and **Stable Audio** and **Lyria** for audio generation
 - **Contract-Based Composing**: Define key, chords, BPM, and bars, and the generators compose within those constraints
 - **Composer + Arranger**: compose scenes on top, arrange them into a song at the bottom ([Arrange mode](/arrange/))
@@ -55,12 +55,12 @@ Most generative music tools are one-shot: type a prompt, get a finished song, an
 
 ## Video Tutorials
 
-See Studio in action. Check out the [Video Tutorials](/tutorials/) for demos of MIDI generation, samples, plugins, and audio generation.
+See Lab in action. Check out the [Video Tutorials](/tutorials/) for demos of MIDI generation, samples, plugins, and audio generation.
 
 ## Current Limitations
 
 - **Recording.** The current version cannot record audio or use a microphone. The notes for [macOS 6.0.1](/release-notes/6.0.1.html#not-in-this-preview-yet), [Windows 6.0.5](/release-notes/6.0.5.html#not-in-this-beta-yet) and [Linux 6.0.4](/release-notes/6.0.4.html#not-in-this-beta-yet) list everything that is not there yet.
-- **Platform support.** Studio runs on Apple silicon Macs, Windows x64 (beta) and Linux x86_64 (beta). See [system requirements](/system-requirements/) for the supported OS versions.
+- **Platform support.** Lab runs on Apple silicon Macs, Windows x64 (beta) and Linux x86_64 (beta). See [system requirements](/system-requirements/) for the supported OS versions.
 - **Instruments.** Surge XT is the default synth. VST3 plug-ins need a version for your operating system. Audio Units are available on macOS.
 
 

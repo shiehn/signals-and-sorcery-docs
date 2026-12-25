@@ -13,7 +13,7 @@ One row for each thing people ask about first. Checked on 2026-12-24 against the
 - **Next** means that we plan it and it is not there today.
 - **No** means that it is not there today.
 
-This page is about the component libraries. For the desktop app, see [Studio](/app/).
+This page is about the component libraries. For the desktop app, see [Lab](/app/).
 
 ## Playing and recording
 

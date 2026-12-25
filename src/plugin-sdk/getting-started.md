@@ -4,7 +4,7 @@ sidebar: auto
 
 # Getting Started
 
-This guide walks you through creating, installing, and debugging a Signals & Sorcery Studio plugin.
+This guide walks you through creating, installing, and debugging a Signals & Sorcery Lab plugin.
 
 ::: tip Quick Start
 Clone the **[Plugin Template](https://github.com/shiehn/sas-plugin-template)** to skip the boilerplate. It includes a working hello-world plugin with heavily commented examples of track creation, MIDI writing, and all common patterns, and it builds against plugin SDK 3.x:
@@ -15,7 +15,7 @@ cd ~/Library/Application\ Support/signals-and-sorcery/plugins/
 git clone https://github.com/shiehn/sas-plugin-template.git hello-world  # the folder is named like the plugin's id
 cd hello-world
 npm install && npm run build
-# Restart Studio; the plugin appears in the workstation
+# Restart Lab; the plugin appears in the workstation
 ```
 
 Easier shortcut: in-app, go to **Settings → Manage Plugins → Open Folder** to
@@ -30,7 +30,7 @@ If you only want to use an existing plugin, skip this page and read
 
 ## The Smallest Complete Plugin
 
-Three files, no build and no packages. Its panel has one button, which writes four notes on a track of its own. Make a folder `four-notes` in the plugins directory, put these files into it and restart Studio.
+Three files, no build and no packages. Its panel has one button, which writes four notes on a track of its own. Make a folder `four-notes` in the plugins directory, put these files into it and restart Lab.
 
 `plugin.json` says what the plugin is and where its two parts are:
 
@@ -47,10 +47,10 @@ Three files, no build and no packages. Its panel has one button, which writes fo
 }
 ```
 
-`index.js` is the plugin. Studio's main process loads it:
+`index.js` is the plugin. Lab's main process loads it:
 
 ```javascript
-// Studio's main process loads this file. It looks for these members.
+// Lab's main process loads this file. It looks for these members.
 module.exports = {
   id: 'four-notes',
   displayName: 'Four Notes',
@@ -63,14 +63,14 @@ module.exports = {
 };
 ```
 
-`panel.js` is the panel. Studio's window loads it, and it registers its component under a name made from the ID:
+`panel.js` is the panel. Lab's window loads it, and it registers its component under a name made from the ID:
 
 ```javascript
-// Studio's window loads this file as a script. React is already there.
+// Lab's window loads this file as a script. React is already there.
 (() => {
   const { createElement: h, useState } = window.React;
 
-  // Studio's page gives a button no look of its own.
+  // Lab's page gives a button no look of its own.
   const BUTTON = { padding: '8px 12px', border: '1px solid #555', borderRadius: 4, background: '#333', color: '#eee' };
 
   function Panel({ host, activeSceneId, isConnected }) {
@@ -106,7 +106,7 @@ module.exports = {
 
 Those are the two halves every installed plugin has. With TypeScript, JSX and the SDK's components a bundler makes both files: the [Plugin Template](https://github.com/shiehn/sas-plugin-template) is set up for that, and the [tutorial](./tutorial.md) builds one from an empty folder.
 
-**No panel in Studio?** Look at these first:
+**No panel in Lab?** Look at these first:
 
 - The folder has the same name as the `id`, all in lower case and without a scope.
 - `renderer` in `plugin.json` names a file that is there.
@@ -114,7 +114,7 @@ Those are the two halves every installed plugin has. With TypeScript, JSX and th
 
 ## Prerequisites
 
-- **Studio** v4.2.0 or later (plugin SDK contract 3.x); install the SDK with `npm install @signalsandsorcery/plugin-sdk` (currently v3.24.3; the `PLUGIN_SDK_VERSION` constant in that release reads `3.24.0`, the contract version)
+- **Lab** v4.2.0 or later (plugin SDK contract 3.x); install the SDK with `npm install @signalsandsorcery/plugin-sdk` (currently v3.24.3; the `PLUGIN_SDK_VERSION` constant in that release reads `3.24.0`, the contract version)
 - **Node.js** 18+ (for building your plugin)
 - **TypeScript** recommended but not required
 
@@ -246,7 +246,7 @@ Every plugin requires a `plugin.json` manifest in its root directory:
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `id` | `string` | Unique ID, and the name of the plugin's folder: `my-plugin`. The next Studio release takes a scope, `@scope/name`, too |
+| `id` | `string` | Unique ID, and the name of the plugin's folder: `my-plugin`. The next Lab release takes a scope, `@scope/name`, too |
 | `displayName` | `string` | Human-readable name shown in the accordion header |
 | `version` | `string` | Semver version string (e.g., `1.0.0`) |
 | `description` | `string` | Short description for the settings panel |
@@ -311,12 +311,12 @@ Capabilities declare what platform features your plugin needs. The host enforces
 
 Your entry point module implements the `GeneratorPlugin` interface in a class and exports an instance of it as the default export (a named `plugin` export also works). The host checks that export for `activate()`, `deactivate()` and `getUIComponent()`:
 
-::: warning Three things today's Studio releases need
+::: warning Three things today's Lab releases need
 - **Export an instance, not the class.** A plugin whose default export is the class itself does not load.
 - **Set `renderer` in `plugin.json`.** Without it the plugin loads, but no panel is shown.
 - **Use an ID without a scope,** such as `my-plugin`. The panel of `@my-org/my-plugin` is not found.
 
-The next Studio release takes a class too, and shows the component that `getUIComponent()` returns when there is no
+The next Lab release takes a class too, and shows the component that `getUIComponent()` returns when there is no
 `renderer`, and finds the panel of a scoped ID. The [Plugin Template](https://github.com/shiehn/sas-plugin-template) does all
 three.
 :::
@@ -563,14 +563,14 @@ Your plugin lands like this (macOS example):
 Scoped plugin IDs (`@org/name`) create a nested directory; unscoped IDs
 sit at the top level.
 
-Restart Studio. The plugin appears under **Settings → Manage Plugins**
+Restart Lab. The plugin appears under **Settings → Manage Plugins**
 and, once enabled, in the workstation accordion. See
 [Install a Plugin](./install-a-plugin.md) for the full user-facing flow
 including the enable/disable toggle + restart-required modal.
 
 ## Settings Form
 
-Studio does not draw a form from `getSettingsSchema()` yet: put your settings into your panel. Settings are persisted globally via `host.settings`:
+Lab does not draw a form from `getSettingsSchema()` yet: put your settings into your panel. Settings are persisted globally via `host.settings`:
 
 ```typescript
 // Read a setting (with default)
@@ -595,7 +595,7 @@ const unsub = host.settings.onChange((key, value) => {
 | `NO_ACTIVE_SCENE` | Called a track/MIDI method with no scene selected | Check `activeSceneId` before operating |
 | `TRACK_LIMIT_EXCEEDED` | Created more than 16 tracks in one scene | Delete unused tracks or increase limit |
 | `CAPABILITY_DENIED` | Called a gated method without the manifest capability | Add the required capability to `plugin.json` |
-| `INCOMPATIBLE` | Plugin's `minHostVersion` is newer than the host | Update Studio or lower the version requirement |
+| `INCOMPATIBLE` | Plugin's `minHostVersion` is newer than the host | Update Lab or lower the version requirement |
 | `TIME_SIGNATURE_UNSUPPORTED` | Wrote content in a scene whose meter the manifest does not declare | Add the meter to `supportedTimeSignatures` once your plugin handles it |
 
 ### Tips

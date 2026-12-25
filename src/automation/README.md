@@ -1,21 +1,21 @@
 ---
 sidebar: auto
-title: Automating Signals & Sorcery Studio
+title: Automating Signals & Sorcery Lab
 ---
 
-# Automating Signals & Sorcery Studio
+# Automating Signals & Sorcery Lab
 
-Studio ships with a public programmatic surface, the same one the
+Lab ships with a public programmatic surface, the same one the
 in-app assistant uses. Anything the app can do, an agent (Claude Code, OpenClaw,
 Cursor, …) or your own script can drive from the outside.
 
-::: tip Part of Signals & Sorcery Studio
-This section automates [Studio](/app/). The same headless-first rule shapes the open-source components: [Grimoire](/components/grimoire-daw-engine/) ([repo](https://github.com/signalsandsorcery/grimoire-daw-engine)), the planned assembled engine, will expose every feature over a JSON-RPC protocol so scripts and agents are first-class clients. See [For agents](/#for-agents).
+::: tip Part of Signals & Sorcery Lab
+This section automates [Lab](/app/). The same headless-first rule shapes the open-source components: [Grimoire](/components/grimoire-daw-engine/) ([repo](https://github.com/signalsandsorcery/grimoire-daw-engine)), the planned assembled engine, will expose every feature over a JSON-RPC protocol so scripts and agents are first-class clients. See [For agents](/#for-agents).
 :::
 
 ## How it works
 
-Agents control Studio by calling the `sas` CLI from shell scripts: bash,
+Agents control Lab by calling the `sas` CLI from shell scripts: bash,
 Python, or any language the agent can write. Each action is a single
 `sas <tool_name>` invocation, and every call prints JSON on stdout.
 
@@ -75,7 +75,7 @@ uniformly across platforms.
 
 **Examples:** Cursor Agent, Claude Desktop, any MCP client.
 
-Studio runs a native MCP server in-process (SSE on port 19100) that exposes the
+Lab runs a native MCP server in-process (SSE on port 19100) that exposes the
 same tool surface. Connect your MCP client to it; the tools register
 automatically. See [For agents](./for-agents.md) for per-client setup.
 
@@ -110,7 +110,7 @@ CLI and the MCP server wrap.
   solo its tracks, add effects, match its scene levels, loop it, play it,
   export it and sync it, the same things you do in [Arrange mode](/arrange/).
 - **[A list of what this release does not do yet](./for-agents.md#the-new-engine-6-0-preview)**:
-  Studio 6.0 is a preview on the new audio engine. `app_preview_limitations`
+  Lab 6.0 is a preview on the new audio engine. `app_preview_limitations`
   names what is not ported yet (recording, cloud sync, arrangement effects,
   takes and Match scene levels, among others), and a tool that cannot run here
   answers `unsupported_in_core_project` instead of failing silently.
@@ -159,7 +159,7 @@ CLI and the MCP server wrap.
 ## Quick start
 
 ```bash
-# 1. Launch Signals & Sorcery Studio (the app must be running; the CLI is a thin
+# 1. Launch Signals & Sorcery Lab (the app must be running; the CLI is a thin
 #    wrapper around a local HTTP server that only exists while the app is up).
 #
 # 2. On macOS first launch the app offers to install `sas` to your PATH;

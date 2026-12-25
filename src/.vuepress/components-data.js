@@ -150,7 +150,7 @@ export const COMPONENTS = [
     image: 'daw-engine',
     row: 'The engine',
     status: "Developer preview",
-    statusDetail: "The components in one engine that a script or your own interface can drive over JSON-RPC, with a version for the browser. The engine core is on crates.io. The protocol is still growing, so this is the place to explore and to build with us. For a finished DAW, take Studio.",
+    statusDetail: "The components in one engine that a script or your own interface can drive over JSON-RPC, with a version for the browser. The engine core is on crates.io. The protocol is still growing, so this is the place to explore and to build with us. For a finished DAW, take Lab.",
     statusSource: '/tree/main/crates/grimoire-web',
     tagline: 'The assembled DAW engine, with a headless JSON-RPC protocol any UI can drive.',
     role: 'The assembled engine and its headless JSON-RPC protocol',

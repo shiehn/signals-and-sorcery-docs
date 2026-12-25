@@ -122,7 +122,7 @@ Walk across a small map. Each place has its own music, and the music follows you
 <div class="music-actions"><a class="music-button primary" href="/examples/adaptive-soundtrack/">Play it</a></div>
 
 - **Checked in:** Chrome, and WebKit (Safari's engine) on macOS. It has not been tried on a real phone yet.
-- **Not in it yet:** `.sasplay` songs from Studio. The page plays the app's own song; in a terminal it can also play a folder with sounds of your own.
+- **Not in it yet:** `.sasplay` songs from Lab. The page plays the app's own song; in a terminal it can also play a folder with sounds of your own.
 - **Source:** [the adaptive soundtrack on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/blueprints/13-adaptive-soundtrack). It also runs in a terminal.
 - **Tutorial:** [build it in eleven steps](/examples/adaptive-soundtrack/tutorial/), one component at a time.
 
@@ -585,7 +585,7 @@ What happens on the bar, the grid with its twenty loops, and a performance as a 
 
 <a href="/examples/song-inspector/"><img src="/examples/song-inspector/song-inspector.jpg" width="1200" height="630" style="height:auto" alt="The song inspector: a song that is whole, with its five scenes drawn from beginning to end, and their length, tempo and loudness"></a>
 
-Drop in a song that was published with Signals & Sorcery Studio, a file that ends in `.sasplay`. If it is whole, you see its scenes, its transitions, how long they are and how loud. If it is not, you get the reason. One changed bit anywhere in the file is found. No song at hand? The page has an example, and a damaged one. It makes no sound, and your file stays on your device.
+Drop in a song that was published with Signals & Sorcery Lab, a file that ends in `.sasplay`. If it is whole, you see its scenes, its transitions, how long they are and how loud. If it is not, you get the reason. One changed bit anywhere in the file is found. No song at hand? The page has an example, and a damaged one. It makes no sound, and your file stays on your device.
 
 <div class="music-actions"><a class="music-button primary" href="/examples/song-inspector/">Open it</a></div>
 

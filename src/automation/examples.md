@@ -5,7 +5,7 @@ title: Worked examples
 
 # Worked examples
 
-Real shell scripts an agent (or you) can run to drive Signals & Sorcery Studio.
+Real shell scripts an agent (or you) can run to drive Signals & Sorcery Lab.
 Each example is self-contained: copy/paste and go.
 
 ## 1. Compose a chill lo-fi beat
@@ -276,7 +276,7 @@ to "make a trap drop, play it, then save it."
 ## 11. Plan-as-artifact loop with undo
 
 When a change is non-trivial or the agent might want to revert, drive
-Studio through the [plan-as-artifact loop](./plan-loop.md). One round-trip
+Lab through the [plan-as-artifact loop](./plan-loop.md). One round-trip
 produces a typed Plan; another applies it as one undo step; a third
 reverts it if you don't like the result.
 
@@ -450,7 +450,7 @@ whole song instead of one section, mute its track:
 ## 16. Add an effect to one bar
 
 > **Not in the 6.0 preview yet.** Placing an effect (`arrangement_place_treatment`) answers `unsupported_in_core_project`
-> in Studio 6.0; `sas app_preview_limitations` lists what is not ported yet.
+> in Lab 6.0; `sas app_preview_limitations` lists what is not ported yet.
 
 The user says: *"Add a reverse on the bass in bar 4 of the second chorus."*
 
@@ -552,7 +552,7 @@ for the arrangement's stems to finish loading.
 ## 19. Match the scene levels
 
 > **Not in the 6.0 preview yet.** **Match scene levels** (`arrangement_normalize_kick_levels`) answers `unsupported_in_core_project`
-> in Studio 6.0; `sas app_preview_limitations` lists what is not ported yet.
+> in Lab 6.0; `sas app_preview_limitations` lists what is not ported yet.
 
 Setting one scene's level by hand (`scene_set_level`, at the end of this
 example) works.
@@ -605,7 +605,7 @@ A later match replaces a hand-set level, unless that scene is in `--exclude`.
 ## 20. Sing the first verse again
 
 > **Not in the 6.0 preview yet.** Choosing takes (`arrangement_assign_takes`) answers `unsupported_in_core_project`
-> in Studio 6.0; `sas app_preview_limitations` lists what is not ported yet.
+> in Lab 6.0; `sas app_preview_limitations` lists what is not ported yet.
 
 The user says: *"The last verse should sing the first verse's words again."*
 
