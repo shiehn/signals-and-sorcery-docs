@@ -132,20 +132,7 @@ const componentJsonLd = (c, url, description) => ({
     author: { '@type': 'Organization', name: SITE_NAME, url: `${SITE_URL}/` },
 });
 
-// Standard GA4 (gtag) bootstrap for the shared property. Full cookie-based
-// measurement is the default, with no consent-mode gate. This is the same
-// behaviour the site had via @vuepress/plugin-google-analytics before the
-// cookieless consent-default switch, which (unintentionally) suppressed nearly
-// all reporting: with analytics_storage defaulted to 'denied' and never
-// granted, GA4 only received anonymous cookieless pings, so standard reports
-// and Realtime read as ~zero for a low-traffic site.
-const GA4_ID = 'G-B2QMDKHWHF'
-const GTAG_BOOTSTRAP = `
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', '${GA4_ID}');
-`
+// Cookie-based GA4 (gtag.js) removed per audit SAS-005 (no unconsented tracking cookies).
 export default {
     lang: 'en-US',
     title: 'Signals & Sorcery',
@@ -292,14 +279,7 @@ export default {
         ];
         if (page.path === '/') head.push(jsonLd(homeJsonLd()));
         if (component) head.push(jsonLd(componentJsonLd(component, url, description)));
-        // Google Analytics first in every page's <head>. These two entries are
-        // identical to the site-level ones below, so VuePress's head dedupe
-        // drops the site copies and keeps this order.
-        const ga = [
-            ['script', {}, GTAG_BOOTSTRAP],
-            ['script', { async: true, src: `https://www.googletagmanager.com/gtag/js?id=${GA4_ID}` }],
-        ];
-        fm.head = [...ga, ...(fm.head || []), ...head];
+        fm.head = [...(fm.head || []), ...head];
     },
     plugins: [
         sitemapPlugin({
@@ -309,10 +289,6 @@ export default {
         exampleHeads(),
     ],
     head: [
-        // The inline bootstrap defines dataLayer + runs gtag('config') before
-        // the async gtag library loads and drains the queue.
-        ['script', {}, GTAG_BOOTSTRAP],
-        ['script', { async: true, src: `https://www.googletagmanager.com/gtag/js?id=${GA4_ID}` }],
         ['link', { rel: 'preload', href: '/fonts/Rye-Regular.ttf', as: 'font', type: 'font/ttf', crossorigin: 'anonymous' }],
         // SEO: site-wide tags. Per-page canonical, Open Graph, Twitter card and
         // JSON-LD are added in extendsPage below.
