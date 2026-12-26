@@ -150,6 +150,7 @@ export default {
         colorMode: 'dark',
         navbar: [
             { text: 'Web Lab', link: 'https://signalsandsorceryapi.com/lab/' },
+            { text: 'Minstrel Player', link: 'https://signalsandsorceryapi.com/' },
             { text: 'Interactive music', link: '/#interactive-music', activeMatch: '^/$' },
             {
                 text: 'Components',
