@@ -112,8 +112,8 @@ function moveTo(key) {
         <p>Hear something now, with nothing to install: play an <RouterLink to="/examples/">example app</RouterLink>
           in your browser. In the <a href="/examples/adaptive-soundtrack/">adaptive soundtrack</a> you choose
           where the music goes next.</p>
-        <p>The first interactive music made with Lab will be released at
-          <a href="https://terminalcity.music/">Terminal City</a>.</p>
+        <p>Early audiovisual previews made with Lab are live at
+          <a href="https://terminalcity.music/">Terminal City</a>; interactive `.sasplay` releases are planned.</p>
       </div>
       <div class="music-actions">
         <AutoLink v-for="action in frontmatter.actions" :key="action.text"

@@ -1,7 +1,3 @@
----
-sidebar: auto
----
-
 # Plugin SDK
 
 Signals & Sorcery Lab has an extensible plugin system that lets you build custom **input generators** for the Loop Workstation. Plugins can generate MIDI patterns, manage audio samples, create generative audio textures, or combine all three.

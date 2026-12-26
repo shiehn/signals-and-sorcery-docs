@@ -1,7 +1,3 @@
----
-sidebar: auto
----
-
 # Install a Plugin
 
 If you just want to **use** an existing plugin (like the built-in Chat

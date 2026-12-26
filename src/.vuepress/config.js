@@ -231,6 +231,34 @@ export default {
                     children: COMPONENTS.map((c) => ({ text: c.name, link: `/components/${c.repo}/` })),
                 },
             ],
+            '/automation/': [
+                {
+                    text: 'Automation & Agents',
+                    link: '/automation/',
+                    children: [
+                        { text: 'Overview', link: '/automation/' },
+                        { text: 'For agents', link: '/automation/for-agents.html' },
+                        { text: 'Plan-as-artifact loop', link: '/automation/plan-loop.html' },
+                        { text: 'CLI reference', link: '/automation/cli-reference.html' },
+                        { text: 'Status & async jobs', link: '/automation/status-and-jobs.html' },
+                        { text: 'Capability tools', link: '/automation/capability-tools.html' },
+                        { text: 'Worked examples', link: '/automation/examples.html' },
+                    ],
+                },
+            ],
+            '/plugin-sdk/': [
+                {
+                    text: 'Plugin SDK',
+                    link: '/plugin-sdk/',
+                    children: [
+                        { text: 'Overview', link: '/plugin-sdk/' },
+                        { text: 'Getting Started', link: '/plugin-sdk/getting-started.html' },
+                        { text: 'Install a Plugin', link: '/plugin-sdk/install-a-plugin.html' },
+                        { text: 'API Reference', link: '/plugin-sdk/api-reference.html' },
+                        { text: 'Tutorial: Euclidean Rhythm', link: '/plugin-sdk/tutorial.html' },
+                    ],
+                },
+            ],
         },
     }),
     // Per-page SEO: canonical URL, Open Graph, Twitter card, and JSON-LD

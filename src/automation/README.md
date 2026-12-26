@@ -1,5 +1,4 @@
 ---
-sidebar: auto
 title: Automating Signals & Sorcery Lab
 ---
 

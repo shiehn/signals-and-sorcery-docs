@@ -1,7 +1,3 @@
----
-sidebar: auto
----
-
 # API Reference
 
 Complete reference for the `PluginHost` API, the scoped interface that plugins use to interact with Signals & Sorcery Lab. Each plugin receives its own `PluginHost` instance with ownership-scoped access.

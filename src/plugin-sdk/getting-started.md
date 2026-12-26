@@ -1,7 +1,3 @@
----
-sidebar: auto
----
-
 # Getting Started
 
 This guide walks you through creating, installing, and debugging a Signals & Sorcery Lab plugin.

@@ -1,7 +1,3 @@
----
-sidebar: auto
----
-
 # Tutorial: Euclidean Rhythm Generator
 
 Build a complete plugin that generates polyrhythmic drum patterns using the Euclidean algorithm. By the end, you'll have a working plugin with a React UI, scene-scoped state persistence, and MIDI post-processing.
