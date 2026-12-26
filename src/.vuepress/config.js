@@ -74,7 +74,7 @@ const exampleHeads = () => ({
         }
     },
 });
-const SITE_DESCRIPTION = 'Signals & Sorcery is a platform for creating and playing interactive music. Explore Lab, the .sasplay format, Minstrel and the open-source Rust audio libraries they share.';
+const SITE_DESCRIPTION = 'Signals & Sorcery is a platform for creating, sharing, and playing interactive music. Explore Lab, the .sasplay format, Minstrel and the open-source Rust audio libraries they share.';
 // The home <title> keeps the primary phrase first and the brand last.
 const SITE_TITLE_FULL = (page) => (page.title ? `${page.title} | ${SITE_NAME}` : `${SITE_NAME}: interactive music and Rust audio components`);
 const componentKind = (c) => c.repo.split('-').slice(1).join(' ')

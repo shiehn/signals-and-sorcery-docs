@@ -4,7 +4,7 @@ description: "Author interactive music in Lab on the web or desktop, and explore
 home: true
 pageClass: music-home
 heroText: "One song, many paths"
-tagline: "Signals & Sorcery is a platform for creating and playing interactive music."
+tagline: "Signals & Sorcery is a platform for creating, sharing, and playing interactive music."
 actions:
   - text: Launch Web Lab
     link: https://signalsandsorceryapi.com/lab/

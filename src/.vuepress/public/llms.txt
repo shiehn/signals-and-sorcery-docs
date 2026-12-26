@@ -1,6 +1,6 @@
 # Signals & Sorcery, interactive music and Rust audio components
 
-> Signals & Sorcery is a platform for creating and playing interactive music. The target workflow is Lab → .sasplay → Minstrel. Web Lab exports draft .sasplay packages; Desktop Lab exports linear audio today with interactive export in progress. The interactive format is a draft and Minstrel is a developer preview.
+> Signals & Sorcery is a platform for creating, sharing, and playing interactive music. The target workflow is Lab → .sasplay → Minstrel. Web Lab exports draft .sasplay packages; Desktop Lab exports linear audio today with interactive export in progress. The interactive format is a draft and Minstrel is a developer preview.
 
 [Component map](https://signalsandsorcery.com/components/#component-map) compares planned roles. Check each repository for current platform support.
 
