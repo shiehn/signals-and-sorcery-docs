@@ -359,7 +359,7 @@ sas sas_render_preview --track-id <trackId>           # bounce one track
 ```
 
 Returns `audio.url`, `durationSeconds`, `cacheHit`, and `staleness`.
-Per-track preview uses the C++ `trackIds` filter in `SceneRenderer.cpp`.
+Per-track preview uses the engine's `trackIds` filter.
 
 ### Undo with `user_undo`
 

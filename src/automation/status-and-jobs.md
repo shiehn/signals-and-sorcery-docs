@@ -142,7 +142,7 @@ RPC.
 ### `GET /api/v1/status`: service by service
 
 ```bash
-curl -s http://localhost:7655/api/v1/status
+curl -s -H "Authorization: Bearer $SAS_API_TOKEN" http://localhost:7655/api/v1/status
 # { "success": true, "data": { "api": {"ok": true}, "engine": {"ok": true, "connected": true},
 #   "database": {"ok": true}, "auth": {"ok": true, "signedIn": false},
 #   "project": {"ok": true, "name": "My Song", "id": "…"} } }

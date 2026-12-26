@@ -94,7 +94,7 @@ project), ask the HTTP API; being signed out is normal, everything works
 locally:
 
 ```bash
-curl -s http://localhost:7655/api/v1/status | jq '.data.engine.connected'
+curl -s -H "Authorization: Bearer $SAS_API_TOKEN" http://localhost:7655/api/v1/status | jq '.data.engine.connected'
 ```
 
 ## Usage shape
@@ -253,10 +253,10 @@ tool reaches both at once.
 
 ```bash
 # What the chat-plugin's agent sees by default
-curl 'http://localhost:7655/api/v1/actions?scope=scene'
+curl -H "Authorization: Bearer $SAS_API_TOKEN" 'http://localhost:7655/api/v1/actions?scope=scene'
 
 # Every registered tool (admin/debug visibility)
-curl 'http://localhost:7655/api/v1/actions?include_deferred=true'
+curl -H "Authorization: Bearer $SAS_API_TOKEN" 'http://localhost:7655/api/v1/actions?include_deferred=true'
 ```
 
 ## Events
@@ -823,7 +823,7 @@ Backed by the content-addressable render cache. `staleness` values:
 | `no_render` | First render request: `--refresh` not needed, we'll build it |
 | `rendered_now` | We just rendered for this call |
 
-Per-track preview uses the C++ `trackIds` filter in `SceneRenderer.cpp`
+Per-track preview uses the engine's `trackIds` filter
 to bounce one track in isolation, handy for A/B-ing a `track_revise`
 plan before applying it.
 

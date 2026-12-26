@@ -16,7 +16,7 @@ The simplest path: one `compose_scene` call.
 #!/bin/bash
 set -e
 
-sas compose_scene \
+JOB=$(sas compose_scene \
   --description "chill lo-fi hip hop beat at 85 bpm, A minor" \
   --scene-name "Verse" \
   --json '{"tracks": [
@@ -24,7 +24,8 @@ sas compose_scene \
     {"name": "Kick",  "role": "kicks", "prompt": "laid-back, swung 16ths"},
     {"name": "Keys",  "role": "keys","prompt": "sparse jazzy Rhodes"},
     {"name": "Pad",   "role": "pads",   "prompt": "soft, wide, background"}
-  ]}'
+  ]}' | jq -r '.data.jobId')
+sas jobs wait "$JOB" --timeout 300000
 
 sas play_scene --scene-name "Verse"
 ```
@@ -211,8 +212,7 @@ for attempt in 1 2 3; do
   if sas compose_scene \
       --description "lo-fi" \
       --scene-name "Verse" \
-      --json "{\"idempotencyKey\": \"$KEY\"}" \
-      --json '{"tracks": [{"name": "Bass", "role": "bass", "prompt": "deep and slow"}]}' 2>/dev/null; then
+      --json "{\"idempotencyKey\": \"$KEY\", \"tracks\": [{\"name\": \"Bass\", \"role\": \"bass\", \"prompt\": \"deep and slow\"}]}" 2>/dev/null; then
     break
   fi
   echo "attempt $attempt failed, retrying..."

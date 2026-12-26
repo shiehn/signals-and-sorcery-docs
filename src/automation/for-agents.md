@@ -266,13 +266,13 @@ with requests.get(f"{API}/api/v1/events/stream", stream=True) as r:
 
 ```bash
 # Default curated set: what every agent sees out of the box
-curl http://localhost:7655/api/v1/actions
+curl -H "Authorization: Bearer $SAS_API_TOKEN" http://localhost:7655/api/v1/actions
 
 # Just scene-scoped tools (matches the in-app chat-plugin's default surface)
-curl 'http://localhost:7655/api/v1/actions?scope=scene'
+curl -H "Authorization: Bearer $SAS_API_TOKEN" 'http://localhost:7655/api/v1/actions?scope=scene'
 
 # Every registered tool, including deferred (admin/debug)
-curl 'http://localhost:7655/api/v1/actions?include_deferred=true'
+curl -H "Authorization: Bearer $SAS_API_TOKEN" 'http://localhost:7655/api/v1/actions?include_deferred=true'
 ```
 
 `/api/v1/actions` and the in-app chat-plugin agent read from the same
@@ -453,7 +453,7 @@ pinning a section whose scene has no set of two or more takes fails with
 A song keeps one set of words: the arrangement's lyric document, one section
 per placement of a scene, in song order. The arrangement's **Lyrics** tab, these
 tools and the panels (through the Plugin SDK's song-lyrics API) all read and
-write the same document. It is saved with the project (a `.sas` file carries
+write the same document. It is saved with the project (a `.sasproj` project carries
 it) but stays on this computer: cloud sync and the web arranger don't carry the
 words. The song export does: each section of the score can carry its words and
 its role (see [the export format](/contract/arrangement-export/)). A removed
@@ -739,8 +739,8 @@ A **goal** is a request that takes more than one step ("make the chorus hit
 harder"), kept with the project: the user's words verbatim, an outcome (the
 spec above), the decisions made along the way, blockers, the scenes it works on,
 and memories. Any agent, in any session, resumes a goal from its briefing
-instead of from a chat transcript. Goals travel with the project in a `.sas`
-file. The tools are deferred; the CLI runs them by the same names.
+instead of from a chat transcript. Goals travel with the project in a `.sasproj`
+project. The tools are deferred; the CLI runs them by the same names.
 
 | Tool | CLI | What it does | Inputs |
 |---|---|---|---|
@@ -1054,7 +1054,7 @@ one release to the next. Decide by these three:
 ran; the tool's own answer is in `data`. So look at `data.success`:
 
 ```bash
-curl -s -X POST http://localhost:7655/api/v1/execute \
+curl -s -X POST -H "Authorization: Bearer $SAS_API_TOKEN" http://localhost:7655/api/v1/execute \
   -H 'Content-Type: application/json' \
   -d '{"action":"user_undo","params":{}}' \
   | jq '.data | {success, error, category: .remediation.category, retryable: .remediation.retryable}'
