@@ -5,13 +5,15 @@ description: Launch Signals & Sorcery Web Lab in your browser or download Deskto
 
 # Signals & Sorcery Lab
 
-## Web Lab (No Install)
+## Web Lab (In the Browser)
 
-Create music straight in your browser on desktop or mobile with cloud project sync, Surge XT synths, drum packs, and `.sasplay` export.
+A streamlined, zero-install way to sketch interactive music in your browser on desktop or mobile with Surge XT synths, drums, and `.sasplay` export.
 
 **[Launch Web Lab →](https://signalsandsorceryapi.com/lab/)**
 
-## Desktop Lab (Electron)
+## Desktop Lab (Full Workstation)
+
+The full-featured desktop application for macOS, Windows, and Linux — adding the complete suite of generator panels, VST3/AU plug-in hosting, local project files, and CLI/HTTP automation.
 
 Pick the installer for your computer. Each platform is released on its own schedule, so versions can differ between platforms. After installing, follow [Getting Started](/getting-started/#_2-install-and-launch).
 
