@@ -1,5 +1,4 @@
 ---
-sidebar: auto
 title: "Capability tools: filesystem & shell"
 ---
 

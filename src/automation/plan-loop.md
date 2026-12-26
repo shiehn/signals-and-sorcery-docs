@@ -1,5 +1,4 @@
 ---
-sidebar: auto
 title: The plan-as-artifact loop
 ---
 
