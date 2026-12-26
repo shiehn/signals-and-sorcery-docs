@@ -30,7 +30,7 @@ Signals & Sorcery Lab 6.0.4 is the first build for Linux: a beta for 64-bit Inte
 
 ## Licence
 
-Some built-in audio processing (mixer levels, fades, the sampler, the compressor) is adapted from Tracktion Engine's GPL-3.0 code, so this release is licensed GPL-3.0. Tracktion and JUCE are no longer bundled or linked. We are rewriting those parts from scratch.
+This release is licensed GPL-3.0.
 
 ## Not in this beta yet
 

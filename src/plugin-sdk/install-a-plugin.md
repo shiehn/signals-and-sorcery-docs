@@ -4,8 +4,8 @@ sidebar: auto
 
 # Install a Plugin
 
-If you just want to **use** an existing plugin (like the built-in Chat or
-Texture plugins, or one you found on GitHub), this page is for you. If you
+If you just want to **use** an existing plugin (like the built-in Chat
+plugin, or one you found on GitHub), this page is for you. If you
 want to **build** a plugin, head to
 [Getting Started](./getting-started.md) instead.
 
@@ -83,25 +83,6 @@ Check the repo's README for what it needs.
 
 Plugins are discovered on startup only. After restart, the plugin appears
 in **Settings → Manage Plugins**.
-
-## Worked example: turn on a built-in plugin
-
-This is the texture-generation plugin that ships disabled by default.
-Here's how a user turns it on end-to-end.
-
-1. In the app: **Settings → Manage Plugins**. Find **Texture** under **Built-in**.
-   It's there but shown as *disabled*.
-2. Click the toggle to enable it.
-3. A **Restart Required** modal appears. Click **Restart Now**.
-4. The app relaunches. Open **Settings → Manage Plugins** again; Texture is now
-   **active**.
-5. In the main workstation, the **Texture** accordion section now renders.
-   Open it and click **Generate Texture** on a scene with a contract.
-
-::: warning Built-in plugins cannot be removed
-You can toggle them off, but the **Remove** button is only available for
-external (user-installed) plugins.
-:::
 
 ## Enable / disable an already-installed plugin
 

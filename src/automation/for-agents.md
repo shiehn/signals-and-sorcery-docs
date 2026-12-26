@@ -439,7 +439,7 @@ How they behave:
 | `arrangement_resize_instance` | `sas arrangement_resize_instance` | Whole bars; longer loops the scene in phase | `instance`, `lengthBars`, `unlink` |
 | `arrangement_fade_section` | `sas arrangement_fade_section` | Fade every layer in or out at a section's edge (equal-power); layers that carry on across the edge are skipped | `instance`, `edge` (`in` or `out`), `bars` or `beats` (0 removes) |
 | `arrangement_set_pickup` | `sas arrangement_set_pickup` | The editor's **+ Bar** / **−** left of bar 1: pickup bars before the first section, playing its loop up to its downbeat in phase (a layer silent at that downbeat stays silent there). They belong to the song, so whichever section comes first fills them. Returns `pickupBars`, `pickupQn` and `leadsInto` (the first section's label). One undo step | `bars` (0 to 64; 0 removes them) |
-| `arrangement_assign_takes` | `sas arrangement_assign_takes` | Which take a section sings. A scene's takes (an alternatives group: one Synth V take per verse of the lyrics, or drum fills) play by themselves, one per section by its position (the second verse sings take 2, starting over when there are more sections than takes), so this is only for changing that: with a section and `take`, pin it to that take (the pin stays when sections move), or `auto` to unpin it; with no section, put every take in scope back in order (clears every pin). Not needed after singing, adding or moving sections. One undo step | `instance` (optional); `take` (1 to N, or `auto`); `scene` (optional); `track` (a layer of the takes group, when a scene has several); `apply` (default true; `false` previews) |
+| `arrangement_assign_takes` | `sas arrangement_assign_takes` | Which take a section sings. A scene's takes (an alternatives group, such as drum fills or vocal takes) play by themselves, one per section by its position (the second verse sings take 2, starting over when there are more sections than takes), so this is only for changing that: with a section and `take`, pin it to that take (the pin stays when sections move), or `auto` to unpin it; with no section, put every take in scope back in order (clears every pin). Not needed after singing, adding or moving sections. One undo step | `instance` (optional); `take` (1 to N, or `auto`); `scene` (optional); `track` (a layer of the takes group, when a scene has several); `apply` (default true; `false` previews) |
 
 `arrangement_get` lists each section's `takes[]`, and the timeline lines say
 `take 2/3` (`picked` when pinned). `arrangement_assign_takes` returns `status`
@@ -470,7 +470,7 @@ section's words move to `spare`, never lost.
   name a placement of the same scene and can't loop. A section that repeats
   another can't take `lines` until you clear its `sameAs` in the same call.
 - **Writing is not singing.** The words are sung by one **Sing** in each vocal
-  scene's Synth V panel; a section whose words changed after its render reads
+  scene's vocal generator; a section whose words changed after its render reads
   `take-stale`.
 - **Two ways to count takes.** `take` here is 0-based (the vocal reading's
   take index, recorded by the panel after a render); `arrangement_assign_takes`

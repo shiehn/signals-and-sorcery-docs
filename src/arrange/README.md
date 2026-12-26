@@ -185,10 +185,8 @@ section** (see [Fades](#fades-gain-and-the-wave-editor)), **Copy section name**,
 ### Takes
 
 Some scenes hold **takes**: layers that are alternatives of one part, of which only
-one plays at a time. The Synth V panel makes a set of takes when a scene sings
-several verses, one take per verse on the same melody (see
-[Lyrics per verse](/api-server/#lyrics-per-verse)); drum fills grouped as alternatives,
-and any layers an agent groups with `track_alternatives`, work the same way.
+one plays at a time. Drum fills grouped as alternatives,
+and any layers an agent groups with `track_alternatives`, work this way.
 
 In the arrangement **each section plays one take, by its position**: the first
 section of a scene plays take 1, the second plays take 2, and so on, starting over
@@ -217,11 +215,8 @@ timeline.
 - **Rewrite one section:** type a note ("darker", "mention the river") and press **Rewrite this section** (when no song writer is available, the button reads **Save note** and keeps the note for the next write).
 - **Repeat a section's words:** **Repeat** followed by an earlier section's name gives this section the words of an earlier placement of its scene, for a chorus that comes back. **Own words** gives it words of its own again.
 - **Write the whole song:** describe it in the box at the top (*What is the song about?*) and press **✍ Write the song's lyrics**. Every vocal section is written at once, in order, from the description and the [lyric context](/api-server/#lyric-context); a chorus that comes back keeps its words.
-- **Sections without a voice** are greyed and say **No vocals here**; **+ add vocals** opens the section's scene in Compose, where its Synth V panel adds one.
-- **After the words change**, the tab counts the scenes that need **Re-render**; re-render each one in its Synth V panel to hear the new words.
+- **After the words change**, the tab counts the scenes that need **Re-render**.
 
-The Synth V panel of a placed scene shows and edits the same words, one verse tab per
-placement (see [Song lyrics](/api-server/#song-lyrics)).
 
 ---
 
