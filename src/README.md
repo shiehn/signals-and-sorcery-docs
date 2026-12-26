@@ -29,7 +29,7 @@ footer: Made by Steve Hiehn with ❤️
 
 ## For musicians and artists
 
-[Signals & Sorcery Lab](/app/) runs in your browser today as [Web Lab](https://signalsandsorceryapi.com/lab/) — no install required, with cloud projects, Surge XT synths, drums, and `.sasplay` export — and as the [Desktop Lab](/downloads/) app for macOS, Windows, and Linux. Set a key, chords and tempo, generate MIDI and audio parts that fit, then arrange and export the song.
+Start sketching right in your browser with [Web Lab](https://signalsandsorceryapi.com/lab/) — a streamlined, zero-install edition with Surge XT synths, drums, and `.sasplay` export. When you're ready for the full workstation, [Desktop Lab](/downloads/) for macOS, Windows, and Linux unlocks the complete suite of generator panels, VST3/AU plug-in hosting, local project files, and CLI/API automation.
 
 [Launch Web Lab](https://signalsandsorceryapi.com/lab/) · [Download Desktop Lab](/downloads/) · [Make a sound in your browser](/examples/)
 
