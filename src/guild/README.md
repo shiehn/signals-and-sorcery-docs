@@ -88,13 +88,12 @@ A: **Gemini** for MIDI generation, and **Stable Audio** and **Lyria** for audio 
 - Built with [Electron](https://www.electronjs.org/) and [React](https://react.dev/)
 - MIDI generation powered by [Gemini](https://deepmind.google/technologies/gemini/)
 - Audio generation powered by [Stable Audio](https://stability.ai) and [Lyria](https://deepmind.google/technologies/lyria/)
-- Native audio engine written in Rust since 6.0.0. The related [Signals & Sorcery components](/components/) have public source repositories. Earlier versions were built on [Tracktion Engine](https://github.com/Tracktion/tracktion_engine), and some built-in DSP is still adapted from it (see the [6.0.0 release notes](/release-notes/6.0.0.html))
+- Native audio engine written in Rust since 6.0.0. The related [Signals & Sorcery components](/components/) have public source repositories.
 - Default synthesizer: [Surge XT](https://surge-synthesizer.github.io/)
 - Extensible via [Plugin SDK](/plugin-sdk/)
 
 ### Special Thanks
 - Google for Gemini and Lyria, and Stability AI for Stable Audio
-- The Tracktion team for the amazing audio engine
 - The Surge XT team for the best free synth
 - Anthropic for the MCP protocol
 

@@ -72,13 +72,6 @@ Built-in plugins that ship with Lab. Source is open for study or forking.
 | Stems Plugin | [studio/sas-stems-plugin](https://github.com/signalsandsorcery/studio/tree/main/sas-stems-plugin) |
 | Chat Plugin | [studio/sas-chat-plugin](https://github.com/signalsandsorcery/studio/tree/main/sas-chat-plugin) |
 
-### Additional Plugins
-
-Installable via **Settings → Manage Plugins → Add Plugin** (paste the GitHub URL).
-
-| Plugin | Link |
-|--------|------|
-| Texture Plugin | [github.com/shiehn/sas-texture-plugin](https://github.com/shiehn/sas-texture-plugin) |
 
 ---
 
