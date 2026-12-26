@@ -63,4 +63,4 @@ Familiar is in the **extend and display** row, beside [Glyphwork](/components/gl
 - Repository: [github.com/signalsandsorcery/familiar-plugin-sdk](https://github.com/signalsandsorcery/familiar-plugin-sdk) ([README](https://github.com/signalsandsorcery/familiar-plugin-sdk#readme), [LICENSE](https://github.com/signalsandsorcery/familiar-plugin-sdk/blob/main/LICENSE))
 - Depends on: no other component
 - Beside it: [glyphwork-audio-ui](https://github.com/signalsandsorcery/glyphwork-audio-ui)
-- [All twelve components](/#components) · [For agents](/#for-agents) · [llms.txt](/llms.txt)
+- [All twelve components](/#the-components) · [For agents](/#for-agents) · [llms.txt](/llms.txt)

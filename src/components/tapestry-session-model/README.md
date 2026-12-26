@@ -107,4 +107,4 @@ Tapestry is in the **musical structure** row, beside [Procession](/components/pr
 - Repository: [github.com/signalsandsorcery/tapestry-session-model](https://github.com/signalsandsorcery/tapestry-session-model) ([README](https://github.com/signalsandsorcery/tapestry-session-model#readme), [LICENSE](https://github.com/signalsandsorcery/tapestry-session-model/blob/main/LICENSE))
 - Depends on: no other component
 - Used by: [grimoire-daw-engine](https://github.com/signalsandsorcery/grimoire-daw-engine)
-- [All twelve components](/#components) · [For agents](/#for-agents) · [llms.txt](/llms.txt)
+- [All twelve components](/#the-components) · [For agents](/#for-agents) · [llms.txt](/llms.txt)

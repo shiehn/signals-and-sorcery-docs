@@ -35,7 +35,7 @@ The Linux build is a beta for 64-bit x86 (x86_64) systems. [What 6.0.4 does, and
 
 <StudioDownload platform="windows" />
 
-Windows support is in beta. [What 6.0.5 does, and what it does not do yet](/release-notes/6.0.5.html)
+Windows support is in beta. The Windows installer is currently unsigned, so Windows SmartScreen may show a warning on first run (**More info → Run anyway**). [What 6.0.5 does, and what it does not do yet](/release-notes/6.0.5.html)
 
 ## Source code
 

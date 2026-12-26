@@ -131,4 +131,4 @@ Procession is in the **musical structure** row, beside [Tapestry](/components/ta
 - Depends on: [orrery-musical-time](https://github.com/signalsandsorcery/orrery-musical-time)
 - Used by: [grimoire-daw-engine](https://github.com/signalsandsorcery/grimoire-daw-engine)
 - In use: [the drum machine](/examples/), a small app you can play and copy
-- [All twelve components](/#components) · [For agents](/#for-agents) · [llms.txt](/llms.txt)
+- [All twelve components](/#the-components) · [For agents](/#for-agents) · [llms.txt](/llms.txt)

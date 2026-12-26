@@ -102,4 +102,4 @@ Aethergate is in the **sound and devices** row. Dependencies point down, never u
 - Depends on: [runecraft-audio-core](https://github.com/signalsandsorcery/runecraft-audio-core)
 - Used by: no other component yet
 - In use: [the drum machine and the count-in recorder](/examples/), small apps you can copy
-- [All twelve components](/#components) · [For agents](/#for-agents) · [llms.txt](/llms.txt)
+- [All twelve components](/#the-components) · [For agents](/#for-agents) · [llms.txt](/llms.txt)

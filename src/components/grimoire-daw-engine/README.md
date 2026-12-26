@@ -22,7 +22,7 @@ Grimoire is the primary GitHub entry point for exploring the Signals & Sorcery e
 - [Browser version](https://github.com/signalsandsorcery/grimoire-daw-engine/tree/main/crates/grimoire-web) for the WebAssembly and AudioWorklet paths.
 - [Local server entry point](https://github.com/signalsandsorcery/grimoire-daw-engine/blob/main/crates/grimoire-saas-server/src/main.rs) for the HTTP developer server.
 
-The repository has public source and no tagged release. For the downloadable desktop DAW, see [Lab](/app/) and its [installers](/downloads/).
+The repository has public source (`grimoire-core 0.2.0` is published on crates.io) and no tagged GitHub release yet. For the downloadable desktop DAW, see [Lab](/app/) and its [installers](/downloads/).
 
 ## How it fits in the ecosystem
 
@@ -54,4 +54,4 @@ The workspace includes a browser version for development. An application that on
 - Repository: [github.com/signalsandsorcery/grimoire-daw-engine](https://github.com/signalsandsorcery/grimoire-daw-engine) ([README](https://github.com/signalsandsorcery/grimoire-daw-engine#readme), [LICENSE](https://github.com/signalsandsorcery/grimoire-daw-engine/blob/main/LICENSE))
 - Depends on: [tapestry-session-model](https://github.com/signalsandsorcery/tapestry-session-model), [procession-timeline-engine](https://github.com/signalsandsorcery/procession-timeline-engine), [leyline-audio-graph](https://github.com/signalsandsorcery/leyline-audio-graph), [cantrips-audio-dsp](https://github.com/signalsandsorcery/cantrips-audio-dsp), [scriptorium-audio-media](https://github.com/signalsandsorcery/scriptorium-audio-media), [aethergate-audio-platform](https://github.com/signalsandsorcery/aethergate-audio-platform), [summoner-plugin-host](https://github.com/signalsandsorcery/summoner-plugin-host), [runecraft-audio-core](https://github.com/signalsandsorcery/runecraft-audio-core), [orrery-musical-time](https://github.com/signalsandsorcery/orrery-musical-time)
 - Used by: [familiar-plugin-sdk](https://github.com/signalsandsorcery/familiar-plugin-sdk), [glyphwork-audio-ui](https://github.com/signalsandsorcery/glyphwork-audio-ui)
-- [All twelve components](/#components) · [For agents](/#for-agents) · [llms.txt](/llms.txt)
+- [All twelve components](/#the-components) · [For agents](/#for-agents) · [llms.txt](/llms.txt)
