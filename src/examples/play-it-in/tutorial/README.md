@@ -1,6 +1,6 @@
 ---
 title: "Build \"play it in\" in eleven steps"
-description: "Build \"play it in\" in eleven steps, with Rust components you can use in your own app. Play the finished "play it in" app in the browser and read its code."
+description: "Build \"play it in\" in eleven steps, with Rust components you can use in your own app. Play the finished \"play it in\" app in the browser and read its code."
 editLink: false
 ---
 

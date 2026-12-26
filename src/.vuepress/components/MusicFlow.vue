@@ -107,8 +107,8 @@ function moveTo(key) {
     <div class="flow-release" id="signals-sorcery-lab">
       <div>
         <h2>What you can use today</h2>
-        <p><a href="https://signalsandsorceryapi.com/lab/">Web Lab</a> runs directly in your browser with cloud projects, Surge XT synths, drums, transitions, and playable <code>.sasplay</code> export &amp; publishing.
-          <RouterLink to="/downloads/">Desktop Lab</RouterLink> runs natively on macOS, Windows, and Linux with the full workstation suite.
+        <p><a href="https://signalsandsorceryapi.com/lab/">Web Lab</a> runs directly in your browser with cloud projects, Surge XT synths, drums, audio-generated transitions, and playable <code>.sasplay</code> export &amp; publishing.
+          <RouterLink to="/downloads/">Desktop Lab</RouterLink> runs natively on macOS, Windows, and Linux with the full workstation suite, including the timeline Arranger.
           <a href="https://signalsandsorceryapi.com/">Minstrel</a> plays published and local <code>.sasplay</code> songs interactively in your browser — jump between scenes, trigger Stay reprises, or let Wander vary the arrangement.</p>
         <p>Hear something now, with nothing to install: play an <RouterLink to="/examples/">example app</RouterLink>
           in your browser. In the <a href="/examples/adaptive-soundtrack/">adaptive soundtrack</a> you choose
