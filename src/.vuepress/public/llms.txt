@@ -43,7 +43,7 @@ Checked 2026-12-25. All versions start with 0, and a repository's main branch ca
 
 - `cargo add runecraft-contracts`: 0.4.1. Repository: https://github.com/signalsandsorcery/runecraft-audio-core
 - `cargo add runecraft-core`: 0.4.1. Repository: https://github.com/signalsandsorcery/runecraft-audio-core
-- `cargo add runecraft-ipc`: 0.4.2. Repository: https://github.com/signalsandsorcery/runecraft-audio-core
+- `cargo add runecraft-ipc`: 0.4.3. Repository: https://github.com/signalsandsorcery/runecraft-audio-core
 - `cargo add runecraft-log`: 0.4.1. Repository: https://github.com/signalsandsorcery/runecraft-audio-core
 - `cargo add runecraft-rt`: 0.4.1. Repository: https://github.com/signalsandsorcery/runecraft-audio-core
 - `cargo add orrery-time`: 0.4.1. Repository: https://github.com/signalsandsorcery/orrery-musical-time
