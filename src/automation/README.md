@@ -59,7 +59,7 @@ convenience:
    sas CLI → Install* (or *Reinstall* if it's stale).
 3. **Skip the CLI entirely** and call the local HTTP API directly:
    ```bash
-   curl -s -X POST http://localhost:7655/api/v1/execute \
+   curl -s -X POST -H "Authorization: Bearer $SAS_API_TOKEN" http://localhost:7655/api/v1/execute \
      -H 'Content-Type: application/json' \
      -d '{"action":"scene_create","params":{"name":"Verse"}}'
    ```
@@ -188,10 +188,10 @@ If the CLI install failed or you're on Windows/Linux, use `curl`:
 curl -s http://localhost:7655/api/v1/health
 
 # Same as `sas list-actions`
-curl -s http://localhost:7655/api/v1/actions | jq
+curl -s -H "Authorization: Bearer $SAS_API_TOKEN" http://localhost:7655/api/v1/actions | jq
 
 # Same as `sas scene_create --name Verse`
-curl -s -X POST http://localhost:7655/api/v1/execute \
+curl -s -X POST -H "Authorization: Bearer $SAS_API_TOKEN" http://localhost:7655/api/v1/execute \
   -H 'Content-Type: application/json' \
   -d '{"action":"scene_create","params":{"name":"Verse"}}' | jq
 ```
