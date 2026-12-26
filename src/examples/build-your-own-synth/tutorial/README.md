@@ -16,7 +16,7 @@ To run the commands below, install [Rust](https://rustup.rs) and get the code:
 
 ```sh
 git clone https://github.com/signalsandsorcery/blueprints.git
-cd blueprints
+cd blueprints/next
 ```
 
 **Part 1, the voice,** is the synth: five steps, one part of the synth kit each. When you have read it you can write a
@@ -392,4 +392,4 @@ More on these under [Gaps](https://github.com/signalsandsorcery/blueprints/blob/
 
 <div class="music-actions"><a class="music-button primary" href="/examples/piano-roll/tutorial/">Build the piano roll</a><a class="music-button secondary" href="/examples/">All example apps</a></div>
 
-<!-- Made by scripts/example-tutorials.mjs from next/32-build-your-own-synth at e1be73220b045a2374f4b90fb7e414caceea2521. Do not edit: 8ed117d4b13a9049 -->
+<!-- Made by scripts/example-tutorials.mjs from next/32-build-your-own-synth at e1be73220b045a2374f4b90fb7e414caceea2521. Do not edit: c99960f6de2e1558 -->

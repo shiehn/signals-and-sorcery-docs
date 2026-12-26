@@ -55,9 +55,9 @@ It is not on npm yet, and you don't need npm to try it. Copy the widget you want
 </script>
 ```
 
-In a TypeScript project:
+In a TypeScript project, import from your local copy of [`src/index.ts`](https://github.com/signalsandsorcery/glyphwork-audio-ui/blob/main/src/index.ts) (Glyphwork is not published on npm yet, so do not use a bare `@signalsandsorcery/glyphwork` package specifier):
 
-::: tip Runs as shown
+::: tip Checked against source
 Checked against [src/index.ts](https://github.com/signalsandsorcery/glyphwork-audio-ui/blob/main/src/index.ts) at commit `fa00fe9`. The API may still change.
 :::
 
@@ -68,7 +68,7 @@ import {
   isStemAudiblyActive,
   linearToDbfs,
   meterFillRatio,
-} from "@signalsandsorcery/glyphwork";
+} from "./glyphwork/index.ts";
 
 // A meter for a peak of 0.5: about -6 dBFS, so the bar is 90 % full.
 console.log(linearToDbfs(0.5).toFixed(1), meterFillRatio(0.5).toFixed(2)); // -6.0 0.90
@@ -89,7 +89,7 @@ console.log(isStemAudiblyActive(bass, [drums, bass])); // false
 The slider binds to elements of your page, here `<output id="tempoText" for="tempo"></output> <input id="tempo" type="range" min="30" max="300">`:
 
 ```ts
-import { bindSlider } from "@signalsandsorcery/glyphwork";
+import { bindSlider } from "./glyphwork/index.ts";
 
 const tempo = bindSlider(document.querySelector("#tempo"), document.querySelector("#tempoText"), {
   unit: "bpm",
@@ -102,7 +102,7 @@ tempo.show(98); // from your application: onInput does not hear of it
 A pan control and a transport display, for `<input id="pan" type="range" min="-100" max="100" value="0" aria-label="Pan"> <output id="panText"></output>` and an empty `<div id="place"></div>`:
 
 ```ts
-import { bindPan, bindTransport } from "@signalsandsorcery/glyphwork";
+import { bindPan, bindTransport } from "./glyphwork/index.ts";
 
 const pan = bindPan(document.querySelector("#pan"), document.querySelector("#panText"), {
   onInput: (place) => console.log(place), // -100 is left, 100 is right

@@ -150,7 +150,7 @@ A classic synthesizer to play and to change: an oscillator with four waves, nois
 
 - **Checked in:** Chrome, and WebKit (Safari's engine) on macOS. It has not been tried on a real phone yet.
 - **Not in it yet:** effects, a second oscillator, a MIDI keyboard, and saving a sound.
-- **Source:** [the synth on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/32-build-your-own-synth). It also runs in a terminal. It is in the folder `next`, for examples that use parts not yet on crates.io.
+- **Source:** [the synth on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/32-build-your-own-synth). It also runs in a terminal. It is in the `next/` workspace (run commands from `blueprints/next`).
 - **Tutorial:** [build it in eleven steps](/examples/build-your-own-synth/tutorial/): first the voice, then the app around it.
 
 #### How it is made
@@ -174,7 +174,7 @@ Press Record and play a few notes on the pads: they come round again. Play over 
 
 - **Checked in:** Chrome, and WebKit (Safari's engine) on macOS. It has not been tried on a real phone yet.
 - **Not in it yet:** a microphone or a guitar as the instrument, another tempo under layers that are there, and layers that are kept when you close the page.
-- **Source:** [the looper on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/07-looper). It also runs in a terminal. It is in the folder `next`, for examples that use parts not yet on crates.io.
+- **Source:** [the looper on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/07-looper). It also runs in a terminal. It is in the `next/` workspace (run commands from `blueprints/next`).
 - **Tutorial:** [build it in ten steps](/examples/looper/tutorial/), one component at a time.
 
 #### How it is made
@@ -201,7 +201,7 @@ Open a song and slow it down: the notes stay where they are. Drag across the har
 
 - **Checked in:** Chrome, and WebKit (Safari's engine) on macOS. It has not been tried on a real phone yet.
 - **Not in it yet:** files other than WAV and AIFF, songs longer than 20 minutes, less than half the speed, and a marked part that is kept when you close the page.
-- **Source:** [the slow-downer on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/04-slow-downer). It also runs in a terminal. It is in the folder `next`, for examples that use parts not yet on crates.io.
+- **Source:** [the slow-downer on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/04-slow-downer). It also runs in a terminal. It is in the `next/` workspace (run commands from `blueprints/next`).
 - **Tutorial:** [build it in ten steps](/examples/slow-downer/tutorial/), one component at a time.
 
 #### How it is made
@@ -226,7 +226,7 @@ Oscillators, filters and echoes, joined with cables. Pull a cable and put it som
 
 - **Checked in:** Chrome, and WebKit (Safari's engine) on macOS. It has not been tried on a real phone yet.
 - **Not in it yet:** a keyboard or MIDI to play it with, and modules beyond these three kinds.
-- **Source:** [the patch bay on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/19-patch-bay). It also runs in a terminal. It is in the folder `next`, for examples that use parts not yet on crates.io.
+- **Source:** [the patch bay on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/19-patch-bay). It also runs in a terminal. It is in the `next/` workspace (run commands from `blueprints/next`).
 - **Tutorial:** [build it in nine steps](/examples/patch-bay/tutorial/), one component at a time.
 
 #### How it is made
@@ -275,7 +275,7 @@ Draw notes, hear them, and change them while they sound. Drag a note that is sou
 
 - **Checked in:** Chrome, and WebKit (Safari's engine) on macOS. It has not been tried on a real phone yet.
 - **Not in it yet:** other sounds than the piano, and keeping your notes when the page is closed; it asks before you leave.
-- **Source:** [the piano roll on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/26-piano-roll). It also runs in a terminal. It is in the folder `next`, for examples that use parts not yet on crates.io.
+- **Source:** [the piano roll on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/26-piano-roll). It also runs in a terminal. It is in the `next/` workspace (run commands from `blueprints/next`).
 - **Tutorial:** [build it in ten steps](/examples/piano-roll/tutorial/), one component at a time.
 
 #### How it is made
@@ -302,7 +302,7 @@ Four bars go round with a beat. What you play over them, with your computer's ke
 
 - **Checked in:** Chrome, and WebKit (Safari's engine) on macOS. It has not been tried on a real phone yet.
 - **Not in it yet:** more than one instrument, more than four bars, and notes that are kept when you close the page.
-- **Source:** [the play it in on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/33-play-it-in). It also runs in a terminal. It is in the folder `next`, for examples that use parts not yet on crates.io.
+- **Source:** [the play it in on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/33-play-it-in). It also runs in a terminal. It is in the `next/` workspace (run commands from `blueprints/next`).
 - **Tutorial:** [build it in eleven steps](/examples/play-it-in/tutorial/), one component at a time.
 
 #### How it is made
@@ -329,7 +329,7 @@ You have played the same four bars three times, and each time something else wen
 
 - **Checked in:** Chrome, and WebKit (Safari's engine) on macOS. It has not been tried on a real phone yet.
 - **Not in it yet:** recording (the demo tape does that), moving a take in time, and more than three takes.
-- **Source:** [best take on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/35-best-take). It also runs in a terminal. It is in the folder `next`, for examples that use parts not yet on crates.io.
+- **Source:** [best take on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/35-best-take). It also runs in a terminal. It is in the `next/` workspace (run commands from `blueprints/next`).
 - **Tutorial:** [build it in eight steps](/examples/best-take/tutorial/), one component at a time.
 
 #### How it is made
@@ -355,7 +355,7 @@ Up to 24 long recordings together, as long as you like. Only a few seconds of ea
 
 - **Checked in:** Chrome, and WebKit (Safari's engine) on macOS. It has not been tried on a real phone yet.
 - **Not in it yet:** faders and meters (the mixer has them), files with different sample rates, FLAC and MP3 files.
-- **Source:** [tracks from disk on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/36-tracks-from-disk). It also runs in a terminal. It is in the folder `next`, for examples that use parts not yet on crates.io.
+- **Source:** [tracks from disk on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/36-tracks-from-disk). It also runs in a terminal. It is in the `next/` workspace (run commands from `blueprints/next`).
 - **Tutorial:** [build it in eight steps](/examples/tracks-from-disk/tutorial/), one component at a time.
 
 #### How it is made
@@ -382,7 +382,7 @@ Draw the tempo over eight bars: points, with the tempo held or ramped between th
 
 - **Checked in:** Chrome, and WebKit (Safari's engine) on macOS. It has not been tried on a real phone yet.
 - **Not in it yet:** other metres than four beats in a bar, finding the tempo of a recording by itself, and saving. The drum loop is within 6 ms of its place, not on the frame as the notes are.
-- **Source:** [the tempo track on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/37-tempo-track). In a terminal it writes the song as a WAV file. It is in the folder `next`, for examples that use parts not yet on crates.io.
+- **Source:** [the tempo track on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/37-tempo-track). In a terminal it writes the song as a WAV file. It is in the `next/` workspace (run commands from `blueprints/next`).
 - **Tutorial:** [build it in ten steps](/examples/tempo-track/tutorial/), one component at a time.
 
 #### How it is made
@@ -410,7 +410,7 @@ Write a tune as a few lines of text, press Play, and hear it as a song. Press a 
 
 - **Checked in:** Chrome, and WebKit (Safari's engine) on macOS. It has not been tried on a real phone yet.
 - **Not in it yet:** other metres than four beats in a bar, a change of tempo, louder and quieter steps, recorded sounds, and MIDI files.
-- **Source:** [the song from text on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/34-song-from-text). It also runs in a terminal. It is in the folder `next`, for examples that use parts not yet on crates.io.
+- **Source:** [the song from text on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/34-song-from-text). It also runs in a terminal. It is in the `next/` workspace (run commands from `blueprints/next`).
 - **Tutorial:** [build it in eleven steps](/examples/song-from-text/tutorial/), one component at a time.
 
 #### How it is made
@@ -437,7 +437,7 @@ A beat of four bars goes round, and you record over it: one bar counts in, the n
 
 - **Checked in:** Chrome, and WebKit (Safari's engine) on macOS. It has not been tried on a real phone yet.
 - **Not in it yet:** takes that sound together, a tempo that changes under a take, and a tape that is kept when you close the page.
-- **Source:** [the demo tape on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/20-demo-tape). It also runs in a terminal. It is in the folder `next`, for examples that use parts not yet on crates.io.
+- **Source:** [the demo tape on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/20-demo-tape). It also runs in a terminal. It is in the `next/` workspace (run commands from `blueprints/next`).
 - **Tutorial:** [build it in eleven steps](/examples/demo-tape/tutorial/), one component at a time.
 
 #### How it is made
@@ -464,7 +464,7 @@ Place sounds on a timeline, move them, cut them, repeat them, and pull one over 
 
 - **Checked in:** Chrome, and WebKit (Safari's engine) on macOS. It has not been tried on a real phone yet.
 - **Not in it yet:** saving the arrangement itself (only its sound), changing the speed of a sound with the tempo, FLAC and MP3 files.
-- **Source:** [the arranger on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/29-arranger). It also runs in a terminal. It is in the folder `next`, for examples that use parts not yet on crates.io.
+- **Source:** [the arranger on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/29-arranger). It also runs in a terminal. It is in the `next/` workspace (run commands from `blueprints/next`).
 - **Tutorial:** [build it in ten steps](/examples/arranger/tutorial/), one component at a time.
 
 #### How it is made
@@ -489,7 +489,7 @@ Four guitar pedals in a row. Drag one to another place while the music plays, an
 
 - **Checked in:** Chrome, and WebKit (Safari's engine) on macOS. It has not been tried on a real phone yet.
 - **Not in it yet:** playing your own guitar through it, an amplifier and a loudspeaker cabinet, FLAC and MP3 files.
-- **Source:** [the pedalboard on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/08-pedalboard). It also runs in a terminal. It is in the folder `next`, for examples that use parts not yet on crates.io.
+- **Source:** [the pedalboard on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/08-pedalboard). It also runs in a terminal. It is in the `next/` workspace (run commands from `blueprints/next`).
 - **Tutorial:** [build it in nine steps](/examples/pedalboard/tutorial/), one component at a time.
 
 #### How it is made
@@ -515,7 +515,7 @@ Eight tracks play a small song in a loop. Pull it apart: solo the bass, throw th
 
 - **Checked in:** Chrome, and WebKit (Safari's engine) on macOS. It has not been tried on a real phone yet.
 - **Not in it yet:** your own tracks, saving the mix as a file in the browser (the terminal form writes a WAV), and more than one effect in a strip.
-- **Source:** [the mixer on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/28-mixer). It also runs in a terminal. It is in the folder `next`, for examples that use parts not yet on crates.io.
+- **Source:** [the mixer on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/28-mixer). It also runs in a terminal. It is in the `next/` workspace (run commands from `blueprints/next`).
 - **Tutorial:** [build it in seven steps](/examples/mixer/tutorial/), one component at a time.
 
 #### How it is made
@@ -539,7 +539,7 @@ A loop plays, and four curves move it: how loud it is, a filter, left and right,
 
 - **Checked in:** Chrome, and WebKit (Safari's engine) on macOS. It has not been tried on a real phone yet.
 - **Not in it yet:** your own sound under the curves, and curves that are kept when you close the page.
-- **Source:** [automation on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/31-automation). It also runs in a terminal. It is in the folder `next`, for examples that use parts not yet on crates.io.
+- **Source:** [automation on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/31-automation). It also runs in a terminal. It is in the `next/` workspace (run commands from `blueprints/next`).
 - **Tutorial:** [build it in twelve steps](/examples/automation/tutorial/), one component at a time.
 
 #### How it is made
@@ -566,7 +566,7 @@ Twenty loops in a grid. Press one while the others play: it waits, counts down, 
 
 - **Checked in:** Chrome, and WebKit (Safari's engine) on macOS. It has not been tried on a real phone yet.
 - **Not in it yet:** loops of your own, and a grid that is kept when you close the page.
-- **Source:** [the clip launcher on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/30-clip-launcher). It also runs in a terminal. It is in the folder `next`, for examples that use parts not yet on crates.io.
+- **Source:** [the clip launcher on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/30-clip-launcher). It also runs in a terminal. It is in the `next/` workspace (run commands from `blueprints/next`).
 - **Tutorial:** [build it in nine steps](/examples/clip-launcher/tutorial/), one component at a time.
 
 #### How it is made
@@ -591,7 +591,7 @@ Drop in a song that was published with Signals & Sorcery Lab, a file that ends i
 
 - **Checked in:** Chrome, and WebKit (Safari's engine) on macOS. It has not been tried on a real phone yet.
 - **Not in it yet:** listening to the song, and separate tracks: a published song holds scenes that are already mixed.
-- **Source:** [the song inspector on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/21-song-inspector). It also runs in a terminal. It is in the folder `next`, for examples that use parts not yet on crates.io.
+- **Source:** [the song inspector on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/21-song-inspector). It also runs in a terminal. It is in the `next/` workspace (run commands from `blueprints/next`).
 - **Tutorial:** [build it in six steps](/examples/song-inspector/tutorial/), one component at a time.
 
 #### How it is made
@@ -653,7 +653,7 @@ Record, pull the plug, start it again: the take is there. It says all the time w
 - **Tested:** cut off at each of the disk's 57 steps in a take of four seconds, in eight ways each, on a simulated disk that also hangs and runs full; and eight recorders were ended while they wrote on a real disk. Nothing that was called safe was missing. That is not the same as a real power cut, which nobody has tried yet, and no real microphone has been tried either.
 - **Not in it yet:** a click or playing along, more than two channels, and waiting for a device that went away.
 - **Built with:** [Scriptorium](/components/scriptorium-audio-media/), [Aethergate](/components/aethergate-audio-platform/), [Runecraft](/components/runecraft-audio-core/) and [Cantrips](/components/cantrips-audio-dsp/).
-- **Source:** [the unbreakable recorder on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/38-unbreakable-recorder). It is in the folder `next`, for examples that use parts not yet on crates.io.
+- **Source:** [the unbreakable recorder on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/38-unbreakable-recorder). It is in the `next/` workspace (run commands from `blueprints/next`).
 - **Tutorial:** [build it step by step](https://github.com/signalsandsorcery/blueprints/blob/main/next/38-unbreakable-recorder/TUTORIAL.md).
 
 ### Mastering command line
@@ -672,7 +672,7 @@ Open one instrument or effect that you own, a VST3 plug-in or on a Mac an Audio 
 - **Checked with:** Summoner's own test plug-ins, VST3 on Windows and macOS and Audio Units on macOS, and the self-test on macOS, Windows and Linux. Plug-ins by other makers have not been tried yet.
 - **Before you start:** the program that holds the plug-in has to be built once. The README says how.
 - **Built with:** [Summoner](/components/summoner-plugin-host/), [Aethergate](/components/aethergate-audio-platform/), [Runecraft](/components/runecraft-audio-core/), [Cantrips](/components/cantrips-audio-dsp/) and [Scriptorium](/components/scriptorium-audio-media/).
-- **Source:** [the plug-in host on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/09-plugin-host). It is in the folder `next`, for examples that use parts not yet on crates.io.
+- **Source:** [the plug-in host on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/09-plugin-host). It is in the `next/` workspace (run commands from `blueprints/next`).
 - **Tutorial:** [build it step by step](https://github.com/signalsandsorcery/blueprints/blob/main/next/09-plugin-host/TUTORIAL.md).
 
 ### Plug-in clinic
@@ -682,7 +682,7 @@ Name a folder, and every plug-in in it is opened, played, saved and loaded again
 - **Checked with:** Summoner's own test plug-ins on macOS, VST3 and Audio Units, some of them sick on purpose, and the self-test on macOS, Windows and Linux. Plug-ins by other makers have not been tried yet.
 - **Before you start:** the program that holds the plug-in has to be built once, as for the plug-in host above.
 - **Built with:** the plug-in host above and its components, with a meter from [Cantrips](/components/cantrips-audio-dsp/).
-- **Source:** [the plug-in clinic on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/22-plugin-clinic). It is in the folder `next`, for examples that use parts not yet on crates.io.
+- **Source:** [the plug-in clinic on GitHub](https://github.com/signalsandsorcery/blueprints/tree/main/next/22-plugin-clinic). It is in the `next/` workspace (run commands from `blueprints/next`).
 - **Tutorial:** [build it step by step](https://github.com/signalsandsorcery/blueprints/blob/main/next/22-plugin-clinic/TUTORIAL.md).
 
 ## Make your own
