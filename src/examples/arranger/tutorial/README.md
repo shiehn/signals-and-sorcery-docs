@@ -16,7 +16,7 @@ To run the commands below, install [Rust](https://rustup.rs) and get the code:
 
 ```sh
 git clone https://github.com/signalsandsorcery/blueprints.git
-cd blueprints
+cd blueprints/next
 ```
 
 Each step is about one component and ends with something you can hear or see. The code is the app's own, cut to the lines that
@@ -313,4 +313,4 @@ To build it step by step, read the [tutorial](https://github.com/signalsandsorce
 
 <div class="music-actions"><a class="music-button primary" href="/examples/clip-launcher/tutorial/">Build the clip launcher</a><a class="music-button secondary" href="/examples/">All example apps</a></div>
 
-<!-- Made by scripts/example-tutorials.mjs from next/29-arranger at e1be73220b045a2374f4b90fb7e414caceea2521. Do not edit: 263814d0d04bf650 -->
+<!-- Made by scripts/example-tutorials.mjs from next/29-arranger at e1be73220b045a2374f4b90fb7e414caceea2521. Do not edit: 842b19218deef76e -->

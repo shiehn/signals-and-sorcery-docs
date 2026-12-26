@@ -54,6 +54,7 @@ export function page(app, next, source, { tutorial, readme }) {
   const { repository, commit } = source;
   const play = `/examples/${app.page}/`;
   const actions = (...buttons) => `<div class="music-actions">${buttons.map(([to, words], n) => `<a class="music-button ${n ? 'secondary' : 'primary'}" href="${to}">${words}</a>`).join('')}</div>`;
+  const cloneDir = app.folder.startsWith("next/") ? "blueprints/next" : "blueprints";
   const made = `---
 title: ${JSON.stringify(title)}
 description: ${JSON.stringify(`${title}, with Rust components you can use in your own app. Play the finished ${app.name} in the browser and read its code.`)}
@@ -72,7 +73,7 @@ To run the commands below, install [Rust](https://rustup.rs) and get the code:
 
 \`\`\`sh
 git clone ${repository}.git
-cd blueprints
+cd ${cloneDir}
 \`\`\`
 
 ${outsideCode(tablesFit(rest.join('\n').trim()), (text) => linksOut(text, source, app.folder))}
