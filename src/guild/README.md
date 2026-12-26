@@ -24,7 +24,7 @@ Signals & Sorcery is a platform for creating and playing interactive music. An a
 - **Share one file.** The [draft `.sasplay` format](https://github.com/signalsandsorcery/runepact-contract) carries the scenes of a song, the transitions between them and the order the artist chose.
 - **Listen in Minstrel.** The [player](https://github.com/signalsandsorcery/minstrel-audio-player) opens a `.sasplay` file, plays its scenes with their transitions, and can stay in a scene or start from another one. It is a developer preview for the web and the desktop; Android and iOS are being built.
 
-The [desktop app](/app/) is available today as Lab. It exports linear audio. Lab is its planned name. The [shared audio components](/components/) are open source and available to other developers, too.
+The [desktop app](/app/) is available today as Desktop Lab (linear audio export today, interactive export in progress), alongside [Web Lab](https://signalsandsorceryapi.com/lab/) in the browser. The [shared audio components](/components/) are open source and available to other developers, too.
 
 ## Community
 

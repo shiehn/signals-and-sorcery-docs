@@ -142,4 +142,4 @@ Glyphwork is in the **extend and display** row, beside [Familiar](/components/fa
 - Repository: [github.com/signalsandsorcery/glyphwork-audio-ui](https://github.com/signalsandsorcery/glyphwork-audio-ui) ([README](https://github.com/signalsandsorcery/glyphwork-audio-ui#readme), [LICENSE](https://github.com/signalsandsorcery/glyphwork-audio-ui/blob/main/LICENSE))
 - Depends on: no other component
 - Beside it: [familiar-plugin-sdk](https://github.com/signalsandsorcery/familiar-plugin-sdk)
-- [All twelve components](/#components) · [For agents](/#for-agents) · [llms.txt](/llms.txt)
+- [All twelve components](/#the-components) · [For agents](/#for-agents) · [llms.txt](/llms.txt)

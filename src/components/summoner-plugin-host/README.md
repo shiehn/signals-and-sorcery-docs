@@ -172,6 +172,6 @@ Neither is required. An effects rack, a batch processor or a plugin test rig can
 - Repository: [github.com/signalsandsorcery/summoner-plugin-host](https://github.com/signalsandsorcery/summoner-plugin-host) ([README](https://github.com/signalsandsorcery/summoner-plugin-host#readme), [LICENSE](https://github.com/signalsandsorcery/summoner-plugin-host/blob/main/LICENSE))
 - Depends on: [runecraft-audio-core](https://github.com/signalsandsorcery/runecraft-audio-core), [orrery-musical-time](https://github.com/signalsandsorcery/orrery-musical-time)
 - Used by: [grimoire-daw-engine](https://github.com/signalsandsorcery/grimoire-daw-engine) (the web crate only)
-- [All twelve components](/#components) · [For agents](/#for-agents) · [llms.txt](/llms.txt)
+- [All twelve components](/#the-components) · [For agents](/#for-agents) · [llms.txt](/llms.txt)
 
 VST is a registered trademark of Steinberg Media Technologies GmbH. Audio Unit is a trademark of Apple Inc.

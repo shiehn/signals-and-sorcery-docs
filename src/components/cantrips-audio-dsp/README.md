@@ -23,17 +23,17 @@ A DAW doesn't need a huge DSP library to work. It needs a handful of units that 
 - **Meters:** sample peak and RMS, true peak, and loudness.
 - **Compressor:** threshold, ratio, a soft knee and a side-chain.
 - **Limiter:** a peak limiter with a guaranteed ceiling.
-- **Equaliser:** 1 to 8 bands (shelves, peaks and passes) whose settings glide. In the repository, newer than the published 0.5.0.
-- **Analysis of a recording:** where it sounds, and how strong the music is over time. Also newer than 0.5.0.
-- **Reverb:** a stereo room from its size, decay, damping and pre-delay, whose settings can change while it sounds. Newer than 0.5.0.
-- **Drive:** a soft clipper from 0 to 60 dB that keeps its false tones low. Newer than 0.5.0.
-- **Delay, chorus and tremolo:** repeats that can go from side to side, two moving copies that widen a sound, and a level that pulses as a sine, a triangle or a square. Newer than 0.5.0.
-- **Time-stretch:** a recording slower or faster at the same pitch. Hear it in the [slow-downer](/examples/slow-downer/). Newer than 0.5.0.
-- **Clips:** a piece of a recording on a timeline, cut without losing a sample, faded, turned round. Newer than 0.5.0.
-- **Loops that change while a note sounds,** and a search for a good place to loop. Newer than 0.5.0.
-- **Smaller parts:** a biquad filter, a stereo send delay with feedback, and one small dual-oscillator MIDI synth, `cantrips::synth`. The synth is newer than 0.5.0.
+- **Equaliser:** 1 to 8 bands (shelves, peaks and passes) whose settings glide. Published in `cantrips 0.6.0`.
+- **Analysis of a recording:** where it sounds, and how strong the music is over time. Published in `cantrips 0.6.0`.
+- **Reverb:** a stereo room from its size, decay, damping and pre-delay, whose settings can change while it sounds. Published in `cantrips 0.6.0`.
+- **Drive:** a soft clipper from 0 to 60 dB that keeps its false tones low. Published in `cantrips 0.6.0`.
+- **Delay, chorus and tremolo:** repeats that can go from side to side, two moving copies that widen a sound, and a level that pulses as a sine, a triangle or a square. Published in `cantrips 0.6.0`.
+- **Time-stretch:** a recording slower or faster at the same pitch. Hear it in the [slow-downer](/examples/slow-downer/). Published in `cantrips 0.6.0`.
+- **Clips:** a piece of a recording on a timeline, cut without losing a sample, faded, turned round. Published in `cantrips 0.6.0`.
+- **Loops that change while a note sounds,** and a search for a good place to loop. Published in `cantrips 0.6.0`.
+- **Smaller parts:** a biquad filter, a stereo send delay with feedback, and one small dual-oscillator MIDI synth, `cantrips::synth`. The synth is included in `cantrips 0.6.0`.
 
-**To build a synth of your own** there is a second crate in the repository, `cantrips-synth`: oscillators, noise, a filter, an envelope, an LFO, and a frame that makes one voice you write an instrument with many notes. It is not on crates.io yet. [Play the example](/examples/build-your-own-synth/), and read how it is made.
+**To build a synth of your own** there is a second crate in the repository, `cantrips-synth`: oscillators, noise, a filter, an envelope, an LFO, and a frame that makes one voice you write an instrument with many notes. It is published on crates.io as `cantrips-synth 0.1.0`. [Play the example](/examples/build-your-own-synth/), and read how it is made.
 
 Each unit is a plain Rust type that works on `f32` buffers you own. An application can wrap a unit in its own [Leyline](/components/leyline-audio-graph/) node.
 
@@ -113,4 +113,4 @@ Cantrips is in the **sound and devices** row. Dependencies point down, never up.
 - Depends on: no other component
 - Used by: [grimoire-daw-engine](https://github.com/signalsandsorcery/grimoire-daw-engine)
 - In use: [the drum machine and the count-in recorder](/examples/), small apps you can copy
-- [All twelve components](/#components) · [For agents](/#for-agents) · [llms.txt](/llms.txt)
+- [All twelve components](/#the-components) · [For agents](/#for-agents) · [llms.txt](/llms.txt)

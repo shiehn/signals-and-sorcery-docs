@@ -111,7 +111,7 @@ export const COMPONENTS = [
     image: 'audio-media',
     row: 'Sound and devices',
     status: "Ready to use",
-    statusDetail: "Reads WAV, AIFF and FLAC, writes WAV and FLAC, reads and writes MIDI files, records so that a crash loses little, and plays long files straight from disk. Tested on macOS, Windows and Linux, and at work in more than 20 of our example apps. The WAV and AIFF crate is on crates.io, the others are in the repository. No MP3 or Ogg.",
+    statusDetail: "Reads WAV, AIFF and FLAC, writes WAV and FLAC, reads and writes MIDI files, records so that a crash loses little, and plays long files straight from disk. Tested on macOS, Windows and Linux, and at work in more than 20 of our example apps. `scriptorium-codec 0.3.0` and `scriptorium-midi 0.3.0` are on crates.io; the other crates are in the repository. No MP3 or Ogg.",
     tagline: 'WAV, AIFF, FLAC and MIDI files, crash-safe recording, streaming from disk and a sample store.',
     role: 'WAV, AIFF, FLAC and MIDI files, crash-safe recording, streaming from disk, a sample store',
     short: 'Audio and MIDI files, recording, streaming',

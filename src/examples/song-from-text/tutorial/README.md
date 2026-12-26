@@ -1,10 +1,10 @@
 ---
-title: "Build a song from text in ten steps"
-description: "Build a song from text in ten steps, with Rust components you can use in your own app. Play the finished song from text in the browser and read its code."
+title: "Build a song from text in eleven steps"
+description: "Build a song from text in eleven steps, with Rust components you can use in your own app. Play the finished song from text in the browser and read its code."
 editLink: false
 ---
 
-# Build a song from text in ten steps
+# Build a song from text in eleven steps
 
 <a href="/examples/song-from-text/"><img src="/examples/song-from-text/song-from-text.jpg" width="1200" height="630" style="height:auto" alt="The finished song from text"></a>
 

@@ -100,4 +100,4 @@ Scriptorium is in the **sound and devices** row. Dependencies point down, never 
 - Depends on: no other component
 - Used by: [grimoire-daw-engine](https://github.com/signalsandsorcery/grimoire-daw-engine)
 - In use: [the drum machine and the count-in recorder](/examples/), small apps you can copy
-- [All twelve components](/#components) · [For agents](/#for-agents) · [llms.txt](/llms.txt)
+- [All twelve components](/#the-components) · [For agents](/#for-agents) · [llms.txt](/llms.txt)

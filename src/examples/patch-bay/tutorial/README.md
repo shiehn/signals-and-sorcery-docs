@@ -57,7 +57,7 @@ osc.set_blend(shape);
 let x = osc.tick(pitch) * envelope.tick() * level;
 ```
 
-**Hear it.** The built-in patch, and at the second second a slower and higher bass:
+**Hear it.** The built-in patch, and at the two-second mark a slower and higher bass:
 
 ```sh
 cargo run --release -p patch-bay -- --render step.wav --replace --at 2 "osc1 beat=4 pitch=82.4"

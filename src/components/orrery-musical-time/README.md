@@ -74,4 +74,4 @@ Orrery is in the bottom row, **the floor**, beside [Runecraft](/components/runec
 - Beside it on the floor: [runecraft-audio-core](https://github.com/signalsandsorcery/runecraft-audio-core)
 - Used by: [summoner-plugin-host](https://github.com/signalsandsorcery/summoner-plugin-host), [procession-timeline-engine](https://github.com/signalsandsorcery/procession-timeline-engine), [tapestry-session-model](https://github.com/signalsandsorcery/tapestry-session-model), [leyline-audio-graph](https://github.com/signalsandsorcery/leyline-audio-graph), [grimoire-daw-engine](https://github.com/signalsandsorcery/grimoire-daw-engine)
 - In use: [the drum machine and the count-in recorder](/examples/), small apps you can copy
-- [All twelve components](/#components) · [For agents](/#for-agents) · [llms.txt](/llms.txt)
+- [All twelve components](/#the-components) · [For agents](/#for-agents) · [llms.txt](/llms.txt)

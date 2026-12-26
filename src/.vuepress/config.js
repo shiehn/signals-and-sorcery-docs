@@ -168,7 +168,7 @@ export default {
                 children: [
                     { text: 'Build audio apps', link: '/build-audio-apps/' },
                     { text: 'Example apps', link: '/examples/' },
-                    { text: 'Shared Rust components', link: '/#components' },
+                    { text: 'Shared Rust components', link: '/#the-components' },
                     { text: 'Interactive file format', link: GITHUB + '/runepact-contract' },
                     { text: 'Minstrel player', link: GITHUB + '/minstrel-audio-player' },
                     { text: 'For coding agents', link: '/#for-agents' },

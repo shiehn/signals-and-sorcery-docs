@@ -142,4 +142,4 @@ Leyline is the **signal flow** row. Dependencies point down, never up.
 - Repository: [github.com/signalsandsorcery/leyline-audio-graph](https://github.com/signalsandsorcery/leyline-audio-graph) ([README](https://github.com/signalsandsorcery/leyline-audio-graph#readme), [LICENSE](https://github.com/signalsandsorcery/leyline-audio-graph/blob/main/LICENSE))
 - Depends on: no other component
 - Used by: [grimoire-daw-engine](https://github.com/signalsandsorcery/grimoire-daw-engine)
-- [All twelve components](/#components) · [For agents](/#for-agents) · [llms.txt](/llms.txt)
+- [All twelve components](/#the-components) · [For agents](/#for-agents) · [llms.txt](/llms.txt)
