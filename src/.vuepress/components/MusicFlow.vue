@@ -83,7 +83,7 @@ function moveTo(key) {
         </section>
 
         <section class="flow-stage listener">
-          <h2><a :href="GITHUB + '/minstrel-audio-player'">{{ player.product }}</a></h2>
+          <h2><a href="https://signalsandsorceryapi.com/">{{ player.product }}</a></h2>
           <p class="stage-role">Interactive player</p>
           <div class="stage-art">
             <img :src="art + 'audio-media-og.jpg'" width="1200" height="630" alt="" />
@@ -107,8 +107,9 @@ function moveTo(key) {
     <div class="flow-release" id="signals-sorcery-lab">
       <div>
         <h2>What you can use today</h2>
-        <p><a href="https://signalsandsorceryapi.com/lab/">Web Lab</a> runs directly in your browser with cloud projects, Surge XT synths, and drums.
-          <RouterLink to="/downloads/">Desktop Lab</RouterLink> runs natively on macOS, Windows, and Linux. Web Lab includes draft `.sasplay` export; Desktop Lab exports linear audio with interactive export in progress, and Minstrel, the player, is a developer preview.</p>
+        <p><a href="https://signalsandsorceryapi.com/lab/">Web Lab</a> runs directly in your browser with cloud projects, Surge XT synths, drums, transitions, and playable <code>.sasplay</code> export &amp; publishing.
+          <RouterLink to="/downloads/">Desktop Lab</RouterLink> runs natively on macOS, Windows, and Linux with the full workstation suite.
+          <a href="https://signalsandsorceryapi.com/">Minstrel</a> plays published and local <code>.sasplay</code> songs interactively in your browser — jump between scenes, trigger Stay reprises, or let Wander vary the arrangement.</p>
         <p>Hear something now, with nothing to install: play an <RouterLink to="/examples/">example app</RouterLink>
           in your browser. In the <a href="/examples/adaptive-soundtrack/">adaptive soundtrack</a> you choose
           where the music goes next.</p>

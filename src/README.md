@@ -9,6 +9,9 @@ actions:
   - text: Launch Web Lab
     link: https://signalsandsorceryapi.com/lab/
     type: primary
+  - text: Open Minstrel Player
+    link: https://signalsandsorceryapi.com/
+    type: secondary
   - text: Download Desktop Lab
     link: /downloads/
     type: secondary
@@ -29,9 +32,9 @@ footer: Made by Steve Hiehn with ❤️
 
 ## For musicians and artists
 
-Start sketching right in your browser with [Web Lab](https://signalsandsorceryapi.com/lab/) — a streamlined, zero-install edition with Surge XT synths, drums, and `.sasplay` export. When you're ready for the full workstation, [Desktop Lab](/downloads/) for macOS, Windows, and Linux unlocks the complete suite of generator panels, VST3/AU plug-in hosting, local project files, and CLI/API automation.
+Start sketching right in your browser with [Web Lab](https://signalsandsorceryapi.com/lab/) — a streamlined, zero-install edition with Surge XT synths, drums, transitions, and playable `.sasplay` export & publishing. When you're ready to listen or share, open [Minstrel](https://signalsandsorceryapi.com/) to play published and local `.sasplay` songs interactively. For the full workstation, [Desktop Lab](/downloads/) for macOS, Windows, and Linux unlocks the complete suite of generator panels, VST3/AU plug-in hosting, local project files, and CLI/API automation.
 
-[Launch Web Lab](https://signalsandsorceryapi.com/lab/) · [Download Desktop Lab](/downloads/) · [Make a sound in your browser](/examples/)
+[Launch Web Lab](https://signalsandsorceryapi.com/lab/) · [Open Minstrel Player](https://signalsandsorceryapi.com/) · [Download Desktop Lab](/downloads/) · [Make a sound in your browser](/examples/)
 
 </div>
 
@@ -39,7 +42,7 @@ Start sketching right in your browser with [Web Lab](https://signalsandsorceryap
 
 ## For game and audio developers
 
-Need adaptive music in a game or app? Start with [Wayfinder](https://github.com/signalsandsorcery/wayfinder-interactive-music) for timed transitions, the [`.sasplay` format](https://github.com/signalsandsorcery/runepact-contract) and the [Minstrel](https://github.com/signalsandsorcery/minstrel-audio-player) player preview. Building an audio app in Rust? Take one library or the whole engine.
+Need adaptive music in a game or app? Start with [Wayfinder](https://github.com/signalsandsorcery/wayfinder-interactive-music) for timed transitions, the [`.sasplay` format](https://github.com/signalsandsorcery/runepact-contract) and the [Minstrel source](https://github.com/signalsandsorcery/minstrel-audio-player) (or try the [live Minstrel player](https://signalsandsorceryapi.com/)). Building an audio app in Rust? Take one library or the whole engine.
 
 [Build an audio app](/build-audio-apps/) · [Play the example apps](/examples/)
 
