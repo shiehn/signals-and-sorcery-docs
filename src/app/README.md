@@ -7,7 +7,7 @@ description: "Signals & Sorcery Lab on the web and desktop (Apple silicon Mac, W
 
 # Signals & Sorcery Lab
 
-Signals & Sorcery Lab is our music workstation (DAW) available both in the browser as **[Web Lab](https://signalsandsorceryapi.com/lab/)** (no install required, cloud project sync, Surge XT synths, drum packs) and as **[Desktop Lab](/downloads/)** (Electron) for Apple silicon Mac, Windows x64 (beta) and 64-bit Linux (beta). You define a musical contract (key, chords, tempo, bars), generate MIDI and audio layers within it, preview and refine them, arrange your scenes into a song, then export a mix, a master, stems, or interactive `.sasplay` files.
+Signals & Sorcery Lab is available as **[Web Lab](https://signalsandsorceryapi.com/lab/)** — a streamlined, zero-install browser edition with Surge XT synths, drums, and `.sasplay` export — and as **[Desktop Lab](/downloads/)**, the full-featured workstation for Apple silicon Mac, Windows x64 (beta), and 64-bit Linux (beta) with the complete suite of generator panels, VST3/AU plug-in hosting, local project files, and CLI/HTTP automation. You define a musical contract (key, chords, tempo, bars), generate MIDI and audio layers within it, preview and refine them, arrange your scenes into a song, then export a mix, a master, stems, or interactive `.sasplay` files.
 
 The [Lab contributor source](https://github.com/signalsandsorcery/studio) is available under [GPL-3.0-only](https://github.com/signalsandsorcery/studio/blob/main/LICENSE). The [Rust audio building blocks](/components/) have their own MIT-licensed repositories and release schedules. Lab 6.0 introduced its Rust audio engine. The [Grimoire engine prototype](/components/grimoire-daw-engine/) is a separate project.
 
