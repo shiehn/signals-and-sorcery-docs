@@ -67,4 +67,4 @@ Some Lab features use the same ideas the open-source components package for ever
 
 ## About
 
-[About Signals & Sorcery](/guild/) · [Privacy Policy](/privacy-policy/) · [Terms of Service](/terms-of-service/) · [GitHub Discussions](https://github.com/orgs/signalsandsorcery/discussions)
+[About Signals & Sorcery](/guild/) · [Privacy Policy](/privacy-policy/) · [Terms of Service](/terms-of-service/) · [Open-Source Notices](/open-source-notices/) · [GitHub Discussions](https://github.com/orgs/signalsandsorcery/discussions)

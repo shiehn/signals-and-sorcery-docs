@@ -221,6 +221,7 @@ export default {
                     { text: 'GitHub', link: GITHUB },
                     { text: 'Privacy Policy', link: '/privacy-policy/' },
                     { text: 'Terms of Service', link: '/terms-of-service/' },
+                    { text: 'Open-Source Notices', link: '/open-source-notices/' },
                 ],
             },
         ],

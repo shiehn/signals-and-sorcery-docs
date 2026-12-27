@@ -11,9 +11,9 @@ head:
 
 # Terms of Service
 
-**Last updated:** November 27, 2026
+**Last updated:** December 26, 2026
 
-These Terms of Service ("Terms") govern your use of the Signals & Sorcery Lab desktop application and website (together, "the Service"), operated by Steve Hiehn ("we", "us"). By using the Service, you agree to these Terms.
+These Terms of Service ("Terms") govern your use of the Signals & Sorcery Lab desktop and web applications and websites (together, "the Service"), operated by Steve Hiehn ("we", "us"). By using the Service, you agree to these Terms.
 
 We've tried to keep this short, honest, and in plain English. If anything here is unclear, email **stevehiehn@gmail.com** and we'll explain.
 
@@ -28,7 +28,7 @@ We run Signals & Sorcery as a **dead-simple subscription service that always ope
 
 ## 1. The Service
 
-Signals & Sorcery Lab is a desktop application for macOS (Apple Silicon) and Windows (64-bit) for generative music composition and performance. It uses generative models (Gemini for MIDI and Lyria for audio) hosted by Google Cloud to generate musical content within user-defined constraints.
+Signals & Sorcery Lab is a desktop and web application—available on macOS (Apple Silicon), Windows (64-bit), and Linux (64-bit), as well as in the browser via Web Lab at [signalsandsorceryapi.com/lab/](https://signalsandsorceryapi.com/lab/)—for generative and interactive music composition and performance. It uses cloud generative models (such as Gemini for MIDI and Lyria and Stable Audio for audio) to generate musical content within user-defined constraints.
 
 ## 2. Your Account
 
@@ -68,6 +68,8 @@ You agree **not** to:
 - Use the generation features to produce content that infringes someone else's copyright, is defamatory, harmful, or violates any applicable law.
 - Share your account credentials with others or resell access to the Service.
 
+**Open-Source Components:** Certain client-side components delivered with the Service (including headless WebAssembly synthesizer and audio DSP modules listed in our [Open-Source Notices](/open-source-notices/)) are licensed under separate open-source software licenses such as the GNU General Public License v3.0 (`GPL-3.0-or-later`), `BSD-2-Clause`, `Apache-2.0`, and `MIT`. Nothing in these Terms restricts your rights under those open-source licenses—including copying, modifying, reverse engineering, or redistributing those open-source components—and to the extent of any conflict, the applicable open-source license governs that component.
+
 We reserve the right to suspend accounts that are clearly abusing the Service or attempting to harm other users, but we will always try to contact you first and give you a chance to resolve the issue.
 
 ## 5. Your Content & Ownership
@@ -78,10 +80,10 @@ We reserve the right to suspend accounts that are clearly abusing the Service or
 
 ## 6. Third-Party Services
 
-The Service relies on third-party providers, including:
+The Service relies on third-party providers and open-source components, including:
 - **Stripe**: for subscription payments ([Stripe Terms](https://stripe.com/legal))
 - **Google Cloud (Gemini and Lyria)**: for MIDI and audio generation ([Google Cloud Terms](https://cloud.google.com/terms))
-- **Surge XT**: an optional default synthesizer ([Surge XT License](https://surge-synthesizer.github.io/))
+- **Surge XT**: an optional default synthesizer on desktop ([Surge XT](https://surge-synthesizer.github.io/)) and an independent runtime-loaded headless WebAssembly build in Web Lab ([`signalsandsorcery/surge-wasm-headless`](https://github.com/signalsandsorcery/surge-wasm-headless), `GPL-3.0-or-later`, not affiliated with or endorsed by the Surge Synth Team); see [Open-Source Notices](/open-source-notices/) for full license details, Corresponding Source links, and all bundled open-source audio modules
 
 Your use of the Service is also subject to these third parties' terms where they apply.
 
