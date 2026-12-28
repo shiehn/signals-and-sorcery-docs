@@ -7,9 +7,9 @@ const pub = (name) => fileURLToPath(new URL(`../src/.vuepress/public/${name}`, i
 const configSrc = readFileSync(fileURLToPath(new URL('../src/.vuepress/config.js', import.meta.url)), 'utf8');
 
 test('site head links SVG, ICO, and Apple touch favicons', () => {
-    assert.match(configSrc, /rel:\s*'icon',\s*href:\s*'\/favicon\.ico'/);
-    assert.match(configSrc, /rel:\s*'icon',\s*href:\s*'\/favicon\.svg',\s*type:\s*'image\/svg\+xml'/);
-    assert.match(configSrc, /rel:\s*'apple-touch-icon',\s*href:\s*'\/apple-touch-icon\.png'/);
+    assert.match(configSrc, /rel:\s*'icon',\s*href:\s*'\/favicon\.ico(\?v=\d+)?'/);
+    assert.match(configSrc, /rel:\s*'icon',\s*href:\s*'\/favicon\.svg(\?v=\d+)?',\s*type:\s*'image\/svg\+xml'/);
+    assert.match(configSrc, /rel:\s*'apple-touch-icon',\s*href:\s*'\/apple-touch-icon\.png(\?v=\d+)?'/);
 });
 
 test('favicon assets are self-contained and match the grey + parchment/jade S&S palette', () => {
