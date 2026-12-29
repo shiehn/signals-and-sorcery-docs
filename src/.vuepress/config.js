@@ -139,8 +139,13 @@ export default {
     description: SITE_DESCRIPTION,
     // Client-side enhancement: signup-funnel telemetry on the download buttons.
     // See client.js for the implementation.
-    // Replace the default hero without changing the theme's navigation or page layouts.
-    alias: { '@theme/HomeHero.vue': fileURLToPath(new URL('./components/MusicFlow.vue', import.meta.url)) },
+    // Replace the default hero, navbar brand, page footer, and home footer with bespoke engraved components.
+    alias: {
+        '@theme/HomeHero.vue': fileURLToPath(new URL('./components/MusicFlow.vue', import.meta.url)),
+        '@theme/NavbarBrand.vue': fileURLToPath(new URL('./components/ArcaneNavbarBrand.vue', import.meta.url)),
+        '@theme/HomeFooter.vue': fileURLToPath(new URL('./components/SiteFooter.vue', import.meta.url)),
+        '@theme/Page.vue': fileURLToPath(new URL('./components/ArcanePage.vue', import.meta.url)),
+    },
     clientConfigFile: fileURLToPath(new URL('./client.js', import.meta.url)),
     define: () => ({ __SAS_DOWNLOAD_PLATFORMS__: readDownloadPlatforms() }),
     theme: defaultTheme({
@@ -148,6 +153,8 @@ export default {
         // alt: "Signals & Sorcery",
         colorModeSwitch: false,
         colorMode: 'dark',
+        contributors: false,
+        lastUpdated: false,
         navbar: [
             { text: 'Web Lab', link: 'https://signalsandsorceryapi.com/lab/' },
             { text: 'Minstrel Player', link: 'https://signalsandsorceryapi.com/' },
@@ -323,9 +330,10 @@ export default {
         ['link', { rel: 'icon', href: '/favicon.svg?v=2', type: 'image/svg+xml' }],
         ['link', { rel: 'apple-touch-icon', href: '/apple-touch-icon.png?v=2' }],
         ['link', { rel: 'preload', href: '/fonts/Rye-Regular.ttf', as: 'font', type: 'font/ttf', crossorigin: 'anonymous' }],
+        ['link', { rel: 'preload', href: '/fonts/JetBrainsMono-Regular.woff2', as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }],
         // SEO: site-wide tags. Per-page canonical, Open Graph, Twitter card and
         // JSON-LD are added in extendsPage below.
-        ['meta', { name: 'theme-color', content: '#22272e' }],
+        ['meta', { name: 'theme-color', content: '#0e141b' }],
         ['link', { rel: 'alternate', type: 'text/plain', href: '/llms.txt', title: 'llms.txt' }],
     ],
 }

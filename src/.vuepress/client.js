@@ -181,8 +181,14 @@ const link = (to, children, attrs = {}) => h(RouterLink, { to, ...attrs }, () =>
 const ext = (href, children) => h('a', { href, target: '_blank', rel: 'noopener noreferrer' }, children);
 const altText = (c) => `${c.name} ${c.repo.split('-').slice(1).join(' ')
   .replace(/\bdaw\b/, 'DAW').replace(/\bdsp\b/, 'DSP').replace(/\bui\b/, 'UI').replace(/\bsdk\b/, 'SDK')} illustration`;
+const statusTone = (status) => {
+  const s = String(status || '').toLowerCase();
+  if (s.includes('ready to use')) return 'sas-status-ready';
+  if (s.includes('ready to try')) return 'sas-status-try';
+  return 'sas-status-preview';
+};
 const statusBadge = (c) => h('span', {
-  class: 'sas-status sas-status-prep',
+  class: `sas-status ${statusTone(c.status)}`,
 }, c.status);
 
 // Header image of a component page: blended into the site background.
@@ -247,22 +253,24 @@ const ComponentGrid = defineComponent({
   name: 'ComponentGrid',
   setup() {
     return () => h('div', { class: 'sas-grid' }, COMPONENTS.map((c) => h('div', { class: 'sas-card' }, [
+      h('div', { class: 'sas-card-layer' }, c.row),
       link(pagePath(c), [
-        h('img', {
-          src: imageUrl(c, 'sm'),
-          srcset: `${imageUrl(c, 'sm')} 600w, ${imageUrl(c, 'md')} 1200w`,
-          sizes: '(max-width: 719px) 90vw, 300px',
-          width: 600,
-          height: 300,
-          loading: 'lazy',
-          alt: altText(c),
-        }),
+        h('div', { class: 'sas-card-art' }, [
+          h('img', {
+            src: imageUrl(c, 'sm'),
+            srcset: `${imageUrl(c, 'sm')} 600w, ${imageUrl(c, 'md')} 1200w`,
+            sizes: '(max-width: 719px) 90vw, 300px',
+            width: 600,
+            height: 300,
+            loading: 'lazy',
+            alt: altText(c),
+          }),
+        ]),
         h('div', { class: 'sas-card-name' }, c.name),
       ], { class: 'sas-card-link' }),
       h('div', { class: 'sas-card-role' }, c.short),
       h('div', { class: 'sas-card-meta' }, [
         statusBadge(c),
-        ' ',
         ext(repoUrl(c), c.repo),
       ]),
     ])));

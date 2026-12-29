@@ -9,11 +9,13 @@
 
 $ink: #f3f4f1;
 $jade: #8aebbd;
+$brass: #e0a958;
+$brass-bright: #f2c074;
 $mist: #b5dfde;
-$dim: #b4c6cb;
-$line: #506169;
-$deep: #182127;
-$paper: #22272e;
+$dim: #a9bcc3;
+$line: #314554;
+$deep: #0b1016;
+$paper: #131c25;
 $display: Rye, Georgia, serif;
 
 .navbar .site-name { color: $ink; }
@@ -72,9 +74,13 @@ $display: Rye, Georgia, serif;
 
 .score-frame {
   position: relative;
-  border: 1px solid #6b8387;
+  background: linear-gradient(180deg, rgba(20, 29, 38, 0.94) 0%, rgba(14, 20, 27, 0.97) 100%);
+  border: 1px solid #496272;
   border-radius: 19px;
-  box-shadow: inset 0 0 0 3px $paper, inset 0 0 0 4px #3e5058;
+  box-shadow:
+    inset 0 0 0 3px #101720,
+    inset 0 0 0 4px #2c3e4c,
+    0 22px 54px rgba(0, 0, 0, 0.46);
   padding: 1.95rem 2.5% 2rem;
   &::before, &::after, .score-caption::before, .score-caption::after {
     content: '';
@@ -120,7 +126,10 @@ $display: Rye, Georgia, serif;
   align-items: center;
   align-content: start;
   h2 { font-size: clamp(1.85rem, 3vw, 2.45rem); }
+  &.author h2 a { color: $brass; }
+  &.author .flow-jack { color: $brass; }
   &.format h2 a { color: $ink; }
+  &.listener h2 a { color: $jade; }
   .stage-role { color: $ink; font-weight: 600; margin-top: .18rem; }
   .stage-art, .stage-detail { display: grid; height: 100%; align-items: center; justify-items: center; position: relative; }
   .stage-copy { color: #d7dee0; font-size: clamp(.95rem, 1.25vw, 1.06rem); text-wrap: balance; align-self: start; }
@@ -212,26 +221,88 @@ $display: Rye, Georgia, serif;
 .flow-release {
   display: flex;
   align-items: center;
-  gap: 1.2rem 3rem;
-  padding: 1.8rem 2%;
+  gap: 1.4rem 2.5rem;
+  margin-top: 1.85rem;
+  padding: 1.65rem 2.2%;
   justify-content: space-between;
-  .music-flow & h2 { font-size: 1.32rem; margin-bottom: .5rem; }
+  background: linear-gradient(180deg, #141d26 0%, #0f161e 100%);
+  border: 1px solid #2e4151;
+  border-radius: 15px;
+  box-shadow:
+    inset 0 1px 0 rgba(181, 223, 222, 0.08),
+    0 14px 36px rgba(0, 0, 0, 0.34);
+  .sas-release-kicker {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: $brass;
+    margin: 0 0 .35rem !important;
+  }
+  .music-flow & h2 { font-size: 1.5rem; margin-bottom: .55rem; }
+  .flow-release-copy p + p { margin-top: .6rem; }
   p { max-width: 44rem; }
+  a.sas-link-brass { color: $brass-bright; }
 }
-.music-actions { display: flex; align-items: center; justify-content: center; gap: .8rem; }
+.sas-home-kicker {
+  margin: 0 0 .45rem !important;
+  color: $brass !important;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+.music-actions { display: flex; align-items: center; justify-content: center; gap: .75rem; }
+.sas-release-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .65rem;
+  flex-shrink: 0;
+}
 .music-actions a.music-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   line-height: 1.35;
   white-space: nowrap;
-  font-size: .97rem;
+  font-size: .92rem;
   font-weight: 650;
-  padding: .78em 1.15em;
-  border-radius: .4rem;
+  padding: .75em 1.12em;
+  border-radius: .45rem;
   border: 1px solid $jade;
+  transition: background .15s ease, color .15s ease, border-color .15s ease, box-shadow .15s ease;
   &.primary { background: $jade; color: $deep; }
-  &.secondary { color: $jade; }
+  &.secondary { color: $jade; background: rgba(138, 235, 189, 0.06); }
+  &.sas-btn-brass {
+    background: $brass;
+    border-color: $brass;
+    color: #0d1319;
+    &:hover {
+      background: $brass-bright;
+      border-color: $brass-bright;
+      color: #0d1319;
+      box-shadow: 0 0 18px rgba(224, 169, 88, 0.35);
+    }
+  }
+  &.sas-btn-jade {
+    background: rgba(138, 235, 189, 0.11);
+    border-color: rgba(138, 235, 189, 0.65);
+    color: $jade;
+    &:hover {
+      background: $jade;
+      border-color: $jade;
+      color: #0d1319;
+      box-shadow: 0 0 18px rgba(138, 235, 189, 0.32);
+    }
+  }
+  &.sas-btn-slate {
+    background: #151f29;
+    border-color: #364c5e;
+    color: $ink;
+    &:hover {
+      border-color: $brass;
+      color: $brass-bright;
+      background: #1a2632;
+    }
+  }
   &:hover { color: $deep; background: $ink; border-color: $ink; text-decoration: none; }
 }
 
@@ -250,30 +321,79 @@ $display: Rye, Georgia, serif;
   }
 }
 .music-shared {
-  margin: 2rem auto 3.25rem;
+  margin: 2.5rem auto 3.25rem;
   .music-rule { font-size: clamp(1.55rem, 3vw, 2.15rem); }
   .music-engines {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    background: $deep;
-    margin: 1.9rem 0 1rem;
-    border-block: 1px solid $line;
+    gap: 1.15rem;
+    margin: 1.75rem 0 1.25rem;
     text-align: center;
-    > div { padding: 1.35rem 10%; }
-    > div + div { border-left: 1px solid $line; }
-    h3 { margin-bottom: .5rem; font-size: 1.38rem; }
+    > div {
+      padding: 1.35rem 8%;
+      background: linear-gradient(180deg, #141d26 0%, #0f161e 100%);
+      border: 1px solid #2b3d4c;
+      border-radius: 13px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+    }
+    .sas-engine-lab {
+      border-color: rgba(224, 169, 88, 0.38);
+      h3 a { color: $brass; }
+    }
+    .sas-engine-minstrel {
+      border-color: rgba(138, 235, 189, 0.35);
+      h3 a { color: $jade; }
+    }
+    .sas-engine-kicker {
+      display: block;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: .7rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin-bottom: .35rem;
+      &.brass { color: $brass; }
+      &.jade { color: $jade; }
+    }
+    h3 { margin-bottom: .45rem; font-size: 1.45rem; }
   }
   .music-engines h3:first-child + p { margin-top: .5rem; }
   .music-roles {
     text-align: center;
     margin: 1rem 0 1.8rem;
-    thead { color: $jade; text-transform: uppercase; font-size: .78rem; letter-spacing: .1em; }
-    tbody tr:nth-child(odd) { background: #293239; }
-    th, td { padding: .82rem 1rem; }
+    background: #101720;
+    border: 1px solid #293a49 !important;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+    thead {
+      background: #151f2a;
+      color: $brass;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      text-transform: uppercase;
+      font-size: .75rem;
+      letter-spacing: .12em;
+    }
+    tbody tr:nth-child(odd) { background: rgba(20, 29, 38, 0.55); }
+    tbody tr:hover { background: rgba(138, 235, 189, 0.05); }
+    th, td { padding: .85rem 1.1rem; }
     tr > :first-child { text-align: left; }
-    tr > :nth-child(2) { width: 18%; }
+    tr > :nth-child(2) { width: 20%; }
     tr > :last-child { text-align: right; }
-    tbody a { font-weight: 700; color: $ink; }
+    tbody th a {
+      display: inline-block;
+      padding: .15rem .65rem;
+      border-radius: 999px;
+      background: #17222d;
+      border: 1px solid #304455;
+      font-weight: 650;
+      color: $ink;
+      text-decoration: none;
+      &:hover {
+        border-color: $jade;
+        color: $jade;
+      }
+    }
   }
 }
 .theme-default-content .music-resources {
@@ -282,11 +402,71 @@ $display: Rye, Georgia, serif;
 
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 2.5rem;
-  border-top: 1px solid $line;
-  padding: 2rem 2% 1rem;
-  h2 { font: 400 1.38rem/1.35 $display; color: $ink; border: none; padding: 0; margin: 0; scroll-margin-top: calc(var(--navbar-height) + 1rem); }
-  h2:first-child + p { margin-top: 1rem; }
+  gap: 1.35rem;
+  margin-bottom: 1.35rem;
+  padding: 0;
+  border-top: 0;
+
+  .sas-resource-card {
+    display: flex;
+    flex-direction: column;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M2 22V5a3 3 0 0 1 3-3h17' fill='none' stroke='%23789093' stroke-opacity='0.42' stroke-width='1.15' stroke-linecap='round'/%3E%3Cpath d='M6 15V7.5A1.5 1.5 0 0 1 7.5 6H15' fill='none' stroke='%23E0A958' stroke-opacity='0.36' stroke-width='0.95' stroke-linecap='round'/%3E%3C/svg%3E") top 6px left 6px / 22px 22px no-repeat,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cg transform='scale(-1,1) translate(-28,0)'%3E%3Cpath d='M2 22V5a3 3 0 0 1 3-3h17' fill='none' stroke='%23789093' stroke-opacity='0.42' stroke-width='1.15' stroke-linecap='round'/%3E%3Cpath d='M6 15V7.5A1.5 1.5 0 0 1 7.5 6H15' fill='none' stroke='%23E0A958' stroke-opacity='0.36' stroke-width='0.95' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E") top 6px right 6px / 22px 22px no-repeat,
+      linear-gradient(180deg, #141d26 0%, #0f161e 100%);
+    border: 1px solid #2b3d4c;
+    border-radius: 14px;
+    padding: 1.5rem 1.55rem 1.4rem;
+    box-shadow:
+      inset 0 1px 0 rgba(181, 223, 222, 0.07),
+      0 14px 32px rgba(0, 0, 0, 0.3);
+    transition: border-color .16s ease;
+    &:hover {
+      border-color: #456074;
+    }
+  }
+
+  .sas-resource-kicker {
+    display: block;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: .7rem;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    margin-bottom: .35rem;
+    &.brass { color: $brass; }
+    &.jade { color: $jade; }
+  }
+
+  h2 { font: 400 1.45rem/1.3 $display !important; color: $ink !important; border: none !important; background: none !important; padding: 0 !important; margin: 0 0 .65rem !important; scroll-margin-top: calc(var(--navbar-height) + 1rem); }
+  p { margin: 0 0 .85rem; color: #c9d6dc; font-size: .94rem; }
+  .sas-resource-links {
+    margin-top: auto;
+    padding-top: .75rem;
+    margin-bottom: 0;
+    border-top: 1px solid rgba(49, 69, 84, 0.55);
+    display: flex;
+    flex-wrap: wrap;
+    gap: .45rem;
+    a {
+      display: inline-flex;
+      align-items: center;
+      padding: .24rem .68rem;
+      border-radius: 999px;
+      background: #16212c;
+      border: 1px solid #304455;
+      color: $ink;
+      font-size: .8rem;
+      font-weight: 600;
+      text-decoration: none !important;
+      transition: border-color .14s ease, color .14s ease, background .14s ease;
+      &:hover {
+        border-color: $jade;
+        color: $jade;
+        background: #1b2836;
+      }
+    }
+  }
 }
 
 .map-banner {
@@ -304,29 +484,32 @@ $display: Rye, Georgia, serif;
   display: grid;
   grid-template-columns: 32% 38% 30%;
   align-items: center;
-  padding: 1rem 0;
-  border-block: 1px solid $line;
-  background: $deep;
-  > div { padding-left: 1rem; }
+  padding: 1.05rem 0;
+  border: 1px solid #2b3d4c;
+  border-radius: 12px;
+  margin-bottom: .65rem;
+  background: linear-gradient(180deg, #131c25 0%, #0e151d 100%);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+  > div { padding-left: 1.15rem; }
   strong { color: $ink; font-size: 1.1rem; }
-  p { font-size: .92rem; }
+  p { font-size: .92rem; color: $dim; }
   label {
-    color: $jade;
+    color: $brass;
     display: flex;
     gap: .85rem;
     align-items: center;
     justify-content: center;
     font: 400 1.27rem $display;
-    &:last-child { color: $mist; }
+    &:last-child { color: $jade; }
   }
   select {
     cursor: pointer;
-    padding: .52rem .7rem;
-    font: 500 .96rem var(--font-family);
+    padding: .52rem .75rem;
+    font: 500 .94rem var(--font-family);
     color: $ink;
-    background: $paper;
-    border: 1px solid $line;
-    border-radius: .38rem;
+    background: #17222d;
+    border: 1px solid #354a5c;
+    border-radius: .42rem;
   }
 }
 
@@ -343,13 +526,15 @@ $display: Rye, Georgia, serif;
     text-align: left;
   }
   thead th {
-    background: #263f3c;
-    color: $jade;
-    padding: .7rem 0;
-    &:first-child { width: 32%; color: $ink; background: $deep; font-size: 1.03rem; }
-    &:last-child { width: 30%; color: $mist; background: #33434b; }
+    background: #2b2318;
+    border: 1px solid rgba(224, 169, 88, 0.3);
+    border-radius: .35rem;
+    color: $brass-bright;
+    padding: .75rem 0;
+    &:first-child { width: 32%; color: $ink; background: #121a22; border-color: #293a49; font-size: 1.03rem; }
+    &:last-child { width: 30%; color: $jade; background: #162b29; border-color: rgba(138, 235, 189, 0.28); }
   }
-  .map-product { display: block; margin-bottom: .45rem; font: 400 1.14rem $display; }
+  .map-product { display: block; margin-bottom: .45rem; font: 400 1.2rem $display; }
   .map-ports {
     display: grid;
     grid-auto-flow: column;
@@ -359,26 +544,27 @@ $display: Rye, Georgia, serif;
     > span {
       align-content: center;
       padding: .14em 0;
-      & + span { border-left: 1px solid $line; }
+      & + span { border-left: 1px solid rgba(255, 255, 255, 0.12); }
     }
   }
   .map-group {
     font: 400 1.18rem/1.4 $display;
     color: $ink;
-    .music-rule { padding: .5rem 0 .28rem; }
+    .music-rule { padding: .55rem 0 .3rem; }
   }
   .map-line {
-    th { text-align: left; border-bottom: 1px solid #394850; padding: .65rem .5rem; }
+    th { text-align: left; border-bottom: 1px solid #23323f; padding: .65rem .55rem; }
     th a { display: inline-block; min-width: 7.25rem; font-weight: 680; }
     th > span { color: $dim; font-size: .91rem; }
     td {
-      padding: .5rem .3rem;
+      padding: .52rem .35rem;
       text-align: center;
-      border-radius: .22rem;
-      color: #e2f7ec;
-      background: #263f3c;
-      &:last-child { color: #e1eff1; background: #33434b; }
-      &.unused { color: #7a9499; background: #1d242b; }
+      border-radius: .28rem;
+      color: #f6e7cb;
+      background: #251f16;
+      border: 1px solid rgba(224, 169, 88, 0.16);
+      &:last-child { color: #dff7ec; background: #152826; border-color: rgba(138, 235, 189, 0.16); }
+      &.unused { color: #677e88; background: #121920; border-color: #1c2833; }
     }
   }
   .map-mobile-label { display: none; }
@@ -459,8 +645,9 @@ $display: Rye, Georgia, serif;
   .music-paths { max-width: 20rem; }
   .music-path { font-size: .9rem; }
   .signal-traces { max-width: 14rem; }
-  .theme-default-content .music-resources, .music-shared .music-engines { grid-template-columns: 1fr; gap: 0; }
-  .music-shared .music-engines > div + div { border-left: 0; border-top: 1px solid $line; }
+  .theme-default-content .music-resources, .music-shared .music-engines { grid-template-columns: 1fr; gap: 1rem; }
+  .music-shared .music-engines > div + div { border-left: 1px solid #2b3d4c; }
+  .sas-release-actions { grid-template-columns: 1fr; width: 100%; }
   .music-shared .music-roles {
     display: block;
     thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
@@ -468,8 +655,8 @@ $display: Rye, Georgia, serif;
     tr { display: flex; flex-direction: column; gap: .52rem; padding: 1rem; }
     tr > :nth-child(2) { width: auto; order: -1; text-align: left; padding: 0; }
     tr td:first-child, tr td:last-child { display: flex; text-align: left; padding: 0; line-height: 1.4; }
-    td::before { content: attr(data-label); flex: 0 0 5.3rem; color: $jade; font-weight: 600; }
-    td:last-child::before { color: $mist; }
+    td::before { content: attr(data-label); flex: 0 0 5.3rem; color: $brass; font-weight: 600; }
+    td:last-child::before { color: $jade; }
   }
   .music-actions { flex-wrap: wrap; }
   .map-banner { grid-template-columns: 1fr 1fr; gap: .65rem; }
@@ -493,8 +680,8 @@ $display: Rye, Georgia, serif;
       th, td { display: flex; gap: .4rem; }
       th { flex-wrap: wrap; justify-content: space-between; align-items: center; }
       td { text-align: left; padding: .65rem .52rem; margin-bottom: 3px; }
-      td > .map-mobile-label { color: $jade; flex: 0 0 4.55rem; }
-      td:last-child > .map-mobile-label { color: $mist; }
+      td > .map-mobile-label { color: $brass; flex: 0 0 4.55rem; }
+      td:last-child > .map-mobile-label { color: $jade; }
       .unused { display: none; }
       .map-ports {
         display: flex; flex-direction: column; gap: .3em; width: 100%; font-size: .87rem;
@@ -521,9 +708,6 @@ $display: Rye, Georgia, serif;
 // Portal pages: /downloads/ (LabDownloadsPortal) & /examples/ (ExampleGallery)
 // Engraved Victorian-clockwork aesthetic aligned with / and /components/.
 // ---------------------------------------------------------------------------
-
-$brass: #e0a958;
-$brass-bright: #f2c074;
 
 .sas-portal-heading {
   padding-top: 1.15rem;

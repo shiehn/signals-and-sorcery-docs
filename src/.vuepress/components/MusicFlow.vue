@@ -28,6 +28,7 @@ function moveTo(key) {
 <template>
   <header class="music-flow" id="interactive-music">
     <div class="flow-heading">
+      <p class="map-kicker sas-home-kicker">✦ Interactive Music &amp; Open-Source Rust Audio</p>
       <h1 id="main-title">{{ frontmatter.heroText }}</h1>
       <p>{{ frontmatter.tagline }}</p>
     </div>
@@ -105,20 +106,26 @@ function moveTo(key) {
     </div>
 
     <div class="flow-release" id="signals-sorcery-lab">
-      <div>
+      <div class="flow-release-copy">
+        <p class="sas-release-kicker">✦ Live Today in Browser &amp; Desktop</p>
         <h2>What you can use today</h2>
-        <p><a href="https://signalsandsorceryapi.com/lab/">Web Lab</a> runs directly in your browser with cloud projects, Surge XT synths, drums, audio-generated transitions, and playable <code>.sasplay</code> export &amp; publishing.
-          <RouterLink to="/downloads/">Desktop Lab</RouterLink> runs natively on macOS, Windows, and Linux with the full workstation suite, including the timeline Arranger.
+        <p><a class="sas-link-brass" href="https://signalsandsorceryapi.com/lab/">Web Lab</a> runs directly in your browser with cloud projects, Surge XT synths, drums, audio-generated transitions, and playable <code>.sasplay</code> export &amp; publishing.
+          <RouterLink class="sas-link-brass" to="/downloads/">Desktop Lab</RouterLink> runs natively on macOS, Windows, and Linux with the full workstation suite, including the timeline Arranger.
           <a href="https://signalsandsorceryapi.com/">Minstrel</a> plays published and local <code>.sasplay</code> songs interactively in your browser — jump between scenes, trigger Stay reprises, or let Wander vary the arrangement.</p>
         <p>Hear something now, with nothing to install: play an <RouterLink to="/examples/">example app</RouterLink>
           in your browser. In the <a href="/examples/adaptive-soundtrack/">adaptive soundtrack</a> you choose
           where the music goes next.</p>
         <p>Early audiovisual previews made with Lab are live at
-          <a href="https://terminalcity.music/">Terminal City</a>; interactive `.sasplay` releases are planned.</p>
+          <a href="https://terminalcity.music/">Terminal City</a>; interactive <code>.sasplay</code> releases are planned.</p>
       </div>
-      <div class="music-actions">
-        <AutoLink v-for="action in frontmatter.actions" :key="action.text"
-          :item="action" class="music-button" :class="action.type" />
+      <div class="music-actions sas-release-actions">
+        <AutoLink
+          v-for="(action, idx) in frontmatter.actions"
+          :key="action.text"
+          :item="action"
+          class="music-button"
+          :class="[action.type, idx === 0 ? 'sas-btn-brass' : idx === 1 ? 'sas-btn-jade' : 'sas-btn-slate']"
+        />
       </div>
     </div>
   </header>

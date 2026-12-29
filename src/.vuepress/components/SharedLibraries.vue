@@ -8,11 +8,13 @@ const componentPage = name => pagePath(COMPONENTS.find(c => c.name === name))
   <section class="music-shared" id="components" aria-labelledby="shared-title">
     <h2 class="music-rule" id="shared-title">Shared Rust components</h2>
     <div class="music-engines">
-      <div>
+      <div class="sas-engine-lab">
+        <span class="sas-engine-kicker brass">✦ Lab Workstation Engine</span>
         <h3><RouterLink :to="componentPage(lab.engine)">{{ lab.engine }}</RouterLink></h3>
         <p>Lab’s DAW engine manages the project, routes audio and renders stems.</p>
       </div>
-      <div>
+      <div class="sas-engine-minstrel">
+        <span class="sas-engine-kicker jade">✦ Minstrel Transition Director</span>
         <h3><a :href="GITHUB + '/wayfinder-interactive-music'">{{ player.director }}</a></h3>
         <p>Minstrel uses Wayfinder to time the change between parts with a bridge or crossfade.</p>
       </div>
