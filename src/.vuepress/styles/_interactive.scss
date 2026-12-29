@@ -516,3 +516,689 @@ $display: Rye, Georgia, serif;
   .music-catalog .sas-grid { grid-template-columns: 1fr; }
   .theme-default-content .music-resources { padding-inline: .8rem; }
 }
+
+// ---------------------------------------------------------------------------
+// Portal pages: /downloads/ (LabDownloadsPortal) & /examples/ (ExampleGallery)
+// Engraved Victorian-clockwork aesthetic aligned with / and /components/.
+// ---------------------------------------------------------------------------
+
+$brass: #e0a958;
+$brass-bright: #f2c074;
+
+.sas-portal-heading {
+  padding-top: 1.15rem;
+  padding-bottom: 1.85rem;
+  .map-kicker {
+    margin: 0 0 .45rem;
+    color: $brass;
+  }
+  h1 {
+    font-family: $display;
+    font-weight: 400;
+    color: $ink;
+    margin: 0;
+    border: 0;
+    padding: 0;
+  }
+  > p:last-child {
+    max-width: 44rem;
+    margin: .75rem auto 0;
+    color: #d7dee0;
+    font-size: clamp(.98rem, 1.35vw, 1.14rem);
+    line-height: 1.55;
+    text-wrap: balance;
+  }
+}
+
+.sas-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: .15rem .58rem;
+  border-radius: 999px;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  border: 1px solid $line;
+  color: $dim;
+  background: rgba(24, 33, 39, .85);
+}
+.sas-pill-brass {
+  color: $brass;
+  border-color: rgba(224, 169, 88, .55);
+  background: rgba(224, 169, 88, .10);
+}
+.sas-pill-jade {
+  color: $jade;
+  border-color: rgba(138, 235, 189, .5);
+  background: rgba(138, 235, 189, .09);
+}
+
+.sas-weblab-hero {
+  background: linear-gradient(180deg, rgba(28, 37, 45, .92) 0%, rgba(22, 29, 36, .96) 100%);
+  margin-bottom: 2.6rem;
+}
+
+.sas-weblab-grid {
+  display: grid;
+  grid-template-columns: 1.32fr 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.sas-weblab-title-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: .75rem;
+  h2 {
+    font: 400 clamp(1.65rem, 2.6vw, 2.2rem)/1.15 $display !important;
+    color: $ink !important;
+    border: 0 !important;
+    margin: .25rem 0 0 !important;
+    padding: 0 !important;
+  }
+}
+
+.sas-monogram-chip {
+  width: 3.4rem;
+  height: 3.4rem;
+  flex-shrink: 0;
+  border-radius: .75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: $display;
+  font-size: 1.28rem;
+  color: $ink;
+  background: linear-gradient(180deg, #454f58 0%, #2b333b 100%);
+  border: 1.5px solid #789093;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .38);
+  span {
+    color: $brass;
+    margin: 0 .03em;
+  }
+}
+
+.sas-weblab-lead {
+  color: #d7dee0;
+  line-height: 1.6;
+  margin: 0 0 .9rem;
+}
+
+.sas-feature-chips {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem .6rem;
+  li {
+    font-size: .82rem;
+    padding: .25rem .65rem;
+    border-radius: .38rem;
+    background: $deep;
+    border: 1px solid #3c4d56;
+    color: $ink;
+  }
+}
+
+.sas-hero-actions {
+  justify-content: flex-start;
+  .sas-btn-brass {
+    background: $brass;
+    border-color: $brass;
+    color: #10161b;
+    &:hover {
+      background: $brass-bright;
+      border-color: $brass-bright;
+      color: #10161b;
+    }
+  }
+}
+
+.sas-edition-compare {
+  background: $deep;
+  border: 1px solid #3c4d56;
+  border-radius: .75rem;
+  padding: 1.15rem 1.25rem;
+  h3 {
+    font: 400 1.12rem/1.3 $display !important;
+    color: $brass !important;
+    margin: 0 0 .75rem !important;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: .7rem;
+  }
+  li {
+    display: flex;
+    flex-direction: column;
+    gap: .15rem;
+    padding-bottom: .65rem;
+    border-bottom: 1px solid rgba(80, 97, 105, .45);
+    &:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+    strong {
+      color: $ink;
+      font-size: .9rem;
+    }
+    span {
+      color: $dim;
+      font-size: .82rem;
+      line-height: 1.42;
+    }
+  }
+}
+
+.sas-section-divider {
+  text-align: center;
+  margin: 2.2rem 0 1.5rem;
+  h2.music-rule {
+    font: 400 clamp(1.5rem, 2.5vw, 2rem)/1.25 $display !important;
+    color: $ink !important;
+    border: 0 !important;
+    padding: 0 !important;
+    margin: 0 0 .65rem !important;
+  }
+  .sas-section-sub {
+    max-width: 44rem;
+    margin: 0 auto;
+    color: $dim;
+    font-size: .95rem;
+    line-height: 1.55;
+  }
+}
+
+.sas-installer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 1.4rem 0 2.2rem;
+}
+
+.sas-installer-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #1b242b 0%, #151c22 100%);
+  border: 1px solid #4c6068;
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 2px $paper, inset 0 0 0 3px #314149, 0 14px 32px rgba(0, 0, 0, .28);
+  padding: 1.35rem 1.25rem 1.3rem;
+  transition: border-color .16s ease, transform .16s ease;
+  &:hover {
+    border-color: $brass;
+  }
+}
+
+.sas-installer-head {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  margin-bottom: .65rem;
+  h3 {
+    font: 400 1.48rem/1.2 $display !important;
+    color: $ink !important;
+    margin: .22rem 0 0 !important;
+    padding: 0 !important;
+  }
+}
+
+.sas-os-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+}
+
+.sas-os-icon {
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  border-radius: .65rem;
+  background: $paper;
+  border: 1px solid #4b5f67;
+  color: $brass;
+  display: grid;
+  place-items: center;
+  svg {
+    width: 1.45rem;
+    height: 1.45rem;
+  }
+}
+
+.sas-installer-req {
+  font-size: .85rem;
+  color: $dim;
+  line-height: 1.45;
+  margin: 0 0 1rem;
+}
+
+.sas-installer-body {
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+  flex: 1;
+}
+
+a.sas-download-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  padding: .72rem .95rem;
+  border-radius: .48rem;
+  background: rgba(138, 235, 189, .12);
+  border: 1px solid $jade;
+  color: $ink !important;
+  font-weight: 650;
+  font-size: .9rem;
+  text-decoration: none !important;
+  transition: background .15s ease, color .15s ease, border-color .15s ease;
+  code {
+    background: rgba(0, 0, 0, .28);
+    color: inherit;
+    padding: .05rem .32rem;
+    font-size: .82rem;
+  }
+  small {
+    color: $jade;
+    font-weight: 600;
+    font-size: .78rem;
+    white-space: nowrap;
+  }
+  &:hover {
+    background: $jade;
+    color: $deep !important;
+    small {
+      color: $deep;
+    }
+  }
+}
+
+a.sas-download-btn-alt {
+  background: rgba(181, 223, 222, .07);
+  border-color: #627b83;
+  small {
+    color: $mist;
+  }
+  &:hover {
+    background: $ink;
+    border-color: $ink;
+    color: $deep !important;
+    small {
+      color: $deep;
+    }
+  }
+}
+
+.sas-checksum-box {
+  background: rgba(15, 21, 26, .72);
+  border: 1px solid #33434b;
+  border-radius: .45rem;
+  padding: .45rem .62rem;
+  font-size: .76rem;
+}
+
+.sas-checksum-row {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  justify-content: space-between;
+  code {
+    background: none;
+    padding: 0;
+    color: $mist;
+    font-size: .75rem;
+  }
+}
+
+.sas-checksum-label {
+  color: $dim;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  font-size: .68rem;
+}
+
+.sas-copy-btn {
+  cursor: pointer;
+  padding: .14rem .48rem;
+  border-radius: .3rem;
+  border: 1px solid #4d626b;
+  background: $paper;
+  color: $ink;
+  font-size: .7rem;
+  font-weight: 600;
+  &:hover {
+    border-color: $brass;
+    color: $brass;
+  }
+}
+
+.sas-checksum-details {
+  margin-top: .3rem;
+  summary {
+    cursor: pointer;
+    color: $dim;
+    font-size: .71rem;
+    user-select: none;
+  }
+  code {
+    display: block;
+    margin-top: .3rem;
+    padding: .35rem .45rem;
+    background: #0d1317;
+    border-radius: .3rem;
+    word-break: break-all;
+    font-size: .7rem;
+    color: $ink;
+  }
+}
+
+.sas-platform-note {
+  margin: 0;
+  padding: .55rem .7rem;
+  border-radius: .42rem;
+  background: rgba(224, 169, 88, .07);
+  border-left: 2px solid $brass;
+  color: #cfd9dc;
+  font-size: .79rem;
+  line-height: 1.45;
+  strong {
+    color: $brass;
+  }
+}
+
+.sas-installer-links {
+  margin-top: auto;
+  padding-top: .45rem;
+  font-size: .83rem;
+  a {
+    color: $jade;
+    font-weight: 600;
+  }
+}
+
+.sas-downloads-footer {
+  border-top: 1px solid $line;
+  padding: 1.5rem .4rem .5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem 2rem;
+  align-items: flex-start;
+  justify-content: space-between;
+  h3 {
+    font: 400 1.18rem/1.3 $display !important;
+    color: $ink !important;
+    margin: 0 0 .45rem !important;
+  }
+  p {
+    max-width: 44rem;
+    margin: 0;
+    font-size: .88rem;
+    color: $dim;
+    line-height: 1.55;
+  }
+  .sas-muted-inline {
+    opacity: .82;
+  }
+}
+
+.sas-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem .95rem;
+  font-size: .88rem;
+  font-weight: 600;
+}
+
+// /examples/ interactive blueprint showcase
+.sas-examples-portal {
+  margin-bottom: 2.5rem;
+}
+
+.sas-blueprint-frame {
+  background: linear-gradient(180deg, rgba(26, 34, 41, .9) 0%, rgba(21, 27, 33, .95) 100%);
+  padding-top: 2.15rem;
+}
+
+.sas-blueprint-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .85rem 1rem;
+  margin-bottom: 1.35rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(80, 97, 105, .55);
+}
+
+.sas-category-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .42rem;
+}
+
+.sas-cat-pill {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: .38rem;
+  padding: .36rem .72rem;
+  border-radius: 999px;
+  border: 1px solid #455760;
+  background: $deep;
+  color: #cfd8db;
+  font: 600 .79rem/1.2 var(--font-family);
+  transition: border-color .14s ease, background .14s ease, color .14s ease;
+  small {
+    padding: .08rem .38rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .07);
+    color: $dim;
+    font-size: .7rem;
+  }
+  &:hover {
+    border-color: $jade;
+    color: $ink;
+  }
+  &.active {
+    background: $jade;
+    border-color: $jade;
+    color: $deep;
+    small {
+      background: rgba(24, 33, 39, .2);
+      color: $deep;
+    }
+  }
+}
+
+.sas-search-wrap {
+  flex: 0 1 15.5rem;
+  min-width: 12.5rem;
+}
+
+.sas-blueprint-search {
+  width: 100%;
+  box-sizing: border-box;
+  padding: .45rem .75rem;
+  border-radius: .45rem;
+  border: 1px solid #4a5d66;
+  background: $deep;
+  color: $ink;
+  font: 500 .85rem var(--font-family);
+  &::placeholder {
+    color: #889ca3;
+  }
+  &:focus {
+    outline: none;
+    border-color: $jade;
+    box-shadow: 0 0 0 2px rgba(138, 235, 189, .2);
+  }
+}
+
+.sas-blueprint-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.sas-blueprint-card {
+  display: flex;
+  flex-direction: column;
+  background: #172026;
+  border: 1px solid #3c4e57;
+  border-radius: 11px;
+  overflow: hidden;
+  transition: border-color .16s ease, transform .16s ease, box-shadow .16s ease;
+  &:hover,
+  &:focus-within {
+    border-color: $jade;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, .34);
+  }
+}
+
+.sas-blueprint-thumb {
+  position: relative;
+  display: block;
+  aspect-ratio: 1200 / 630;
+  background: #0e1418;
+  overflow: hidden;
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .25s ease;
+  }
+  &:hover img {
+    transform: scale(1.025);
+  }
+}
+
+.sas-blueprint-tag {
+  position: absolute;
+  top: .55rem;
+  right: .55rem;
+  padding: .16rem .52rem;
+  border-radius: 999px;
+  background: rgba(15, 22, 27, .86);
+  border: 1px solid rgba(224, 169, 88, .55);
+  color: $brass;
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  backdrop-filter: blur(4px);
+}
+
+.sas-blueprint-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: .85rem .95rem .95rem;
+  h3 {
+    font: 400 1.2rem/1.25 $display !important;
+    margin: 0 0 .35rem !important;
+    padding: 0 !important;
+    a {
+      color: $ink !important;
+      text-decoration: none !important;
+      &:hover {
+        color: $jade !important;
+      }
+    }
+  }
+  p {
+    margin: 0 0 .85rem;
+    font-size: .85rem;
+    line-height: 1.48;
+    color: #c5d2d6;
+  }
+}
+
+.sas-blueprint-actions {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  padding-top: .55rem;
+  border-top: 1px solid rgba(80, 97, 105, .4);
+  font-size: .8rem;
+  font-weight: 650;
+  a.sas-play-link {
+    color: $jade;
+    text-decoration: none;
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+  a.sas-recipe-link {
+    color: $dim;
+    font-weight: 500;
+    text-decoration: none;
+    &:hover {
+      color: $ink;
+      text-decoration: underline;
+    }
+  }
+}
+
+.sas-blueprint-empty {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: $dim;
+  .sas-reset-link {
+    margin-left: .45rem;
+    background: none;
+    border: 0;
+    color: $jade;
+    text-decoration: underline;
+    cursor: pointer;
+    font: inherit;
+  }
+}
+
+@media (max-width: 1020px) {
+  .sas-weblab-grid {
+    grid-template-columns: 1fr;
+  }
+  .sas-installer-grid {
+    grid-template-columns: 1fr;
+    max-width: 34rem;
+    margin-inline: auto;
+  }
+  .sas-blueprint-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .sas-portal-downloads .score-caption span,
+  .sas-examples-portal .score-caption span {
+    white-space: normal;
+    width: max-content;
+    max-width: calc(100% - 6.4rem);
+    text-align: center;
+    line-height: 1.35;
+    padding: .15rem .55rem;
+    font-size: .62rem;
+    letter-spacing: .1em;
+  }
+  .sas-blueprint-grid {
+    grid-template-columns: 1fr;
+  }
+  .sas-search-wrap {
+    flex: 1 1 100%;
+  }
+  .sas-hero-actions {
+    justify-content: center;
+  }
+}
