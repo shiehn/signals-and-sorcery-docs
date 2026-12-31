@@ -36,6 +36,7 @@ import PlatformMap from './components/PlatformMap.vue';
 import SharedLibraries from './components/SharedLibraries.vue';
 import LabDownloadsPortal from './components/LabDownloadsPortal.vue';
 import ExampleGallery from './components/ExampleGallery.vue';
+import NotFoundPage from './components/NotFoundPage.vue';
 import crateList from './public/crates.json';
 import {
   COMPONENTS, ROWS, byRepo, imageUrl, licenseUrl, pagePath, repoUrl,
@@ -364,6 +365,8 @@ function handleDownloadInteraction(event) {
 }
 
 export default defineClientConfig({
+  // In place of the theme's bare one: with the header and footer of every other page.
+  layouts: { NotFound: NotFoundPage },
   enhance({ app, router }) {
     app.component('DownloadLinks', DownloadLinks);
     app.component('StudioDownload', StudioDownload);
