@@ -17,6 +17,7 @@ The documentation system uses two Git repositories:
 2. **dawnet-docs-gh-pages/**: Built HTML output, served by GitHub Pages
    - Written exclusively by the `Deploy Docs` GitHub Action via deploy key
    - **Never edit files here directly**; they are overwritten on the next deploy
+   - Each deploy replaces everything: a page removed from the source goes offline
    - **Never push from a script directly**; the release pipeline pushes to `signals-and-sorcery-docs` source only
 
 ## Studio downloads

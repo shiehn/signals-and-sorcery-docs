@@ -1,4 +1,5 @@
 ---
+sidebar: auto
 title: System requirements
 description: What Signals & Sorcery Lab needs on macOS, Windows and Linux, including stem splitting, memory and disk space.
 ---

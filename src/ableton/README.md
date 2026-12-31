@@ -1,4 +1,5 @@
 ---
+sidebar: auto
 head:
   - - meta
     - name: description
