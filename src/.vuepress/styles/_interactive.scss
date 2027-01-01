@@ -1386,3 +1386,20 @@ a.sas-download-btn-alt {
     justify-content: center;
   }
 }
+
+// Four playable apps at the top of the Grimoire page (HearComponents)
+.sas-hear { margin: 0 0 2rem; }
+.sas-hear h2 { margin: 0 0 .4rem; padding: 0; border: 0; }
+.sas-hear .sas-blueprint-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
+.sas-hear .sas-blueprint-body { padding: .7rem .8rem .75rem; }
+.sas-hear .sas-blueprint-body h3 { font-size: 1.05rem !important; }
+.sas-hear .sas-blueprint-body p { margin-bottom: .45rem; }
+.sas-hear .sas-blueprint-body .sas-hear-uses { font-size: .75rem; color: $dim; }
+.sas-hear h2 + p, .sas-hear .sas-blueprint-body h3 + p { margin-top: 0 !important; }
+.sas-hear .sas-hear-more { margin: .7rem 0 0; }
+@media (max-width: 1020px) {
+  .sas-hear .sas-blueprint-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 400px) {
+  .sas-hear .sas-blueprint-actions { flex-wrap: wrap; }
+}

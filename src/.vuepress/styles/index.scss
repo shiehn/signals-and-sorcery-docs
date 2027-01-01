@@ -869,6 +869,12 @@ table.sas-facts {
   }
 }
 
+// On a tablet the long values wrap, and on a phone the wide table scrolls by itself, not the whole page.
+@media (max-width: 959px) {
+  table.sas-facts td, table.sas-facts td * { overflow-wrap: anywhere; white-space: normal; }
+  .theme-default-content table.sas-table:not(.map-matrix):not(.music-roles) { display: block; max-width: 100%; overflow-x: auto; }
+}
+
 table.sas-table tr.sas-current td {
   background: rgba(224, 169, 88, 0.12) !important;
   font-weight: 600;

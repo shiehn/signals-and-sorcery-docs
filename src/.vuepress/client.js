@@ -38,6 +38,7 @@ import LabDownloadsPortal from './components/LabDownloadsPortal.vue';
 import ReleaseList from './components/ReleaseList.vue';
 import { sourceUrl } from './source-link.js';
 import ExampleGallery from './components/ExampleGallery.vue';
+import HearComponents from './components/HearComponents.vue';
 import crateList from './public/crates.json';
 import {
   COMPONENTS, ROWS, byRepo, imageUrl, licenseUrl, pagePath, repoUrl,
@@ -370,6 +371,7 @@ export default defineClientConfig({
     app.component('LabDownloadsPortal', LabDownloadsPortal);
     app.component('ReleaseList', ReleaseList);
     app.component('ExampleGallery', ExampleGallery);
+    app.component('HearComponents', HearComponents);
     app.component('PlatformMap', PlatformMap);
     app.component('SharedLibraries', SharedLibraries);
     app.component('ComponentHero', ComponentHero);
