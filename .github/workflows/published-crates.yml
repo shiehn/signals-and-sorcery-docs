@@ -18,3 +18,8 @@ jobs:
       - run: node --test scripts/published-crates.test.mjs
       - run: node scripts/published-crates.mjs --check
       - run: node scripts/published-crates.mjs --registry
+      - run: node --test scripts/public-docs.test.mjs
+      - run: node scripts/public-docs.mjs --no-links
+      # Other people's sites can be down for an hour: links only once a week, not with every push.
+      - if: github.event_name == 'schedule'
+        run: node scripts/public-docs.mjs
