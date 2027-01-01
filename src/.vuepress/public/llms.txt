@@ -24,7 +24,7 @@
 - Runecraft = realtime foundation. Lock-free handovers, shared memory, logging.
 - Runepact = interactive music format. The .sasplay file format and its reader.
 - Scriptorium = audio files and streaming. Reads and writes WAV, RF64 and AIFF, streams and records.
-- Summoner = plug-in host. Runs VST3 and Audio Unit plug-ins in a separate process.
+- Summoner = plug-in host. Runs VST3, Audio Unit and CLAP plug-ins in a separate process (CLAP in its repository, not yet in the crates).
 - Tapestry = project storage. Saves a project so that a crash cannot damage it.
 - Wayfinder = interactive music director. Decides what plays next and how to get there.
 
@@ -118,4 +118,5 @@ Checked 2026-12-31. All versions start with 0, and a repository's main branch ca
 - [Arrangement export format](https://signalsandsorcery.com/contract/arrangement-export/)
 - [Download Lab for macOS, Windows or Linux](https://signalsandsorcery.com/downloads/)
 - [Lab developer guide](https://signalsandsorcery.com/runes-cli/)
+- [Release notes](https://signalsandsorcery.com/release-notes/): what is new in each version, and what it does not do yet.
 - [Download manifest (JSON)](https://signalsandsorcery.com/downloads.json)
