@@ -1,30 +1,126 @@
 {
   "repository": "https://github.com/signalsandsorcery/blueprints",
-  "commit": "e1be73220b045a2374f4b90fb7e414caceea2521",
+  "commit": "0a50726e01e87eb1e951cc89c986bf35e0f840c8",
   "apps": [
-    { "page": "drum-machine", "name": "drum machine", "folder": "blueprints/05-all-platform-drum-machine" },
-    { "page": "build-your-own-synth", "name": "synth", "folder": "next/32-build-your-own-synth" },
-    { "page": "piano-roll", "name": "piano roll", "folder": "next/26-piano-roll" },
-    { "page": "play-it-in", "name": "play it in", "folder": "next/33-play-it-in" },
-    { "page": "best-take", "name": "best take", "folder": "next/35-best-take" },
-    { "page": "tracks-from-disk", "name": "tracks from disk", "folder": "next/36-tracks-from-disk" },
-    { "page": "tempo-track", "name": "tempo track", "folder": "next/37-tempo-track" },
-    { "page": "song-from-text", "name": "song from text", "folder": "next/34-song-from-text" },
-    { "page": "demo-tape", "name": "demo tape", "folder": "next/20-demo-tape" },
-    { "page": "sampler", "name": "sampler", "folder": "blueprints/27-sampler" },
-    { "page": "pedalboard", "name": "pedalboard", "folder": "next/08-pedalboard" },
-    { "page": "mixer", "name": "mixer", "folder": "next/28-mixer" },
-    { "page": "arranger", "name": "arranger", "folder": "next/29-arranger" },
-    { "page": "clip-launcher", "name": "clip launcher", "folder": "next/30-clip-launcher" },
-    { "page": "automation", "name": "automation editor", "folder": "next/31-automation" },
-    { "page": "looper", "name": "looper", "folder": "next/07-looper" },
-    { "page": "slow-downer", "name": "slow-downer", "folder": "next/04-slow-downer" },
-    { "page": "patch-bay", "name": "patch bay", "folder": "next/19-patch-bay" },
-    { "page": "music-theory-explorer", "name": "music theory explorer", "folder": "blueprints/12-music-theory-explorer" },
-    { "page": "media-player", "name": "media player", "folder": "blueprints/03-media-player" },
-    { "page": "wave-editor", "name": "wave editor", "folder": "blueprints/01-wave-editor" },
-    { "page": "sound-check", "name": "sound check", "folder": "blueprints/17-sound-check" },
-    { "page": "adaptive-soundtrack", "name": "adaptive soundtrack", "folder": "blueprints/13-adaptive-soundtrack" },
-    { "page": "song-inspector", "name": "song inspector", "folder": "next/21-song-inspector" }
+    {
+      "page": "drum-machine",
+      "name": "drum machine",
+      "folder": "blueprints/05-all-platform-drum-machine"
+    },
+    {
+      "page": "build-your-own-synth",
+      "name": "synth",
+      "folder": "blueprints/32-build-your-own-synth"
+    },
+    {
+      "page": "piano-roll",
+      "name": "piano roll",
+      "folder": "blueprints/26-piano-roll"
+    },
+    {
+      "page": "play-it-in",
+      "name": "play it in",
+      "folder": "blueprints/33-play-it-in"
+    },
+    {
+      "page": "best-take",
+      "name": "best take",
+      "folder": "blueprints/35-best-take"
+    },
+    {
+      "page": "tracks-from-disk",
+      "name": "tracks from disk",
+      "folder": "next/36-tracks-from-disk"
+    },
+    {
+      "page": "tempo-track",
+      "name": "tempo track",
+      "folder": "blueprints/37-tempo-track"
+    },
+    {
+      "page": "song-from-text",
+      "name": "song from text",
+      "folder": "next/34-song-from-text"
+    },
+    {
+      "page": "demo-tape",
+      "name": "demo tape",
+      "folder": "blueprints/20-demo-tape"
+    },
+    {
+      "page": "sampler",
+      "name": "sampler",
+      "folder": "blueprints/27-sampler"
+    },
+    {
+      "page": "pedalboard",
+      "name": "pedalboard",
+      "folder": "blueprints/08-pedalboard"
+    },
+    {
+      "page": "mixer",
+      "name": "mixer",
+      "folder": "blueprints/28-mixer"
+    },
+    {
+      "page": "arranger",
+      "name": "arranger",
+      "folder": "blueprints/29-arranger"
+    },
+    {
+      "page": "clip-launcher",
+      "name": "clip launcher",
+      "folder": "blueprints/30-clip-launcher"
+    },
+    {
+      "page": "automation",
+      "name": "automation editor",
+      "folder": "blueprints/31-automation"
+    },
+    {
+      "page": "looper",
+      "name": "looper",
+      "folder": "blueprints/07-looper"
+    },
+    {
+      "page": "slow-downer",
+      "name": "slow-downer",
+      "folder": "blueprints/04-slow-downer"
+    },
+    {
+      "page": "patch-bay",
+      "name": "patch bay",
+      "folder": "blueprints/19-patch-bay"
+    },
+    {
+      "page": "music-theory-explorer",
+      "name": "music theory explorer",
+      "folder": "blueprints/12-music-theory-explorer"
+    },
+    {
+      "page": "media-player",
+      "name": "media player",
+      "folder": "blueprints/03-media-player"
+    },
+    {
+      "page": "wave-editor",
+      "name": "wave editor",
+      "folder": "blueprints/01-wave-editor"
+    },
+    {
+      "page": "sound-check",
+      "name": "sound check",
+      "folder": "blueprints/17-sound-check"
+    },
+    {
+      "page": "adaptive-soundtrack",
+      "name": "adaptive soundtrack",
+      "folder": "blueprints/13-adaptive-soundtrack"
+    },
+    {
+      "page": "song-inspector",
+      "name": "song inspector",
+      "folder": "blueprints/21-song-inspector"
+    }
   ]
 }
