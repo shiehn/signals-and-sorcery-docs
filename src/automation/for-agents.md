@@ -610,22 +610,22 @@ sas scene_set_level --scene Chorus --level-db 0
 |---|---|---|---|
 | `arrangement_undo` | `sas arrangement_undo` | Undo the last edit made on this computer (the arrangement's own history; changes synced in from another device are not undo steps, and a field another device changed later is kept, counted in `keptRemote`). `fromOtherDevice` reverts the latest batch of changes from another device instead (the note's "Undo these N"), as a new, undoable edit | `fromOtherDevice` |
 | `arrangement_redo` | `sas arrangement_redo` | Redo | none |
-| `arrangement_export` | `sas arrangement_export` | Render the song offline: the Mix, a Master, stems, editable stems, an Ableton hand-off. **Async** | `outputs` (or `stems` / `editableStems` / `ableton`), `preset` (`streaming`, `loud`, `custom`), `targetLufs`, `ceilingDbtp`, `bitDepth` (16, 24, 32), `stemBitDepth` (24, 32), `sampleRate` (master only: 44100, 48000, 96000), `path`, `name`, `tail` (`"auto"` or seconds, 0 to 30), `renderStale`, `pathFree` (default false), `score` (default true), `scoreNotes` (default false) |
+| `arrangement_export` | `sas arrangement_export` | Render the song offline: the Mix, a Master, stems, editable stems, a stem package. **Async** | `outputs` (a list; or the switches `stems` / `editableStems` / `stempack`), `preset` (`streaming`, `loud`, `custom`), `targetLufs`, `ceilingDbtp`, `bitDepth` (16, 24, 32), `stemBitDepth` (24, 32), `sampleRate` (master only: 44100, 48000, 96000), `path`, `name`, `tail` (`"auto"` or seconds, 0 to 30), `renderStale`. Not in Lab 6.0: `score`, `scoreNotes`, `pathFree` |
 | `arrangement_export_cancel` | `sas arrangement_export_cancel` | Cancel the running export (nothing is written) | `jobId` |
 
 `arrangement_export` writes a new folder inside `path` (default
 `~/Music/Signals & Sorcery Exports`) and returns a `jobId` and the `name` it
-used; the finished job lists the files, the loudness report, the stems null
-test and any warnings. Only one export runs at a time. The export follows
-what you hear: tracks the arranger's mute or solo silences get no stem (the
-Ableton hand-off brings them in as muted tracks). Because it writes files
+used; the finished job lists the files, the loudness report and any
+warnings. Only one export runs at a time. The export follows
+what you hear: tracks the arranger's mute or solo silences get no stem. Because it writes files
 that no undo can take back, **an agent's export needs your approval**: the
 app asks before it starts (the chat assistant asks in the chat). If you
 decline, the call fails with `approval_denied` and the agent should not
-retry. Exports you start from the app's own Export dialog don't ask twice.
+retry. With no app window open to ask in, it fails with `approval_required`.
+Exports you start from the app's own Export dialog don't ask twice.
 
-- **`name`** names the folder (`<name> <date> <time>`) and the Mix, the
-  Master and `export.json` inside it. Without one, the export takes the
+- **`name`** names the folder (`<name> <date> <time>`) and every file
+  inside it. Without one, the export takes the
   project's last export name, else the project's name followed by "Bounce".
   A `name` you pass is remembered for the project's next export.
 - **Never overwrites an earlier export:** a second one with the same name in
@@ -634,22 +634,12 @@ retry. Exports you start from the app's own Export dialog don't ask twice.
 - **`tail`** sets how long the files run past the song's end: `"auto"` (the
   default) rings out until silent, for up to 10 seconds; a number of seconds
   from 0 to 30 (such as `"1.0"`) ends every file exactly that long after the
-  song. `export.json` records the name and the tail.
-- **`pathFree: true`** leaves every absolute path out of `export.json`, for a
-  folder you are going to share: no destination folder and no master file
-  paths, the Ableton bundle by its folder name only, and notes and warnings
-  written relative to the export folder, with the home folder as `~`. By
-  default (`false`) the file records where it was written.
-- **`score`** (default `true`) writes the resolved score into `export.json`:
-  the tempo and meter maps, the bar grid, the sections, and every layer as it
-  plays (where it sounds, its fades, gains and placed effects); `false` leaves
-  it out. **`scoreNotes: true`** adds the notes each layer plays, in audio
-  frames (off by default, as in the app's **Include played notes (MIDI)**).
-  When any section of the song has words (see [Song lyrics](#song-lyrics)),
-  every section of the score carries its `lyrics` (`[]` for an instrumental
-  one) and its `role` when it has one, and `export.json` gains a
-  `lyricsHash`.
-  See [Score](/contract/arrangement-export/#score).
+  song.
+- **No `export.json` in Lab 6.0.** The file with the song's tempo, sections and
+  score is not written yet, so `score`, `scoreNotes` and `pathFree` have no effect. Ask for the
+  score and the audio is exported all the same; the answer and the job's `notDone`
+  say what was left out. The stem package (`stempack`) has the sections and the tempo map in its
+  `manifest.json`.
 - **Ableton track order.** The Ableton hand-off lists its Live tracks in the
   order of the Arrange view's rows, as the user arranged them; the numbered
   files in `Stems/` keep their usual order. The cloud arranger's
@@ -657,8 +647,8 @@ retry. Exports you start from the app's own Export dialog don't ask twice.
   own arrangement. With no custom order, both are exactly as before.
 
 See [Exporting your song](/arrange/#exporting-your-song) for what each output is,
-and [the arrangement export format](/contract/arrangement-export/) for what
-`export.json` holds, field by field, with its JSON Schema.
+and [the arrangement export format](/contract/arrangement-export/) for the
+published format of `export.json`, which older exports carry.
 
 ### Cloud sync and the web
 

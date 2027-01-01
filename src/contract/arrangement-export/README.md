@@ -28,6 +28,12 @@ follows the latest 1.x.
 
 ## Get an export
 
+::: warning Not in Lab 6.0 yet
+Lab 6.0 exports the audio without `export.json`. Files of this format come from versions before 6.0, and the
+[examples](https://github.com/signalsandsorcery/sas-arrangement-export-contract/tree/main/export/fixtures/examples)
+show every version of it. In the app, and with the command below, the audio is exported as before.
+:::
+
 - **In the app:** **Export…** in the arranger header. Tick **Include played notes (MIDI)** to add the notes each layer plays to the score. See [Exporting your song](/arrange/#exporting-your-song).
 - **From an agent or a script:** `arrangement_export`, or `sas arrangement_export`. See [Undo and export](/automation/for-agents.html#undo-and-export). The [score](#score) is written by default (`score: false` leaves it out); `scoreNotes` (`--score-notes`) adds the notes; `pathFree` (`--path-free`) leaves every absolute path out of the file (see [Privacy](#privacy)).
 

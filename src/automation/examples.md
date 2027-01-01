@@ -504,17 +504,39 @@ bars without shortening the song, use `sas arrangement_delete_region`
 ## 18. Export the song
 
 Render the arrangement offline: the Mix, a streaming Master at 44.1 kHz,
-one stem per panel, and an Ableton hand-off, named "Night Drive Bounce".
+and one stem per panel, named "Night Drive Bounce".
 
 ```bash
-JOB=$(sas arrangement_export --stems --ableton --preset streaming \
+JOB=$(sas arrangement_export --stems --preset streaming \
   --sample-rate 44100 --name "Night Drive Bounce" | jq -r '.changes.jobId')
-sas jobs wait "$JOB" --timeout 900000
+sas jobs wait "$JOB" --timeout 900000 > /tmp/export.json
+jq -r '.result.changes.files[] | "\(.kind)  \(.path)"' /tmp/export.json
+jq '.result.changes.master | {input, output, gainReduction}' /tmp/export.json
+```
+
+To choose the files one by one, repeat `--outputs`. This writes the Master and the
+stems and leaves the Mix out:
+
+```bash
+sas arrangement_export --outputs master --outputs stems
+```
+
+A list with a comma (`--outputs master,stems`) is read as one name and refused.
+
+The command answers at once with the job:
+
+```json
+{
+  "success": true,
+  "action": "arrangement_export",
+  "changes": { "jobId": "…", "status": "running", "operation": "arrangement_export" }
+}
 ```
 
 Exporting writes files that no undo can take back, so the app asks you to
 **approve** it before it starts. If you decline, the call fails with
-`approval_denied`.
+`approval_denied`. The question needs the app's window: when Lab runs without one
+(`sas start --no-window`), the call is refused with `approval_required`.
 
 The files land in a new folder named after the export and the date and
 time, such as `Night Drive Bounce 2026-10-04 1530`, under
@@ -526,20 +548,15 @@ until the sound dies away, for up to 10 seconds past the song; pass
 `--tail 2` to end every file exactly 2 seconds after it instead (0 to 30).
 The export follows what you
 hear: a track you muted (or left out by soloing others) in the arranger gets
-no stem, and the Ableton hand-off brings it in as a muted track. The finished job lists every
+no stem. The finished job lists every
 file, the loudness report (integrated loudness, loudness range, true peak,
-gain reduction) for the Mix and the Master, the stems null test, and any
-warnings. `sas arrangement_export_cancel` stops a running export and
+gain reduction) for the Mix and the Master, and any warnings. `sas arrangement_export_cancel` stops a running export and
 removes its folder. See [Exporting your song](/arrange/#exporting-your-song)
 for what each file is.
 
-Going to share the folder? Add `--path-free`: `export.json` then holds no
-absolute path, so nothing in it names your home folder. Driving visuals from
-the song? Add `--score-notes`: `export.json`'s score, which already says where
-every bar and section starts and which layer plays when, then lists the notes
-each layer plays too, in audio frames. Every export's `export.json` follows a
-published format, so other tools can read the song's tempo, sections and files
-from it: see [the arrangement export format](/contract/arrangement-export/).
+Lab 6.0 does not write the file `export.json` or the song's score yet. Ask for the
+score (`--score`, `--score-notes`) and the audio is exported all the same; the answer and the
+job's `notDone` say what was left out.
 
 Handing the stems to another tool? Add `--stempack`: a `<name> stempack`
 folder inside the export holds one continuous 48 kHz 24-bit FLAC per panel

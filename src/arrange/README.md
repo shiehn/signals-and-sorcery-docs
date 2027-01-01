@@ -602,10 +602,8 @@ Tick any of:
 | **Stems (one per panel)** | One file per panel bus, plus one per layer that isn't on a panel bus |
 | **Editable stems (pre-bus)** | Each bussed layer on its own, before its panel's bus effects |
 | **Ableton hand-off** | Stems ready to open in Ableton Live's Arrangement view |
-| **Include played notes (MIDI)** | Adds the notes each layer plays to the score in `export.json` (see below), for visual and analysis tools. No extra files |
 
-The **Mix** and the **Master** are ticked to start with; **Include played notes (MIDI)**
-is off.
+The **Mix** and the **Master** are ticked to start with.
 
 The export **follows what you hear**: tracks muted (or left out by soloing others) in
 the arranger are not in the Mix and get no stems. The dialog lists
@@ -641,10 +639,13 @@ earlier one: a second export with the same name in the same minute goes to
 `Night Drive Bounce 2026-10-04 1530 (2)`, then `(3)`, and so on. Inside, where
 `<name>` is the export's name:
 
-- `<name> - Mix (32f).wav`
-- `<name> - Master (Streaming -14 LUFS, 24-bit).wav` (the name records the preset and format)
-- `Stems/01 Drums.wav`, `Stems/02 Bass.wav`, … and `Editable stems/…`
-- `<name> - export.json`: a record of the export (its name, the settings including the tail, the song's tempo and sections, every file with its checksum and peak, the loudness report, the stems check, the bus effects used and any warnings). It also holds the song's **score**: its bars and sections, and which layer plays when, with its level, fades and placed effects; with **Include played notes (MIDI)** ticked, the notes each layer plays too. Its format is published, so other tools (a visualizer, a game engine, your own scripts) can read it: see [The arrangement export format](/contract/arrangement-export/).
+- `<name> Mix.wav`
+- `<name> Master (Streaming -14 LUFS, 24-bit).wav` (the name records the preset and format)
+- `<name> Drums.wav`, `<name> Bass.wav`, …: the stems, each with its panel's or track's name
+
+Lab 6.0 does not write the file `export.json` with the song's sections and score yet. Its
+format is published for other tools: see
+[The arrangement export format](/contract/arrangement-export/).
 
 A progress bar shows each step. **Cancel** stops the export and removes its folder, so
 nothing half-written is left behind, and an export that fails cleans up the same way.
@@ -679,13 +680,11 @@ Warnings, in plain words:
 **Stems (one per panel)** gives one file per panel (Drums, Bass, Pads, Synths and so on).
 Each sums that panel's bus across every scene, through its own chain, with faders, pan
 and bus effects included. A layer that isn't on a panel bus gets its own stem, named
-"Track (Scene)". Added together, the stems **equal the Mix**: the report's
-**Stems null test** line shows how closely they match, and passes when the difference is
-at or below −60 dB (in practice it is far lower).
+"Track (Scene)". Added together, the stems make up the Mix.
 
 **Editable stems (pre-bus)** gives each bussed layer on its own, before its panel's bus
 effects (fader and pan included), so you can redo a bus chain elsewhere. They are extra
-material and are not part of the null test.
+material and do not add up to the Mix.
 
 ### Ableton hand-off
 
@@ -694,7 +693,7 @@ choose **Import S&S mix…**: the song lands in **Arrangement view** with the te
 one track per stem at **0 dB and centred** (your mix is already in the audio), a
 **locator at every section**, and any editable stems **muted** and ready to swap in. The
 tracks arrive in the order of your arranger's rows (see [Reorder the rows](#reorder-the-rows));
-the numbered files in the export folder keep their usual order. It
+the files in the export folder are not in that order. It
 needs the S&S Ableton extension **1.4.0**, which Lab installs for you. See
 [Ableton Integration](/ableton/#hand-off-a-song-to-arrangement-view) for details.
 
