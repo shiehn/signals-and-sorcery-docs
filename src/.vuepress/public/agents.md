@@ -17,11 +17,18 @@ can test an app by looking at its samples. Use Rust 1.99.1 or later and edition 
 | To build a synthesizer | `cargo add cantrips-synth@0.1.0` | `Instrument`, `Voice`, `Oscillator`, `Filter`, `Envelope` |
 | To read and write WAV, read AIFF | `cargo add scriptorium-codec@0.3.0` | `decode`, `encode_wav` |
 | To read FLAC as well | `cargo add scriptorium-codec@0.3.0 --features flac` | `flac::decode_flac` |
-| To read and write MIDI files | `cargo add scriptorium-midi@0.3.0` | `read`, `write`, `Song` |
+| To read and write MIDI files | `cargo add scriptorium-midi@0.3.0` | `read`, `write`, `Song`, `Time`, `What` |
+| An audio graph with automatic branch latency compensation | `cargo add leyline-audio-graph@0.6.0` | `use leyline::{Node, Offline, Config, Description}` |
+| Interactive theme & transition scheduling on musical grids | `cargo add wayfinder-music@0.2.0` | `use wayfinder::{Director, TransitionGraph, ThemeSpec}` |
+| Crash-safe project files and write-ahead edit logs | `cargo add tapestry-store@0.1.0` | `Store`, `OpenOptions`, `Commit`, `LogName` |
+| To read and play `.sasplay` interactive song archives | `cargo add runepact-reader@0.1.0` | `open`, `Song`, `Clip` |
+| Wait-free single-producer / single-consumer audio handoff | `cargo add runecraft-core@0.4.1` | `handoff::ring` |
 | One callback for a device or an offline render | `cargo add aethergate@0.2.0` | `Process`, `Offline` |
 | A real sound card (Linux, Windows, macOS) | `cargo add aethergate-cpal@0.2.0` | `CpalHost` |
 
-`procession` takes its tempo from `orrery-time`: add both. On Linux, `aethergate-cpal` needs
+**Import names:** `leyline-audio-graph` imports in Rust as `leyline` (`use leyline::…`), and `wayfinder-music` imports as `wayfinder` (`use wayfinder::…`). All other crates import under their package name with underscores.
+
+`procession` and `wayfinder-music` take their tempo from `orrery-time`: add both. On Linux, `aethergate-cpal` needs
 `sudo apt install build-essential pkg-config libasound2-dev`.
 
 ## Six rules
@@ -86,8 +93,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
-The codec takes and gives bytes. Your app opens the file. `decode` doesn't read FLAC: that is `flac::decode_flac(&bytes, 2, max_frames)`, with
-the feature `flac`. No crate here reads MP3.
+The codec takes and gives bytes. Your app opens the file. `decode` reads both WAV/RF64 and AIFF (`sound.header.format.container`) and keeps up to `keep` channels (check `sound.header.format.channels` if you require stereo). `decode` doesn't read FLAC: that is `flac::decode_flac(&bytes, 2, max_frames)`, with
+the feature `flac` (check `info.channels` and `info.bits_per_sample`). No crate here reads MP3.
+
+For Standard MIDI Files (`scriptorium_midi::read`), check `Time::PerQuarter(tpq)`, scale MIDI ticks to `orrery_time::PPQ` (`tick * PPQ / tpq`), collect `What::Tempo(micros_per_quarter)` across **all** tracks (defaulting tick `0` to `120_000` milli-BPM when the first tempo event starts later), and use `track.notes()` to pair note starts and lengths.
 
 ## Level, limit, measure
 
@@ -133,11 +142,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 `Limiter::process` changes sound in place and takes any block size. Know three things about it:
 
-- `look_ahead_ms` delays the sound. `limiter.latency_frames()` says by how many frames; without it there is no delay.
+- `look_ahead_ms` delays the sound. `limiter.latency_frames()` says by how many frames (pad the input with that many trailing zeros and drop the first `latency_frames()` output samples to stay in step); without look-ahead there is no delay.
+- `Limiter` caps *sample* peaks (`dBFS`). Inter-sample *true* peaks (`TruePeakMeter`, `dBTP`) can still rise between samples — leave extra ceiling headroom or measure with `TruePeakMeter` and trim when targeting `-1.0 dBTP`.
 - `ceiling_db` goes from -24 to 0. A number outside is moved to the nearest one, with no error.
 - It turns down by 60 dB at most.
 
-`cantrips::gain` also has `db_to_gain` and `gain_to_db`.
+`cantrips::gain` also has `db_to_gain` and `gain_to_db` (`Gain` itself clamps `level_db` at `+24.0 dB`).
 
 ## Play recorded sounds
 
@@ -246,6 +256,15 @@ fn main() -> Result<(), InstrumentError> {
 }
 ```
 
+`cantrips_synth::Envelope`'s `release` parameter is the **60 dB** decay time; exact silence (`0.0`, `is_idle()`) is reached at `-100 dB` (`5/3` of `release`). `Instrument::new` includes an internal safety limiter by default; call `.without_limiter()` when placing effects (such as `cantrips::delay::StereoDelay` or `DelayLine`) after the synth and putting your own `Limiter` at the end of the chain.
+
+## Graphs, interactive themes, songs, and crash-safe state
+
+- **`leyline-audio-graph` (`use leyline::…`):** Implement `leyline::Node` (reporting look-ahead delay in `fn latency(&self) -> u32` so parallel branches align automatically). `Config::new` fades the first plan in over 5 ms by default; set `config.fade_first_plan = false`, `config.fade_frames = 0`, `fn fade_on_insert(&self) -> bool { false }`, and `ConnectOptions::new().with_fade(false)` when you want unity gain from sample 0, and flush `publish(...).latency` frames.
+- **`wayfinder-music` (`use wayfinder::…`):** Build `ThemeSpec`s (sharing an `Arc<TempoMap>`) and `TransitionEdge`s into a `TransitionGraph`, advance a `Director` with `director.advance_to(frame, &mut actions)` **before** calling `director.request(ThemeId(n), frame)`, and read `DirectorAction::StartSegment`.
+- **`runepact-reader`:** `let song = runepact_reader::open(bytes)?;` — walk `song.order` calling `song.step(before, scene, after)` (playing `step.join` then `step.scene`), append `song.join(last, None)` for the exit tail, divide `i16` samples by `32_768.0`, and append `song.final_silence_frames` of `0.0`.
+- **`tapestry-store`:** `Store::open_at` / `Store::create_at` gives atomic commits (`store.begin()`, `commit.write_file(...)`, `commit.commit_log(log, seq)`, `store.commit(commit)`) and write-ahead logs (`store.append(&log, payload)`, `store.uncommitted(&log)`). Each log record is a single line (`\n` is rejected with `PayloadHasNewline`), so escape `\` and `\n` when storing multi-line text.
+
 ## A sequence, on exact frames
 
 The **control side** compiles events a little ahead. The **audio side** asks which of them fall into its block. In an app
@@ -342,7 +361,7 @@ fn main() {
 ```
 
 To play on a sound card, give the same callback to `aethergate_cpal::CpalHost::new().open(&OpenRequest::new(Direction::Output),
-Box::new(callback))?` and keep the returned `Stream`. The device chooses the rate. Import `aethergate::Host` for `open`.
+Box::new(callback))?` and keep the returned `Stream`. The device chooses the rate. Import `aethergate::Host` for `open`. For duplex recording/looping, read `io.input` (interleaved `io.frames * io.channels`). When sending updates from another thread, send `Copy` fixed-size values (or `runecraft_core::handoff::ring`) so replacing an old value never frees heap memory on the audio thread.
 
 ## Test it without ears
 
