@@ -25,7 +25,7 @@ Media answers one question: "give me this range of this source, in time". Script
 **In the repository, newer than the published crate:**
 
 - **The outline of a file.** `extend_outline` in `scriptorium-codec` gives the lowest and highest sample of each stretch, for drawing a waveform.
-- **FLAC.** `scriptorium-flac` reads and writes 16 and 24-bit stereo FLAC. It has no published crate yet, and doesn't take mono or more than two channels.
+- **FLAC.** `scriptorium-flac` reads and writes 16 and 24-bit stereo FLAC. It is on crates.io, and doesn't take mono or more than two channels.
 
 ## Usage example
 

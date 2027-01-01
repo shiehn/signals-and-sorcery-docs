@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-25",
+  "checked": "2026-12-31",
   "crates": [
     {
       "name": "runecraft-contracts",
@@ -82,6 +82,11 @@
       "repository": "https://github.com/signalsandsorcery/scriptorium-audio-media"
     },
     {
+      "name": "scriptorium-flac",
+      "version": "0.3.1",
+      "repository": "https://github.com/signalsandsorcery/scriptorium-audio-media"
+    },
+    {
       "name": "scriptorium-midi",
       "version": "0.3.0",
       "repository": "https://github.com/signalsandsorcery/scriptorium-audio-media"
@@ -111,6 +116,11 @@
       "version": "0.6.0",
       "repository": "https://github.com/signalsandsorcery/leyline-audio-graph",
       "note": "The crate named leyline on crates.io is another project."
+    },
+    {
+      "name": "leyline-notes",
+      "version": "0.6.0",
+      "repository": "https://github.com/signalsandsorcery/leyline-audio-graph"
     },
     {
       "name": "procession",
