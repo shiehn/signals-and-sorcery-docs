@@ -191,24 +191,24 @@ h3 { margin: 26px 0 10px; font-size: 1rem; font-weight: 600; }
 your own app.</p>
 <table>
 <tr><th>Component</th><th>It gives</th><th>What it does here</th><th>Where</th></tr>
-<tr><td><a href="https://github.com/signalsandsorcery/runepact-contract/tree/ae3687869d507e986dbc505eabee80326e92b541/crates/runepact-reader"><code>runepact-reader</code></a> at <code>ae36878</code></td><td>A whole song, or one reason</td><td>Reads a <code>.sasplay</code> file: checks all of it, decodes every sound, and says which scene joins which.</td><td><a href="https://github.com/signalsandsorcery/blueprints/blob/main/next/21-song-inspector/src/lib.rs"><code>src/lib.rs</code></a></td></tr>
+<tr><td><a href="https://github.com/signalsandsorcery/runepact-contract/tree/ae3687869d507e986dbc505eabee80326e92b541/crates/runepact-reader"><code>runepact-reader</code></a> at <code>ae36878</code></td><td>A whole song, or one reason</td><td>Reads a <code>.sasplay</code> file: checks all of it, decodes every sound, and says which scene joins which.</td><td><a href="https://github.com/signalsandsorcery/blueprints/blob/main/blueprints/21-song-inspector/src/lib.rs"><code>src/lib.rs</code></a></td></tr>
 </table>
 <p><code>runepact-reader</code> decodes the sounds with our <code>scriptorium-flac</code>. It reads the song's manifest with <code>serde_json</code> and
 compares hashes with <code>sha2</code>. Those two are not ours, and they are the only other libraries that this blueprint brings into
 the page.</p>
 <h3>The app's own part</h3>
 <ul>
-<li><b>Every transition, how loud a sound is, and a wave for drawing:</b> <a href="https://github.com/signalsandsorcery/blueprints/blob/main/next/21-song-inspector/src/lib.rs"><code>src/lib.rs</code></a>.</li>
-<li><b>The answer as JSON:</b> <a href="https://github.com/signalsandsorcery/blueprints/blob/main/next/21-song-inspector/src/json.rs"><code>src/json.rs</code></a>, written by hand, so that the app needs no other crate.</li>
-<li><b>The answer in lines:</b> <a href="https://github.com/signalsandsorcery/blueprints/blob/main/next/21-song-inspector/src/report.rs"><code>src/report.rs</code></a>.</li>
-<li><b>The page's four calls,</b> and how a browser's memory is asked for before it is used: <a href="https://github.com/signalsandsorcery/blueprints/blob/main/next/21-song-inspector/web/src/lib.rs"><code>web/src/lib.rs</code></a>.</li>
+<li><b>Every transition, how loud a sound is, and a wave for drawing:</b> <a href="https://github.com/signalsandsorcery/blueprints/blob/main/blueprints/21-song-inspector/src/lib.rs"><code>src/lib.rs</code></a>.</li>
+<li><b>The answer as JSON:</b> <a href="https://github.com/signalsandsorcery/blueprints/blob/main/blueprints/21-song-inspector/src/json.rs"><code>src/json.rs</code></a>, written by hand, so that the app needs no other crate.</li>
+<li><b>The answer in lines:</b> <a href="https://github.com/signalsandsorcery/blueprints/blob/main/blueprints/21-song-inspector/src/report.rs"><code>src/report.rs</code></a>.</li>
+<li><b>The page's four calls,</b> and how a browser's memory is asked for before it is used: <a href="https://github.com/signalsandsorcery/blueprints/blob/main/blueprints/21-song-inspector/web/src/lib.rs"><code>web/src/lib.rs</code></a>.</li>
 </ul>
-<p>To build it step by step, read the <a href="https://github.com/signalsandsorcery/blueprints/blob/main/next/21-song-inspector/TUTORIAL.md">tutorial</a>.</p>
+<p>To build it step by step, read the <a href="https://github.com/signalsandsorcery/blueprints/blob/main/blueprints/21-song-inspector/TUTORIAL.md">tutorial</a>.</p>
 
 </details>
 <nav class="more" aria-label="Other pages">
 <a href="https://signalsandsorcery.com/examples/" target="_blank" rel="noopener" title="Opens in another tab">More examples</a>
-<a href="https://github.com/signalsandsorcery/blueprints/blob/main/next/21-song-inspector/TUTORIAL.md" target="_blank" rel="noopener" title="Opens in another tab">Tutorial</a>
+<a href="https://github.com/signalsandsorcery/blueprints/blob/main/blueprints/21-song-inspector/TUTORIAL.md" target="_blank" rel="noopener" title="Opens in another tab">Tutorial</a>
 </nav>
 <script type="text/plain" id="worker">
 // Runs the reader beside the page, so that a long song does not hold it up. It takes { wasm } once, then questions, and answers
