@@ -274,11 +274,11 @@ $display: Rye, Georgia, serif;
   &.sas-btn-brass {
     background: $brass;
     border-color: $brass;
-    color: #0d1319;
+    color: var(--sas-bg-obsidian);
     &:hover {
       background: $brass-bright;
       border-color: $brass-bright;
-      color: #0d1319;
+      color: var(--sas-bg-obsidian);
       box-shadow: 0 0 18px rgba(224, 169, 88, 0.35);
     }
   }
@@ -289,7 +289,7 @@ $display: Rye, Georgia, serif;
     &:hover {
       background: $jade;
       border-color: $jade;
-      color: #0d1319;
+      color: var(--sas-bg-obsidian);
       box-shadow: 0 0 18px rgba(138, 235, 189, 0.32);
     }
   }
@@ -727,7 +727,7 @@ $display: Rye, Georgia, serif;
   > p:last-child {
     max-width: 44rem;
     margin: .75rem auto 0;
-    color: #d7dee0;
+    color: var(--sas-text);
     font-size: clamp(.98rem, 1.35vw, 1.14rem);
     line-height: 1.55;
     text-wrap: balance;
@@ -805,7 +805,7 @@ $display: Rye, Georgia, serif;
 }
 
 .sas-weblab-lead {
-  color: #d7dee0;
+  color: var(--sas-text);
   line-height: 1.6;
   margin: 0 0 .9rem;
 }
@@ -832,11 +832,11 @@ $display: Rye, Georgia, serif;
   .sas-btn-brass {
     background: $brass;
     border-color: $brass;
-    color: #10161b;
+    color: var(--sas-bg-obsidian);
     &:hover {
       background: $brass-bright;
       border-color: $brass-bright;
-      color: #10161b;
+      color: var(--sas-bg-obsidian);
     }
   }
 }
@@ -1091,7 +1091,7 @@ a.sas-download-btn-alt {
   border-radius: .42rem;
   background: rgba(224, 169, 88, .07);
   border-left: 2px solid $brass;
-  color: #cfd9dc;
+  color: var(--sas-text);
   font-size: .79rem;
   line-height: 1.45;
   strong {
@@ -1178,7 +1178,7 @@ a.sas-download-btn-alt {
   border-radius: 999px;
   border: 1px solid #455760;
   background: $deep;
-  color: #cfd8db;
+  color: var(--sas-text);
   font: 600 .79rem/1.2 var(--font-family);
   transition: border-color .14s ease, background .14s ease, color .14s ease;
   small {
@@ -1218,7 +1218,7 @@ a.sas-download-btn-alt {
   color: $ink;
   font: 500 .85rem var(--font-family);
   &::placeholder {
-    color: #889ca3;
+    color: var(--sas-muted);
   }
   &:focus {
     outline: none;
@@ -1303,7 +1303,7 @@ a.sas-download-btn-alt {
     margin: 0 0 .85rem;
     font-size: .85rem;
     line-height: 1.48;
-    color: #c5d2d6;
+    color: var(--sas-text);
   }
 }
 

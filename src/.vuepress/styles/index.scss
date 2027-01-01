@@ -108,7 +108,7 @@ body {
 
 ::selection {
   background: rgba(224, 169, 88, 0.28);
-  color: #ffffff;
+  color: var(--sas-ink);
 }
 
 // Custom dark terminal scrollbars
@@ -157,7 +157,7 @@ body {
     transform: rotate(18deg);
   }
   &:hover .sas-brand-wordmark {
-    color: #ffffff !important;
+    color: var(--sas-ink) !important;
     text-shadow: 0 0 14px rgba(224, 169, 88, 0.35);
   }
 }
@@ -207,7 +207,7 @@ body {
     &:hover {
       background: var(--sas-brass);
       border-color: var(--sas-brass);
-      color: #0d1319 !important;
+      color: var(--sas-bg-obsidian) !important;
       box-shadow: 0 0 14px rgba(224, 169, 88, 0.35);
       border-bottom-color: var(--sas-brass) !important;
     }
@@ -228,7 +228,7 @@ body {
     &:hover {
       background: var(--sas-jade);
       border-color: var(--sas-jade);
-      color: #0d1319 !important;
+      color: var(--sas-bg-obsidian) !important;
       box-shadow: 0 0 14px rgba(138, 235, 189, 0.32);
       border-bottom-color: var(--sas-jade) !important;
     }
@@ -434,7 +434,7 @@ body {
   border-radius: 5px;
   background: #131c25;
   border: 1px solid #273847;
-  color: #eaf3f6;
+  color: var(--sas-ink);
 }
 
 // Engraved Obsidian Terminal Code Blocks
@@ -630,7 +630,7 @@ div[class*='language-'] {
   box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
   &:hover {
     background-color: var(--sas-brass) !important;
-    color: #0d1319 !important;
+    color: var(--sas-bg-obsidian) !important;
   }
 }
 
@@ -782,7 +782,7 @@ div[class*='language-'] {
   margin: 0.28rem 0 0.75rem;
   font-size: 0.88rem;
   line-height: 1.48;
-  color: #bfd0d7;
+  color: var(--sas-text);
 }
 
 .sas-card-meta {
@@ -799,7 +799,7 @@ div[class*='language-'] {
   color: var(--c-text-lighter);
 
   a {
-    color: #9cb2bc;
+    color: var(--sas-muted);
     text-decoration: none;
     &:hover {
       color: var(--sas-ink);
@@ -936,7 +936,7 @@ table.sas-table tr.sas-current td {
   &.sas-current {
     background: var(--sas-brass);
     border-color: var(--sas-brass);
-    color: #0d1319 !important;
+    color: var(--sas-bg-obsidian) !important;
     font-weight: 700;
     box-shadow: 0 0 14px rgba(224, 169, 88, 0.35);
   }
@@ -1029,7 +1029,7 @@ table.sas-table tr.sas-current td {
   margin: 0 0 1rem;
   font-size: 0.86rem;
   line-height: 1.58;
-  color: #9bb0b9;
+  color: var(--sas-muted);
   max-width: 24rem;
 }
 
@@ -1055,7 +1055,7 @@ a.sas-footer-pill {
     color: var(--sas-brass-bright);
     &:hover {
       background: var(--sas-brass);
-      color: #0d1319;
+      color: var(--sas-bg-obsidian);
     }
   }
 
@@ -1065,7 +1065,7 @@ a.sas-footer-pill {
     color: var(--sas-jade);
     &:hover {
       background: var(--sas-jade);
-      color: #0d1319;
+      color: var(--sas-bg-obsidian);
     }
   }
 }
@@ -1091,7 +1091,7 @@ a.sas-footer-pill {
 
   a {
     font-size: 0.86rem;
-    color: #b4c6cf;
+    color: var(--sas-muted);
     text-decoration: none !important;
     transition: color 0.14s ease;
     &:hover {
@@ -1108,7 +1108,7 @@ a.sas-footer-pill {
   justify-content: space-between;
   gap: 0.75rem 1.5rem;
   font-size: 0.79rem;
-  color: #7c919b;
+  color: var(--sas-muted);
 }
 
 .sas-footer-legal-links {
@@ -1116,7 +1116,7 @@ a.sas-footer-pill {
   flex-wrap: wrap;
   gap: 0.5rem 1.15rem;
   a {
-    color: #96abb5;
+    color: var(--sas-muted);
     text-decoration: none;
     &:hover {
       color: var(--sas-ink);
