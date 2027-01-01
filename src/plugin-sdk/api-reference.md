@@ -1,6 +1,6 @@
 # API Reference
 
-Complete reference for the `PluginHost` API, the scoped interface that plugins use to interact with Signals & Sorcery Lab. Each plugin receives its own `PluginHost` instance with ownership-scoped access.
+Reference for the `PluginHost` API, the scoped interface that plugins use to interact with Signals & Sorcery Lab. It covers what most plugins need; the type definitions in `@signalsandsorcery/plugin-sdk` list every method, among them those for recording, the decks and sample packs. Each plugin receives its own `PluginHost` instance with ownership-scoped access.
 
 Methods described as optional are declared with `?` on `PluginHost` because older hosts may not have them. Check `typeof host.method === 'function'` before calling one. For the 3.23 and 3.24 methods the SDK also exports guards that make that check and narrow the type: `hasUrlText`, `hasArrangementOutline`, `hasSongLyrics` (all four lyrics methods), `hasTrackOnsets` and `hasSceneAudioTracks`.
 
@@ -1500,11 +1500,11 @@ When you replay a model turn that contains a `functionCall`, send it back unchan
 
 ## Agent Actions and Skills
 
-Agents (the in-app chat, the `sas` CLI and MCP clients) can use your plugin in two ways.
+A plugin can bring agents (the in-app chat, the `sas` CLI and MCP clients) two things: written knowledge, and actions they can call. Lab takes the knowledge from an installed plugin and not yet its actions.
 
 ### getSkills(): actions
 
-An optional `GeneratorPlugin` method that declares **actions**: tools an agent can call. Each is registered as `plugin:<pluginId>:<id>`. `PluginAction` is an alias of the `PluginSkill` type.
+An optional `GeneratorPlugin` method that declares **actions**: tools an agent can call, each under the name `plugin:<pluginId>:<id>`. **Lab can't call the actions of an installed plugin yet.** You can declare them now; nothing else of your plugin is affected. `PluginAction` is an alias of the `PluginSkill` type.
 
 ```typescript
 getSkills?(): PluginSkill[]
@@ -1515,7 +1515,7 @@ The `description` is what the model reads to decide when to call the action, so 
 
 ### getAgentSkills(): knowledge
 
-An optional `GeneratorPlugin` method (SDK 3.20.0) that contributes **agent skills**: markdown know-how that tells an agent how to do a musical task well and which of your actions carry it out. Agents list skills by name and description and load a body only when a request needs it. The current Signals & Sorcery Lab does not load plugin agent skills yet; hosts that don't support them ignore the method, so it is safe to implement now.
+An optional `GeneratorPlugin` method (SDK 3.20.0) that contributes **agent skills**: markdown know-how that tells an agent how to do a musical task well. Agents list skills by name and description and load a body only when a request needs it. Today's Lab releases ignore the method. The next one loads your skills when the plugin is activated: agents find them with `skill_search` and read them with `skill_load`. One that breaks a rule below is left out, and `skill_search` names the reason.
 
 ```typescript
 getAgentSkills?(): PluginAgentSkill[]
@@ -1529,13 +1529,15 @@ getAgentSkills?(): PluginAgentSkill[]
 | `whenToUse`, `category`, `tags`, `genres`, `roles` | optional | Help agents find the skill |
 | `relatedActions` | `string[]` | Optional. Ids of your actions the body relies on |
 
+A skill that refers to an action Lab can't call is left out as well. Until installed plugins' actions can be called, write skills without `{{action:…}}` and `relatedActions`.
+
 A plugin may contribute up to 8 skills (`AGENT_SKILL_LIMITS`). Check them in a test:
 
 ```typescript
 import { validatePluginAgentSkills } from '@signalsandsorcery/plugin-sdk';
 
 expect(validatePluginAgentSkills(plugin.getAgentSkills(), {
-  actionIds: plugin.getSkills().map((a) => a.id),
+  actionIds: [], // the ids of your actions, once Lab can call them
 })).toEqual([]);
 ```
 

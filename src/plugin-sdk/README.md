@@ -83,8 +83,8 @@ Every plugin implements the `GeneratorPlugin` interface. The host calls these me
 | `getSettingsSchema` | `() => PluginSettingsSchema \| null` | Return a JSON schema of your settings, or `null`. Lab does not draw a form from it yet. |
 | `onSceneChanged` | `(sceneId: string \| null) => Promise<void>` | **Optional.** Called when the active scene changes. Reload scene-specific state here. |
 | `onContextChanged` | `(context: MusicalContext) => void` | **Optional.** Called when musical context changes (BPM, key, chords). Update UI or recalculate patterns. |
-| `getSkills` | `() => PluginSkill[]` | **Optional.** Declare actions agents can call. Each is registered as a tool named `plugin:<pluginId>:<id>`. `PluginAction` is an alias of `PluginSkill`. |
-| `getAgentSkills` | `() => PluginAgentSkill[]` | **Optional (SDK 3.20.0).** Contribute agent skills: markdown know-how telling agents when and how to use your actions. Called at activation; hosts without plugin skill support ignore it. See [Agent Actions and Skills](./api-reference.md#agent-actions-and-skills). |
+| `getSkills` | `() => PluginSkill[]` | **Optional.** Declare actions for agents. Lab can't call those of an installed plugin yet. `PluginAction` is an alias of `PluginSkill`. See [Agent Actions and Skills](./api-reference.md#agent-actions-and-skills). |
+| `getAgentSkills` | `() => PluginAgentSkill[]` | **Optional (SDK 3.20.0).** Contribute agent skills: markdown know-how for agents about your panel and its music. Called at activation. Today's Lab releases ignore it, the next one offers it to agents. See [Agent Actions and Skills](./api-reference.md#agent-actions-and-skills). |
 
 ---
 
