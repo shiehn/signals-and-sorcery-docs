@@ -15,7 +15,7 @@ Signals & Sorcery Lab runs on macOS (Apple silicon), Windows (beta) and Linux (b
 | Processor | Apple silicon (M-series) | 64-bit x86 | 64-bit x86 |
 | Memory | 8 GB recommended | 8 GB recommended | 8 GB recommended |
 | Disk | About 1.5 GB, plus your projects | About 1.5 GB, plus your projects | About 1.5 GB, plus your projects |
-| Stem splitting | Any Apple silicon Mac | A processor with AVX2 and FMA | See [Stem splitting](#stem-splitting) |
+| Stem splitting | Any Apple silicon Mac | A processor with AVX2 and FMA | A processor with AVX2 and FMA |
 
 You also need a stereo audio output (built-in speakers, headphones or an audio interface), an internet connection for the generation features, and a free account.
 
@@ -57,11 +57,10 @@ Stem splitting separates a song into vocals, drums, bass and other, using the ht
 
 | | macOS | Windows (beta) | Linux (beta) |
 |---|---|---|---|
-| Processor | Any Apple silicon Mac | AVX2 and FMA: Intel Haswell or AMD Excavator or newer, from about 2013 | Any 64-bit x86 |
-| Time for a 3-minute song | About half an hour on an M1 | Can take an hour or more | Too slow to finish: see below |
+| Processor | Any Apple silicon Mac | AVX2 and FMA: Intel Haswell or AMD Excavator or newer, from about 2013 | AVX2 and FMA, as on Windows |
+| Time for a 3-minute song | About half an hour on an M1 | Can take an hour or more | About 8 minutes on a 2017 desktop processor with four cores (Intel Core i7-7700) |
 
-- **Windows:** Lab checks the processor first. Without AVX2 and FMA, it says the processor can't split stems; the rest of Lab works normally. A split keeps going as long as it is making progress, and Lab tells you how long it expects to take once it knows.
-- **Linux:** in the current Linux beta, stem splitting is much slower than on the other platforms, and a split stops after 15 minutes. In practice it completes only on very short clips.
+- **Windows and Linux:** Lab checks the processor first. Without AVX2 and FMA, it says the processor can't split stems; the rest of Lab works normally. A split keeps going as long as it is making progress, and Lab tells you how long it expects to take once it knows.
 
 The four stems take about 85 MB of disk space per minute of audio.
 
