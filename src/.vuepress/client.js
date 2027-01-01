@@ -35,6 +35,7 @@ import { RouterLink } from 'vue-router';
 import PlatformMap from './components/PlatformMap.vue';
 import SharedLibraries from './components/SharedLibraries.vue';
 import LabDownloadsPortal from './components/LabDownloadsPortal.vue';
+import { sourceUrl } from './source-link.js';
 import ExampleGallery from './components/ExampleGallery.vue';
 import crateList from './public/crates.json';
 import {
@@ -60,9 +61,7 @@ function fetchManifest() {
 }
 
 const sourceLink = (entry) => (
-  entry && typeof entry.sourceUrl === 'string' && /^https:\/\/github\.com\/signalsandsorcery\/studio\//.test(entry.sourceUrl)
-    ? [' · ', h('a', { href: entry.sourceUrl, target: '_blank', rel: 'noopener noreferrer' }, 'Source of this version')]
-    : []
+  sourceUrl(entry) ? [' · ', h('a', { href: sourceUrl(entry), target: '_blank', rel: 'noopener noreferrer' }, 'Source of this version')] : []
 );
 
 const DownloadLinks = defineComponent({

@@ -1,5 +1,6 @@
 <script setup>
 import { ref } from 'vue'
+import { sourceUrl } from '../source-link.js'
 
 const rawPlatforms = typeof __SAS_DOWNLOAD_PLATFORMS__ === 'undefined' ? {} : __SAS_DOWNLOAD_PLATFORMS__
 
@@ -171,6 +172,7 @@ const copySha = async (key, sha) => {
             <a :href="releaseNotesPath(macArm, '/release-notes/6.0.1.html')">
               What {{ macArm.version }} does &amp; release notes →
             </a>
+            <a v-if="sourceUrl(macArm)" :href="sourceUrl(macArm)" target="_blank" rel="noopener noreferrer">Source of this version</a>
           </div>
         </div>
         <p v-else class="sas-coming-soon">Coming soon.</p>
@@ -231,6 +233,7 @@ const copySha = async (key, sha) => {
             <a :href="releaseNotesPath(winX64, '/release-notes/6.0.5.html')">
               What {{ winX64.version }} does &amp; release notes →
             </a>
+            <a v-if="sourceUrl(winX64)" :href="sourceUrl(winX64)" target="_blank" rel="noopener noreferrer">Source of this version</a>
           </div>
         </div>
         <p v-else class="sas-coming-soon">Coming soon.</p>
@@ -316,6 +319,8 @@ const copySha = async (key, sha) => {
             <a :href="releaseNotesPath(linuxDeb || linuxAppImage, '/release-notes/6.0.4.html')">
               What {{ (linuxDeb || linuxAppImage).version }} does &amp; release notes →
             </a>
+            <a v-if="sourceUrl(linuxDeb)" :href="sourceUrl(linuxDeb)" target="_blank" rel="noopener noreferrer">Source of this .deb</a>
+            <a v-if="sourceUrl(linuxAppImage)" :href="sourceUrl(linuxAppImage)" target="_blank" rel="noopener noreferrer">Source of this AppImage</a>
           </div>
         </div>
         <p v-else class="sas-coming-soon">Coming soon.</p>
