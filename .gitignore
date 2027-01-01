@@ -13,3 +13,6 @@ src/.vuepress/.DS_Store
 .idea*
 .DS_Store
 .DS_Store
+
+src/.vuepress/.cache/
+src/.vuepress/dist/
