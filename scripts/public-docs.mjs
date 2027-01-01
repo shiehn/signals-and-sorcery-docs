@@ -1,7 +1,7 @@
 // Is what the public documents say there? Every link, and every name of ours in Rust: `use` lines and paths such as
 // `cantrips::Limiter`, in code blocks and in the text.
 //
-//   node scripts/public-docs.mjs                     this site: its pages and llms.txt
+//   node scripts/public-docs.mjs                     this site: its pages, llms.txt and agents.md
 //   node scripts/public-docs.mjs --repos <folder>    and README.md and AGENTS.md of the repositories cloned into <folder>
 //   ... --no-links                                   names only
 //
@@ -176,7 +176,7 @@ async function main(args) {
         if (!crates.has(name)) crates.set(name, crate);
       }
     }
-    const documents = [...files(join(ROOT, 'src'), /\.md$/), join(ROOT, 'src/.vuepress/public/llms.txt')]
+    const documents = [...files(join(ROOT, 'src'), /\.md$/), join(ROOT, 'src/.vuepress/public/llms.txt'), join(ROOT, 'src/.vuepress/public/agents.md')]
       .map((file) => ({ file, name: relative(ROOT, file), crates, site: true }));
     for (const repo of clones) {
       const dir = join(repos, repo);

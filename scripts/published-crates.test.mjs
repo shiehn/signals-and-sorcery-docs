@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { addProblems, indexPath, latest, registryProblems, replaceSection } from './published-crates.mjs';
+import { addProblems, indexPath, latest, registryProblems, replaceSection, replaceVersions, versionProblems } from './published-crates.mjs';
 
 const crate = (name, version) => ({ name, version, repository: 'https://example.com/r' });
 const data = { checked: '2026-01-01', crates: [crate('demo', '0.2.0')] };
@@ -33,4 +33,12 @@ test('a wrong version and a missing crate are both reported', async () => {
   const index = { 'go/od/good': '1.0.0', 'la/te/late': '1.1.0' };
   const problems = await registryProblems(all, async (p) => (p in index ? `{"vers":"${index[p]}","yanked":false}\n` : null));
   assert.deepEqual(problems.map((p) => p.split(':')[0]), ['late', 'gone']);
+});
+
+test('the page for coding agents gets the published versions, and a crate that is not published is named', () => {
+  const page = 'Add `cargo add demo@0.1.0` or `cargo add demo@0.1.0 --features x`, then `cargo add new-one@0.1.0`.';
+  const once = replaceVersions(page, data);
+  assert.equal(once, 'Add `cargo add demo@0.2.0` or `cargo add demo@0.2.0 --features x`, then `cargo add new-one@0.1.0`.');
+  assert.equal(replaceVersions(once, data), once);
+  assert.deepEqual(versionProblems(once, data), ['agents.md: new-one is not in crates.json']);
 });

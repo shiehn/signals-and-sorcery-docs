@@ -1,6 +1,6 @@
-// The "Published on crates.io" section of llms.txt is generated from src/.vuepress/public/crates.json.
+// The "Published on crates.io" section of llms.txt, and the versions in agents.md, come from src/.vuepress/public/crates.json.
 //
-//   node scripts/published-crates.mjs --write      regenerate the section
+//   node scripts/published-crates.mjs --write      regenerate the section and the versions
 //   node scripts/published-crates.mjs --check      fail if the section, or a component's `add` list, is not what crates.json gives (offline)
 //   node scripts/published-crates.mjs --registry   fail if crates.json is not what crates.io serves
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -29,6 +29,18 @@ export function replaceSection(text, data) {
   if (start < 0) throw new Error(`llms.txt has no "${HEADING.trim()}" heading`);
   const next = text.indexOf('\n## ', start + HEADING.length);
   return text.slice(0, start) + section(data) + (next < 0 ? '' : text.slice(next + 1));
+}
+
+/** `cargo add name@version` with the version that is published. A crate that is not published stays as it is: see versionProblems. */
+export function replaceVersions(text, data) {
+  const published = new Map(data.crates.map((c) => [c.name, c.version]));
+  return text.replace(/cargo add ([a-z0-9-]+)@(\d+\.\d+\.\d+)/g, (line, name) => (published.has(name) ? `cargo add ${name}@${published.get(name)}` : line));
+}
+
+export function versionProblems(text, data) {
+  const names = new Set(data.crates.map((c) => c.name));
+  const missing = [...text.matchAll(/cargo add ([a-z0-9-]+)@/g)].map((m) => m[1]).filter((name) => !names.has(name));
+  return [...new Set(missing)].map((name) => `agents.md: ${name} is not in crates.json`);
 }
 
 /** The path of a crate in the crates.io sparse index. */
@@ -72,13 +84,20 @@ async function main(mode) {
   const file = new URL('llms.txt', PUBLIC);
   const data = JSON.parse(readFileSync(new URL('crates.json', PUBLIC), 'utf8'));
   const text = readFileSync(file, 'utf8');
-  if (mode === '--write') return void writeFileSync(file, replaceSection(text, data));
+  const page = new URL('agents.md', PUBLIC);
+  const agents = readFileSync(page, 'utf8');
+  if (mode === '--write') {
+    writeFileSync(file, replaceSection(text, data));
+    return void writeFileSync(page, replaceVersions(agents, data));
+  }
   let problems;
   if (mode === '--check') {
     // The site's own .js files are ES modules for the bundler only, so Node gets this one as a data URL.
     const source = readFileSync(new URL('../components-data.js', PUBLIC));
     const { COMPONENTS } = await import(`data:text/javascript;base64,${source.toString('base64')}`);
     problems = addProblems(COMPONENTS, data);
+    problems.push(...versionProblems(agents, data));
+    if (replaceVersions(agents, data) !== agents) problems.push('agents.md is stale: run node scripts/published-crates.mjs --write');
     if (replaceSection(text, data) !== text) problems.push('llms.txt is stale: run node scripts/published-crates.mjs --write');
   }
   else if (mode === '--registry') problems = await registryProblems(data, fetchIndex);
