@@ -1,5 +1,9 @@
 # Signals & Sorcery Documentation
 
+<p align="center">
+  <img src="docs/images/documentation.png" alt="An oscilloscope between reference books above an open synthesizer manual and magnifying glass" width="100%">
+</p>
+
 VuePress source for [signalsandsorcery.com](https://signalsandsorcery.com).
 
 ## Local development
