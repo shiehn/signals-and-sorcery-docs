@@ -6,7 +6,7 @@ sidebar: false
 
 # What works today
 
-One row for each thing people ask about first. Checked on 2026-12-24 against the main branch of each repository. Prefer to see and hear them at work? More than 20 [example apps](/examples/) are made from these components, most of them playable in your browser.
+One row for each thing people ask about first. Checked on 2027-01-01 against the main branch of each repository. Prefer to see and hear them at work? More than 20 [example apps](/examples/) are made from these components, most of them playable in your browser.
 
 - **Tested** links to automated tests, which the repository's CI is set up to run on that platform. Open the repository's Actions tab for the latest result.
 - **Builds** means that the code compiles for that platform and no test runs there.
@@ -47,9 +47,24 @@ No test has yet measured the sound that leaves a real device against a reference
 | --- | --- | --- | --- |
 | **VST3 hosting** ([Summoner](/components/summoner-plugin-host/)) | [Tested](https://github.com/signalsandsorcery/summoner-plugin-host/blob/main/crates/summoner-format-vst3/tests/lab_vst3.rs) | Tested | Tested |
 | **Audio Unit hosting** (Summoner) | [Tested](https://github.com/signalsandsorcery/summoner-plugin-host/blob/main/crates/summoner-host/tests/au.rs) | | |
-| **CLAP hosting** | Next | Next | Next |
+| **CLAP hosting** (Summoner) | [Tested](https://github.com/signalsandsorcery/summoner-plugin-host/blob/main/crates/summoner-format-clap/tests/lab_clap.rs) | Tested | Builds |
 
 These tests use the repository's own small plug-ins. Try the commercial plug-ins you need before you rely on them. Summoner does not run on the web, iOS or Android.
+
+Each plug-in chain has a thread of its own. On Windows 64 chains play at once. One more is refused with a message and loads when there is room, unless your program [rings its chains itself](https://github.com/signalsandsorcery/summoner-plugin-host/blob/main/crates/summoner-testkit/tests/many_chains.rs).
+
+## Interactive songs
+
+[Minstrel](https://github.com/signalsandsorcery/minstrel-audio-player) plays songs in which the listener chooses the way, from `.sasplay` files. [Runepact](https://github.com/signalsandsorcery/runepact-contract) is the format's own code. Both are young: Minstrel is a developer preview, and the format can still change.
+
+| | macOS, Windows, Linux | Web | iOS | Android |
+| --- | --- | --- | --- | --- |
+| **Read a song and check every part of it** (Runepact) | [Tested](https://github.com/signalsandsorcery/runepact-contract/tree/main/crates/runepact-reader/tests) | Builds | Next | Builds |
+| **Play a whole song, with the listener's choices at the exact frame** (Minstrel) | [Tested](https://github.com/signalsandsorcery/minstrel-audio-player/blob/main/crates/minstrel-engine/tests/song.rs) | Builds | Next | Builds |
+| **Play a song while it still downloads** (Minstrel) | [Tested](https://github.com/signalsandsorcery/minstrel-audio-player/blob/main/crates/minstrel-fetch/tests/playing.rs) | Next | Next | Next |
+| **Say what is heard right now, for lyrics and pictures in time** (Minstrel) | [Tested](https://github.com/signalsandsorcery/minstrel-audio-player/blob/main/crates/minstrel-engine/tests/presentation.rs) | Builds | Next | Builds |
+
+The tests compare samples and play on no device. Songs that play while they download are in the engine; the small desktop and browser players in the repository still load the whole file first. Apps for phones are being built and are not in the repository.
 
 ## Projects and interface
 
@@ -57,6 +72,6 @@ These tests use the repository's own small plug-ins. Try the commercial plug-ins
 | --- | --- |
 | **Crash-safe project saving** ([Tapestry](/components/tapestry-session-model/)) | [Tested](https://github.com/signalsandsorcery/tapestry-session-model/blob/main/crates/tapestry-store/tests/crash_commit.rs) on macOS, Windows and Linux with simulated crashes: an interrupted save leaves the old project or the new one |
 | **Tracks, clips and undo as a model** (Tapestry) | Next |
-| **Interface widgets** ([Glyphwork](/components/glyphwork-audio-ui/)) | Eleven widgets: a slider, a knob, a fader, a pan control, a level meter, a transport display, piano keys, a piano roll, a curve lane, a line view and a waveform view, and small functions for meters, transport text and waveform peaks. Nine of them at work in our [example apps](/examples/), in Chrome and WebKit |
+| **Interface widgets** ([Glyphwork](/components/glyphwork-audio-ui/)) | Fourteen widgets: a slider, a knob, a fader, a pan control, a level meter, a transport display, piano keys, a piano roll, rows of steps, a curve lane, a line view, a waveform view, a picture of a wave and named handles over one, and small functions for meters, transport text and waveform peaks. All but the last two are at work in our [example apps](/examples/) |
 
 Something here is wrong or out of date? Open an issue in the component's repository.
