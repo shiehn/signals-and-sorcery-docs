@@ -169,7 +169,7 @@ export const COMPONENTS = [
     tagline: 'Extend a Signals & Sorcery engine with your own processors and instruments. Panels come next.',
     role: 'Extension SDK: processors, instruments and panel permission checks (next: a panel API)',
     short: 'SDK for processors and instruments',
-    crates: 'familiar-wasm-abi, familiar-instrument-abi, familiar-leyline-instrument, familiar-panel-auth',
+    crates: 'familiar-wasm-abi, familiar-instrument-abi, familiar-leyline-instrument, familiar-panel-auth, familiar-charm-abi',
   },
   {
     name: 'Glyphwork',

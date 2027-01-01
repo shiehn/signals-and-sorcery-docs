@@ -17,12 +17,13 @@ Familiar is the component that lets developers extend an engine with their own p
 
 An engine becomes a platform when other people can add to it without forking it. Familiar is the contract for those additions.
 
-**What exists today** is four small Rust crates, used from the repository:
+**What exists today** is five small Rust crates, used from the repository:
 
 - **`familiar-wasm-abi`**: a versioned interface for audio processors, native or WebAssembly. A processor implements [`FamiliarProcessor`](https://github.com/signalsandsorcery/familiar-plugin-sdk/blob/main/crates/familiar-wasm-abi/src/lib.rs) and declares its channels, latency and parameters up front.
 - **`familiar-panel-auth`**: permission checks for panels. [`PanelCapabilities`](https://github.com/signalsandsorcery/familiar-plugin-sdk/blob/main/crates/familiar-panel-auth/src/lib.rs) lists the methods and events a panel may use, and refuses the rest.
 - **`familiar-instrument-abi`**: an interface for instruments, native or WebAssembly: create, assets, presets, MIDI and block rendering.
 - **`familiar-leyline-instrument`**: any instrument with that interface as a node in a [Leyline](/components/leyline-audio-graph/) graph.
+- **`familiar-charm-abi`**: an interface for Rune Charms, small effects that change a song while it plays, with the artist's rules checked first. No public player loads Charms made by others yet.
 
 **Planned:** a TypeScript API for panels, a manifest, a host contract the engine checks on every call, storage inside the project, a fake engine for tests, and templates.
 
@@ -34,13 +35,13 @@ The crates are not on crates.io yet. Take the one you need from the repository:
 cargo add familiar-wasm-abi --git https://github.com/signalsandsorcery/familiar-plugin-sdk
 ```
 
-There is no sample here yet, because the panel API is still planned. The crates' tests show how each is called; to run them, clone the repository and type `cargo test --locked --workspace`.
+[Build a Rune Charm](/build-audio-apps/rune-charm/) is a complete small example. There is no sample for panels yet, because their API is still planned. The crates' tests show how each is called; to run them, clone the repository and type `cargo test --locked --workspace`.
 
 ## How it fits in the ecosystem
 
 Familiar is in the **extend and display** row, beside [Glyphwork](/components/glyphwork-audio-ui/). Dependencies point down, never up.
 
-**Below it:** [Leyline](/components/leyline-audio-graph/), for `familiar-leyline-instrument` only. The other three crates depend on no other component. The planned panel API will use [Grimoire](/components/grimoire-daw-engine/)'s protocol, and planned storage will use [Tapestry](/components/tapestry-session-model/).
+**Below it:** [Leyline](/components/leyline-audio-graph/), for `familiar-leyline-instrument` only. The other four crates depend on no other component. The planned panel API will use [Grimoire](/components/grimoire-daw-engine/)'s protocol, and planned storage will use [Tapestry](/components/tapestry-session-model/).
 
 **Above it:** [Grimoire](/components/grimoire-daw-engine/) ([repo](https://github.com/signalsandsorcery/grimoire-daw-engine)) uses the processor interface in its browser version.
 

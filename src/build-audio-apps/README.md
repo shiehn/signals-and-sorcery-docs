@@ -47,6 +47,10 @@ cargo run --locked -p orrery-time --example tempo_map
 
 A successful run exits after the assertions pass.
 
+## Write an effect that follows the song
+
+[Build a Rune Charm](/build-audio-apps/rune-charm/): a small effect that knows the beat, with tests that need no sound device.
+
 ## Using a coding agent
 
 Give the agent the component repository links, the target operating system and the specific feature you need. Ask it to use the current public API and pin the revisions it tests. For example, “Build an offline Rust sequencer prototype using Orrery for tempo and Procession for timeline events. Add a test for the first event after a tempo change at 48 kHz.”
