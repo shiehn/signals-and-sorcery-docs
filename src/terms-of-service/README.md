@@ -11,7 +11,7 @@ head:
 
 # Terms of Service
 
-**Last updated:** December 26, 2026
+**Last updated:** December 31, 2026
 
 These Terms of Service ("Terms") govern your use of the Signals & Sorcery Lab desktop and web applications and websites (together, "the Service"), operated by Steve Hiehn ("we", "us"). By using the Service, you agree to these Terms.
 
@@ -83,7 +83,7 @@ We reserve the right to suspend accounts that are clearly abusing the Service or
 The Service relies on third-party providers and open-source components, including:
 - **Stripe**: for subscription payments ([Stripe Terms](https://stripe.com/legal))
 - **Google Cloud (Gemini and Lyria)**: for MIDI and audio generation ([Google Cloud Terms](https://cloud.google.com/terms))
-- **Surge XT**: an optional default synthesizer on desktop ([Surge XT](https://surge-synthesizer.github.io/)) and an independent runtime-loaded headless WebAssembly build in Web Lab ([`signalsandsorcery/surge-wasm-headless`](https://github.com/signalsandsorcery/surge-wasm-headless), `GPL-3.0-or-later`, not affiliated with or endorsed by the Surge Synth Team); see [Open-Source Notices](/open-source-notices/) for full license details, Corresponding Source links, and all bundled open-source audio modules
+- **Simulacrum & Headless WebAssembly Audio Modules**: **Simulacrum** ([`signalsandsorcery/simulacrum-synth`](https://github.com/signalsandsorcery/simulacrum-synth), `MIT`) is the built-in default synthesizer across Desktop Lab and Web Lab alongside the **Grimoire** Rust audio toolkit ([`signalsandsorcery/grimoire-daw-engine`](https://github.com/signalsandsorcery/grimoire-daw-engine), `MIT`). **Surge XT** is supported as an optional third-party VST3 synthesizer on desktop ([Surge XT](https://surge-synthesizer.github.io/)) and as an independent runtime-loaded headless WebAssembly build in Web Lab ([`signalsandsorcery/surge-wasm-headless`](https://github.com/signalsandsorcery/surge-wasm-headless), `GPL-3.0-or-later`, not affiliated with or endorsed by the Surge Synth Team); see [Open-Source Notices](/open-source-notices/) for full license details, commit-pinned Corresponding Source links, and all bundled open-source audio modules
 
 Your use of the Service is also subject to these third parties' terms where they apply.
 
