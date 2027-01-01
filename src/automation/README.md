@@ -9,7 +9,7 @@ in-app assistant uses. Anything the app can do, an agent (Claude Code, OpenClaw,
 Cursor, …) or your own script can drive from the outside.
 
 ::: tip Part of Signals & Sorcery Lab
-This section automates [Lab](/app/). The same headless-first rule shapes the open-source components: [Grimoire](/components/grimoire-daw-engine/) ([repo](https://github.com/signalsandsorcery/grimoire-daw-engine)), the planned assembled engine, will expose every feature over a JSON-RPC protocol so scripts and agents are first-class clients. See [For agents](/#for-agents).
+This section automates [Lab](/app/). The same headless-first rule shapes the open-source components: [Grimoire](/components/grimoire-daw-engine/) ([repo](https://github.com/signalsandsorcery/grimoire-daw-engine)), the engine that puts them together (a developer preview), is driven over a JSON-RPC protocol, so scripts and agents are first-class clients. See [For agents](/#for-agents).
 :::
 
 ## How it works

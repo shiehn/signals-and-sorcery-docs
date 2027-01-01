@@ -52,8 +52,6 @@ Turn these on in the plugins panel when you want them:
 - **Text2Voice** - Paste some text and hear it sung over your scene
 - **Freesound** - Sounds from freesound.org that match the scene's key and BPM
 
-Upcoming plugin integrations: **Splice**, **ElevenLabs**, **live coding**, and **agentic prompting**.
-
 ### 🎧 Audio Output
 
 - **One stereo output** for everything: built-in audio, headphones or any interface

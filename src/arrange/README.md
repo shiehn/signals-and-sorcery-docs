@@ -214,7 +214,7 @@ timeline.
 - **Write the words** in a card, one line per sung phrase, and lock a line so a rewrite keeps it.
 - **Rewrite one section:** type a note ("darker", "mention the river") and press **Rewrite this section** (when no song writer is available, the button reads **Save note** and keeps the note for the next write).
 - **Repeat a section's words:** **Repeat** followed by an earlier section's name gives this section the words of an earlier placement of its scene, for a chorus that comes back. **Own words** gives it words of its own again.
-- **Write the whole song:** describe it in the box at the top (*What is the song about?*) and press **✍ Write the song's lyrics**. Every vocal section is written at once, in order, from the description and the [lyric context](/api-server/#lyric-context); a chorus that comes back keeps its words.
+- **Write the whole song:** describe it in the box at the top (*What is the song about?*) and press **✍ Write the song's lyrics**. Every vocal section is written at once, in order, from the description and the **Lyric context** of the Text2Voice panel; a chorus that comes back keeps its words.
 - **After the words change**, the tab counts the scenes that need **Re-render**.
 
 

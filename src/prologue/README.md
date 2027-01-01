@@ -50,7 +50,7 @@ Most generative music tools are one-shot: type a prompt, get a finished song, an
 - **Gemini MIDI + Stable Audio & Lyria**: Purpose-built models for music generation
 - **Arrange Mode**: Build a full song from your scenes with copies, linked copies, bar-by-bar layers, fades and effects
 - **Export**: A reference mix, a loudness-targeted master, and stems that sum to the mix
-- **Plugin SDK**: Built-in synth, drum, instrument, sample, and audio generators plus a chat assistant, with upcoming integrations for Splice, ElevenLabs, live coding, and agentic prompting
+- **Plugin SDK**: Built-in synth, drum, instrument, sample, and audio generators plus a chat assistant
 - **Custom Instruments**: Load any VST3/AU synth plugin alongside or instead of the default Surge XT
 
 ## Video Tutorials

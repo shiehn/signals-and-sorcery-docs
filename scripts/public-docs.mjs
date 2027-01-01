@@ -76,6 +76,21 @@ export function links(text) {
   return [...found].filter((l) => !/^(mailto:|tel:|data:|#)|\$\{|\{\{|localhost|127\.0\.0\.1|example\.(com|org)/.test(l));
 }
 
+/** The places in a page that a link with a # can name: its headings, as VuePress names them, and every id. */
+export function anchors(text) {
+  const prose = text.replace(/^(`{3,}|~{3,})[\s\S]*?^\1\s*$/gm, '');
+  const found = new Set([...prose.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
+  const seen = new Map();
+  for (const [, heading] of prose.matchAll(/^#{1,6}\s+(.+?)\s*$/gm)) {
+    const slug = /\{#([^}]+)\}/.exec(heading)?.[1] ?? heading.replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/<[^>]+>/g, '')
+      .normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[\s~`!@#$%^&*()\-_+=[\]{}|\\;:"'“”‘’<>,.?/]+/g, '-').replace(/^-|-$/g, '').replace(/^(\d)/, '_$1').toLowerCase();
+    const before = seen.get(slug) ?? 0;
+    seen.set(slug, before + 1);
+    found.add(before ? `${slug}-${before}` : slug);
+  }
+  return found;
+}
+
 /** Files under `dir` whose names match, without what is built or fetched. */
 function files(dir, match, out = []) {
   for (const e of readdirSync(dir, { withFileTypes: true })) {
@@ -182,11 +197,22 @@ async function main(args) {
       const dir = join(repos, repo);
       for (const file of files(dir, /^(README|AGENTS)\.md$/)) documents.push({ file, name: join(repo, relative(dir, file)), crates: newest });
     }
+    const inComponents = anchors(files(join(ROOT, 'src/.vuepress/components'), /\.vue$/).map((file) => readFileSync(file, 'utf8')).join('\n'));
     for (const d of documents) {
       const text = readFileSync(d.file, 'utf8');
       names += rustPaths(text, d.crates).length;
       for (const p of nameProblems(text, d.crates)) problems.push(`${d.name}: ${p}`);
       if (args.includes('--no-links')) continue;
+      if (d.site) {
+        const inPage = [...text.replace(/```[\s\S]*?```/g, '').matchAll(/\]\((#[^)\s]+)\)/g)].map((m) => m[1]);
+        for (const link of [...inPage, ...links(text)]) {
+          const own = link.startsWith(SITE) ? link.slice(SITE.length) || '/' : link;
+          const place = decodeURIComponent(own.split('#')[1] ?? '');
+          if (!place || /^https?:/.test(own)) continue;
+          const at = own.startsWith('#') ? d.file : own.startsWith('/') ? sitePage(own) : join(d.file, '..', own.split(/[?#]/)[0].replace(/\.html$/, '.md'));
+          if (at?.endsWith('.md') && existsSync(at) && !inComponents.has(place) && !anchors(readFileSync(at, 'utf8')).has(place)) problems.push(`${d.name}: no place ${own}`);
+        }
+      }
       for (const link of links(text)) {
         const own = d.site && link.startsWith(SITE) ? link.slice(SITE.length) || '/' : link;
         if (/^https?:/.test(own)) outside.set(own.split('#')[0], [...(outside.get(own.split('#')[0]) ?? []), d.name]);

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { links, nameProblems, publicNames, rustPaths, useTree } from './public-docs.mjs';
+import { anchors, links, nameProblems, publicNames, rustPaths, useTree } from './public-docs.mjs';
 
 const source = `
 //! Not a name: pub fn commented()
@@ -43,4 +43,9 @@ test('links: each address once, none from code, none of a placeholder', () => {
 test('a crate may pass on what another crate of ours has', () => {
   const both = new Map([...crates, ['whole', { label: 'whole 1.0.0', names: new Set(['dynamics']), from: ['cantrips', 'whole', 'std'] }]]);
   assert.deepEqual(nameProblems('`whole::dynamics::Limiter` `whole::Tempo`', both), ['whole::Tempo: no public "Tempo" in whole 1.0.0']);
+});
+
+test('places in a page: headings as VuePress names them, a second one of the same name, and ids; none from code', () => {
+  const text = '# Is it *free*?\n## 6.0.1 [Notes](/x/)\n## Same\n## Same\n<a id="own"></a>\n```sh\n# a comment\n```\n';
+  assert.deepEqual([...anchors(text)].sort(), ['_6-0-1-notes', 'is-it-free', 'own', 'same', 'same-1']);
 });
