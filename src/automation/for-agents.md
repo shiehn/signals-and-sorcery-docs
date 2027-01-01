@@ -885,7 +885,9 @@ so you get the typed refusal instead of "unknown action".
 
 **Undo is one history.** Every edit, the user's and yours, lands on the
 project's one undo history, which survives reopening the project:
-`user_undo` and `user_redo` walk it, and `sas_history_list` shows the steps.
+`user_undo` and `user_redo` walk it, and `sas_history_list` shows the newest
+steps, at most 16 each way: `history[0]` is what `user_undo` takes back, and
+`undoDepth` is how many there are in all.
 `sas_apply_plan` makes the whole plan **one undo step** (a failed plan is
 rolled back by undoing that step, and `compensate_per_step` is refused). It
 makes no checkpoint: `checkpointName` and `skipCheckpoint` are reported as
@@ -913,7 +915,7 @@ These tools work on the project the new engine holds:
 | `panel_duplicate_track` | Copy a panel's track as the track row's **Copy** button does: the panel that owns it makes the copy right after it, named `<name>-copy`, with the same MIDI and role. A track on the default Surge XT synth gets a different preset (a new sound); any other instrument or a sampler keeps its sound. One undo step reverts it | `track` (required: name or id) |
 | `track_place_audio_clip` | Put an audio file on a panel's track as its audio clip, the way the stems, recorder and voice panels place audio: the file is copied into the project and replaces the track's audio. One undo step reverts it | `trackId` (required: id or name), `filePath` (required: wav, aiff, flac, mp3 or ogg), `position` (seconds from the scene's start, default 0) |
 | `remove_project_sample` | Remove a sample imported into the project (`import_samples`). Refused with `sample_in_use` while a track or clip still uses it (`changes.uses` names them), `sample_not_found` when there is no such sample. Not an undo step; importing the file again brings it back | `sampleId` (required: `core-sample:<sha256>`, as `import_samples` answered it) |
-| `project_document_read` | Read-only: the project as the new engine holds it. With no `path`, a summary (scenes, track ids, session); `path` as `scene:<id>`, `track:<id>` or `clip:<id>` for one item; `full: true` for the whole document (refused past 256 KiB). Clip notes are in ticks, 48000 per quarter note | `path`, `full` |
+| `project_document_read` | Read-only: the project as the new engine holds it. With no `path`, a summary (scenes, track ids, session); `path` as `scene:<id>`, `track:<id>` or `clip:<id>` for one item; `full: true` for the whole document; past 256 KiB it answers with the summary, `truncated: true` and the size in `bytes`, so read scenes and tracks by `path` then. Every answer has `seq`, the number of the newest change. Clip notes are in ticks, 48000 per quarter note | `path`, `full` |
 | `project_intent_log` | Read-only: the changes the new engine logged for the project, each with who made it (`app`, `agent:<run>`, `cli`, `mcp`, `plugin:<id>`), the command and what it touched. An entry with command `intent.skipped` is an edit set aside when the project opened because a file it needs is missing; it changed nothing and is never undone | `fromSeq` (default: the last 50), `limit` (1 to 1000, default 50) |
 
 ```bash
@@ -1085,6 +1087,9 @@ Nothing was written, except where the table says otherwise:
 | `streams_per_scene_exceeded`, `alt_groups_per_scene_exceeded`, `model_limit_exceeded`, `copy_too_large` | A project has limits, so that it still plays and opens | Only with less |
 | `nothing_to_undo`, `nothing_to_redo` | The history ends here | No |
 | `undo_in_run` | Undo inside an agent's run could take back the user's own work | No. Make the opposite edit |
+| `changed_since_asked` | In the app's chat: the user changed something after asking for the undo, and it would take that back | No. Tell the user; they can press Undo |
+| `read_only_project` | The project is open for reading only; `message` says why | No. Tell the user |
+| `write_inside_core_package` | The file, folder or command names a path inside the open project's own folder, which only the engine writes | No. Use a path outside it, or change the project with its tools |
 
 **Some calls wait for the composition to stop.** Opening the editor of an
 instrument on a frozen track while the composition plays
@@ -1159,13 +1164,16 @@ frozen, and the track keeps playing live:
   the user which plugin the message names.
 
 **A save can succeed with a warning.** `project_save`, `project_save_as` and
-`project_export` write the document even when the app couldn't update its own
-working copy of the project (a read-only folder, a full disk, or no
-confirmation from the audio engine). The call succeeds, but `changes.engineSave`
-is present (`{ ok: false, errorCode, message }`) and the message asks the agent
-to tell the user: until that is fixed, reopening the project in the app may
-bring back older instrument and effect settings, while the saved document has
-the current ones.
+`project_export` answer with `changes.warnings`, a list of `{ code, message }`,
+empty when all is well; `message` repeats the words. `SAVE_EDITS_PENDING` means
+that a plugin's newest edits are not in the saved project yet: play the scene
+for a moment, then save again. When `project_save` is refused
+(`changes.refused: true`), the project stays open and can still be edited:
+tell the user what `message` names. `project_get_status` shows the same
+refusal until a save works again.
+
+`project_save_as` opens the copy it made. `project_export` leaves the project
+you have open where it was. Both write a project folder (`.sasproject`).
 
 ## Further reading
 

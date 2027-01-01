@@ -192,6 +192,7 @@ written or run, except after a `timeout`.
 | `consent_denied` | all | The user pressed Cancel, or the policy denies the class. Ask what they want instead |
 | `denied_by_safety_rule` | `shell_exec` | The command is on the [deny list](#built-in-safety-the-deny-list). No dialog was shown |
 | `timeout` | `shell_exec` | It ran longer than `timeoutMs` and was ended. What it did until then stays; `changes` has its output so far |
+| `write_inside_core_package` | `fs_write_file`, `shell_exec` | The path is inside the open project's own folder (`.sasproject`), which only the engine writes. For `shell_exec` the working folder and every argument count, also for a command that only reads. No dialog was shown. Use a path outside it, or change the project with its tools |
 | `too_large` | `fs_read_file` | More than `maxBytes`; `changes.size` says how much. Pass a larger `maxBytes` |
 | `not_a_file` | `fs_read_file`, `fs_write_file` | The path is a folder or something else |
 | `missing_path`, `missing_command`, `invalid_args`, `invalid_content`, `invalid_mode` | the one called | A field is missing or of the wrong kind |
