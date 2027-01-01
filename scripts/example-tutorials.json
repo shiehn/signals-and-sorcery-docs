@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/signalsandsorcery/blueprints",
-  "commit": "0a50726e01e87eb1e951cc89c986bf35e0f840c8",
+  "commit": "1ee5413eb9fd6b921fba952a6d92f6644bd6b343",
   "apps": [
     {
       "page": "drum-machine",
