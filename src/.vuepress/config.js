@@ -5,6 +5,7 @@ import { fileURLToPath, URL } from 'node:url'
 import { defaultTheme } from 'vuepress'
 import {sitemapPlugin} from "vuepress-plugin-sitemap2";
 import { COMPONENTS, GITHUB, ROWS, repoUrl } from './components-data.js';
+import { currentNotes, releaseNotes } from './release-list.js';
 
 const SITE_URL = 'https://signalsandsorcery.com';
 
@@ -14,8 +15,8 @@ const SITE_URL = 'https://signalsandsorcery.com';
 // manifest at build time: the home hero action with `download: <os>.<arch>`
 // gets that entry's URL (else it keeps its own link, the downloads page), and
 // <StudioDownload/> renders the downloads page. CI rebuilds on each release push.
-const readDownloadPlatforms = () =>
-    JSON.parse(readFileSync(new URL('./public/downloads.json', import.meta.url), 'utf8')).platforms || {};
+const readDownloads = () => JSON.parse(readFileSync(new URL('./public/downloads.json', import.meta.url), 'utf8'));
+const readDownloadPlatforms = () => readDownloads().platforms || {};
 const manifestEntry = (platforms, key) => {
     const [os, arch] = String(key).split('.');
     const entry = platforms[os]?.[arch];
@@ -147,7 +148,7 @@ export default {
         '@theme/Page.vue': fileURLToPath(new URL('./components/ArcanePage.vue', import.meta.url)),
     },
     clientConfigFile: fileURLToPath(new URL('./client.js', import.meta.url)),
-    define: () => ({ __SAS_DOWNLOAD_PLATFORMS__: readDownloadPlatforms() }),
+    define: () => ({ __SAS_DOWNLOAD_PLATFORMS__: readDownloadPlatforms(), __SAS_RELEASE_NOTES__: releaseNotes(readDownloads()) }),
     theme: defaultTheme({
         // logo: "/sas_sm_logo.png",
         // alt: "Signals & Sorcery",
@@ -197,9 +198,8 @@ export default {
                             { text: 'System requirements', link: '/system-requirements/' },
                             { text: 'Tutorials', link: '/tutorials/' },
                             { text: 'Lab developer guide', link: '/runes-cli/' },
-                            { text: '6.0.1 release notes (macOS)', link: '/release-notes/6.0.1.html' },
-                            { text: '6.0.4 release notes (Linux)', link: '/release-notes/6.0.4.html' },
-                            { text: '6.0.5 release notes (Windows)', link: '/release-notes/6.0.5.html' },
+                            ...currentNotes(readDownloads()),
+                            { text: 'All release notes', link: '/release-notes/' },
                         ],
                     },
                     {

@@ -35,6 +35,7 @@ import { RouterLink } from 'vue-router';
 import PlatformMap from './components/PlatformMap.vue';
 import SharedLibraries from './components/SharedLibraries.vue';
 import LabDownloadsPortal from './components/LabDownloadsPortal.vue';
+import ReleaseList from './components/ReleaseList.vue';
 import { sourceUrl } from './source-link.js';
 import ExampleGallery from './components/ExampleGallery.vue';
 import crateList from './public/crates.json';
@@ -367,6 +368,7 @@ export default defineClientConfig({
     app.component('DownloadLinks', DownloadLinks);
     app.component('StudioDownload', StudioDownload);
     app.component('LabDownloadsPortal', LabDownloadsPortal);
+    app.component('ReleaseList', ReleaseList);
     app.component('ExampleGallery', ExampleGallery);
     app.component('PlatformMap', PlatformMap);
     app.component('SharedLibraries', SharedLibraries);
