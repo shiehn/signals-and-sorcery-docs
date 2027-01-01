@@ -19,9 +19,9 @@ The documentation system uses two Git repositories:
    - **Never edit files here directly**; they are overwritten on the next deploy
    - **Never push from a script directly**; the release pipeline pushes to `signals-and-sorcery-docs` source only
 
-## Studio downloads
+## Lab downloads
 
-The homepage links to [Download Studio](https://signalsandsorcery.com/downloads/). The page source is `src/downloads/README.md`. Its `StudioDownload` components render installer links at build time from `src/.vuepress/public/downloads.json` via `config.js` and `client.js`.
+The homepage links to [Download Lab](https://signalsandsorcery.com/downloads/). The page source is `src/downloads/README.md`. Its `StudioDownload` components render installer links at build time from `src/.vuepress/public/downloads.json` via `config.js` and `client.js`.
 
 The manifest is also published as [downloads.json](https://signalsandsorcery.com/downloads.json). Check each platform independently. The Mac page uses `mac.arm64`, Windows uses `windows.x64`, and Linux uses `linux.x64` and `linux.x64AppImage`. The historical `mac.x64` entry is retained for older clients. Keep versioned installer URLs out of the Markdown.
 

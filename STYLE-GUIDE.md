@@ -1,6 +1,6 @@
 # Signals & Sorcery Website & UI Style Guide
 
-This guide defines the text-color hierarchy, CSS tokens (`src/.vuepress/styles/index.scss` and `_interactive.scss`), contrast rules, and typography pairing for `signalsandsorcery.com` and cross-surface brand consistency with Studio Lab and Minstrel.
+This guide defines the text-color hierarchy, CSS tokens (`src/.vuepress/styles/index.scss` and `_interactive.scss`), contrast rules, and typography pairing for `signalsandsorcery.com` and cross-surface brand consistency with Lab and Minstrel.
 
 ---
 
@@ -8,7 +8,7 @@ This guide defines the text-color hierarchy, CSS tokens (`src/.vuepress/styles/i
 
 Every Signals & Sorcery surface shares the dark **Engraved Slate & Clockwork Woodcut** aesthetic (`Rye` display headers, `JetBrains Mono` code/kicker typography, obsidian-slate panels), with accents mapped clearly by product domain:
 
-- **Studio Lab (Interactive Authoring):** **Alchemical Brass** (`--sas-brass` `#e0a958`, `--sas-brass-bright` `#f2c074`) — Web Lab launch pills, Lab portal cards, uppercase section kickers, etched heading underlines, blockquotes, and warning callouts.
+- **Lab (Interactive Authoring):** **Alchemical Brass** (`--sas-brass` `#e0a958`, `--sas-brass-bright` `#f2c074`) — Web Lab launch pills, Lab portal cards, uppercase section kickers, etched heading underlines, blockquotes, and warning callouts.
 - **Minstrel & Rune Charms (Interactive Player):** **Arcane Jade** (`--sas-jade` `#8aebbd`, `--sas-jade-bright` `#a9f5d1`) — Minstrel launch pills, documentation hyperlinks, navigation hover states, tip callouts, and live/connected/success badges.
 - **Audio & DAW Components (SDK & Blueprints):** **Engraved Silver & Parchment** (`#d8dee9` / `#e5dcc5`) — neutral engineering badges and Blueprint cards.
 
