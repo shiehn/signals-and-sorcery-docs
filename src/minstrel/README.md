@@ -31,6 +31,7 @@ You need no account to listen to public songs.
 Some songs bring a film. Each scene has its own part of it, and the picture follows the music wherever you go.
 Hear and see one: [The Probes](https://signalsandsorceryapi.com/), from [Terminal City](https://terminalcity.music/).
 
+- **You know it by its Glyph:** on the song's card and in the player bar, the Glyph of a song with a film holds a picture from it.
 - **It opens by itself,** full screen, when the song starts on the music site.
 - **Touch the picture** to get the map of the scenes back. **Full video**, or a tap on the Glyph that plays, opens the film again.
   While the song wanders, or after you chose a scene, it also comes back by itself.
