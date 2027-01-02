@@ -875,8 +875,7 @@ table.sas-facts {
   .theme-default-content table.sas-table:not(.map-matrix):not(.music-roles) { display: block; max-width: 100%; overflow-x: auto; }
 }
 @media (max-width: 719px) {
-  .theme-default-content { overflow-wrap: break-word; }
-  .theme-default-content table:not(.map-matrix):not(.music-roles) { display: block; max-width: 100%; overflow-x: auto; }
+  .theme-default-content table:not(.map-matrix):not(.music-roles) { position: relative; display: block; max-width: 100%; overflow-x: auto; }
 }
 
 table.sas-table tr.sas-current td {
