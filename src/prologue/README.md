@@ -1,7 +1,7 @@
 ---
 sidebar: auto
 title: "Signals & Sorcery Lab overview"
-description: "What Signals & Sorcery Lab, the desktop DAW, is, who it is for and how it works: define a musical contract, generate layers, then compose, arrange and export."
+description: "What Signals & Sorcery Lab, the desktop DAW, is, who it is for and how it works: set key and chords, generate layers, then compose, arrange and export."
 ---
 
 ![Glyphwork audio UI illustration for Signals & Sorcery Lab](/images/components/audio-ui-md.webp)
@@ -12,9 +12,9 @@ description: "What Signals & Sorcery Lab, the desktop DAW, is, who it is for and
 
 This page is part of the [Signals & Sorcery Lab](/app/) section. Lab is a desktop music workstation, separate from the open-source [Rust audio building blocks](/components/) the rest of this site describes.
 
-Lab is a **Generative Audio Workstation (GAW)**, a new kind of music tool built around contract-based composing. Define a musical contract (key, chords, tempo, bars), then generate MIDI via **Gemini** and audio via **Stable Audio** and **Lyria** within those constraints. Preview and refine your layers, arrange your scenes into a full song, then export a mix, a master or stems.
+Lab is a **Generative Audio Workstation (GAW)**, a new kind of music tool in which the chords come first. Set the key, chords, tempo and bars, then generate MIDI via **Gemini** and audio via **Stable Audio** and **Lyria** that fit them. Preview and refine your layers, arrange your scenes into a full song, then export a mix, a master or stems.
 
-Most generative music tools are one-shot: type a prompt, get a finished song, and you're done. That works for background music, but it skips the creative process. Lab takes the opposite approach. You generate infinite MIDI and audio layers within a contract you define, then compose, preview, and arrange them yourself. You get the speed of generation without giving up creative control.
+Most generative music tools are one-shot: type a prompt, get a finished song, and you're done. That works for background music, but it skips the creative process. Lab takes the opposite approach. You generate infinite MIDI and audio layers over chords you choose, then compose, preview, and arrange them yourself. You get the speed of generation without giving up creative control.
 
 ## Who is this for?
 
@@ -30,15 +30,15 @@ Most generative music tools are one-shot: type a prompt, get a finished song, an
 
 - **Native Audio Engine**: since 6.0.0, Lab runs on its own audio engine, written in Rust and driven over JSON-RPC. The [component source repositories](/components/) describe the related building blocks (see the [6.0.0 release notes](/release-notes/6.0.0.html))
 - **Generative Models**: Uses **Gemini** for MIDI generation, and **Stable Audio** and **Lyria** for audio generation
-- **Contract-Based Composing**: Define key, chords, BPM, and bars, and the generators compose within those constraints
+- **Chords First**: Set key, chords, BPM, and bars, and the generators compose to fit them
 - **Composer + Arranger**: compose scenes on top, arrange them into a song at the bottom ([Arrange mode](/arrange/))
 - **Plugin SDK**: All generators (synths, samples, audio textures) are built on the extensible Plugin SDK
 - **Custom Instrument Support**: Load any VST3/AU instrument plugin on synth tracks
 
 ### The Workflow
 
-1. **Define** - Set up a musical contract (key, chords, tempo, structure)
-2. **Generate** - The generators compose MIDI and audio that fit your contract
+1. **Chords** - Set the key, chords, tempo and length of a scene
+2. **Generate** - The generators compose MIDI and audio that fit your chords
 3. **Preview** - Press Play to hear the scene in the composer
 4. **Refine** - Iterate on the generation until you're satisfied
 5. **Arrange** - Lay your scenes out as a song in [Arrange mode](/arrange/)
@@ -46,7 +46,7 @@ Most generative music tools are one-shot: type a prompt, get a finished song, an
 
 ### Key Features
 
-- **Contract-Based Generation**: Musical contracts ensure coherent compositions across tracks
+- **Tracks That Fit Together**: every track of a scene follows the same key and chords
 - **Gemini MIDI + Stable Audio & Lyria**: Purpose-built models for music generation
 - **Arrange Mode**: Build a full song from your scenes with copies, linked copies, bar-by-bar layers, fades and effects
 - **Export**: A reference mix, a loudness-targeted master, and stems that sum to the mix

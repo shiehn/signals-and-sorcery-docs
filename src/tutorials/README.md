@@ -10,7 +10,7 @@ Watch these demos to see Signals & Sorcery Lab in action. Each video walks throu
 
 ## MIDI Demo
 
-See how Lab uses **Gemini** to generate MIDI clips based on your musical contracts. Define key, chords, and tempo, then let Gemini compose.
+See how Lab uses **Gemini** to generate MIDI clips based on your chords. Set key, chords, and tempo, then let Gemini compose.
 
 <iframe width="100%" height="400" src="https://www.youtube.com/embed/MDvP9pkGtZ4" title="Signals &amp; Sorcery - MIDI Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
@@ -18,7 +18,7 @@ See how Lab uses **Gemini** to generate MIDI clips based on your musical contrac
 
 ## Samples Demo
 
-Learn how to work with sample-based generation, loading and triggering audio samples within the contract-based workflow.
+Learn how to work with sample-based generation, loading and triggering audio samples that fit the scene's key and tempo.
 
 <iframe width="100%" height="400" src="https://www.youtube.com/embed/ckNf5hPQpZs" title="Signals &amp; Sorcery - Samples Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
@@ -34,7 +34,7 @@ Explore the Plugin SDK in action: see how built-in generators and custom plugins
 
 ## Generative Audio Demo
 
-Watch **Lyria** generate audio textures and clips directly from text descriptions, all within the contract framework.
+Watch **Lyria** generate audio textures and clips directly from text descriptions, to fit the scene.
 
 <iframe width="100%" height="400" src="https://www.youtube.com/embed/1ch1poP8_Jg" title="Signals &amp; Sorcery - AI Audio Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 

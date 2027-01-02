@@ -1,7 +1,7 @@
 ---
 sidebar: auto
 title: "Getting started with Lab"
-description: "Download and install Signals & Sorcery Lab for macOS, Windows or Linux, sign in, and learn the core workflow: contract, generate, preview, arrange and export."
+description: "Download and install Signals & Sorcery Lab for macOS, Windows or Linux, sign in, and learn the core workflow: chords, generate, preview, arrange and export."
 ---
 
 ![Aethergate audio platform illustration for getting started with Lab](/images/components/audio-platform-md.webp)
@@ -54,19 +54,19 @@ Before starting a project, check what your version does not do yet: [macOS 6.0.1
 
 ### The Workflow
 
-Lab is a **Generative Audio Workstation (GAW)** built around contract-based composing. Define a musical contract, generate layers, preview them, and arrange your scenes into a song.
+Lab is a **Generative Audio Workstation (GAW)** in which the chords come first. Give a scene its key and chords, generate layers, preview them, and arrange your scenes into a song.
 
 #### Core Concepts
 
-- **Musical Contract** - Key, chords, BPM, and bars that define the compositional framework
+- **Chords** - The key, chords, BPM and bars of a scene, which everything in it follows
 - **Composer (top row)** - Build scenes: generate, preview and refine their layers
 - **Arranger (bottom row)** - Lay your scenes out as a song in [Arrange mode](/arrange/), then export it
 
 #### Basic Workflow
 
-1. **Define a Contract** - Set key, chords, tempo, and structure for your scene
+1. **Set the Chords** - Describe the scene in its Chords panel, or set key, chords, tempo and length yourself
 
-2. **Generate** - The generators create clips that fit your contract:
+2. **Generate** - The generators create clips that fit your chords:
    - **Gemini** generates MIDI for synth tracks
    - **Lyria** generates audio for texture tracks
 
@@ -120,7 +120,7 @@ folders afterwards. The first one also holds takes that you have not put into a 
 ### Tips for Best Results
 
 - **Be Specific** - Describe sounds in detail: "punchy techno kick with long decay" works better than just "kick"
-- **Use Contracts** - Set key, chords, and tempo before generating for coherent results
+- **Start with the Chords** - Set key, chords, and tempo before generating for coherent results
 - **One Task at a Time** - Break complex requests into steps
 - **Iterate** - Generate, listen, then ask for adjustments
 - **Use Musical Terms** - The system understands keys, scales, chord progressions, rhythmic patterns, etc.
@@ -128,7 +128,7 @@ folders afterwards. The first one also holds takes that you have not put into a 
 ### Next Steps
 
 - Watch the [Video Tutorials](/tutorials/) to see each feature in action
-- Experiment with different sound descriptions and musical contracts
+- Experiment with different sound descriptions and chord progressions
 - [Arrange your scenes into a song](/arrange/) at the bottom of the workstation, then export it
 - [Bring your own sounds](/custom-sounds/): add your own sample files to a track or load your own VST3/AU instruments (importing a whole sample library is not available in Lab 6.x yet)
 - [Export to Ableton Live](/ableton/): not available in the current version. Export audio and import it into Live

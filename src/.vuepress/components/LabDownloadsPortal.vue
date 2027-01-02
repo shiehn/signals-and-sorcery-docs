@@ -55,7 +55,7 @@ const copySha = async (key, sha) => {
       <p class="map-kicker">✦ Signals &amp; Sorcery Workstation</p>
       <h1>Signals &amp; Sorcery Lab</h1>
       <p>
-        Author interactive music, harmonic scene contracts, and transitions — instantly in your browser
+        Author interactive music, scenes with their own chords, and transitions — instantly in your browser
         or in the full desktop workstation.
       </p>
     </header>

@@ -1,7 +1,7 @@
 ---
 sidebar: auto
 title: "Core features of Lab"
-description: "Every feature of Signals & Sorcery Lab in one place: contract-based composing, Arrange mode, plugin SDK panels, freeze and audio output."
+description: "Every feature of Signals & Sorcery Lab in one place: composing from a key and chords, Arrange mode, plugin SDK panels, freeze and audio output."
 ---
 
 ![Tapestry session model illustration for the app features](/images/components/session-model-md.webp)
@@ -12,13 +12,13 @@ description: "Every feature of Signals & Sorcery Lab in one place: contract-base
 Recording, microphone input, parameter sweeps and direct Ableton export are not in Lab 6.0 yet, on any system. Some features below describe other builds. [See all preview limitations.](/release-notes/6.0.1.html#not-in-this-preview-yet)
 :::
 
-### 🎵 Contract-Based Composing
-Define a musical contract and generate within those constraints:
+### 🎵 Composing from Key and Chords
+Give a scene its key and chords, and generate music that fits them:
 
 - Set **key, chords, BPM, and bars** to establish the musical framework
-- **Gemini** generates MIDI that respects the contract
+- **Gemini** generates MIDI that fits the chords
 - **Lyria** generates audio for texture and atmosphere
-- All tracks in a scene share the same contract for coherent compositions
+- All tracks in a scene share the same key, chords and tempo, so they fit together
 
 ### 🎼 Arrange Mode
 Lay your scenes out as a full song, by hand, without leaving the app:
@@ -93,6 +93,6 @@ Free up CPU by turning a track's instrument and effects into audio:
 ### 🔄 Scene-Based Composition
 
 Organize your music into scenes:
-- Group tracks into logical units that share a contract
+- Group tracks into logical units that share a key and chords
 - Duplicate scenes to try variations
 - Arrange scenes into a full song in [Arrange mode](/arrange/)
