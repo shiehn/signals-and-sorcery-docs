@@ -179,6 +179,7 @@ export default {
                     { text: 'Example apps', link: '/examples/' },
                     { text: 'Shared Rust components', link: '/#the-components' },
                     { text: 'Interactive file format', link: GITHUB + '/runepact-contract' },
+                    { text: 'Pictures and video in a song', link: '/contract/visuals/' },
                     { text: 'Minstrel player', link: GITHUB + '/minstrel-audio-player' },
                     { text: 'For coding agents', link: '/#for-agents' },
                     { text: 'Open source', link: '/#true-open-source' },
@@ -225,6 +226,7 @@ export default {
                 text: 'About',
                 children: [
                     { text: 'About Signals & Sorcery', link: '/guild/' },
+                    { text: 'Listening in Minstrel', link: '/minstrel/' },
                     { text: 'GitHub', link: GITHUB },
                     { text: 'Privacy Policy', link: '/privacy-policy/' },
                     { text: 'Terms of Service', link: '/terms-of-service/' },

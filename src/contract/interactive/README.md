@@ -12,6 +12,8 @@ audio inside. Version 1 was a manifest beside separate audio files.
 - **Read and write songs:** [runepact-contract](https://github.com/signalsandsorcery/runepact-contract) on GitHub, with
   the crates `runepact-reader` and `runepact-writer`.
 - **Look into a song:** the [song inspector](/examples/song-inspector/) shows its scenes and transitions in your browser.
+- **Pictures and video:** the optional extension [runepact.visual.v1](/contract/visuals/) gives a scene its own picture
+  or its part of a film.
 - **JSON Schema of the first draft, version 1** (the `runepact` crate): [/contract/interactive/v1/schema.json](/contract/interactive/v1/schema.json)
 - **Player:** [Minstrel](https://github.com/signalsandsorcery/minstrel-audio-player) plays `.sasplay` songs;
   [Wayfinder](https://github.com/signalsandsorcery/wayfinder-interactive-music) decides what plays next.

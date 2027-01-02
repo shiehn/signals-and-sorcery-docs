@@ -106,6 +106,8 @@ Checked 2026-12-31. All versions start with 0, and a repository's main branch ca
 - [Wayfinder](https://github.com/signalsandsorcery/wayfinder-interactive-music): adaptive music: timed transitions and layers, a developer preview.
 - [Minstrel](https://github.com/signalsandsorcery/minstrel-audio-player): the audio player, a developer preview.
 - [Interactive music contract](https://github.com/signalsandsorcery/runepact-contract): draft .sasplay format, version 3 today. [Manifest schema of the first draft, version 1](https://signalsandsorcery.com/contract/interactive/v1/schema.json)
+- [Pictures and video in a song](https://signalsandsorcery.com/contract/visuals/): the optional runepact.visual.v1 extension. Minstrel on the web shows it; the sound never depends on it.
+- [Listening in Minstrel](https://signalsandsorcery.com/minstrel/): scenes, Hold Scene, Wander and songs with a film, for listeners.
 - [Terminal City](https://terminalcity.music/): planned home of the first interactive music made with Lab.
 
 ## Signals & Sorcery Lab (current desktop release)
