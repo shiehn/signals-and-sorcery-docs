@@ -304,7 +304,7 @@ const LayerStack = defineComponent({
       h('div', { class: 'sas-stack-label' }, row),
       h('div', { class: 'sas-stack-items' }, COMPONENTS.filter((c) => c.row === row).map((c) => link(
         pagePath(c),
-        c.name,
+        [c.name, ' ', h('small', { class: 'sas-stack-plain' }, c.plain)],
         { class: ['sas-stack-item', c.repo === props.current ? 'sas-current' : ''] },
       ))),
     ])));

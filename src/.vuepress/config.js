@@ -168,7 +168,7 @@ export default {
                     ...ROWS.map((row) => ({
                         text: row,
                         children: COMPONENTS.filter((c) => c.row === row)
-                            .map((c) => ({ text: c.name, link: `/components/${c.repo}/` })),
+                            .map((c) => ({ text: `${c.name}: ${c.plain}`, link: `/components/${c.repo}/` })),
                     })),
                 ],
             },
@@ -239,7 +239,7 @@ export default {
                 {
                     text: 'Components',
                     link: '/components/',
-                    children: COMPONENTS.map((c) => ({ text: c.name, link: `/components/${c.repo}/` })),
+                    children: COMPONENTS.map((c) => ({ text: `${c.name}: ${c.plain}`, link: `/components/${c.repo}/` })),
                 },
             ],
             '/automation/': [

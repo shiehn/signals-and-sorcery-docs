@@ -12,6 +12,8 @@
 //   Ready to try       works and is tested, but the reader's own case (a commercial plug-in) decides
 //   Developer preview  runs, and its shape still changes
 
+// `plain` says in two words what it is. It stands beside the name wherever the name stands alone: menus and diagrams.
+
 // `add` is what a reader puts into a new project first: published crates only, for `cargo add`. Their versions come from
 // public/crates.json, and scripts/published-crates.mjs checks both.
 
@@ -29,6 +31,7 @@ export const ROWS = [
 export const COMPONENTS = [
   {
     name: 'Runecraft',
+    plain: 'realtime foundation',
     repo: 'runecraft-audio-core',
     image: 'audio-core',
     row: 'The floor',
@@ -42,6 +45,7 @@ export const COMPONENTS = [
   },
   {
     name: 'Orrery',
+    plain: 'musical time',
     repo: 'orrery-musical-time',
     image: 'musical-time',
     row: 'The floor',
@@ -55,6 +59,7 @@ export const COMPONENTS = [
   },
   {
     name: 'Summoner',
+    plain: 'plug-in host',
     repo: 'summoner-plugin-host',
     image: 'plugin-host',
     row: 'Sound and devices',
@@ -68,6 +73,7 @@ export const COMPONENTS = [
   },
   {
     name: 'Aethergate',
+    plain: 'audio devices',
     repo: 'aethergate-audio-platform',
     image: 'audio-platform',
     row: 'Sound and devices',
@@ -81,6 +87,7 @@ export const COMPONENTS = [
   },
   {
     name: 'Leyline',
+    plain: 'audio graph',
     repo: 'leyline-audio-graph',
     image: 'audio-graph',
     row: 'Signal flow',
@@ -94,6 +101,7 @@ export const COMPONENTS = [
   },
   {
     name: 'Cantrips',
+    plain: 'audio effects',
     repo: 'cantrips-audio-dsp',
     image: 'audio-dsp',
     row: 'Sound and devices',
@@ -107,6 +115,7 @@ export const COMPONENTS = [
   },
   {
     name: 'Scriptorium',
+    plain: 'audio files',
     repo: 'scriptorium-audio-media',
     image: 'audio-media',
     row: 'Sound and devices',
@@ -120,6 +129,7 @@ export const COMPONENTS = [
   },
   {
     name: 'Tapestry',
+    plain: 'project storage',
     repo: 'tapestry-session-model',
     image: 'session-model',
     row: 'Musical structure',
@@ -133,6 +143,7 @@ export const COMPONENTS = [
   },
   {
     name: 'Procession',
+    plain: 'timeline engine',
     repo: 'procession-timeline-engine',
     image: 'timeline-engine',
     row: 'Musical structure',
@@ -146,6 +157,7 @@ export const COMPONENTS = [
   },
   {
     name: 'Grimoire',
+    plain: 'DAW engine',
     repo: 'grimoire-daw-engine',
     image: 'daw-engine',
     row: 'The engine',
@@ -160,6 +172,7 @@ export const COMPONENTS = [
   },
   {
     name: 'Familiar',
+    plain: 'plug-in SDK',
     repo: 'familiar-plugin-sdk',
     image: 'plugin-sdk',
     row: 'Extend and display',
@@ -173,6 +186,7 @@ export const COMPONENTS = [
   },
   {
     name: 'Glyphwork',
+    plain: 'audio widgets',
     repo: 'glyphwork-audio-ui',
     image: 'audio-ui',
     row: 'Extend and display',

@@ -946,6 +946,13 @@ table.sas-table tr.sas-current td {
     font-weight: 700;
     box-shadow: 0 0 14px rgba(224, 169, 88, 0.35);
   }
+
+  .sas-stack-plain {
+    margin-left: 0.2rem;
+    font-size: 0.78rem;
+    font-weight: 400;
+    opacity: 0.8;
+  }
 }
 
 @media (max-width: 719px) {
