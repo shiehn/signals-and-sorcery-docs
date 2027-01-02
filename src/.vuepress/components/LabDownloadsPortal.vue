@@ -73,12 +73,12 @@ const copySha = async (key, sha) => {
             </div>
           </div>
           <p class="sas-weblab-lead">
-            Sketch interactive scenes on desktop or mobile with zero downloads. Powered by WebAssembly
-            Surge XT synths, sample-accurate drums, scene-to-scene transition generation, and direct
+            Sketch interactive scenes on desktop or mobile with zero downloads. Powered by Simulacrum,
+            our own synth with 3,369 presets, sample-accurate drums, scene-to-scene transition generation, and direct
             <code>.sasplay</code> publishing to Minstrel.
           </p>
           <ul class="sas-feature-chips" aria-label="Web Lab capabilities">
-            <li>✦ Surge XT Wasm Synth</li>
+            <li>✦ Simulacrum Synth, 3,369 Presets</li>
             <li>✦ Generative Chords &amp; Drums</li>
             <li>✦ Scene Transitions</li>
             <li>✦ Publish to Minstrel</li>

@@ -34,7 +34,7 @@ footer: Made by Steve Hiehn with ❤️
 
 ## For musicians and artists
 
-Start sketching right in your browser with [Web Lab](https://signalsandsorceryapi.com/lab/) — a streamlined, zero-install edition with Surge XT synths, drums, transitions, and playable `.sasplay` export & publishing. When you're ready to listen or share, open [Minstrel](https://signalsandsorceryapi.com/) to play published and local `.sasplay` songs interactively. For the full workstation, [Desktop Lab](/downloads/) for macOS, Windows, and Linux unlocks the complete suite of generator panels, VST3/AU plug-in hosting, local project files, and CLI/API automation.
+Start sketching right in your browser with [Web Lab](https://signalsandsorceryapi.com/lab/) — a streamlined, zero-install edition with the Simulacrum synth and its 3,369 presets, drums, transitions, and playable `.sasplay` export & publishing. When you're ready to listen or share, open [Minstrel](https://signalsandsorceryapi.com/) to play published and local `.sasplay` songs interactively. For the full workstation, [Desktop Lab](/downloads/) for macOS, Windows, and Linux unlocks the complete suite of generator panels, VST3/AU plug-in hosting, local project files, and CLI/API automation.
 
 <p class="sas-resource-links"><a href="https://signalsandsorceryapi.com/lab/">Launch Web Lab</a> <a href="https://signalsandsorceryapi.com/">Open Minstrel Player</a> <a href="/downloads/">Download Desktop Lab</a> <a href="/examples/">Make a sound in your browser</a></p>
 
