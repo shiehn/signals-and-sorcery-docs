@@ -537,8 +537,9 @@ and default):
   `hp_sweep` / `lp_sweep` (filter sweeps: `bars`, `start_hz`, `end_hz`,
   `curve`), `tape_stop` (`beats`), `loop` (Bar loop: `bars`,
   `window_bars`, `src_bar`). Replacing effects on one lane can't overlap.
-- **Play on top:** `crash_wash` and `impact_hit` (hit length, echo taps,
-  spacing and decay, room size, damping, wet).
+- **Not available yet:** `crash_wash` and `impact_hit` are in the list of
+  types, and placing one is refused (`treatment_not_played`). Use a Mix Assets
+  hit instead.
 - **Mix Assets** (pass `asset`, the Mix Assets layer's name; the type
   follows from it): hits and shots on a bar, risers that land at the end of
   their bar (`hit_beats` or `beats`, `gain_db`).
